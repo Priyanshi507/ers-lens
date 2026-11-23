@@ -109,3 +109,23 @@ def test_race_with_an_incomplete_openf1_lap_table_is_refused(monkeypatch):
     monkeypatch.setattr(openf1, "jolpica_laps", lambda year, date: jl.head(1))
     assert len(openf1.race_laps(777)) == 1
     openf1.race_laps.cache_clear()
+
+
+def test_jolpica_race_dated_a_day_later_still_matches(monkeypatch):
+    schedule = {"MRData": {"RaceTable": {"Races": [{"round": "21", "date": "2026-11-01"},
+                                                     {"round": "22", "date": "2026-11-22"}]}}}
+    results = {"MRData": {"RaceTable": {"Races": [{"Results": [{"Driver": {"driverId": "a"}, "number": "3"}]}]}}}
+    laps = {"MRData": {"limit": "100", "total": "1", "RaceTable": {"Races": [
+        {"Laps": [{"number": "1", "Timings": [{"driverId": "a", "time": "1:35.000"}]}]}]}}}
+    stops = {"MRData": {"RaceTable": {"Races": []}}}
+    seen = []
+
+    def fake(path, cache_dir=None):
+        seen.append(path)
+        return schedule if path == "2026.json" else results if "results" in path else laps if "laps" in path else stops
+
+    monkeypatch.setattr(openf1, "jolpica", fake)
+    out = openf1.jolpica_laps(2026, pd.Timestamp("2026-11-21"))
+    assert "2026/22/results.json?limit=100" in seen and list(out.seconds) == [95.0]
+    with pytest.raises(LookupError):
+        openf1.jolpica_laps(2026, pd.Timestamp("2026-11-10"))

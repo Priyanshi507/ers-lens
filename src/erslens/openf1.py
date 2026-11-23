@@ -92,10 +92,11 @@ def lap_seconds(text: str) -> float:
 def jolpica_laps(year: int, event_date: pd.Timestamp) -> pd.DataFrame:
     """Every timed race lap from Jolpica: driver number, lap number, lap time, and whether the car pitted on it."""
     races = jolpica(f"{year}.json")["MRData"]["RaceTable"]["Races"]
-    day = pd.Timestamp(event_date).date().isoformat()
-    match = [r for r in races if r["date"] == day]
+    day = pd.Timestamp(event_date).normalize()
+    # A night race (Las Vegas) can carry the next day's date in one source and not the other.
+    match = [r for r in races if abs((pd.Timestamp(r["date"]) - day).days) <= 1]
     if len(match) != 1:
-        raise LookupError(f"no Jolpica race on {day}")
+        raise LookupError(f"no Jolpica race within a day of {day.date()}")
     rnd = match[0]["round"]
     result = jolpica(f"{year}/{rnd}/results.json?limit=100")["MRData"]["RaceTable"]["Races"][0]["Results"]
     number = {r["Driver"]["driverId"]: int(r["number"]) for r in result}

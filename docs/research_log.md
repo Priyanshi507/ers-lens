@@ -2994,3 +2994,18 @@ The scale factor applied to the network's sd was 2.2-3.4 (mean 2.9): its own spr
 its real error on an unseen circuit. Coverage is uneven: Belgium and Miami 4 of 9 limits, Las Vegas and
 Bahrain 7 of 9, the other 16 circuits 8 or 9 of 9. The guarantee is on average over circuits, not for
 each circuit, which is what conformal promises and no more.
+
+## 2026-11-24: The scheduled judgement of Las Vegas failed; cause and fix
+
+Run #5 of the race-week workflow (22 November, about 10:23 UTC, the first run after race end + 3 h)
+stopped before judging: "SKIPPED Las Vegas Grand Prix: timing data could not be loaded (no Jolpica race
+on 2026-11-21)", then a KeyError in multi_race.py because no race was loaded. Nothing was written and the
+prediction file is unchanged.
+Cause: openf1.jolpica_laps found Jolpica's round by an exact date match with FastF1's event date. Las
+Vegas starts at 20:00 local (04:00 UTC the next day), so two sources can date it a day apart; every
+earlier race matched because none crosses midnight UTC. The same exact match was in race_plan.py.
+Fix: a round is matched if its date is within one day (races are at least a week apart, so the match
+stays unique); multi_race.py now stops with a plain message when no race loads. A test covers a race
+dated a day later and a date with no race. The measurement and the verdict rule are unchanged; the
+Las Vegas call (clip, 24.1 km/h, 21 November 06:25 UTC) was fixed before the race and is judged with
+the same code by hand, then by the workflow for later races.

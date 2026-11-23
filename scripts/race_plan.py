@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 
 EVENTS = {"Australia": "2026-03-08", "China": "2026-03-15", "Miami": "2026-05-03", "Canada": "2026-05-24"}
 CAR = "configs/car_2026_q_low.yaml"
@@ -24,7 +25,7 @@ def race_laps(year: int, date: str) -> int:
     from erslens.openf1 import jolpica
 
     races = jolpica(f"{year}.json")["MRData"]["RaceTable"]["Races"]
-    rnd = next(r["round"] for r in races if r["date"] == date)
+    rnd = next(r["round"] for r in races if abs((pd.Timestamp(r["date"]) - pd.Timestamp(date)).days) <= 1)
     results = jolpica(f"{year}/{rnd}/results.json?limit=100")["MRData"]["RaceTable"]["Races"][0]["Results"]
     return max(int(r["laps"]) for r in results)
 

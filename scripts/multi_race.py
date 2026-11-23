@@ -138,6 +138,8 @@ def main():
     pd.DataFrame(not_loaded, columns=["event", "reason"]).to_csv(out / "not_loaded.csv", index=False)
     if not_loaded:
         print(f"\nNOT LOADED ({len(not_loaded)}): {', '.join(r['event'] for r in not_loaded)}")
+    if not rows:
+        raise SystemExit("no race could be loaded; nothing to summarise")
     summary = pd.DataFrame(rows).sort_values("date")
     summary["used"] = summary["clean_laps"] >= MIN_LAPS
     summary.to_csv(out / "race_summary.csv", index=False)

@@ -47,7 +47,7 @@ Test suite: about 200 tests (12 minutes); every patch ran it first.
 | 11-17 | Uncertainty added after the runs (description only) | C1 15 of 18 p=0.008; LC2 17 of 17; Y2 13 of 16 p=0.02; QL4 6 of 7 p=0.13; Y1 interval 0.10-0.86 | `paper_numbers.py` (patch 0076) |
 | 11-18 | Is the size error air density? | D1 held, D2 held (Y1 0.579 to 0.596, still under 0.6), D3 held, D4 held (Mexico: 0.00 MJ, 0.0 km/h) | `kaggle_altitude.md`, `results/fia_fix_calendar_alt*` (patches 0077-0079) |
 | 11-18 | Is the size error the car? | S1 not held (3.30), S2 not held (2.97), S3 held (0.66, 0.76), S4 not held (Y2 11 and 12 of 16); neither calibrated car is a candidate | `kaggle_cars.md`, `results/fia_fix_calendar_low/high` (patches 0080-0081) |
-| 11-21 | Las Vegas out of sample (O1) | limits from the FIA PDF (race 8.0 MJ, qualifying 6.0, 50 kW/s); qualifying dry; **prediction: clip** (24.1 km/h), written 11-21 before the race; judged after it | `kaggle_lasvegas.md` Part A, `results/oos_lasvegas` |
+| 11-21 | Las Vegas out of sample (O1) | limits from the FIA PDF (race 8.0 MJ, qualifying 6.0, 50 kW/s); qualifying dry; **prediction: clip** (24.1 km/h), written 11-21 before the race; **held**: real clip share 90.2% of 194 clean laps, median 12.0 km/h (model 2.0 times too large); scheduled judge failed on a date mismatch, fixed (0098), judged by hand with the same code | `kaggle_lasvegas.md` Part A, `results/oos_lasvegas` |
 | 11-21 | What a megajoule is worth | EP1 held (18 of 18: the price is a lap-time value); EP2 not held, reversed (lowered-limit circuits 0.060 vs 0.242 s/MJ); EP3 not held, reversed (-0.41) | `kaggle_lasvegas.md` Part B, `scripts/energy_price.py`, `results/energy_price_85/80` |
 | 11-21 | Can the model predict the FIA's next limits? | rule fixed first (super-clip ≥ 4.0 MJ at 8.5 MJ → limit below 8.5); calls written 11-21 before the documents: FL1 Qatar below 8.5 (6.10 MJ), FL2 Abu Dhabi below 8.5 (4.91 MJ); a public May plan of qualifying limits suggests FL1 may fail | `kaggle_fia_limits.md`, `results/fia_limits_forward` |
 | 11-21 | Limit advisor: the qualifying limit that meets the FIA's 2-4 s target, against the FIA's choices | LA1 held (20 of 20); **LA2 held, Spearman 0.86 with the FIA's own limits**; LA3 not held (6 of 17), as expected from the size error | `kaggle_advisor.md`, `scripts/limit_advisor.py`, `results/advisor` |
@@ -64,7 +64,7 @@ Test suite: about 200 tests (12 minutes); every patch ran it first.
 - Size and ranking are not: the model clips 1.9-7 times too much at six circuits, and Y1 does not hold. Tested and not the cause: session (QL2), lift-and-coast (LC4a), air density (D1-D3), the car along the calibration ridge (S1-S2), the speed taper and the grid.
 - The model orders circuits by harvesting difficulty as the FIA does (LA2, 0.86), though it overstates the size.
 - Untested: battery not full at the line, deployment held back by teams, slipstream.
-- Out of sample: Mexico City 1 of 1. Las Vegas (22 Nov) and Qatar (30 Nov) are next; the limit comes from the FIA document, the track from qualifying, the prediction is pushed before the race is opened.
+- Out of sample: 2 of 2 (Mexico City no clip, Las Vegas clip; O1 holds). Qatar (30 Nov) is next; the limit comes from the FIA document, the track from qualifying, the prediction is pushed before the race is opened.
 
 ## 4. Errors found and how each was handled
 

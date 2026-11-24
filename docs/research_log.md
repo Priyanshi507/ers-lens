@@ -3009,3 +3009,17 @@ stays unique); multi_race.py now stops with a plain message when no race loads. 
 dated a day later and a date with no race. The measurement and the verdict rule are unchanged; the
 Las Vegas call (clip, 24.1 km/h, 21 November 06:25 UTC) was fixed before the race and is judged with
 the same code by hand, then by the workflow for later races.
+
+## 2026-11-24: O1 at Las Vegas judged: held
+
+Judged with the pipeline's own code (scripts/raceweek.py judge), run by hand after the fix above,
+commit ec27313. Call made 21 November 06:25 UTC, before the race: clip, model drop 24.1 km/h.
+- Real: cars clipped on 90.2% of 194 clean laps (788 candidate laps, 21 drivers), median drop 12.0 km/h.
+  The call is "clip" and the share is at least 0.5, so O1 is right at Las Vegas.
+- Not carried by a few cars: every one of the 21 drivers clipped on at least 62% of his clean laps.
+- Only a quarter of the laps were clean (194 of 788) under the multi_race.py rules; the verdict needs
+  only the share, and no driver is below the bar.
+- Size: the model's drop is 2.0 times the real median, the same over-statement as in the hindcast
+  (1.9-7 times). Out of sample the model again gets the direction right and the size wrong.
+Out of sample so far: Mexico City (no clip, real 17.8%) and Las Vegas (clip, real 90.2%), 2 of 2.
+O1 needed 2 of the 3 races, so it holds already; Qatar is still predicted and judged by the same rule.

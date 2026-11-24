@@ -273,8 +273,9 @@ measured the model to the end of the straight, braking included, and reported Sp
 which a rule moves super-clipping, not for how much a real car clips or how circuits rank.
 Out of sample (protocol and race limits fixed before any data, research log 2026-11-14): at Mexico
 City the model, solved from the qualifying track before the race data was opened, said no clipping
-(0.86 km/h); real cars clipped on 18% of 625 clean laps, median 1.0 km/h. Las Vegas and Qatar are
-next (prediction O1: correct at 2 or more of the 3).
+(0.86 km/h); real cars clipped on 18% of 625 clean laps, median 1.0 km/h. At Las Vegas, predicted
+before the race, it said clip (24.1 km/h); real cars clipped on 90% of 194 clean laps, median
+12.0 km/h. O1 needed 2 of 3 races and holds at 2 of 2; the size is again about twice too large.
 
 Is the size error a race effect? The model's track and car are a qualifying lap's, but its lap must
 end at the charge it started with, as in a race. A qualifying push lap solved as driven (qualifying

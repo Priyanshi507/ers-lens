@@ -77,6 +77,7 @@ saved solves.
 | 18 Nov | Is it air density? | no (D1-D4 held, nothing changes) |
 | 18 Nov | Is it the car's drag and power? | no; calibrated cars are worse (S1, S2, S4 not held) |
 | 21 Nov | Las Vegas out of sample | prediction "clip" (24.1 km/h) pushed before the race |
+| 24 Nov | Las Vegas judged | held: real clip share 90.2%, median 12.0 km/h (model 2.0 times too large); O1 2 of 2 |
 | 21 Nov | What is a megajoule worth? | EP1 held 18 of 18: the price is a true lap-time value (0.36 s/MJ at Baku, 0 at Monaco) |
 | 21 Nov | Do the FIA's lowered limits follow that value? | no, reversed: they sit where super-clipping is heaviest, consistent with the regulation's own criterion (an observation, not a test) |
 | 21 Nov | Predict Qatar's and Abu Dhabi's limits before the FIA | calls "below 8.5 MJ" written before the documents; a public May plan suggests Qatar's may be wrong |
@@ -105,7 +106,6 @@ saved solves.
 
 ## 8. Still open
 
-- Las Vegas (race 22 November): judge after the race.
 - Qatar race limit (document about 25 November), Qatar race (29 November), Abu Dhabi (6 December).
 - Not modelled: the FIA's power-reduction rate (50 or 100 kW/s), slipstream, a battery not full at
   the start of the lap, deployment held back by teams.

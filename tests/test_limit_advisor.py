@@ -34,4 +34,4 @@ def test_a_failed_solve_breaks_monotonicity():
 
 def test_fia_limits_come_from_the_rules_file():
     f = fia_limits("configs/rules_2026_races.yaml")
-    assert f["Italian Grand Prix"] == 5.0 and f["Monaco Grand Prix"] == 9.0 and len(f) == 20
+    assert f["Italian Grand Prix"] == 5.0 and f["Monaco Grand Prix"] == 9.0 and f["Qatar Grand Prix"] == 6.5 and len(f) == 21

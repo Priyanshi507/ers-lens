@@ -28,4 +28,4 @@ def test_a_failed_solve_counts_against_ep1():
 
 def test_the_lowered_circuits_come_from_the_rules_file():
     assert lower_limit_events("configs/rules_2026_races.yaml") == {
-        "Australia", "Canada", "Austria", "British Grand Prix", "Italian Grand Prix", "Las Vegas Grand Prix"}
+        "Australia", "Canada", "Austria", "British Grand Prix", "Italian Grand Prix", "Las Vegas Grand Prix", "Qatar Grand Prix"}

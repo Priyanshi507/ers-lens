@@ -3023,3 +3023,17 @@ commit ec27313. Call made 21 November 06:25 UTC, before the race: clip, model dr
   (1.9-7 times). Out of sample the model again gets the direction right and the size wrong.
 Out of sample so far: Mexico City (no clip, real 17.8%) and Las Vegas (clip, real 90.2%), 2 of 2.
 O1 needed 2 of the 3 races, so it holds already; Qatar is still predicted and judged by the same rule.
+
+## 2026-11-26: FL1 judged on the Qatar document: held
+
+FIA Doc 3 "Power Unit Information", Qatar Grand Prix, 25 November 2026 16:55 (PDF read from the
+fia.com decision documents): race 8.0 MJ without Overtake (8.5 with it), qualifying 6.5 MJ, free
+practice 8.5 MJ, out laps 9.0 MJ, power reduction rate 100 kW/s, power-limited distance 3108 m.
+- FL1 held: the call was "race limit below 8.5 MJ"; the race limit is 8.0 MJ.
+- The May plan's qualifying 8 MJ, recorded on 21 November as a reason FL1 might fail, was not the
+  final value: the document sets 6.5 MJ. The worry is withdrawn because the document settles it, not
+  because the call held.
+- One binary call with a base rate of 7 lowered among the 21 races now in the rules file is weak
+  evidence, as the plan said. FL2 (Abu Dhabi) is judged on its document.
+Qatar's race and qualifying limits are entered in configs/rules_2026_races.yaml [10], so the
+race-week job can predict the Qatar race from its qualifying on 28 November (O1, third race).

@@ -3037,3 +3037,14 @@ practice 8.5 MJ, out laps 9.0 MJ, power reduction rate 100 kW/s, power-limited d
   evidence, as the plan said. FL2 (Abu Dhabi) is judged on its document.
 Qatar's race and qualifying limits are entered in configs/rules_2026_races.yaml [10], so the
 race-week job can predict the Qatar race from its qualifying on 28 November (O1, third race).
+
+## 2026-11-27: Run #20 failed on OpenF1 401; the calendar now falls back to Jolpica
+
+Run #20 (27 November, about 14:00 UTC, during the Qatar weekend) stopped at its first request:
+"401 Client Error: Unauthorized" for api.openf1.org/v1/meetings?year=2026. Runs up to #17 on
+26 November reached the same endpoint, so the likely cause is OpenF1 refusing free requests while a
+session is live; real-time access is paid. Nothing was written and no prediction was due.
+Fix: when the session list gets a 401, the job reads the calendar from Jolpica instead (qualifying and
+race start times, with qualifying assumed to last 2 h and the race 2.5 h, so it never predicts before
+qualifying is over or judges before the race is). Any other error still fails the run. Two tests cover
+the fallback and the failure. The predict and judge steps still read OpenF1, after the sessions end.

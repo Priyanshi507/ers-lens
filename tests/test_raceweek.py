@@ -68,3 +68,42 @@ def test_scoreboard_reads_the_committed_predictions():
     mexico = table[table.event == "Mexico City Grand Prix"].iloc[0]
     assert mexico.call == "no clip" and bool(mexico.right)
     assert "Las Vegas Grand Prix" in set(table.event)
+
+
+def test_jolpica_calendar_stands_in_when_openf1_refuses(monkeypatch):
+    import requests
+
+    schedule = {"MRData": {"RaceTable": {"Races": [
+        {"raceName": "Qatar Grand Prix", "date": "2026-11-29", "time": "16:00:00Z",
+         "Qualifying": {"date": "2026-11-28", "time": "18:00:00Z"}}]}}}
+    from erslens import openf1
+
+    refused = requests.Response()
+    refused.status_code = 401
+
+    def no(year):
+        raise requests.HTTPError(response=refused)
+
+    monkeypatch.setattr(raceweek, "openf1_sessions", no)
+    monkeypatch.setattr(openf1, "jolpica", lambda path, cache_dir=None: schedule)
+    rows = raceweek.sessions_for(2026)
+    none = lambda e: None
+    assert decide(rows, at("2026-11-28T19:30:00+00:00"), none) == ("wait", None)
+    assert decide(rows, at("2026-11-28T20:30:00+00:00"), none) == ("predict", "Qatar Grand Prix")
+    record = lambda e: {"status": "predicted"}
+    assert decide(rows, at("2026-11-29T21:00:00+00:00"), record) == ("wait", "Qatar Grand Prix")
+    assert decide(rows, at("2026-11-29T21:31:00+00:00"), record) == ("judge", "Qatar Grand Prix")
+
+
+def test_other_openf1_errors_still_fail(monkeypatch):
+    import requests
+
+    broken = requests.Response()
+    broken.status_code = 500
+
+    def no(year):
+        raise requests.HTTPError(response=broken)
+
+    monkeypatch.setattr(raceweek, "openf1_sessions", no)
+    with pytest.raises(requests.HTTPError):
+        raceweek.sessions_for(2026)

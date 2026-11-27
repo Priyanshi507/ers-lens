@@ -184,6 +184,34 @@ def openf1_sessions(year: int) -> list[dict]:
             if s.get("meeting_key") in names and s.get("session_name") in ("Qualifying", "Race")]
 
 
+def jolpica_sessions(year: int) -> list[dict]:
+    """Qualifying and race times from Jolpica's calendar. End times are generous estimates (qualifying 2 h,
+    race 2.5 h), so a prediction waits until qualifying is surely over and a judgement until the race is."""
+    from erslens import openf1
+
+    rows = []
+    for r in openf1.jolpica(f"{year}.json")["MRData"]["RaceTable"]["Races"]:
+        for name, part, hours in (("Qualifying", r.get("Qualifying"), 2.0), ("Race", r, 2.5)):
+            if part and part.get("time"):
+                start = pd.Timestamp(f"{part['date']}T{part['time']}")
+                rows.append({"meeting_name": r["raceName"], "session_name": name,
+                             "date_start": start.isoformat(), "date_end": (start + pd.Timedelta(hours=hours)).isoformat()})
+    return rows
+
+
+def sessions_for(year: int) -> list[dict]:
+    import requests
+
+    try:
+        return openf1_sessions(year)
+    except requests.HTTPError as e:
+        # OpenF1 refuses free requests while a session is live; the calendar is enough to decide.
+        if e.response is None or e.response.status_code != 401:
+            raise
+        print("OpenF1 answered 401 (a session is probably live); using Jolpica's calendar")
+        return jolpica_sessions(year)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("stage", choices=["auto", "predict", "judge", "scoreboard"])
@@ -192,7 +220,7 @@ def main():
     args = ap.parse_args()
     now = datetime.now(timezone.utc)
     if args.stage == "auto":
-        sessions = openf1_sessions(args.year)
+        sessions = sessions_for(args.year)
         action, event = decide(sessions, now, lambda e: read(pred_path(args.year, e)))
         print(f"{now:%Y-%m-%d %H:%M} UTC: {action} {event or ''}")
         if action == "predict":

@@ -1,0 +1,2 @@
+event,car,cap_kw,lap_s,dp_pred_s,converged,harvest_mj,superclip_mj,superclip_s,superclip_m,longest_superclip_s,superclip_at_cap_share,peak_superclip_kw,clip_ratio,optimality_gap_s,seconds,coast_mj,coast_s,price_s_per_mj
+Qatar Grand Prix,original,350.0,78.4749309962367,78.48477538249662,True,7.999377190076648,4.476666809364485,14.537543642968853,950.0,1.1340267742949135,0.6768989825994988,350.0,0.0,1.5090394853700673e-05,1390.4,0.0,0.0,0.21761894226074222

@@ -1,0 +1,14 @@
+{
+  "event": "Qatar Grand Prix",
+  "year": 2026,
+  "made_utc": "2026-11-28T23:47+00:00",
+  "protocol": "research log 2026-11-14 and 2026-11-21",
+  "status": "predicted",
+  "call": "clip",
+  "model_drop_kmh": 19.88,
+  "superclip_mj": 4.48,
+  "lap_s": 78.475,
+  "proven_gap_s": 0.0,
+  "price_s_per_mj": 0.218,
+  "code_commit": "4cdcd10"
+}

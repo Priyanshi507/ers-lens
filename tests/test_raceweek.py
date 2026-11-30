@@ -107,3 +107,38 @@ def test_other_openf1_errors_still_fail(monkeypatch):
     monkeypatch.setattr(raceweek, "openf1_sessions", no)
     with pytest.raises(requests.HTTPError):
         raceweek.sessions_for(2026)
+
+
+def test_too_few_clean_laps_is_not_a_judgement(tmp_path, monkeypatch):
+    path = tmp_path / "x.json"
+    write_new(path, {"event": "X", "status": "predicted", "call": "clip"})
+    monkeypatch.setattr(raceweek, "pred_path", lambda y, e: path)
+    monkeypatch.setattr(raceweek, "ROOT", tmp_path)
+
+    def fake_run(*args):
+        out = tmp_path / args[args.index("--out") + 1] / "R"
+        out.mkdir(parents=True, exist_ok=True)
+        out.joinpath("race_summary.csv").write_text("event,clean_laps,clip_share,drop_kmh_median\nX,2,0.0,1.0\n")
+
+    monkeypatch.setattr(raceweek, "run", fake_run)
+    raceweek.judge(2026, "X", at("2026-11-30T00:00:00+00:00"))
+    assert "judged_utc" not in json.loads(path.read_text())
+    assert raceweek.MIN_LAPS == 20
+
+
+def test_a_voided_judgement_stays_in_the_record(tmp_path):
+    path = tmp_path / "x.json"
+    write_new(path, {"event": "X", "status": "predicted", "call": "clip", "model_drop_kmh": 19.9})
+    add_judgement(path, {"judged_utc": "2026-11-30T00:29+00:00", "real_clip_share": 0.0,
+                         "real_drop_kmh_median": 1.0, "real_clean_laps": 2, "right": False})
+    raceweek.void_judgement(path, "2 clean laps", at("2026-11-30T08:00:00+00:00"))
+    r = json.loads(path.read_text())
+    assert "judged_utc" not in r and r["model_drop_kmh"] == 19.9 and r["call"] == "clip"
+    assert r["voided"][0]["real_clean_laps"] == 2 and r["voided"][0]["reason"] == "2 clean laps"
+    assert decide([{"meeting_name": "X", "session_name": "Qualifying", "date_start": "2026-11-28T18:00:00+00:00",
+                    "date_end": "2026-11-28T19:00:00+00:00"},
+                   {"meeting_name": "X", "session_name": "Race", "date_start": "2026-11-29T16:00:00+00:00",
+                    "date_end": "2026-11-29T18:00:00+00:00"}], at("2026-11-30T09:00:00+00:00"),
+                  lambda e: r) == ("judge", "X")
+    add_judgement(path, {"judged_utc": "2026-11-30T09:00+00:00", "right": True})
+    assert len(json.loads(path.read_text())["voided"]) == 1

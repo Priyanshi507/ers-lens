@@ -59,6 +59,20 @@ def add_judgement(path: Path, judgement: dict):
     path.write_text(json.dumps(record, indent=2) + "\n")
 
 
+MIN_LAPS = 20  # as in multi_race.py: below it a race is reported but not used
+JUDGEMENT_KEYS = ("judged_utc", "real_clip_share", "real_drop_kmh_median", "real_clean_laps", "right")
+
+
+def void_judgement(path: Path, reason: str, now: datetime):
+    """Moves a judgement, never the prediction, into a dated 'voided' list, so it stays in the record."""
+    record = read(path)
+    if record is None or "judged_utc" not in record:
+        raise ValueError(f"{path}: nothing judged to void")
+    old = {k: record.pop(k) for k in JUDGEMENT_KEYS if k in record}
+    record.setdefault("voided", []).append({**old, "voided_utc": now.isoformat(timespec="minutes"), "reason": reason})
+    path.write_text(json.dumps(record, indent=2) + "\n")
+
+
 def verdict(drop_kmh: float) -> str:
     return "clip" if drop_kmh >= CLIP_KMH else "no clip"
 
@@ -158,6 +172,10 @@ def judge(year: int, event: str, now: datetime):
     out = f"results/raceweek/{year}/{slug(event)}/real"
     run("scripts/multi_race.py", "--year", str(year), "--events", event, "--rebase", "--out", out)
     s = pd.read_csv(ROOT / out / "R" / "race_summary.csv").iloc[-1]
+    if int(s.clean_laps) < MIN_LAPS:
+        # The same floor every other race measure uses; too few laps is a data problem, not a verdict.
+        print(f"{event}: only {int(s.clean_laps)} clean laps (< {MIN_LAPS}); not judged, will try again")
+        return
     share = float(s.clip_share)
     add_judgement(path, {"judged_utc": now.isoformat(timespec="minutes"), "real_clip_share": round(share, 3),
                          "real_drop_kmh_median": float(s.drop_kmh_median), "real_clean_laps": int(s.clean_laps),
@@ -214,9 +232,10 @@ def sessions_for(year: int) -> list[dict]:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["auto", "predict", "judge", "scoreboard"])
+    ap.add_argument("stage", choices=["auto", "predict", "judge", "void", "scoreboard"])
     ap.add_argument("event", nargs="?")
     ap.add_argument("--year", type=int, default=2026)
+    ap.add_argument("--reason", help="why a judgement is voided (stage void)")
     args = ap.parse_args()
     now = datetime.now(timezone.utc)
     if args.stage == "auto":
@@ -232,6 +251,10 @@ def main():
         predict(args.year, args.event, now)
     elif args.stage == "judge":
         judge(args.year, args.event, now)
+    elif args.stage == "void":
+        if not args.reason:
+            raise SystemExit("void needs --reason")
+        void_judgement(pred_path(args.year, args.event), args.reason, now)
     print(scoreboard(args.year).to_string(index=False))
 
 

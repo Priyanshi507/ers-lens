@@ -75,7 +75,7 @@ def analyse_event(year: int, event: str, out: Path, session: str = "R",
     if rebase:
         track = roll_track(track, offset)
     start_m, end_m = longest_flat_out_run(track, avoid_boundary=True)
-    frames, candidates = [], 0
+    frames, candidates, rejected = [], 0, {}
     pace_ref = "fastest" if session == "Q" else "median"
     for drv in race_drivers(year, event, kind=session):
         race = load_driver_race(year, event, drv, kind=session)
@@ -85,9 +85,12 @@ def analyse_event(year: int, event: str, out: Path, session: str = "R",
             continue
         res = analyse_driver(race, start_m, end_m, pace_ref=pace_ref)
         candidates += len(res) + sum(res.attrs.get("rejected", {}).values())
+        for reason, n in res.attrs.get("rejected", {}).items():
+            rejected[reason] = rejected.get(reason, 0) + n
         if len(res):
             res.insert(0, "driver", drv)
             frames.append(res)
+    print(f"laps rejected, by reason: {dict(sorted(rejected.items(), key=lambda kv: -kv[1]))}")
     laps = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
     laps.insert(0, "event", name)
     laps.to_csv(out / f"{year}_{name.lower().replace(' ', '_')}_{session}_per_lap.csv", index=False)

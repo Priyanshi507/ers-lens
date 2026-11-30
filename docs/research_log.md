@@ -3048,3 +3048,19 @@ Fix: when the session list gets a 401, the job reads the calendar from Jolpica i
 race start times, with qualifying assumed to last 2 h and the race 2.5 h, so it never predicts before
 qualifying is over or judges before the race is). Any other error still fails the run. Two tests cover
 the fallback and the failure. The predict and judge steps still read OpenF1, after the sessions end.
+
+## 2026-11-30: The automatic Qatar judgement used 2 clean laps; voided, re-measured by rule
+
+The race-week job judged Qatar at 2026-11-30 00:29 UTC: real clip share 0.0, "right": false. That
+judgement rests on 2 clean laps of 945 candidates (2 of about 20 drivers); race_summary.csv marks it
+used=False. Every race measure in this study excludes a race with fewer than 20 clean laps
+(multi_race.py MIN_LAPS); raceweek.judge did not apply that floor. That is a bug in the job, found on
+reading the commit, and the 2-lap figure is not a measurement of the race.
+Written before the re-measure is run:
+- The automatic judgement is moved into the record's "voided" list with this reason (raceweek.py
+  void), never deleted; the prediction (clip, 19.88 km/h, 28 November 23:47 UTC) is unchanged.
+- judge now refuses to judge below 20 clean laps and tries again on the next run; multi_race.py now
+  prints why laps were rejected.
+- Qatar is re-measured with the same code. If it yields 20 or more clean laps, that verdict stands,
+  whichever way it goes. If it does not, Qatar is reported as not measurable in the open feed and O1
+  stays at 2 of 2 judged, with both the 2-lap result and this entry reported in the paper.

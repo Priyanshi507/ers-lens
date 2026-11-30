@@ -10,5 +10,10 @@
   "lap_s": 78.475,
   "proven_gap_s": 0.0,
   "price_s_per_mj": 0.218,
-  "code_commit": "4cdcd10"
+  "code_commit": "4cdcd10",
+  "judged_utc": "2026-11-30T00:29+00:00",
+  "real_clip_share": 0.0,
+  "real_drop_kmh_median": 1.0,
+  "real_clean_laps": 2,
+  "right": false
 }

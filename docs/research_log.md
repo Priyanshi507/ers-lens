@@ -3064,3 +3064,18 @@ Written before the re-measure is run:
 - Qatar is re-measured with the same code. If it yields 20 or more clean laps, that verdict stands,
   whichever way it goes. If it does not, Qatar is reported as not measurable in the open feed and O1
   stays at 2 of 2 judged, with both the 2-lap result and this entry reported in the paper.
+
+## 2026-11-30: Qatar re-measured: 2 clean laps again; not measurable with this detector
+
+The automatic judgement was voided with raceweek.py void (it stays in the record's "voided" list),
+and Qatar was re-measured with the same code on the author's machine, 30 November about 06:40 UTC.
+Result: 945 candidate laps, 2 clean, used=False. Rejections: no braking deceleration at the end of
+the measured straight 543, data ending before braking 232, telemetry gap 109, frozen speed 53, no
+flat-out run 6. The data is there (945 race laps); the lap checks reject it at this
+circuit, so this is a measurement failure, not missing data. The new floor stopped the judge.
+As written before the re-measure, Qatar is reported as not measurable with this detector and is not
+judged. O1 (right at 2 or more of the 3 races) held already at Mexico City and Las Vegas and stands
+at 2 of 2 judged. The prediction (clip, 19.88 km/h, made before the race) stays in the record.
+Not done, on purpose: adjusting the lap checks for Qatar now, after its call is known, would be
+fitting the measure to the result. The checks are examined for Qatar only as future work, and any
+change is tested first on the 16 hindcast races and Mexico City and Las Vegas.

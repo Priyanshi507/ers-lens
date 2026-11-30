@@ -276,6 +276,8 @@ City the model, solved from the qualifying track before the race data was opened
 (0.86 km/h); real cars clipped on 18% of 625 clean laps, median 1.0 km/h. At Las Vegas, predicted
 before the race, it said clip (24.1 km/h); real cars clipped on 90% of 194 clean laps, median
 12.0 km/h. O1 needed 2 of 3 races and holds at 2 of 2; the size is again about twice too large.
+Qatar was called automatically before its race (clip, 19.9 km/h) but could not be measured: the lap
+checks kept 2 of its 945 race laps, below the 20-lap floor used for every race.
 
 Is the size error a race effect? The model's track and car are a qualifying lap's, but its lap must
 end at the charge it started with, as in a race. A qualifying push lap solved as driven (qualifying

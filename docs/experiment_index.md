@@ -64,7 +64,7 @@ Test suite: about 200 tests (12 minutes); every patch ran it first.
 - Size and ranking are not: the model clips 1.9-7 times too much at six circuits, and Y1 does not hold. Tested and not the cause: session (QL2), lift-and-coast (LC4a), air density (D1-D3), the car along the calibration ridge (S1-S2), the speed taper and the grid.
 - The model orders circuits by harvesting difficulty as the FIA does (LA2, 0.86), though it overstates the size.
 - Untested: battery not full at the line, deployment held back by teams, slipstream.
-- Out of sample: 2 of 2 (Mexico City no clip, Las Vegas clip; O1 holds). Qatar (30 Nov) is next; the limit comes from the FIA document, the track from qualifying, the prediction is pushed before the race is opened.
+- Out of sample: 2 of 2 judged (Mexico City no clip, Las Vegas clip; O1 holds). Qatar was called automatically before its race (clip, 19.9 km/h) but could not be measured: the lap checks kept 2 of 945 race laps, below the 20-lap floor. The job's first judgement on those 2 laps is voided into the record (log 2026-11-30).
 
 ## 4. Errors found and how each was handled
 

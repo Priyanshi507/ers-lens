@@ -3104,3 +3104,19 @@ reports. Hungary's hindcast row is therefore measured on 455 m of its main strai
 Qatar: closed, not judged (raceweek.py close). Its call was made on the wrong stretch, so no later
 run may judge it with the fixed method. scripts/seam_fix_check.py measures Qatar and Hungary with the
 bridge on both sides, written to results/seam_fix only, as an observation that counts for nothing.
+
+## 2026-11-30 (later): Seam-fix observation for Qatar and Hungary (counts for nothing)
+
+scripts/seam_fix_check.py, run on the author's machine after commit 8044ef4, written to
+results/seam_fix. Both sides with the line bridged (Qatar 15 m, Hungary 20 m), model re-solved on the
+CPU (original car, 350 kW, race limit), real laps from OpenF1.
+- Hungary: the whole main straight (685 m, against 455 m in the hindcast). Real: 71 clean laps,
+  clip share 0.028 (hindcast 0.014), median drop 0.0 km/h. Model: 8.05 km/h (hindcast 6.53). The
+  verdicts are the ones the hindcast has: real cars barely clip, the model clips. No published
+  number or verdict changes; Hungary stays one of the three Y2 mismatches.
+- Qatar: the main straight measured whole (1000 m). Real: 651 clean laps from 22 drivers (270
+  rejected for telemetry gaps), clip share 0.81, median drop 7.0 km/h. Model on the same straight:
+  21.41 km/h, a clip call, about three times the real size.
+Qatar stays closed and is not added to O1: the model was re-solved after the race with a track
+changed after the call was known. It is reported as an observation only. It is in line with the
+other races: direction right, size too large.

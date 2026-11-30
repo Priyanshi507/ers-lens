@@ -10,7 +10,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from derate_analysis import (analyse_driver, boundary_offset, longest_flat_out_run, rebase_laps, roll_track,
+from derate_analysis import (analyse_driver, boundary_offset, bridge_seam, longest_flat_out_run, rebase_laps, roll_track,
                              straight_at_boundary_m)
 
 CLIP_KMH = 3.0
@@ -64,13 +64,16 @@ def race_summary(laps: pd.DataFrame, candidates: int, straight_m: float) -> dict
 
 
 def analyse_event(year: int, event: str, out: Path, session: str = "R",
-                  rebase: bool = False) -> tuple[dict, pd.DataFrame]:
+                  rebase: bool = False, seam_bridge: bool = False) -> tuple[dict, pd.DataFrame]:
     """rebase re-cuts laps at the slowest corner, so a straight crossing the start/finish line is
     measured whole instead of being skipped."""
     from erslens.ingest import event_info, load_driver_race, race_drivers, reference_track
 
     name, date = event_info(year, event)
     track = reference_track(year, event)
+    if seam_bridge:
+        track, bridged = bridge_seam(track)
+        print(f"seam bridged: {bridged:.0f} m")
     offset = boundary_offset(track) if rebase else 0.0
     if rebase:
         track = roll_track(track, offset)
@@ -109,6 +112,9 @@ def main():
     p.add_argument("--change-event", default="Miami", help="first race under the new rules")
     p.add_argument("--session", choices=["R", "Q"], default="R", help="race or qualifying")
     p.add_argument("--out", default="results/multi")
+    p.add_argument("--seam-bridge", action="store_true",
+                   help="join a straight split by a few off-throttle samples at the reference lap's line "
+                        "(on for race-week runs; off reproduces the hindcast as published)")
     p.add_argument("--rebase", action="store_true",
                    help="re-cut laps at the slowest corner so a straight crossing the line is measured whole")
     args = p.parse_args()
@@ -125,7 +131,7 @@ def main():
     for ev in args.events:
         print(f"\n=== {ev} ===")
         try:
-            row, laps = analyse_event(args.year, ev, out, args.session, args.rebase)
+            row, laps = analyse_event(args.year, ev, out, args.session, args.rebase, args.seam_bridge)
         except (DataNotLoadedError, LookupError) as err:
             # A download failure is not a result: record it and keep going, so one race cannot stop the run.
             print(f"SKIPPED {ev}: timing data could not be loaded ({err})")

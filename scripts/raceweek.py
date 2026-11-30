@@ -73,6 +73,16 @@ def void_judgement(path: Path, reason: str, now: datetime):
     path.write_text(json.dumps(record, indent=2) + "\n")
 
 
+def close_unjudged(path: Path, reason: str, now: datetime):
+    """Marks a prediction that will never be judged (e.g. not measurable), so no later run judges it
+    with a method changed after its call was known. The prediction itself is not touched."""
+    record = read(path)
+    if record is None or "judged_utc" in record or "closed" in record:
+        raise ValueError(f"{path}: not an open, unjudged prediction")
+    record["closed"] = {"closed_utc": now.isoformat(timespec="minutes"), "reason": reason}
+    path.write_text(json.dumps(record, indent=2) + "\n")
+
+
 def verdict(drop_kmh: float) -> str:
     return "clip" if drop_kmh >= CLIP_KMH else "no clip"
 
@@ -96,7 +106,8 @@ def decide(sessions: list[dict], now: datetime, state) -> tuple[str, str | None]
     race_start, race_end = _t(v["Race"]["date_start"]), _t(v["Race"]["date_end"])
     if record is None:
         return ("predict", event) if now < race_start else ("missed", event)
-    if record.get("status") == "predicted" and "judged_utc" not in record and now >= race_end + JUDGE_AFTER:
+    if (record.get("status") == "predicted" and "judged_utc" not in record and "closed" not in record
+            and now >= race_end + JUDGE_AFTER):
         return "judge", event
     return "wait", event
 
@@ -151,6 +162,14 @@ def predict(year: int, event: str, now: datetime, race_start: datetime | None = 
         return
     out = f"results/raceweek/{year}/{slug(event)}"
     run("scripts/export_tracks.py", "--year", str(year), "--events", event)
+    from derate_analysis import bridge_seam
+    from erslens.ingest import load_track, save_track
+
+    track_file = ROOT / "results" / "tracks" / f"{event}.npz"
+    track, bridged = bridge_seam(load_track(track_file))
+    if bridged:
+        save_track(track, track_file)
+        print(f"{event}: {bridged:.0f} m of off-throttle samples at the line bridged before solving")
     run("scripts/fia_fix.py", "--cars", "original", "--caps", "350", "--out", out, "--events", event)
     from hindcast_2026 import BRAKES, drop_from_profile
 
@@ -167,10 +186,10 @@ def predict(year: int, event: str, now: datetime, race_start: datetime | None = 
 def judge(year: int, event: str, now: datetime):
     path = pred_path(year, event)
     record = read(path)
-    if record is None or record.get("status") != "predicted":
+    if record is None or record.get("status") != "predicted" or "closed" in record:
         raise SystemExit(f"{event}: no open prediction")
     out = f"results/raceweek/{year}/{slug(event)}/real"
-    run("scripts/multi_race.py", "--year", str(year), "--events", event, "--rebase", "--out", out)
+    run("scripts/multi_race.py", "--year", str(year), "--events", event, "--rebase", "--seam-bridge", "--out", out)
     s = pd.read_csv(ROOT / out / "R" / "race_summary.csv").iloc[-1]
     if int(s.clean_laps) < MIN_LAPS:
         # The same floor every other race measure uses; too few laps is a data problem, not a verdict.
@@ -184,6 +203,7 @@ def judge(year: int, event: str, now: datetime):
 
 def scoreboard(year: int) -> pd.DataFrame:
     rows = [read(p) for p in sorted((PRED_DIR / str(year)).glob("*.json"))]
+    rows = [{**r, "status": "closed, not judged"} if "closed" in r else r for r in rows]
     cols = ["event", "made_utc", "status", "call", "model_drop_kmh", "real_clip_share", "real_drop_kmh_median",
             "right", "code_commit"]
     table = pd.DataFrame(rows, columns=cols) if rows else pd.DataFrame(columns=cols)
@@ -232,7 +252,7 @@ def sessions_for(year: int) -> list[dict]:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["auto", "predict", "judge", "void", "scoreboard"])
+    ap.add_argument("stage", choices=["auto", "predict", "judge", "void", "close", "scoreboard"])
     ap.add_argument("event", nargs="?")
     ap.add_argument("--year", type=int, default=2026)
     ap.add_argument("--reason", help="why a judgement is voided (stage void)")
@@ -255,6 +275,10 @@ def main():
         if not args.reason:
             raise SystemExit("void needs --reason")
         void_judgement(pred_path(args.year, args.event), args.reason, now)
+    elif args.stage == "close":
+        if not args.reason:
+            raise SystemExit("close needs --reason")
+        close_unjudged(pred_path(args.year, args.event), args.reason, now)
     print(scoreboard(args.year).to_string(index=False))
 
 

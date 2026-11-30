@@ -142,3 +142,18 @@ def test_a_voided_judgement_stays_in_the_record(tmp_path):
                   lambda e: r) == ("judge", "X")
     add_judgement(path, {"judged_utc": "2026-11-30T09:00+00:00", "right": True})
     assert len(json.loads(path.read_text())["voided"]) == 1
+
+
+def test_a_closed_prediction_is_never_judged(tmp_path):
+    path = tmp_path / "x.json"
+    write_new(path, {"event": "X", "status": "predicted", "call": "clip"})
+    raceweek.close_unjudged(path, "not measurable", at("2026-11-30T08:00:00+00:00"))
+    r = json.loads(path.read_text())
+    assert r["closed"]["reason"] == "not measurable" and r["call"] == "clip"
+    sessions = [{"meeting_name": "X", "session_name": "Qualifying", "date_start": "2026-11-28T18:00:00+00:00",
+                 "date_end": "2026-11-28T19:00:00+00:00"},
+                {"meeting_name": "X", "session_name": "Race", "date_start": "2026-11-29T16:00:00+00:00",
+                 "date_end": "2026-11-29T18:00:00+00:00"}]
+    assert decide(sessions, at("2026-11-30T09:00:00+00:00"), lambda e: r) == ("wait", "X")
+    with pytest.raises(ValueError):
+        raceweek.close_unjudged(path, "again", at("2026-11-30T09:00:00+00:00"))

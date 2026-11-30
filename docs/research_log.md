@@ -3079,3 +3079,28 @@ at 2 of 2 judged. The prediction (clip, 19.88 km/h, made before the race) stays 
 Not done, on purpose: adjusting the lap checks for Qatar now, after its call is known, would be
 fitting the measure to the result. The checks are examined for Qatar only as future work, and any
 change is tested first on the 16 hindcast races and Mexico City and Las Vegas.
+
+## 2026-11-30 (later): Why Qatar failed: a split straight at the reference lap's line; fixed
+
+Cause, found with scripts/diagnose_straight.py (read-only) on Qatar, Las Vegas and Mexico City:
+the qualifying reference lap at Qatar ends with 15 m off full throttle at the line, which splits
+Lusail's main straight (5000-5370 m and 0-610 m) in two. The longest unsplit flat-out run was then a
+905 m stretch through the fast corners before the main straight (3195-4100 m), taken flat on the
+qualifying lap but not in the race: in race laps the flat-out run there ends a median 444 m before
+the reference end, and no hard braking follows (543 laps rejected for no braking deceleration, 232
+for data ending before braking). The model side has the same split (its free run 1020-1925 m in
+the solver's frame, 905 m), so the Qatar call was made on that stretch too. Las Vegas (10 m gap,
+window unchanged) and Mexico City (no gap) are unaffected.
+Fix: derate_analysis.bridge_seam makes a non-flat stretch of at most 30 m that touches the
+reference lap's ends flat when there are flat samples on both sides of the line. Of the 21 stored
+tracks, it changes the measured straight at two: Qatar (main straight measured whole, about 1 km)
+and Hungary (3540-4225 m instead of 3770-4225 m); Belgium (70 m) and Britain (60 m) have longer
+non-flat stretches at the line and are left alone, as real corners. Tests: tests/test_seam_bridge.py.
+Use: the race-week job bridges the track before solving and measures with multi_race.py
+--seam-bridge, so prediction and measurement use the same straight from the next race on. Without
+the flag multi_race.py reproduces the published hindcast exactly; the hindcast is not re-run today,
+because the FastF1 archive it came from is no longer served and its numbers are what the paper
+reports. Hungary's hindcast row is therefore measured on 455 m of its main straight, on both sides.
+Qatar: closed, not judged (raceweek.py close). Its call was made on the wrong stretch, so no later
+run may judge it with the fixed method. scripts/seam_fix_check.py measures Qatar and Hungary with the
+bridge on both sides, written to results/seam_fix only, as an observation that counts for nothing.

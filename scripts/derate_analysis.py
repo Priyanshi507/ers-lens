@@ -1,5 +1,6 @@
 """Detect energy derating on the longest straight: speed falling while throttle stays flat out."""
 import argparse
+from dataclasses import replace
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -44,6 +45,29 @@ def longest_flat_out_run(track: Track, avoid_boundary: bool = False) -> tuple[fl
         else:
             i += 1
     return float(track.distance_m[best[0]]), float(track.distance_m[best[1] - 1])
+
+
+SEAM_BRIDGE_M = 30.0
+
+
+def bridge_seam(track: Track, max_gap_m: float = SEAM_BRIDGE_M) -> tuple[Track, float]:
+    """A reference lap's last or first few samples can be off full throttle (the lift after the line,
+    or sample alignment), which splits a straight that crosses the start/finish line. A non-flat
+    stretch of at most max_gap_m that touches the lap's ends, with flat samples on both sides of the
+    line, is made flat. Returns the track and the metres bridged (research log, 2026-11-30)."""
+    flat = ~np.isfinite(track.v_limit_ms)
+    if flat.all() or not (flat[0] or flat[-1]):
+        return track, 0.0
+    head = 0 if flat[0] else int(np.argmax(flat))
+    tail = 0 if flat[-1] else int(np.argmax(flat[::-1]))
+    gap = (head + tail) * track.ds
+    if gap == 0 or gap > max_gap_m:
+        return track, 0.0
+    v = track.v_limit_ms.copy()
+    v[:head] = np.inf
+    if tail:
+        v[-tail:] = np.inf
+    return replace(track, v_limit_ms=v), float(gap)
 
 
 def boundary_offset(track: Track) -> float:

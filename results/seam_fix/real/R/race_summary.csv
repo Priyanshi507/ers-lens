@@ -1,0 +1,3 @@
+event,date,straight_m,boundary_m,skipped_straight_m,candidate_laps,clean_laps,drivers,clip_share,clip_s_mean,clip_s_lo,clip_s_hi,clip_frac_mean,drop_kmh_median,period,used
+Hungarian Grand Prix,2026-07-26,685,575,0,1167,71,22,0.028169014084507043,0.05578202325532588,0.0,0.14422502336076343,0.007176484698947952,0.0,after,True
+Qatar Grand Prix,2026-11-29,1000,2145,0,945,651,22,0.8141321044546851,2.862136917311556,2.7385292510968955,2.9885321181658755,0.2567428217272572,7.0,after,True

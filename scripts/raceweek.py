@@ -233,7 +233,7 @@ def jolpica_sessions(year: int) -> list[dict]:
             if part and part.get("time"):
                 start = pd.Timestamp(f"{part['date']}T{part['time']}")
                 rows.append({"meeting_name": r["raceName"], "session_name": name,
-                             "date_start": start.isoformat(), "date_end": (start + pd.Timedelta(hours=hours)).isoformat()})
+                             "date_start": start.isoformat(), "date_end": (start + timedelta(hours=hours)).isoformat()})
     return rows
 
 

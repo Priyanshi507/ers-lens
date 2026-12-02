@@ -3296,3 +3296,20 @@ Pass mark: HF held if the interval's lower end is above zero; not held otherwise
 judged races: no verdict. Judged once, after the last 2027 race.
 Abu Dhabi 2026, if judged, is run the same way (--raceweek --year 2026) and reported; one race
 decides nothing.
+
+## 2026-12-02 (later): Do the verdicts hinge on our two cut-offs? Predictions before the run
+
+The call and the verdict rest on two numbers we chose: 3 km/h (a model drop of that much is a "clip"
+call, and a real lap with a full-throttle drop of that much clips) and one half (a race clipped if
+half or more of its clean laps clip). Re-judge with each pair from a grid, all else as published.
+Grid (my pick, around the published values): threshold 2, 3, 4, 5 km/h, used for both the call and
+the lap; race cut 0.3, 0.4, 0.5, 0.6, 0.7 of clean laps; 20 pairs.
+Data: the 16 races of Y1-Y2 (model drop from the hindcast table, per-lap tables of
+results/multi_rebased_mid/R), Mexico City (results/oos_real/R) and Las Vegas
+(results/raceweek/2026/las-vegas/real/R), as published. Qatar is closed and not used.
+Pass marks:
+- R1: on the 16 races, the call is right more often than the majority call (always the more common
+  outcome at that pair) in at least 16 of the 20 pairs.
+- R2: the Mexico City and Las Vegas verdicts (both right) are unchanged in all 20 pairs.
+Reported beside them: the number right of 16 at every pair, and how many races change verdict.
+

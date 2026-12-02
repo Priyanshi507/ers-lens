@@ -79,3 +79,6 @@ def test_dataset_matches_the_published_numbers(tmp_path, monkeypatch):
     share = laps.groupby("event").clips.mean()
     assert np.allclose(share[races.event].to_numpy(), races.clip_share.to_numpy(), atol=1e-4)
     assert races.set_index("event").wet_race["Bahrain Grand Prix"]
+    import json
+    meta = json.loads((tmp_path / "dataset-metadata.json").read_text())
+    assert meta["isPrivate"] is True and len(meta["resources"]) == 4

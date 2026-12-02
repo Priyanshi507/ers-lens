@@ -62,6 +62,49 @@ def forecasts() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+COLUMNS = {
+    "races.csv": ("One row per race: real clipping, the model's call, the FIA's energy limits.", {
+        "event": "Grand Prix name", "date": "race date", "straight_m": "length of the longest full-throttle straight measured (m)",
+        "clean_laps": "race laps that passed the quality checks", "drivers": "drivers with clean laps",
+        "clip_share": "share of clean laps whose full-throttle speed loss is 3 km/h or more",
+        "drop_kmh_median": "median full-throttle speed loss over clean laps (km/h)",
+        "clipped": "clip_share is 0.5 or more", "model_drop_kmh": "speed loss predicted by the physics model from the qualifying lap (km/h)",
+        "model_call": "clip if model_drop_kmh is 3 or more", "call_right": "model_call matches clipped",
+        "race_recharge_mj": "FIA maximum recharge per lap, race, Overtake not active (MJ)",
+        "quali_recharge_mj": "FIA maximum recharge per lap, qualifying (MJ)", "wet_race": "race ran partly wet"}),
+    "laps.csv": ("One row per clean race lap, with team and power unit maker.", {
+        "event": "Grand Prix name", "date": "race date", "driver": "three-letter driver code",
+        "team": "Jolpica constructor id at that race", "team_name": "constructor name", "maker": "power unit maker",
+        "lap": "lap number", "lap_time_s": "lap time (s)", "top_speed_kmh": "highest speed on the straight at full throttle (km/h)",
+        "end_speed_kmh": "speed at the end of the full-throttle run (km/h)",
+        "flat_out_drop_kmh": "speed lost while still at full throttle (km/h)", "clips": "flat_out_drop_kmh is 3 or more"}),
+    "teams.csv": ("One row per team: how much more or less often its cars clipped than the field.", {
+        "team": "Jolpica constructor id", "excess": "team clip share minus the field's at the same race, mean over races",
+        "lo": "95% interval, lower end (races resampled)", "hi": "95% interval, upper end",
+        "races": "races with at least 5 clean laps for the team", "maker": "power unit maker", "name": "constructor name"}),
+    "forecasts.csv": ("Calls made by the live race-week pipeline, with the measured outcome.", {
+        "event": "Grand Prix name", "made_utc": "when the call was published", "status": "predicted, or closed, not judged",
+        "call": "clip or no clip", "model_drop_kmh": "model speed loss (km/h)", "p_clip": "calibrated probability of clipping (from Abu Dhabi on)",
+        "real_clip_share": "measured share of clean laps that clip", "real_drop_kmh_median": "measured median speed loss (km/h)",
+        "real_clean_laps": "clean laps measured", "right": "call matched the measurement", "note": "timing or reason not judged"}),
+}
+
+
+def kaggle_metadata(card: str) -> dict:
+    """isPrivate must be explicit: Kaggle's metadata update makes a dataset public when it is missing."""
+    return {"title": "F1 2026 battery clipping, measured every race",
+            "subtitle": "Lap-by-lap full-throttle speed loss, teams, power units, FIA energy limits",
+            "id": "zenithbyte/f1-2026-battery-clipping", "isPrivate": True,
+            "licenses": [{"name": "CC-BY-4.0"}],
+            "keywords": ["energy", "sports", "automobiles and vehicles", "time series analysis"],
+            "expectedUpdateFrequency": "monthly", "image": "../../docs/pu_clipping.png",
+            "userSpecifiedSources": "OpenF1 (Formula 1 live timing), Jolpica race results, FIA Power Unit Information documents",
+            "description": card,
+            "resources": [{"path": f, "description": d,
+                           "schema": {"fields": [{"name": c, "description": t} for c, t in cols.items()]}}
+                          for f, (d, cols) in COLUMNS.items()]}
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     rc = races()
@@ -73,7 +116,11 @@ def main():
     pd.read_csv(R / "pu_clipping" / "team_excess.csv").round(4).to_csv(OUT / "teams.csv", index=False)
     forecasts().to_csv(OUT / "forecasts.csv", index=False)
     shutil.copy(ROOT / "docs" / "dataset_card.md", OUT / "README.md")
-    # dataset-metadata.json beside it is Kaggle's; it is kept by hand, not written here.
+    meta = kaggle_metadata((ROOT / "docs" / "dataset_card.md").read_text())
+    for f, (_, cols) in COLUMNS.items():
+        if list(pd.read_csv(OUT / f, nrows=0).columns) != list(cols):
+            raise SystemExit(f"{f}: columns differ from their descriptions")
+    (OUT / "dataset-metadata.json").write_text(json.dumps(meta, indent=2) + "\n")
     print(f"{len(rc)} races, {len(lp)} laps, {lp.driver.nunique()} drivers -> {OUT}")
 
 

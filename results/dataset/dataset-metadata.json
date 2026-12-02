@@ -2,6 +2,230 @@
   "title": "F1 2026 battery clipping, measured every race",
   "subtitle": "Lap-by-lap full-throttle speed loss, teams, power units, FIA energy limits",
   "id": "zenithbyte/f1-2026-battery-clipping",
-  "licenses": [{"name": "CC-BY-4.0"}],
-  "keywords": ["formula 1", "motorsport", "energy", "time series"]
+  "isPrivate": true,
+  "licenses": [
+    {
+      "name": "CC-BY-4.0"
+    }
+  ],
+  "keywords": [
+    "energy",
+    "sports",
+    "automobiles and vehicles",
+    "time series analysis"
+  ],
+  "expectedUpdateFrequency": "monthly",
+  "image": "../../docs/pu_clipping.png",
+  "userSpecifiedSources": "OpenF1 (Formula 1 live timing), Jolpica race results, FIA Power Unit Information documents",
+  "description": "# ERS-Lens 2026: battery clipping measured in every Formula 1 race\n\nHow much speed each 2026 Formula 1 car lost at full throttle on the longest straight, lap by lap,\nin 16 races, with each car's team and power unit maker, the FIA's energy limit for each race, a\nphysics model's call for each race, and the race-by-race forecasts made before races were run.\n\nIn 2026 the car's battery state is not in the public timing feed. A car that runs out of electric\nenergy on a straight keeps full throttle but stops gaining speed, or loses it (\"clipping\"); that\nspeed loss can be measured from public speed and throttle data. This dataset is that measurement.\n\n## Files\n\n| File | One row per | Rows |\n| --- | --- | --- |\n| `races.csv` | race | 16 |\n| `laps.csv` | clean race lap | 8,018 |\n| `teams.csv` | team | 11 |\n| `forecasts.csv` | race forecast published by the live pipeline | 3 |\n\n**races.csv**: `straight_m` length of the longest full-throttle straight measured; `clean_laps`,\n`drivers`; `clip_share` share of clean laps that clip; `drop_kmh_median` median full-throttle\nspeed loss; `clipped` (clip share at least 0.5); `model_drop_kmh` and `model_call` the physics\nmodel's prediction from the qualifying lap (clip if 3 km/h or more), `call_right`;\n`race_recharge_mj`, `quali_recharge_mj` the FIA's maximum recharge per lap for the race (Overtake\nnot active) and for qualifying, from the FIA's Power Unit Information document for the event;\n`wet_race` (Bahrain, held at Sepang, ran from wet to dry).\n\n**laps.csv**: `driver` (three-letter code), `team` and `team_name` (Jolpica constructor at that race),\n`maker` (power unit maker), `lap`, `lap_time_s`, `top_speed_kmh` and `end_speed_kmh` on the straight,\n`flat_out_drop_kmh` (speed lost while still at full throttle), `clips` (drop of 3 km/h or more).\n\n**teams.csv**: `excess` a team's share of clipping laps minus the field's at the same race, averaged\nover races, with a 95% interval (`lo`, `hi`) from resampling races.\n\n**forecasts.csv**: each call made by the race-week pipeline, with the measured outcome; `note`\nsays when a call was made after the race but before its data was opened (Mexico City), or why a\nrace was not judged (Qatar).\n\n## How it was made\n\nSpeed, throttle and lap data come from OpenF1 (Formula 1 live timing), driver teams from Jolpica\nrace results, energy limits from FIA documents (read at the source; checked again on\n2 December 2026). A lap is kept only if it is not lap 1, is within 7% of the race's median lap\ntime (which removes safety-car and slowed laps), has no pit stop, has full-throttle data on the straight, and\nhas no frozen speed channel. Code: `scripts/multi_race.py` (laps),\n`scripts/team_map.py` and `scripts/pu_clipping.py` (teams), `scripts/export_dataset.py` (this\ndataset), in the ERS-Lens repository. Every threshold and test was written down before it was run;\nthe research log records all of them, including those that failed.\n\n## Known limits\n\n- One straight per circuit, the longest; clipping elsewhere on the lap is not measured.\n- The measurement cannot tell super-clipping (harvesting at full throttle) from deployment that\n  fades; both show as speed lost at full throttle.\n- Hungary was measured on a stretch cut short at the lap's start line (455 m); measured on the whole\n  straight its clip share is 0.028 instead of 0.014. Values here are as published.\n- Bahrain ran from wet to dry; its clip share rose through the race as the track dried.\n- Wet laps are not separated beyond the 7% pace check.\n\n## Licence and citation\n\nData: CC BY 4.0. Code: MIT. Not affiliated with Formula 1, the FIA, any team, OpenF1 or Jolpica.\nCite the repository's Zenodo record: https://doi.org/10.5281/zenodo.24238737\n",
+  "resources": [
+    {
+      "path": "races.csv",
+      "description": "One row per race: real clipping, the model's call, the FIA's energy limits.",
+      "schema": {
+        "fields": [
+          {
+            "name": "event",
+            "description": "Grand Prix name"
+          },
+          {
+            "name": "date",
+            "description": "race date"
+          },
+          {
+            "name": "straight_m",
+            "description": "length of the longest full-throttle straight measured (m)"
+          },
+          {
+            "name": "clean_laps",
+            "description": "race laps that passed the quality checks"
+          },
+          {
+            "name": "drivers",
+            "description": "drivers with clean laps"
+          },
+          {
+            "name": "clip_share",
+            "description": "share of clean laps whose full-throttle speed loss is 3 km/h or more"
+          },
+          {
+            "name": "drop_kmh_median",
+            "description": "median full-throttle speed loss over clean laps (km/h)"
+          },
+          {
+            "name": "clipped",
+            "description": "clip_share is 0.5 or more"
+          },
+          {
+            "name": "model_drop_kmh",
+            "description": "speed loss predicted by the physics model from the qualifying lap (km/h)"
+          },
+          {
+            "name": "model_call",
+            "description": "clip if model_drop_kmh is 3 or more"
+          },
+          {
+            "name": "call_right",
+            "description": "model_call matches clipped"
+          },
+          {
+            "name": "race_recharge_mj",
+            "description": "FIA maximum recharge per lap, race, Overtake not active (MJ)"
+          },
+          {
+            "name": "quali_recharge_mj",
+            "description": "FIA maximum recharge per lap, qualifying (MJ)"
+          },
+          {
+            "name": "wet_race",
+            "description": "race ran partly wet"
+          }
+        ]
+      }
+    },
+    {
+      "path": "laps.csv",
+      "description": "One row per clean race lap, with team and power unit maker.",
+      "schema": {
+        "fields": [
+          {
+            "name": "event",
+            "description": "Grand Prix name"
+          },
+          {
+            "name": "date",
+            "description": "race date"
+          },
+          {
+            "name": "driver",
+            "description": "three-letter driver code"
+          },
+          {
+            "name": "team",
+            "description": "Jolpica constructor id at that race"
+          },
+          {
+            "name": "team_name",
+            "description": "constructor name"
+          },
+          {
+            "name": "maker",
+            "description": "power unit maker"
+          },
+          {
+            "name": "lap",
+            "description": "lap number"
+          },
+          {
+            "name": "lap_time_s",
+            "description": "lap time (s)"
+          },
+          {
+            "name": "top_speed_kmh",
+            "description": "highest speed on the straight at full throttle (km/h)"
+          },
+          {
+            "name": "end_speed_kmh",
+            "description": "speed at the end of the full-throttle run (km/h)"
+          },
+          {
+            "name": "flat_out_drop_kmh",
+            "description": "speed lost while still at full throttle (km/h)"
+          },
+          {
+            "name": "clips",
+            "description": "flat_out_drop_kmh is 3 or more"
+          }
+        ]
+      }
+    },
+    {
+      "path": "teams.csv",
+      "description": "One row per team: how much more or less often its cars clipped than the field.",
+      "schema": {
+        "fields": [
+          {
+            "name": "team",
+            "description": "Jolpica constructor id"
+          },
+          {
+            "name": "excess",
+            "description": "team clip share minus the field's at the same race, mean over races"
+          },
+          {
+            "name": "lo",
+            "description": "95% interval, lower end (races resampled)"
+          },
+          {
+            "name": "hi",
+            "description": "95% interval, upper end"
+          },
+          {
+            "name": "races",
+            "description": "races with at least 5 clean laps for the team"
+          },
+          {
+            "name": "maker",
+            "description": "power unit maker"
+          },
+          {
+            "name": "name",
+            "description": "constructor name"
+          }
+        ]
+      }
+    },
+    {
+      "path": "forecasts.csv",
+      "description": "Calls made by the live race-week pipeline, with the measured outcome.",
+      "schema": {
+        "fields": [
+          {
+            "name": "event",
+            "description": "Grand Prix name"
+          },
+          {
+            "name": "made_utc",
+            "description": "when the call was published"
+          },
+          {
+            "name": "status",
+            "description": "predicted, or closed, not judged"
+          },
+          {
+            "name": "call",
+            "description": "clip or no clip"
+          },
+          {
+            "name": "model_drop_kmh",
+            "description": "model speed loss (km/h)"
+          },
+          {
+            "name": "p_clip",
+            "description": "calibrated probability of clipping (from Abu Dhabi on)"
+          },
+          {
+            "name": "real_clip_share",
+            "description": "measured share of clean laps that clip"
+          },
+          {
+            "name": "real_drop_kmh_median",
+            "description": "measured median speed loss (km/h)"
+          },
+          {
+            "name": "real_clean_laps",
+            "description": "clean laps measured"
+          },
+          {
+            "name": "right",
+            "description": "call matched the measurement"
+          },
+          {
+            "name": "note",
+            "description": "timing or reason not judged"
+          }
+        ]
+      }
+    }
+  ]
 }

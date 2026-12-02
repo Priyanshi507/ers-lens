@@ -3391,3 +3391,24 @@ are left out and reported.
 Reading, written now: a held SP1 and SP2 say teams that are faster through the speed trap clip
 more, as the taper predicts; it does not separate drag from engine power, and qualifying runs at a
 different energy limit from the race.
+
+## 2026-12-02 (later): Straight-line speed and clipping, SP1 and SP2 judged: neither held
+
+Data fetched and the analysis run once on the author's machine after the predictions were pushed
+(commits da621fb, then 5b154ca); reproduced here, pairs.csv and teams.csv byte for byte
+(summary.json now rounded to 6 decimals, its only difference having been the 16th digit).
+Every qualifying session had at least 21 drivers with a reading; no race left out.
+- SP1 not held: Spearman -0.41 across the 11 teams, one-sided p = 0.90. The sign is the opposite
+  of the prediction: Alpine, fastest through the qualifying trap (+4.7 km/h over the field), clips
+  9.8 points less than the field; Aston Martin, slowest (-8.7 km/h), clips about as the field.
+- SP2 not held: Spearman -0.06 over 171 race-team pairs, 95% interval -0.19 to +0.09.
+- Race speed-trap check (decides nothing): -0.21 across teams, -0.06 over pairs.
+- After a straight-line fit on speed, the Ferrari-powered teams still clip 7.0 points more than
+  the fit gives.
+Reading: the regulations' taper gives a reason for faster cars to clip more, and the data do not
+show it, at the level of teams or of team-races. Straight-line speed does not explain why teams
+differ in how often they clip, which leaves each team's energy management (when it harvests and
+deploys) as the explanation the data have not ruled out; this test does not show that directly.
+For forecasting, a team-specific forecast built from car speed is not supported; a team's own
+clipping record is the candidate, to be registered before it is used. Figure:
+docs/speed_vs_clipping.png.

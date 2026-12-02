@@ -508,6 +508,14 @@ after looking, so it is registered as a hypothesis for the 2027 season instead o
 
 ![Clip-share excess over the field by team, grouped by power unit maker](docs/pu_clipping.png)
 
+Is it simply that faster cars clip more? The rules suggest so (the electric power limit falls from
+290 km/h), so this was predicted and tested with qualifying speed-trap readings, a different
+session from the race laps measured. It does not hold: across teams the correlation is -0.41
+(p = 0.90), across 171 race-team pairs -0.06. Straight-line speed does not explain why teams differ
+(`scripts/speed_vs_clipping.py`, research log 2026-12-02).
+
+![Team qualifying speed-trap excess against race clip-share excess](docs/speed_vs_clipping.png)
+
 **2027, registered in advance.** The whole 2027 season is forecast the same way with the ratified
 2027 power unit rules (deployment 300 kW, harvesting 375 kW), under a protocol written before any 2027
 session (research log, 2026-12-02): each race's probability and range are refitted on every race

@@ -65,6 +65,15 @@ def analyse(traps, teams, clip, column="quali_trap_kmh", draws=100_000) -> tuple
     return s, pairs, season
 
 
+def rounded(x):
+    """Six decimals, so the file is identical on every machine."""
+    if isinstance(x, dict):
+        return {k: rounded(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [rounded(v) for v in x]
+    return round(float(x), 6) if isinstance(x, (float, np.floating)) else bool(x) if isinstance(x, np.bool_) else x
+
+
 def main():
     traps = pd.read_csv(OUT / "traps_2026.csv")
     teams = pd.read_csv(R / "pu_clipping" / "teams_2026.csv")
@@ -76,7 +85,7 @@ def main():
     pairs.round(6).to_csv(OUT / "pairs.csv", index=False)
     season.round(6).to_csv(OUT / "teams.csv")
     summary = {**s, "left_out_events": left_out, "race_trap_check": {k: check[k] for k in ("SP1", "SP2")}}
-    (OUT / "summary.json").write_text(json.dumps(summary, indent=2, default=float) + "\n")
+    (OUT / "summary.json").write_text(json.dumps(rounded(summary), indent=2) + "\n")
     print(season.sort_values("speed_excess").round(4).to_string())
     for m in ("SP1", "SP2"):
         print(f"{m}: {'held' if s[m]['held'] else 'not held'} {s[m]}")

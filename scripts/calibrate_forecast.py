@@ -22,9 +22,10 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     h.to_csv(OUT / "hindcast.csv", index=False)
     loo = leave_one_out(h)
-    loo.to_csv(OUT / "loo.csv", index=False)
+    loo.round(6).to_csv(OUT / "loo.csv", index=False)
     s = scores(loo)
-    (OUT / "scores.json").write_text(json.dumps(s, indent=2) + "\n")
+    (OUT / "scores.json").write_text(json.dumps({k: round(v, 6) if isinstance(v, float) else v for k, v in s.items()},
+                                                indent=2) + "\n")
     print(loo.round(2).to_string(index=False))
     marks = [("PF1", s["brier"] < s["brier_base_rate"], f"Brier {s['brier']:.4f} vs base rate {s['brier_base_rate']:.4f}"),
              ("PF2", s["brier"] < s["brier_hard_rule"], f"Brier {s['brier']:.4f} vs hard rule {s['brier_hard_rule']:.4f}"),

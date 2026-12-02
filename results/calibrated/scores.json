@@ -1,10 +1,10 @@
 {
-  "brier": 0.14382969567952658,
-  "brier_base_rate": 0.24444444444444444,
+  "brier": 0.14383,
+  "brier_base_rate": 0.244444,
   "brier_hard_rule": 0.1875,
-  "mae_kmh": 7.697517169536557,
-  "mae_raw_kmh": 11.983065225287259,
+  "mae_kmh": 7.697517,
+  "mae_raw_kmh": 11.983065,
   "covered": 13,
   "n": 16,
-  "mean_width_kmh": 22.04262789821211
+  "mean_width_kmh": 22.042628
 }

@@ -47,6 +47,8 @@ def laps(events: set) -> pd.DataFrame:
     per_lap = per_lap[per_lap.event.isin(events)]
     teams = pd.read_csv(R / "pu_clipping" / "teams_2026.csv")
     out = per_lap.merge(teams, on=["event", "driver"], how="left").merge(s, on="event")
+    # Rounded so the file is byte-identical on every machine (raw floats differ in the last digit).
+    out = out.round({"lap_time_s": 3, "top_speed_kmh": 3, "end_speed_kmh": 3, "flat_out_drop_kmh": 3})
     return out.assign(clips=out.flat_out_drop_kmh >= CLIP_KMH)[LAP_COLUMNS]
 
 

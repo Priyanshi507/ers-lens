@@ -3361,3 +3361,33 @@ qualifying limits, wet flag), laps.csv (8,018 clean laps with team and maker), t
 forecasts.csv, and a data card (docs/dataset_card.md). Checked by a test against the published
 numbers: 13 of 16 calls right, clip shares equal to race_summary.csv. Data under CC BY 4.0; for
 Kaggle (results/dataset/dataset-metadata.json) and the Zenodo record.
+
+## 2026-12-02 (later): Do cars that are faster in a straight line clip more? Predictions before any data
+
+Why: the model uses one car for the whole field, and the team analysis (above) found teams differ
+in how often they clip, by more than their power unit makers do. The regulations give a physical
+reason to expect straight-line speed to matter: the MGU-K may deploy at most 1800 - 5v kW
+(C5.2.8 i), which falls below its 350 kW limit from 290 km/h and to zero at 345 km/h, so a car that
+reaches high speed sooner (less drag, more engine power) runs into the taper sooner and should lose
+speed at full throttle more often. Searched first: no straight-line speed measure has been used in
+this repository, and OpenF1's speed-trap field (st_speed) has never been read.
+Predictor, chosen so it cannot share noise with the outcome: each driver's highest speed-trap
+reading in that event's qualifying session (OpenF1 laps, st_speed), never the race. A team's speed
+in a race: the median over its drivers; centred on the field (minus the median over all drivers
+with a reading). Outcome: the team clip-share excess already published (results/pu_clipping), and
+its per-race values. 16 races of Y1-Y2, teams matched as there. Data: scripts/speed_traps.py
+(author's machine, network), analysis scripts/speed_vs_clipping.py.
+Pass marks (prediction: positive):
+- SP1 (teams): Spearman correlation between the 11 teams' season speed excess and season clip
+  excess above zero, one-sided permutation p below 0.05 (100,000 random relabellings, seed 0).
+- SP2 (team-races): Spearman correlation over every (race, team) pair between centred speed and
+  clip excess above zero, with the 95% interval from resampling races (2,000 draws, seed 0) above
+  zero.
+Reported, deciding nothing: the same with each driver's median race speed-trap reading in place of
+qualifying (shares the race session, so it is a check, not a test); each team's clip excess left
+after a straight-line fit on speed, and the mean of that remainder for the Ferrari-powered teams
+(HF is still judged only on 2027). Qualifying sessions with fewer than 10 drivers with a reading
+are left out and reported.
+Reading, written now: a held SP1 and SP2 say teams that are faster through the speed trap clip
+more, as the taper predicts; it does not separate drag from engine power, and qualifying runs at a
+different energy limit from the race.

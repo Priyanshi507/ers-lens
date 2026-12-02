@@ -2,9 +2,8 @@
 # fitted under the 2026 qualifying recharge limits. Identical to car_2026.yaml except
 # straight-mode drag and ICE wheel power. Pole lap times fix only a combination of the
 # two; see docs/research_log.md.
-# Approximate 2026-regulation car. Values still marked VERIFY come from press
-# summaries of the FIA 2026 technical regulations and should be checked
-# against the published regulation text before any result is reported.
+# Approximate 2026-regulation car; regulation values re-checked on 2026-12-02 against Section C
+# Issue 21 (see configs/car_2026.yaml). The recharge limit is a default, overridden per event.
 car:
   mass_kg: 768.0              # minimum mass incl. driver
   fuel_kg: 70.0               # race-start fuel load (estimate)
@@ -26,7 +25,7 @@ car:
   taper_b2_w_per_kmh: 20000.0
   mguk_ramp_w_per_s: 50000.0  # secondary source only; real data reject it for clipping
   es_capacity_j: 4000000.0    # usable state-of-charge window (estimate)
-  harvest_per_lap_j: 8500000.0  # VERIFY (press quotes 8.5-9 MJ)
+  harvest_per_lap_j: 8500000.0  # C5.2.10 a default; overridden per event
   eta_harvest: 0.90
   eta_deploy: 0.95
   traction_max_n: 14000.0

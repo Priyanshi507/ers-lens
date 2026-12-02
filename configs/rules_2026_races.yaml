@@ -35,6 +35,11 @@
 #      power reduction rate 100 kW/s, power-limited distance 3108 m: FIA Doc 3 "Power Unit
 #      Information", 25 November 2026 16:55,
 #      fia.com/system/files/decision-document/2026_qatar_grand_prix_-_power_unit_information.pdf
+# Re-checked 2026-12-02 straight from the FIA documents on fia.com: race and qualifying limits of 19
+# of the 21 events match (Australia, China, Japan, Miami, Canada, Monaco, Barcelona, Austria, Britain,
+# Belgium, Hungary, Italy, Spain, Azerbaijan, Singapore, United States, Mexico City; Las Vegas and
+# Qatar read on their weekends). The Dutch and Bahrain (Sepang) documents could not be fetched that
+# day; their values are from the 2026-11-03 reading [7].
 # Overtake mode (+0.5 MJ while active) is not modelled; the race values are without it.
 # Super-clip cap: 250 kW for the three events before Miami, 350 kW from Miami [5].
 

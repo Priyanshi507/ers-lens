@@ -17,8 +17,8 @@ car:
   ice_power_w: 420000.0       # 2026 model value +20 kW (fuel energy flow 3150 MJ/h, +5%, C5.2.3)
   mguk_power_w: 375000.0      # absolute ERS-K power, C5.2.7; limits harvesting
   deploy_max_w: 300000.0      # propulsion without Overtake in the race, C5.2.8 ii
-  # MGU-K power vs speed (v in km/h). Confirmed in the FIA 2026 Power Unit Technical
-  # Regulations, Issue 6 (29 March 2024); later issues not checked.
+  # MGU-K power vs speed (v in km/h): 2027 Section C Issue 3 (1 October 2026), C5.2.8 i, the same
+  # formula as 2026, capped at deploy_max_w (C5.2.8, 300 kW without Overtake and in qualifying).
   # Below the knee: 1800 - 5v kW (capped at 350, so full power up to 290 km/h).
   # Knee to zero: 6900 - 20v kW (100 kW at 340 km/h, zero at 345 km/h).
   taper_a1_w: 1800000.0
@@ -28,7 +28,7 @@ car:
   taper_b2_w_per_kmh: 20000.0
   mguk_ramp_w_per_s: 50000.0  # secondary source only; real data reject it for clipping
   es_capacity_j: 4500000.0    # state-of-charge window, C5.2.9
-  harvest_per_lap_j: 8500000.0  # VERIFY (press quotes 8.5-9 MJ)
+  harvest_per_lap_j: 8500000.0  # C5.2.10 a default; overridden per event
   eta_harvest: 0.90
   eta_deploy: 0.95
   traction_max_n: 14000.0

@@ -3325,3 +3325,30 @@ Y2 exactly (13 of 16) and both live verdicts.
 At most 3 of the 16 verdicts change at any pair. The published pair is not the best-scoring one
 (2 km/h with 0.3 gets 15); it stays, since choosing a pair after seeing this grid would fit the
 cut-offs to the answer.
+
+## 2026-12-02 (later): Audit from start to finish; inputs re-checked at their sources
+
+Done because a fix found later costs more than a check now. Nothing below changes a registered
+result; every finding is recorded, including one that bears on a published miss.
+- Race recharge limits: re-read straight from the FIA Power Unit Information documents on fia.com
+  for 17 events today (Australia, China, Japan, Miami, Canada, Monaco, Barcelona, Austria, Britain,
+  Belgium, Hungary, Italy, Spain, Azerbaijan, Singapore, United States, Mexico City); race and
+  qualifying limits all match configs/rules_2026_races.yaml. Mexico City, until now sourced from a
+  secondary copy, is confirmed from the FIA document (29 October 2026: race 8.5 MJ, qualifying
+  8.5 MJ). Las Vegas and Qatar were read on their weekends. The Dutch and Bahrain (Sepang) documents
+  could not be fetched today; their values stay from the 2026-11-03 reading.
+- Car rules: 2026 Section C Issue 21 (19 October 2026): ERS-K 350 kW (C5.2.7), the speed taper
+  1800 - 5v below 340 km/h, 6900 - 20v to 345, zero above (C5.2.8 i), state-of-charge window 4 MJ
+  (C5.2.9), all as in configs/car_2026.yaml, whose comments called the 4 MJ an estimate and the taper
+  unchecked since 2024; the comments are corrected, no value changes. 2027 Section C Issue 3
+  (1 October 2026): ERS-K 375 kW, 300 kW without Overtake and in qualifying, the same taper, 4.5 MJ
+  window, fuel energy flow 3150 MJ/h: all as in configs/car_2027.yaml.
+- Bahrain (held at Sepang, 4 October 2026) was the first wet race of 2026: heavy rain delayed the
+  start and the race ran from wet to dry; qualifying was dry, so the race was judged as registered.
+  It is one of the three Y2 misses (model 6.95 km/h, real clip share 0.40). Its clean laps rise in
+  clip share as the race went on (laps 11-20: 0.26, 21-30: 0.36, 31-40: 0.47, 41-50: 0.70; only 18
+  clean laps before lap 11), consistent with a drying track changing how cars used energy. Y2 stays
+  13 of 16 as registered; this is a disclosure, not a correction. From Abu Dhabi on, a race run
+  partly wet is still judged as registered and is noted as such in the report.
+- Numbers: scripts/paper_numbers.py reproduces Y1 (0.58), Y2 (13 of 16), C1, LC2 and the 2027
+  forecast counts as published.

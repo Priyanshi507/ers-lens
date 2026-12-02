@@ -487,6 +487,15 @@ commits the verdict. Predictions are never rewritten. The one human step is the 
 added with its source to `configs/rules_2026_races.yaml`: the pipeline stops and says so if it is missing.
 Scoreboard: `predictions/2026/scoreboard.csv`; one file per race in `predictions/2026/`.
 
+Each prediction also carries a calibrated forecast: the probability that real cars clip and the
+expected speed drop with an 80% range, fitted on the 16 hindcast races (`scripts/calibrate_forecast.py`).
+Tested leave-one-race-out before use, with pass marks written first: Brier score 0.144 (the
+clip-or-not rule scores 0.1875, the base rate 0.244), size error 7.7 km/h against 12.0 for the raw
+model, 13 of 16 real drops inside the range. The range is wide (22 km/h on average): the model gets
+the direction right more reliably than the size.
+
+![Calibrated probability of clipping and corrected speed drop against the model's drop](docs/calibrated_forecast.png)
+
 ## Repository
 
 ```

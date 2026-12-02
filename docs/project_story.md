@@ -83,6 +83,7 @@ saved solves.
 | 21 Nov | Predict Qatar's and Abu Dhabi's limits before the FIA | calls "below 8.5 MJ" written before the documents; a public May plan suggests Qatar's may be wrong |
 | 21 Nov | Limit advisor vs the FIA's choices | LA2 held: Spearman 0.86 over 17 circuits; LA3 not held (model too strict), as predicted |
 | 29 Nov | Qatar called automatically | clip, 19.9 km/h, pushed after qualifying |
+| 2 Dec | Calibrated forecasts: a probability and an 80% range, scored leave-one-race-out | 4 of 4 held: Brier 0.144 (hard rule 0.1875), size error 7.7 vs 12.0 km/h, 13 of 16 inside; range wide; now in every race-week prediction |
 | 30 Nov | Qatar not measurable | 2 clean laps of 945; the job had judged on them; voided by the 20-lap floor, bug fixed |
 | 26 Nov | Qatar limit document | FL1 held: race 8.0 MJ (call: below 8.5); limits entered so the pipeline predicts the Qatar race |
 | 21 Nov | Instant advisor: a neural network trained on the certified solves, tested on unseen circuits | 3 of 4 held: error 2.15 s vs 4.94 baseline, ranks like the FIA at 0.66 with no solver, 7 s instead of GPU hours; its own error bars were too narrow (62% coverage); fixed with nested conformal calibration to 91.7% (CP1, CP2 held) |
@@ -109,7 +110,8 @@ saved solves.
 
 ## 8. Still open
 
-- Abu Dhabi (6 December). Why the lap checks reject Qatar's race laps (future work; any change tested on the earlier races first).
+- Abu Dhabi (6 December), the first race forecast with a probability and a range.
+- The 2027 season: pass marks for the season's Brier score and range coverage, registered before Australia.
 - Not modelled: the FIA's power-reduction rate (50 or 100 kW/s), slipstream, a battery not full at
   the start of the lap, deployment held back by teams.
 

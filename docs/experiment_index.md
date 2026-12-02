@@ -54,6 +54,7 @@ Test suite: about 200 tests (12 minutes); every patch ran it first.
 | 11-21 | Instant limit advisor: a network trained on the certified solves, tested on circuits it has not seen | ML1 held (RMSE 2.15 s vs baseline 4.94); ML2 not held (coverage 62%, overconfident); ML3 held (Spearman 0.66 with the FIA, no solver); ML4 held (beats linear 2.70) | `scripts/surrogate.py`, `results/surrogate` |
 | 11-21 | Honest error bars for the instant advisor (nested conformal) | CP1 held (91.7% coverage, was 62%); CP2 held (median half-width 4.24 s); uneven by circuit (Belgium, Miami 4 of 9) | `scripts/conformal.py` |
 | 11-21 | Race-week pipeline: predictions made and judged automatically every race | engineering, not a test; reproduces the Mexico City prediction on CPU (0.856 km/h) | `scripts/raceweek.py`, `.github/workflows/raceweek.yml`, `predictions/2026/` |
+| 12-02 | Calibrated forecasts: probability of clipping and corrected size with an 80% range | PF1 held (Brier 0.144 vs base rate 0.244); PF2 held (vs hard rule 0.1875); PS1 held (MAE 7.7 vs 12.0 km/h); PS2 held (13 of 16 inside); range wide (22 km/h); Barcelona the one confident miss | `src/erslens/calibrate.py`, `scripts/calibrate_forecast.py`, `results/calibrated` |
 
 - 2026-11-21: paper draft 9 (new section 8, From Model to Tool: energy price, limit advisor with Figure 5, instant advisor, FIA calls; 48 judged, 26 held, 22 not; `scripts/paper_figures.py` adds `docs/paper_advisor.png`).
 - 2026-11-18: paper draft 8 (answer first, plain-language section, figures 1 and 5 from committed results via `scripts/paper_figures.py`, tests D and S in Appendix Table A1, 201 tests).
@@ -62,6 +63,8 @@ Test suite: about 200 tests (12 minutes); every patch ran it first.
 
 - Direction is right: raising the super-clip limit raises super-clipping (C1, LC3), moves energy out of lift-and-coast (LC2), and qualifying and race move the same way (QL4).
 - Size and ranking are not: the model clips 1.9-7 times too much at six circuits, and Y1 does not hold. Tested and not the cause: session (QL2), lift-and-coast (LC4a), air density (D1-D3), the car along the calibration ridge (S1-S2), the speed taper and the grid.
+- Calibrated, the forecast says how sure it is: a probability of clipping (Brier 0.144, better than the hard
+  rule's 0.1875) and a corrected size with an 80% range (13 of 16 inside), leave-one-race-out (log 2026-12-02).
 - The model orders circuits by harvesting difficulty as the FIA does (LA2, 0.86), though it overstates the size.
 - Untested: battery not full at the line, deployment held back by teams, slipstream.
 - Out of sample: 2 of 2 judged (Mexico City no clip, Las Vegas clip; O1 holds). Qatar was called automatically before its race (clip, 19.9 km/h) but could not be measured: the lap checks kept 2 of 945 race laps, below the 20-lap floor. The job's first judgement on those 2 laps is voided into the record (log 2026-11-30).

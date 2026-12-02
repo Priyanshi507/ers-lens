@@ -28,6 +28,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 CLIP_KMH = 3.0
 JUDGE_AFTER = timedelta(hours=3)
 PRED_DIR = ROOT / "predictions"
+CALIBRATION = ROOT / "results" / "calibrated" / "hindcast.csv"
 
 
 def slug(event: str) -> str:
@@ -60,7 +61,7 @@ def add_judgement(path: Path, judgement: dict):
 
 
 MIN_LAPS = 20  # as in multi_race.py: below it a race is reported but not used
-JUDGEMENT_KEYS = ("judged_utc", "real_clip_share", "real_drop_kmh_median", "real_clean_laps", "right")
+JUDGEMENT_KEYS = ("judged_utc", "real_clip_share", "real_drop_kmh_median", "real_clean_laps", "right", "inside_80")
 
 
 def void_judgement(path: Path, reason: str, now: datetime):
@@ -180,7 +181,17 @@ def predict(year: int, event: str, now: datetime, race_start: datetime | None = 
     write_new(path, {**base, "status": "predicted", "call": verdict(drop), "model_drop_kmh": round(drop, 2),
                      "superclip_mj": round(float(row.superclip_mj), 2), "lap_s": round(float(row.lap_s), 3),
                      "proven_gap_s": round(float(row.optimality_gap_s), 4),
-                     "price_s_per_mj": round(float(row.price_s_per_mj), 3), "code_commit": git_commit()})
+                     "price_s_per_mj": round(float(row.price_s_per_mj), 3), "calibrated": calibrated(drop),
+                     "code_commit": git_commit()})
+
+
+def calibrated(drop: float) -> dict:
+    """Probability of clipping and corrected size; the call above stays the registered hard rule."""
+    from erslens.calibrate import forecast
+
+    h = pd.read_csv(CALIBRATION)
+    return {**forecast(h.model_drop_kmh, h.observed_drop_kmh, (h.clip_share >= 0.5).astype(float), drop),
+            "fitted_on": f"{len(h)} hindcast races, research log 2026-12-02"}
 
 
 def judge(year: int, event: str, now: datetime):
@@ -198,14 +209,23 @@ def judge(year: int, event: str, now: datetime):
     share = float(s.clip_share)
     add_judgement(path, {"judged_utc": now.isoformat(timespec="minutes"), "real_clip_share": round(share, 3),
                          "real_drop_kmh_median": float(s.drop_kmh_median), "real_clean_laps": int(s.clean_laps),
-                         "right": right(record["call"], share)})
+                         "right": right(record["call"], share), **range_check(record, float(s.drop_kmh_median))})
+
+
+def range_check(record: dict, median: float) -> dict:
+    if "calibrated" not in record:
+        return {}
+    lo, hi = record["calibrated"]["size_80_kmh"]
+    return {"inside_80": lo <= median <= hi}
 
 
 def scoreboard(year: int) -> pd.DataFrame:
     rows = [read(p) for p in sorted((PRED_DIR / str(year)).glob("*.json"))]
     rows = [{**r, "status": "closed, not judged"} if "closed" in r else r for r in rows]
-    cols = ["event", "made_utc", "status", "call", "model_drop_kmh", "real_clip_share", "real_drop_kmh_median",
-            "right", "code_commit"]
+    rows = [{**r, "p_clip": r["calibrated"]["p_clip"], "size_80_kmh": r["calibrated"]["size_80_kmh"]}
+            if "calibrated" in r else r for r in rows]
+    cols = ["event", "made_utc", "status", "call", "model_drop_kmh", "p_clip", "size_80_kmh", "real_clip_share",
+            "real_drop_kmh_median", "right", "inside_80", "code_commit"]
     table = pd.DataFrame(rows, columns=cols) if rows else pd.DataFrame(columns=cols)
     out = PRED_DIR / str(year) / "scoreboard.csv"
     out.parent.mkdir(parents=True, exist_ok=True)

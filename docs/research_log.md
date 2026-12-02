@@ -3120,3 +3120,57 @@ CPU (original car, 350 kW, race limit), real laps from OpenF1.
 Qatar stays closed and is not added to O1: the model was re-solved after the race with a track
 changed after the call was known. It is reported as an observation only. It is in line with the
 other races: direction right, size too large.
+
+## 2026-12-02: Calibrated race forecasts (probability of clipping, corrected size), predictions before any fit
+
+Why: the race call is a hard rule (model drop >= 3 km/h means clip) and the model's drop is known to
+be too large (Las Vegas model 24.1, real median 12.0; Qatar observation about three times). A
+forecast that others can act on needs a probability and a size with a stated range, scored with
+proper rules. Nothing of this kind is in the repository (searched: no Brier score, no logistic
+model, no interval on the race drop; the conformal entry of 2026-11-21 is for the lap-time advisor).
+Data: the 16 hindcast races of Y1-Y2 (hindcast_2026.table on fia_fix_calendar_c and
+multi_rebased_mid/R/race_summary.csv), exactly as published. These races have been seen before, so
+these marks test the method, not the world; the test that counts is the 2027 season (below).
+Methods, all leave-one-race-out (each race forecast from a fit on the other 15):
+- Probability: logistic regression of clipped (clip_share >= 0.5) on model drop in km/h,
+  L2-penalised, scikit-learn default C = 1.0 (my pick; it keeps the fit finite if the classes
+  nearly separate).
+- Size: observed median drop = a + b * model drop, ordinary least squares (my pick, the simplest).
+- Range: jackknife+ 80% interval (Barber, Candes, Ramdas and Tibshirani 2021, Ann. Statist.),
+  computed for each held-out race from the other 15 alone.
+Pass marks:
+- PF1: Brier score of the probabilities below that of the base rate (share of clipped races among
+  the other 15).
+- PF2: Brier score below 0.1875, the hard rule's (3 of 16 wrong, scored as 0 or 1).
+- PS1: mean absolute error of the corrected size below that of the raw model drop.
+- PS2: at least 11 of 16 observed medians inside their 80% interval (at a true 80%, this happens
+  with probability 0.92; 12 or more only 0.80).
+Check that is reported but decides nothing (2 races): fitted on all 16, Mexico City and Las Vegas
+each get a probability on the side of 0.5 that matches what happened and a real median inside the
+80% interval. Qatar is not used (closed, not judged).
+If PF1 or PS1 misses, the hard rule and raw size stay as the published forecast. Whatever happens,
+the 2027 pass marks for the season (Brier score and interval coverage over every judged race) are
+registered in a separate entry before the first 2027 race, from the method as it stands then.
+
+## 2026-12-02: Calibrated race forecasts, PF1-PF2 and PS1-PS2 judged: all held
+
+Run once, as registered, with scikit-learn in an analysis notebook, then reproduced by
+src/erslens/calibrate.py (numpy only; probabilities within 1e-5 of scikit-learn's, intervals
+identical) and scripts/calibrate_forecast.py, written to results/calibrated.
+- PF1 held: Brier score 0.144 against 0.244 for the base rate.
+- PF2 held: 0.144 against 0.1875 for the hard rule. The gain comes from saying "unsure" near the
+  threshold (United States 0.42, Spain 0.40, both clipped) instead of a flat call.
+- PS1 held: mean absolute error 7.7 km/h corrected against 12.0 raw. Fit on all 16:
+  real median drop = 2.5 + 0.38 x model drop.
+- PS2 held: 13 of 16 inside the 80% range.
+Misses that must be reported with these: Barcelona gets probability 1.00 and did not clip (clip
+share 0.39), the one confident miss; Japan's real drop (46 km/h) is far above its range; the range
+is wide, 22 km/h on average, so the size forecast is honest rather than sharp. Sixteen races, seen
+before: this shows the method is sound, not that it will hold in 2027.
+Check that decides nothing: Mexico City P(clip) 0.14, range 0-13.0 km/h, real 1.0 (no clip):
+right side, inside. Las Vegas P(clip) 0.91, range 1.5-23.9, real 12.0 (clip): right side, inside.
+From now on, each race-week prediction also records the probability and the 80% range under
+"calibrated" (fitted on results/calibrated/hindcast.csv), and the judgement records whether the
+real median was inside it ("inside_80"). The call that O1 judges stays the hard rule, as registered.
+Abu Dhabi will be the first race forecast this way; one race decides nothing about calibration.
+Figure: docs/calibrated_forecast.png.

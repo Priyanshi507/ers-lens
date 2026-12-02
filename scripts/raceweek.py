@@ -226,6 +226,7 @@ def xy(h: pd.DataFrame):
 def judged(year: int | None, before: datetime | None) -> list[dict]:
     """Judged, not closed, predictions (one year, or every year), in the order they were made."""
     files = (PRED_DIR / str(year)).glob("*.json") if year else PRED_DIR.glob("*/*.json")
+    files = [f for f in files if f.name != "index.json"]
     rows = [r for r in map(read, files) if r.get("status") == "predicted" and "judged_utc" in r
             and "closed" not in r and (before is None or _t(r["judged_utc"]) < before)]
     return sorted(rows, key=lambda r: _t(r["made_utc"]))
@@ -271,7 +272,7 @@ def range_check(record: dict, median: float) -> dict:
 
 
 def scoreboard(year: int) -> pd.DataFrame:
-    rows = [read(p) for p in sorted((PRED_DIR / str(year)).glob("*.json"))]
+    rows = [read(p) for p in sorted((PRED_DIR / str(year)).glob("*.json")) if p.name != "index.json"]
     rows = [{**r, "status": "closed, not judged"} if "closed" in r else r for r in rows]
     rows = [{**r, "p_clip": r["calibrated"]["p_clip"], "size_80_kmh": r["calibrated"]["size_80_kmh"]}
             if "calibrated" in r else r for r in rows]
@@ -281,6 +282,11 @@ def scoreboard(year: int) -> pd.DataFrame:
     out = PRED_DIR / str(year) / "scoreboard.csv"
     out.parent.mkdir(parents=True, exist_ok=True)
     table.to_csv(out, index=False)
+    records = sorted((read(p) for p in (PRED_DIR / str(year)).glob("*.json") if p.name != "index.json"),
+                     key=lambda r: _t(r["made_utc"]))
+    # Read by the public forecasts page straight from the repository, so it is current without a redeploy.
+    index = {"schema": 1, "year": year, "races": records}
+    (out.parent / "index.json").write_text(json.dumps(index, indent=2) + "\n")
     return table
 
 

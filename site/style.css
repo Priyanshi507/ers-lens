@@ -222,3 +222,14 @@ select { min-width: 11rem; }
 .rule-pick label { display: grid; gap: 0.25rem; font: 600 0.85rem var(--display); color: var(--ink-soft); }
 .rule-pick select { max-width: min(30rem, 88vw); padding: 0.4rem 0.5rem; font: 400 0.95rem var(--body); color: var(--ink);
   background: var(--paper); border: 1px solid var(--grid); border-radius: 3px; }
+
+.steps { max-width: var(--measure); margin: 0 0 1rem; padding-left: 1.25rem; }
+.steps li { margin-bottom: 0.5rem; }
+#seasons h3 { margin: 1.25rem 0 0.5rem; font: 600 1.1rem/1.2 var(--display); }
+.verdict-right { color: var(--battery); font-weight: 600; }
+.verdict-wrong { color: var(--clip); font-weight: 600; }
+.verdict-closed, .verdict-not { color: var(--caution); }
+.verdict-waiting { color: var(--ink-soft); }
+.forecasts .answer-main strong { color: var(--battery); }
+.forecasts .verdict-table td { white-space: normal; }
+.forecasts .verdict-table td:last-child { min-width: 8rem; max-width: 14rem; }

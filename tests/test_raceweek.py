@@ -68,6 +68,10 @@ def test_scoreboard_reads_the_committed_predictions():
     mexico = table[table.event == "Mexico City Grand Prix"].iloc[0]
     assert mexico.call == "no clip" and bool(mexico.right)
     assert "Las Vegas Grand Prix" in set(table.event)
+    index = json.loads((raceweek.PRED_DIR / "2026" / "index.json").read_text())
+    files = {p.stem for p in (raceweek.PRED_DIR / "2026").glob("*.json")} - {"index"}
+    assert index["schema"] == 1 and len(index["races"]) == len(files) == len(table)
+    assert [r["made_utc"] for r in index["races"]] == sorted(r["made_utc"] for r in index["races"])
 
 
 def test_jolpica_calendar_stands_in_when_openf1_refuses(monkeypatch):

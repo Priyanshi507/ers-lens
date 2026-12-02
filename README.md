@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/1398479036.svg)](https://doi.org/10.5281/zenodo.24238737)
 
-**Live site: [priyanshi507.github.io/ers-lens](https://priyanshi507.github.io/ers-lens/)**, how much lap time each 2026 F1 car lost to clipping, race by race and lap by lap. **[Rule checker](https://priyanshi507.github.io/ers-lens/rules.html)**: pick any two energy rules (2026 race or qualifying lap under either super-clipping limit, lift-and-coast, the 2027 rules) and see what changes at each circuit, beside what real cars did.
+**Live site: [priyanshi507.github.io/ers-lens](https://priyanshi507.github.io/ers-lens/)**, how much lap time each 2026 F1 car lost to clipping, race by race and lap by lap. **[Rule checker](https://priyanshi507.github.io/ers-lens/rules.html)**: pick any two energy rules (2026 race or qualifying lap under either super-clipping limit, lift-and-coast, the 2027 rules) and see what changes at each circuit, beside what real cars did. **[Race forecasts](https://priyanshi507.github.io/ers-lens/forecasts.html)**: every race called before it is run and judged after it, read live from `predictions/`.
 
 **What public telemetry can and cannot reveal about 2026 Formula 1 energy management.**
 

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERS-Lens: race forecasts, called before the race and judged after it</title>
+<meta name="description" content="Every Formula 1 race forecast for battery clipping, published after qualifying and judged against real race laps, with probabilities and ranges.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔋</text></svg>">
+</head>
+<body class="lab forecasts">
+<header class="masthead">
+  <p class="wordmark"><a href="https://github.com/Priyanshi507/ers-lens">ERS-Lens</a></p>
+  <nav class="pages" aria-label="Pages"><a href="index.html">Clipping explorer</a><a href="strategy.html">Strategy Lab</a><a href="fia.html">The FIA's fix</a><a href="rules.html">Rule checker</a><a href="forecasts.html" aria-current="page">Race forecasts</a></nav>
+  <h1>Called before the race. Judged after it.</h1>
+  <p class="lede">After qualifying, a scheduled job builds the circuit, solves the lap-time-optimal energy strategy and publishes whether real cars will clip on the longest straight, how likely that is, and how big the drop will be. After the race it measures real cars and records the verdict. Nothing published is ever edited.</p>
+</header>
+
+<main>
+  <section class="answer" aria-live="polite">
+    <p id="answer-main" class="answer-main">Loading the forecasts…</p>
+    <p id="answer-detail" class="answer-detail"></p>
+  </section>
+
+  <section class="panel panel-main">
+    <h2>Scoreboard</h2>
+    <dl class="stats" id="stats"></dl>
+    <div id="seasons"></div>
+  </section>
+
+  <section class="panel">
+    <h2>How each race is called</h2>
+    <ol class="steps">
+      <li><strong>After qualifying</strong>, the circuit is built from that session's fastest lap and solved for the fastest legal use of the battery, under that race's energy limit from the FIA's own document.</li>
+      <li><strong>The call</strong> is "clip" if the solved car loses 3 km/h or more at full throttle on the longest straight.</li>
+      <li><strong>The chance and the size</strong> come from a calibration fitted on the races measured so far: a probability of clipping, and the expected speed drop with a range that should hold the real value four times in five.</li>
+      <li><strong>After the race</strong>, real cars are measured from public timing data. A race counts as clipped if half or more of the clean laps clip. Fewer than 20 clean laps, or wet qualifying, means no verdict.</li>
+    </ol>
+    <p class="note">The rules for 2027, including the five pass marks the season will be judged on, were registered on 2 December 2026, before any 2027 session (<a href="https://github.com/Priyanshi507/ers-lens/releases/tag/protocol-2027-v1">tag protocol-2027-v1</a>, <a href="https://github.com/Priyanshi507/ers-lens/blob/main/docs/research_log.md">research log</a>).</p>
+  </section>
+
+  <section class="panel limits">
+    <h2>What this can't tell you</h2>
+    <p>The model gets the direction right more reliably than the size: over the 16 races of the 2026 hindcast, the real drop was about 2.5 km/h plus 0.38 times the model's, so the expected drop is corrected that way and its range is wide. It models one car, not each team's, and it does not model slipstream.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Built by <a href="https://github.com/Priyanshi507">Priyanshi Sharma</a> from public F1 timing data (OpenF1) and the FIA's published documents. Not affiliated with Formula 1, the FIA or any team. Forecasts are read live from <a href="https://github.com/Priyanshi507/ers-lens/tree/main/predictions">the repository</a>.</p>
+</footer>
+<script src="forecasts.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Power unit maker of each 2026 team, matched on a lower-case word of Jolpica's constructor name.
+# Source: Autosport, "Which engine will each F1 team use in 2026?" (autosport.com/f1/news/10788570),
+# agreeing with Formula1.com's 2026 regulations explainer.
+makers:
+  Mercedes: [mercedes, mclaren, williams, alpine]
+  Ferrari: [ferrari, haas, cadillac]
+  Red Bull Ford: [red bull, racing bulls, rb f1]
+  Honda: [aston martin]
+  Audi: [audi, sauber]

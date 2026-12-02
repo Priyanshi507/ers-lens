@@ -1,0 +1,46 @@
+import sys
+
+import numpy as np
+import pandas as pd
+import pytest
+
+sys.path.insert(0, "scripts")
+import pu_clipping as pu  # noqa: E402
+from team_map import maker_of  # noqa: E402
+
+MAKERS = {"Mercedes": ["mercedes", "mclaren", "williams", "alpine"], "Ferrari": ["ferrari", "haas", "cadillac"],
+          "Red Bull Ford": ["red bull", "racing bulls", "rb f1"], "Honda": ["aston martin"], "Audi": ["audi", "sauber"]}
+
+
+@pytest.mark.parametrize("name,maker", [("McLaren", "Mercedes"), ("Red Bull", "Red Bull Ford"),
+                                        ("RB F1 Team", "Red Bull Ford"), ("Racing Bulls", "Red Bull Ford"),
+                                        ("Haas F1 Team", "Ferrari"), ("Cadillac F1 Team", "Ferrari"),
+                                        ("Aston Martin", "Honda"), ("Audi", "Audi"), ("Alpine F1 Team", "Mercedes"),
+                                        ("Unknown", None)])
+def test_maker_of(name, maker):
+    assert maker_of(name, MAKERS) == maker
+
+
+def test_exact_relabellings_count():
+    assert sum(1 for _ in pu.partitions(11, [4, 3, 2, 1, 1])) == 69300
+    assert sum(1 for _ in pu.partitions(4, [2, 2])) == 3
+
+
+def test_race_excess_removes_the_circuit():
+    rows = []
+    for event, base in (("A", 0.0), ("B", 20.0)):
+        for team, extra in (("t1", 0.0), ("t2", 5.0)):
+            rows += [{"event": event, "team": team, "flat_out_drop_kmh": base + extra + (i % 2)} for i in range(10)]
+    ex = pu.race_excess(pd.DataFrame(rows))
+    assert ex.set_index(["event", "team"]).excess[("A", "t2")] == pytest.approx(0.5)
+    assert ex.set_index(["event", "team"]).excess[("B", "t2")] == pytest.approx(0.0)
+
+
+def test_grouped_teams_give_a_small_p():
+    ex = pd.Series([0.2, 0.21, 0.19, 0.2, -0.1, -0.11, -0.09, 0.0, 0.01, 0.05, -0.05],
+                   index=[f"t{i}" for i in range(11)])
+    maker_of_team = dict(zip(ex.index, ["M"] * 4 + ["F"] * 3 + ["R"] * 2 + ["H", "A"]))
+    t = pu.maker_test(ex, maker_of_team)
+    assert t["relabellings"] == 69300 and t["p"] < 0.01
+    shuffled = dict(zip(ex.index, ["M", "F", "R", "H", "M", "F", "R", "A", "M", "F", "M"]))
+    assert pu.maker_test(ex, shuffled)["p"] > 0.2

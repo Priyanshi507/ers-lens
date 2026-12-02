@@ -3235,3 +3235,31 @@ Pass marks for the season, judged once after the last 2027 race on every judged 
 If N is below 10, nothing is declared held or not held; the numbers are reported as they are.
 Code that implements this is committed today (scripts/raceweek.py SEASONS[2027],
 src/erslens/calibrate.py, scripts/season_score.py), and tagged protocol-2027-v1 by the author.
+
+## 2026-12-02 (later): Real clipping by power unit maker, exploratory, method fixed before teams are joined
+
+Question: in 2026 races, do cars with one maker's power unit clip on the longest straight more or
+less than the rest, beyond what their team alone explains? No prediction is made: this is
+exploratory, and is reported whatever it shows. It is fixed here before any driver is matched to a
+team, so the choice of method cannot follow the answer. Searched first: nothing in this repository
+splits real clipping by team or maker, and no public source found does this from timing data.
+Data: the per-lap tables of the 16 races used in Y1-Y2 (results/multi_rebased_mid/R, used = True),
+as published; a lap clips if its full-throttle drop is 3 km/h or more. Each driver is matched to the
+team he raced for at that event from Jolpica's race results (scripts/team_map.py), and each team to
+its maker from configs/power_units_2026.yaml (Mercedes: Mercedes, McLaren, Williams, Alpine;
+Ferrari: Ferrari, Haas, Cadillac; Red Bull Ford: Red Bull, Racing Bulls; Honda: Aston Martin; Audi:
+Audi; source in the file). Unmatched drivers are reported and left out.
+Method (scripts/pu_clipping.py):
+- Team excess in a race: the team's share of clean laps that clip, minus the share for all clean
+  laps of that race, for teams with at least 5 clean laps there (my pick). This removes the circuit.
+- Team excess for the season: the mean of its race excesses; 95% interval by resampling races
+  (2,000 draws, seed 0).
+- Maker excess: the mean of its teams' season excesses, each team weighted equally.
+- Does the maker matter beyond the team? Statistic: the spread of team excesses between makers
+  (sum over makers of teams x (maker mean - mean of all teams) squared). Its p-value: the share of
+  every relabelling of the 11 teams into groups of the same sizes (4, 3, 2, 1, 1) whose statistic is
+  at least the observed one (all 69,300 relabellings, exact).
+Reading, written now: a small p-value means teams sharing a maker are more alike than chance
+groupings of teams; it does not show the power unit is the cause, because clipping also follows
+each team's energy strategy and drag, and three makers have one or two teams. The descriptive
+excesses are reported either way.

@@ -32,9 +32,9 @@ CALIBRATION = ROOT / "results" / "calibrated" / "hindcast.csv"
 # A season predicts only once its protocol is in the research log; cap_kw None means each race's
 # super-clip limit must come from its FIA document (superclip_max_w in the rules file).
 SEASONS = {2026: {"car": "configs/car_2026.yaml", "rules": "configs/rules_2026_races.yaml", "cap_kw": 350.0,
-                  "protocol": "research log 2026-11-14 and 2026-11-21"},
+                  "protocol": "research log 2026-11-14 and 2026-11-21", "refit": False},
            2027: {"car": "configs/car_2027.yaml", "rules": "configs/rules_2027_races.yaml", "cap_kw": None,
-                  "protocol": None}}
+                  "protocol": "research log 2026-12-02, 2027 season protocol", "refit": True}}
 
 
 def slug(event: str) -> str:
@@ -67,7 +67,7 @@ def add_judgement(path: Path, judgement: dict):
 
 
 MIN_LAPS = 20  # as in multi_race.py: below it a race is reported but not used
-JUDGEMENT_KEYS = ("judged_utc", "real_clip_share", "real_drop_kmh_median", "real_clean_laps", "right", "inside_80")
+JUDGEMENT_KEYS = ("judged_utc", "real_clip_share", "real_drop_kmh_median", "real_clean_laps", "right", "inside_80", "inside_adaptive")
 
 
 def void_judgement(path: Path, reason: str, now: datetime):
@@ -198,17 +198,46 @@ def predict(year: int, event: str, now: datetime, race_start: datetime | None = 
     write_new(path, {**base, "status": "predicted", "call": verdict(drop), "model_drop_kmh": round(drop, 2),
                      "superclip_mj": round(float(row.superclip_mj), 2), "lap_s": round(float(row.lap_s), 3),
                      "proven_gap_s": round(float(row.optimality_gap_s), 4),
-                     "price_s_per_mj": round(float(row.price_s_per_mj), 3), "calibrated": calibrated(drop),
+                     "price_s_per_mj": round(float(row.price_s_per_mj), 3),
+                     "calibrated": calibrated(drop, year, now),
                      "code_commit": git_commit()})
 
 
-def calibrated(drop: float) -> dict:
-    """Probability of clipping and corrected size; the call above stays the registered hard rule."""
-    from erslens.calibrate import forecast
+def calibrated(drop: float, year: int = 2026, now: datetime | None = None) -> dict:
+    """Probability of clipping and corrected size; the call stays the registered hard rule. A refit
+    season fits on every race measured before now (2027 protocol, research log 2026-12-02)."""
+    from erslens.calibrate import adaptive_alpha, forecast, size_range
 
-    h = pd.read_csv(CALIBRATION)
-    return {**forecast(h.model_drop_kmh, h.observed_drop_kmh, (h.clip_share >= 0.5).astype(float), drop),
-            "fitted_on": f"{len(h)} hindcast races, research log 2026-12-02"}
+    hindcast = pd.read_csv(CALIBRATION)
+    if not SEASONS[year]["refit"]:
+        return {**forecast(*xy(hindcast), drop), "fitted_on": f"{len(hindcast)} hindcast races, research log 2026-12-02"}
+    h = measured_before(now)
+    alpha = adaptive_alpha([0 if r["inside_adaptive"] else 1 for r in judged(year, now) if "inside_adaptive" in r])
+    return {**forecast(*xy(h), drop), "fitted_on": f"{len(h)} races measured before this prediction",
+            "frozen": forecast(*xy(hindcast), drop),
+            "adaptive_80_kmh": size_range(h.model_drop_kmh, h.observed_drop_kmh, drop, alpha),
+            "adaptive_alpha": round(alpha, 4)}
+
+
+def xy(h: pd.DataFrame):
+    return h.model_drop_kmh, h.observed_drop_kmh, (h.clip_share >= 0.5).astype(float)
+
+
+def judged(year: int | None, before: datetime | None) -> list[dict]:
+    """Judged, not closed, predictions (one year, or every year), in the order they were made."""
+    files = (PRED_DIR / str(year)).glob("*.json") if year else PRED_DIR.glob("*/*.json")
+    rows = [r for r in map(read, files) if r.get("status") == "predicted" and "judged_utc" in r
+            and "closed" not in r and (before is None or _t(r["judged_utc"]) < before)]
+    return sorted(rows, key=lambda r: _t(r["made_utc"]))
+
+
+def measured_before(now: datetime | None) -> pd.DataFrame:
+    """The hindcast races, then every live race judged before now."""
+    live = pd.DataFrame([{"event": f"{r['event']} {r['year']}", "model_drop_kmh": r["model_drop_kmh"],
+                          "observed_drop_kmh": r["real_drop_kmh_median"], "clip_share": r["real_clip_share"]}
+                         for r in judged(None, now)], columns=["event", "model_drop_kmh", "observed_drop_kmh", "clip_share"])
+    hindcast = pd.read_csv(CALIBRATION)
+    return pd.concat([hindcast, live], ignore_index=True) if len(live) else hindcast
 
 
 def judge(year: int, event: str, now: datetime):
@@ -230,10 +259,15 @@ def judge(year: int, event: str, now: datetime):
 
 
 def range_check(record: dict, median: float) -> dict:
-    if "calibrated" not in record:
+    from erslens.calibrate import inside
+
+    c = record.get("calibrated")
+    if c is None:
         return {}
-    lo, hi = record["calibrated"]["size_80_kmh"]
-    return {"inside_80": lo <= median <= hi}
+    out = {"inside_80": inside(c["size_80_kmh"], median)}
+    if "adaptive_80_kmh" in c:
+        out["inside_adaptive"] = inside(c["adaptive_80_kmh"], median)
+    return out
 
 
 def scoreboard(year: int) -> pd.DataFrame:

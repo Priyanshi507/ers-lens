@@ -55,6 +55,7 @@ Test suite: about 200 tests (12 minutes); every patch ran it first.
 | 11-21 | Honest error bars for the instant advisor (nested conformal) | CP1 held (91.7% coverage, was 62%); CP2 held (median half-width 4.24 s); uneven by circuit (Belgium, Miami 4 of 9) | `scripts/conformal.py` |
 | 11-21 | Race-week pipeline: predictions made and judged automatically every race | engineering, not a test; reproduces the Mexico City prediction on CPU (0.856 km/h) | `scripts/raceweek.py`, `.github/workflows/raceweek.yml`, `predictions/2026/` |
 | 12-02 | Calibrated forecasts: probability of clipping and corrected size with an 80% range | PF1 held (Brier 0.144 vs base rate 0.244); PF2 held (vs hard rule 0.1875); PS1 held (MAE 7.7 vs 12.0 km/h); PS2 held (13 of 16 inside); range wide (22 km/h); Barcelona the one confident miss | `src/erslens/calibrate.py`, `scripts/calibrate_forecast.py`, `results/calibrated` |
+| 12-02 | 2027 season protocol (registered, not yet run) | S1-S5 to be judged after the last 2027 race; N < 10 judged races declares nothing | `scripts/raceweek.py` SEASONS, `scripts/season_score.py` |
 
 - 2026-11-21: paper draft 9 (new section 8, From Model to Tool: energy price, limit advisor with Figure 5, instant advisor, FIA calls; 48 judged, 26 held, 22 not; `scripts/paper_figures.py` adds `docs/paper_advisor.png`).
 - 2026-11-18: paper draft 8 (answer first, plain-language section, figures 1 and 5 from committed results via `scripts/paper_figures.py`, tests D and S in Appendix Table A1, 201 tests).

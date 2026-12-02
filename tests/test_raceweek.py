@@ -165,6 +165,8 @@ def test_a_season_predicts_only_with_its_protocol_and_limits(tmp_path, monkeypat
     with pytest.raises(SystemExit, match="recharge limit"):
         raceweek.season(2026, "Nowhere Grand Prix")
     with pytest.raises(SystemExit, match="no race-week protocol"):
+        raceweek.season(2028, "Australian Grand Prix")
+    with pytest.raises(SystemExit, match="rules_2027_races.yaml"):
         raceweek.season(2027, "Australian Grand Prix")
     (tmp_path / "configs").mkdir()
     (tmp_path / "configs" / "r.yaml").write_text(
@@ -172,7 +174,7 @@ def test_a_season_predicts_only_with_its_protocol_and_limits(tmp_path, monkeypat
         "    harvest_per_lap_j: 8.0e6\n    superclip_max_w: 375000.0\n")
     monkeypatch.setattr(raceweek, "ROOT", tmp_path)
     monkeypatch.setitem(raceweek.SEASONS, 2027, {"car": "configs/car_2027.yaml", "rules": "configs/r.yaml",
-                                                 "cap_kw": None, "protocol": "test"})
+                                                 "cap_kw": None, "protocol": "test", "refit": True})
     with pytest.raises(SystemExit, match="super-clip power limit"):
         raceweek.season(2027, "A Grand Prix")
     assert raceweek.season(2027, "B Grand Prix")[2:] == (375, "test")

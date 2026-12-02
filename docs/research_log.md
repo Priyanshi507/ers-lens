@@ -3189,3 +3189,49 @@ already is; the job stops and says so if it is missing. The 2027 power unit rule
 --rules. The job's default year is now the current UTC year (2026 until 31 December).
 Check, on the author's machine: Las Vegas solved through the new options with the 2026 files must
 give the published prediction, 24.11 km/h.
+
+## 2026-12-02 (later): The 2027 season protocol, registered before any 2027 session
+
+Registered now, before Abu Dhabi 2026 is run and before any 2027 session, so that no 2027 result and
+no later 2026 result can shape it. Changes after today are new dated entries and are reported as such.
+
+What is forecast, at every 2027 race, by the race-week job, after qualifying and before the race:
+- Track from that event's qualifying only, seam bridged (log 2026-11-30), original car of
+  configs/car_2027.yaml as it stands today (ratified 2027 rules: deployment 300 kW, harvesting
+  375 kW, internal combustion about +20 kW; speed taper as in that file for every race), no
+  lift-and-coast, no altitude.
+- Limits from the event's FIA "Power Unit Information" document, entered with their source in
+  configs/rules_2027_races.yaml: the race recharge limit without Overtake, and the super-clip power
+  limit. Nothing else from the document is used. If the document gives no super-clip limit, the
+  race is not predicted and is reported as such.
+- The call: clip if the model drop is 3 km/h or more (unchanged).
+- The probability of clipping and the corrected size with its 80% range, refitted before each race
+  on every race measured so far (prequential, Dawid 1984): the 16 hindcast races, then every live
+  race judged before this prediction is made (2026 Mexico City and Las Vegas, Abu Dhabi if judged,
+  and the 2027 races in order). Closed or voided races are not used. Same methods as 2026-12-02
+  (penalised logistic, C = 1; least-squares line; jackknife+ at 80%).
+- Recorded beside it, deciding nothing: the frozen fit (16 hindcast races only), and an adaptive
+  80% range (adaptive conformal inference, Gibbs and Candes 2021, NeurIPS): the level used for race
+  t is alpha_t, starting at 0.2 and updated after each judged 2027 race by
+  alpha <- alpha + 0.05 * (0.2 - miss), miss 1 if the real median fell outside that race's adaptive
+  range, else 0 (step 0.05, my pick for a season of about 24 races); an alpha too small for the
+  number of races gives an unbounded range, counted as covering.
+Why refit: the 2027 car is different, so the mapping from model drop to real drop may move; a fit
+that learns from each judged race is the standard answer, and every forecast is still made before
+its race.
+Judged, as in 2026: real race laps from OpenF1, seam bridged, at least 20 clean laps; clipped if half
+or more of clean laps clip. Not judged, and reported: wet qualifying, fewer than 20 clean laps,
+cancelled races, races with no super-clip limit in the document.
+
+Pass marks for the season, judged once after the last 2027 race on every judged 2027 race (N):
+- S1: Brier score of the probabilities below that of the running base rate (share clipped among the
+  races the fit used at the time).
+- S2: Brier score below that of the hard rule (0 or 1) on the same races.
+- S3: the hard-rule call right more often than the running majority call (the more common outcome
+  among the races the fit used at the time).
+- S4: mean absolute error of the corrected size below that of the raw model drop.
+- S5: number of real medians inside their 80% range, k, not too low: held unless the chance of k
+  or fewer at a true 80% (binomial, N races) is under 0.05.
+If N is below 10, nothing is declared held or not held; the numbers are reported as they are.
+Code that implements this is committed today (scripts/raceweek.py SEASONS[2027],
+src/erslens/calibrate.py, scripts/season_score.py), and tagged protocol-2027-v1 by the author.

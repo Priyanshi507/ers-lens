@@ -32,8 +32,9 @@ def fit_line(x, y) -> tuple[float, float]:
     return float(a), float(b)
 
 
-def jackknife_plus(x, y, x_new: float, alpha: float = ALPHA) -> tuple[float, float]:
-    """Jackknife+ interval (Barber, Candes, Ramdas and Tibshirani 2021) for the line fit."""
+def jackknife_plus(x, y, x_new: float, alpha: float = ALPHA, unbounded: bool = False) -> tuple[float, float]:
+    """Jackknife+ interval (Barber, Candes, Ramdas and Tibshirani 2021) for the line fit. With unbounded,
+    a level the races cannot support gives an infinite end instead of an error (adaptive levels)."""
     x, y = np.asarray(x, float), np.asarray(y, float)
     n = len(x)
     lo, hi = np.empty(n), np.empty(n)
@@ -43,9 +44,19 @@ def jackknife_plus(x, y, x_new: float, alpha: float = ALPHA) -> tuple[float, flo
         r = abs(y[j] - (a + b * x[j]))
         lo[j], hi[j] = a + b * x_new - r, a + b * x_new + r
     k_lo, k_hi = int(np.floor(alpha * (n + 1))), int(np.ceil((1 - alpha) * (n + 1)))
-    if k_lo < 1 or k_hi > n:
+    if (k_lo < 1 or k_hi > n) and not unbounded:
         raise ValueError(f"{n} races are too few for a {1 - alpha:.0%} jackknife+ interval")
-    return float(np.sort(lo)[k_lo - 1]), float(np.sort(hi)[k_hi - 1])
+    return (float(np.sort(lo)[min(k_lo, n) - 1]) if k_lo >= 1 else -np.inf,
+            float(np.sort(hi)[max(k_hi, 1) - 1]) if k_hi <= n else np.inf)
+
+
+def adaptive_alpha(misses, alpha: float = ALPHA, step: float = 0.05) -> float:
+    """Level for the next race after past misses (1 outside, 0 inside), adaptive conformal inference
+    (Gibbs and Candes 2021)."""
+    a = alpha
+    for m in misses:
+        a += step * (alpha - m)
+    return a
 
 
 def forecast(model_drop, observed_drop, clipped, new_drop: float) -> dict:
@@ -53,9 +64,18 @@ def forecast(model_drop, observed_drop, clipped, new_drop: float) -> dict:
     A real drop cannot be negative, so the range starts at 0 at the lowest."""
     beta = fit_logistic(model_drop, clipped)
     a, b = fit_line(model_drop, observed_drop)
-    lo, hi = jackknife_plus(model_drop, observed_drop, new_drop)
     return {"p_clip": round(float(prob(beta, new_drop)), 3), "size_kmh": round(a + b * new_drop, 1),
-            "size_80_kmh": [round(max(lo, 0.0), 1), round(hi, 1)]}
+            "size_80_kmh": size_range(model_drop, observed_drop, new_drop)}
+
+
+def size_range(model_drop, observed_drop, new_drop: float, alpha: float = ALPHA) -> list:
+    """[low, high] in km/h, low floored at 0; high None when unbounded."""
+    lo, hi = jackknife_plus(model_drop, observed_drop, new_drop, alpha, unbounded=alpha != ALPHA)
+    return [round(max(lo, 0.0), 1), None if np.isinf(hi) else round(hi, 1)]
+
+
+def inside(rng: list, value: float) -> bool:
+    return rng[0] <= value and (rng[1] is None or value <= rng[1])
 
 
 def leave_one_out(table: pd.DataFrame) -> pd.DataFrame:

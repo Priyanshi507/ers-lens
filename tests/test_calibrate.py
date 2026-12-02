@@ -68,3 +68,41 @@ def test_raceweek_records_the_range_and_judges_it(tmp_path, monkeypatch):
     record = json.loads(path.read_text())
     assert record["right"] is True and record["inside_80"] is True
     assert "inside_80" in raceweek.JUDGEMENT_KEYS
+
+
+def test_adaptive_level_and_unbounded_range():
+    from erslens.calibrate import adaptive_alpha, inside, size_range
+
+    assert adaptive_alpha([]) == 0.2
+    assert adaptive_alpha([1]) == pytest.approx(0.16) and adaptive_alpha([0]) == pytest.approx(0.21)
+    assert adaptive_alpha([1] * 5) == pytest.approx(0.0)
+    h = pd.read_csv(HINDCAST)
+    assert size_range(h.model_drop_kmh, h.observed_drop_kmh, 20.0, 0.0)[1] is None
+    assert inside([0.0, None], 99.0) and not inside([1.0, 5.0], 6.0)
+
+
+def test_2027_refits_on_every_race_measured_before(monkeypatch):
+    t = raceweek.datetime(2027, 3, 7, tzinfo=raceweek.timezone.utc)
+    h = raceweek.measured_before(t)
+    assert len(h) == 16 + len(raceweek.judged(None, t)) and "Las Vegas Grand Prix 2026" in set(h.event)
+    assert "Qatar Grand Prix 2026" not in set(h.event)
+    cal = raceweek.calibrated(24.11, 2027, t)
+    assert cal["frozen"]["p_clip"] == raceweek.calibrated(24.11)["p_clip"]
+    assert cal["adaptive_alpha"] == 0.2 and cal["adaptive_80_kmh"] == cal["size_80_kmh"]
+    early = raceweek.calibrated(24.11, 2027, raceweek.datetime(2026, 11, 1, tzinfo=raceweek.timezone.utc))
+    assert early["fitted_on"].startswith("16 races")
+
+
+def test_season_marks():
+    import season_score
+
+    r = {"clipped": True, "p_clip": 0.9, "base_rate": 0.6, "majority_clip": True, "call_clip": True,
+         "size_err": 2.0, "raw_err": 9.0, "inside_80": True, "inside_adaptive": True}
+    miss = {**r, "clipped": False, "p_clip": 0.3, "call_clip": False, "inside_80": False}
+    few = season_score.score([r, miss])
+    assert set(few["marks"].values()) == {"too few races to judge"}
+    s = season_score.score([r] * 8 + [miss] * 4)
+    assert s["n"] == 12 and s["marks"]["S1"] == "held" and s["marks"]["S3"] == "held"
+    assert s["inside_80"] == 8 and s["marks"]["S5"] == ("held" if s["p_k_or_fewer"] >= 0.05 else "not held")
+    assert season_score.score([])["n"] == 0
+    assert season_score.rows(2027) == [] or all("p_clip" in x for x in season_score.rows(2027))

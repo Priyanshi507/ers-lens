@@ -496,6 +496,13 @@ the direction right more reliably than the size.
 
 ![Calibrated probability of clipping and corrected speed drop against the model's drop](docs/calibrated_forecast.png)
 
+**2027, registered in advance.** The whole 2027 season is forecast the same way with the ratified
+2027 power unit rules (deployment 300 kW, harvesting 375 kW), under a protocol written before any 2027
+session (research log, 2026-12-02): each race's probability and range are refitted on every race
+measured before it, an adaptive range (adaptive conformal inference) is recorded beside it, and five
+season pass marks (Brier score against two baselines, call accuracy, size error, range coverage) are
+judged after the last race by `scripts/season_score.py`.
+
 ## Repository
 
 ```

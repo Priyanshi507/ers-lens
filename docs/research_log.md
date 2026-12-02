@@ -3352,3 +3352,12 @@ result; every finding is recorded, including one that bears on a published miss.
   partly wet is still judged as registered and is noted as such in the report.
 - Numbers: scripts/paper_numbers.py reproduces Y1 (0.58), Y2 (13 of 16), C1, LC2 and the 2027
   forecast counts as published.
+
+## 2026-12-02 (later): Open dataset (no test)
+
+results/dataset, built by scripts/export_dataset.py from files already in the repository, nothing
+recomputed: races.csv (16 races: clip share, median drop, model drop and call, FIA race and
+qualifying limits, wet flag), laps.csv (8,018 clean laps with team and maker), teams.csv,
+forecasts.csv, and a data card (docs/dataset_card.md). Checked by a test against the published
+numbers: 13 of 16 calls right, clip shares equal to race_summary.csv. Data under CC BY 4.0; for
+Kaggle (results/dataset/dataset-metadata.json) and the Zenodo record.

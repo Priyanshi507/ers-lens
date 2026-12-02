@@ -1,0 +1,17 @@
+event,date,straight_m,clean_laps,drivers,clip_share,drop_kmh_median,clipped,model_drop_kmh,model_call,call_right,race_recharge_mj,quali_recharge_mj,wet_race
+Chinese Grand Prix,2026-03-15,1320,248,17,0.9395,15.0,True,17.5282,clip,True,8.5,9.0,False
+Japanese Grand Prix,2026-03-29,2030,282,21,0.9574,46.0,True,28.6842,clip,True,8.5,8.0,False
+Miami Grand Prix,2026-05-03,1265,480,22,0.9562,15.0,True,14.5133,clip,True,8.5,8.0,False
+Canadian Grand Prix,2026-05-24,1020,629,21,0.9809,16.0,True,30.3392,clip,True,8.0,6.0,False
+Monaco Grand Prix,2026-06-07,510,923,21,0.0401,0.0,False,0.0,no clip,True,8.5,9.0,False
+Barcelona Grand Prix,2026-06-14,1005,718,22,0.3914,1.0,False,24.3906,clip,False,8.5,7.0,False
+Austrian Grand Prix,2026-06-28,725,929,21,0.8288,5.0,True,29.1426,clip,True,8.0,6.0,False
+Belgian Grand Prix,2026-07-19,1840,280,20,0.9607,12.0,True,31.1233,clip,True,8.5,7.0,False
+Hungarian Grand Prix,2026-07-26,455,71,22,0.0141,0.0,False,6.5332,clip,False,8.5,9.0,False
+Dutch Grand Prix,2026-08-23,885,729,20,0.6722,4.0,True,28.0681,clip,True,8.5,7.5,False
+Italian Grand Prix,2026-09-06,1275,365,20,0.7205,8.0,True,37.8182,clip,True,7.0,5.0,False
+Spanish Grand Prix,2026-09-13,865,613,22,0.9201,12.0,True,10.689,clip,True,8.5,7.5,False
+Azerbaijan Grand Prix,2026-09-26,1980,247,22,0.9717,13.0,True,32.2938,clip,True,8.5,8.5,False
+Bahrain Grand Prix,2026-10-04,760,400,22,0.395,2.0,False,6.9464,clip,False,8.5,7.5,True
+Singapore Grand Prix,2026-10-11,590,421,22,0.0,0.0,False,1.3532,no clip,True,8.5,9.0,False
+United States Grand Prix,2026-10-25,975,683,22,0.9209,8.0,True,11.0788,clip,True,8.5,8.5,False

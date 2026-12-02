@@ -65,3 +65,17 @@ def test_robustness_default_pair_reproduces_y2():
     j = robustness.judge(h.set_index("event").model_drop_kmh, drops, 3.0, 0.5)
     assert len(j) == 16 and int(j.right.sum()) == 13
     assert np.allclose(j.set_index("event").share.sort_index(), h.set_index("event").clip_share.sort_index())
+
+
+def test_dataset_matches_the_published_numbers(tmp_path, monkeypatch):
+    import export_dataset
+
+    monkeypatch.setattr(export_dataset, "OUT", tmp_path)
+    export_dataset.main()
+    races = pd.read_csv(tmp_path / "races.csv")
+    laps = pd.read_csv(tmp_path / "laps.csv")
+    assert len(races) == 16 and int(races.call_right.sum()) == 13
+    assert len(laps) == 8018 and laps.team.notna().all()
+    share = laps.groupby("event").clips.mean()
+    assert np.allclose(share[races.event].to_numpy(), races.clip_share.to_numpy(), atol=1e-4)
+    assert races.set_index("event").wet_race["Bahrain Grand Prix"]

@@ -1,0 +1,12 @@
+team,excess,lo,hi,races,maker,name
+rb,-0.1285,-0.2156,-0.052,16,Red Bull Ford,RB F1 Team
+alpine,-0.0983,-0.1767,-0.0307,16,Mercedes,Alpine F1 Team
+williams,-0.0271,-0.0975,0.0237,16,Mercedes,Williams
+audi,-0.0232,-0.0741,0.0286,15,Audi,Audi
+red_bull,-0.0079,-0.0732,0.0467,16,Red Bull Ford,Red Bull
+aston_martin,0.0114,-0.0588,0.0848,14,Honda,Aston Martin
+mercedes,0.0137,-0.0465,0.0685,16,Mercedes,Mercedes
+mclaren,0.0318,-0.039,0.0949,15,Mercedes,McLaren
+cadillac,0.0518,-0.0108,0.1315,15,Ferrari,Cadillac F1 Team
+haas,0.0607,0.0167,0.1243,16,Ferrari,Haas F1 Team
+ferrari,0.0967,0.0391,0.1712,16,Ferrari,Ferrari

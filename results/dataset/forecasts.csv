@@ -1,0 +1,4 @@
+event,made_utc,status,call,model_drop_kmh,p_clip,real_clip_share,real_drop_kmh_median,real_clean_laps,right,note
+Mexico City Grand Prix,2026-11-14T18:46+00:00,predicted,no clip,0.86,,0.178,1.0,625.0,True,made after the race (1 November 2026) was run but before its data was opened; Las Vegas onward are made before the race
+Las Vegas Grand Prix,2026-11-21T06:25+00:00,predicted,clip,24.11,,0.902,12.0,194.0,True,
+Qatar Grand Prix,2026-11-28T23:47+00:00,"closed, not judged",clip,19.88,,,,,,reference lap split the main straight at the line; call made on the wrong stretch (research log 2026-11-30)

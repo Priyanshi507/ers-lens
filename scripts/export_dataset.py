@@ -98,12 +98,30 @@ def kaggle_metadata(card: str) -> dict:
             "id": "zenithbyte/f1-2026-battery-clipping", "isPrivate": True,
             "licenses": [{"name": "Attribution 4.0 International (CC BY 4.0)"}],
             "keywords": ["energy", "sports", "automobiles and vehicles", "time series analysis"],
-            "expectedUpdateFrequency": "monthly", "image": "../../docs/pu_clipping.png",
+            "expectedUpdateFrequency": "monthly",
             "userSpecifiedSources": "OpenF1 (Formula 1 live timing), Jolpica race results, FIA Power Unit Information documents",
             "description": card,
             "resources": [{"path": f, "description": d,
                            "schema": {"fields": [{"name": c, "description": t} for c, t in cols.items()]}}
                           for f, (d, cols) in COLUMNS.items()]}
+
+
+def cover(rc: pd.DataFrame, path: Path):
+    """Kaggle's CLI crops the cover to 560 x 280 px from the top left (thumbnail: the middle square),
+    so it is drawn at exactly that size: real clip share of each race, highest first, no text."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    r = rc.sort_values("clip_share", ascending=False)
+    fig = plt.figure(figsize=(5.6, 2.8), dpi=100, facecolor="#15171c")
+    ax = fig.add_axes((0.04, 0.1, 0.92, 0.8), facecolor="#15171c")
+    ax.bar(range(len(r)), r.clip_share.clip(lower=0.015), width=0.72,
+           color=["#e8453c" if c else "#5b8db8" for c in r.clipped])
+    ax.set_ylim(0, 1.02)
+    ax.axis("off")
+    fig.savefig(path, dpi=100, facecolor=fig.get_facecolor())
+    plt.close(fig)
 
 
 def main():
@@ -122,6 +140,7 @@ def main():
         if list(pd.read_csv(OUT / f, nrows=0).columns) != list(cols):
             raise SystemExit(f"{f}: columns differ from their descriptions")
     (OUT / "dataset-metadata.json").write_text(json.dumps(meta, indent=2) + "\n")
+    cover(rc, OUT / "dataset-cover-image.png")
     print(f"{len(rc)} races, {len(lp)} laps, {lp.driver.nunique()} drivers -> {OUT}")
 
 

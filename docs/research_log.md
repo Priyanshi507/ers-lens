@@ -3174,3 +3174,18 @@ From now on, each race-week prediction also records the probability and the 80% 
 real median was inside it ("inside_80"). The call that O1 judges stays the hard rule, as registered.
 Abu Dhabi will be the first race forecast this way; one race decides nothing about calibration.
 Figure: docs/calibrated_forecast.png.
+
+## 2026-12-02 (later): Race-week pipeline made season-aware for 2027 (engineering, no test)
+
+scripts/raceweek.py now takes the car file, rules file, super-clip limit and protocol from a table of
+seasons (SEASONS). 2026 is unchanged: configs/car_2026.yaml, configs/rules_2026_races.yaml, 350 kW,
+the protocol of 2026-11-14 and 2026-11-21. 2027 is in the table with configs/car_2027.yaml and a new,
+empty configs/rules_2027_races.yaml, and with no protocol: until a 2027 protocol is registered in
+this log and entered in SEASONS, the job stops before predicting any 2027 race. For 2027 each race's
+super-clip limit must be entered from its FIA document (superclip_max_w), as the recharge limit
+already is; the job stops and says so if it is missing. The 2027 power unit rules (MGU-K deployment
+300 kW, harvesting 375 kW, internal combustion about 20 kW more) were ratified by the WMSC on
+23 June 2026 and are already in configs/car_2027.yaml. scripts/fia_fix.py gains --car-config and
+--rules. The job's default year is now the current UTC year (2026 until 31 December).
+Check, on the author's machine: Las Vegas solved through the new options with the 2026 files must
+give the published prediction, 24.11 km/h.

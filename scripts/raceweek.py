@@ -29,6 +29,12 @@ CLIP_KMH = 3.0
 JUDGE_AFTER = timedelta(hours=3)
 PRED_DIR = ROOT / "predictions"
 CALIBRATION = ROOT / "results" / "calibrated" / "hindcast.csv"
+# A season predicts only once its protocol is in the research log; cap_kw None means each race's
+# super-clip limit must come from its FIA document (superclip_max_w in the rules file).
+SEASONS = {2026: {"car": "configs/car_2026.yaml", "rules": "configs/rules_2026_races.yaml", "cap_kw": 350.0,
+                  "protocol": "research log 2026-11-14 and 2026-11-21"},
+           2027: {"car": "configs/car_2027.yaml", "rules": "configs/rules_2027_races.yaml", "cap_kw": None,
+                  "protocol": None}}
 
 
 def slug(event: str) -> str:
@@ -140,24 +146,34 @@ def wet_qualifying(year: int, event: str) -> bool:
     return any(int(w.get("rainfall") or 0) > 0 for w in openf1.get("weather", ("session_key", key)))
 
 
-def predict(year: int, event: str, now: datetime, race_start: datetime | None = None):
-    from erslens.strategy import race_rules
-    from erslens.params import load_car_params
+def season(year: int, event: str) -> tuple[str, str, int, str]:
+    """Car file, rules file, super-clip cap (kW) and protocol for a race; stops and says what is missing."""
+    import yaml
 
+    s = SEASONS.get(year)
+    if s is None or s["protocol"] is None:
+        raise SystemExit(f"{year}: no race-week protocol registered; register it in the research log, "
+                         f"then add it to SEASONS in scripts/raceweek.py")
+    rules = (yaml.safe_load((ROOT / s["rules"]).read_text()) or {}).get("events") or {}
+    if event not in rules:
+        raise SystemExit(f"{event}: add the race recharge limit from the FIA's Power Unit Information "
+                         f"document, with its source, to {s['rules']}, then run again")
+    cap_kw = s["cap_kw"] if s["cap_kw"] is not None else rules[event].get("superclip_max_w", 0) / 1e3 or None
+    if cap_kw is None:
+        raise SystemExit(f"{event}: add the super-clip power limit (superclip_max_w) from the FIA's Power Unit "
+                         f"Information document, with its source, to {s['rules']}, then run again")
+    return s["car"], s["rules"], int(round(cap_kw)), s["protocol"]
+
+
+def predict(year: int, event: str, now: datetime, race_start: datetime | None = None):
     path = pred_path(year, event)
     if path.exists():
         print(f"{path} exists; nothing to do")
         return
     if race_start is not None and now >= race_start:
         raise RuntimeError(f"{event}: the race has started, a prediction now would not be out of sample")
-    try:
-        race_rules(load_car_params(str(ROOT / "configs/car_2026.yaml")), event,
-                   str(ROOT / "configs/rules_2026_races.yaml"))
-    except KeyError:
-        raise SystemExit(f"{event}: add the race recharge limit from the FIA's Power Unit Information "
-                         f"document, with its source, to configs/rules_2026_races.yaml, then run again")
-    base = {"event": event, "year": year, "made_utc": now.isoformat(timespec="minutes"),
-            "protocol": "research log 2026-11-14 and 2026-11-21"}
+    car_file, rules_file, cap_kw, protocol = season(year, event)
+    base = {"event": event, "year": year, "made_utc": now.isoformat(timespec="minutes"), "protocol": protocol}
     if wet_qualifying(year, event):
         write_new(path, {**base, "status": "dropped", "reason": "wet qualifying"})
         return
@@ -171,13 +187,14 @@ def predict(year: int, event: str, now: datetime, race_start: datetime | None = 
     if bridged:
         save_track(track, track_file)
         print(f"{event}: {bridged:.0f} m of off-throttle samples at the line bridged before solving")
-    run("scripts/fia_fix.py", "--cars", "original", "--caps", "350", "--out", out, "--events", event)
+    run("scripts/fia_fix.py", "--cars", "original", "--caps", str(cap_kw), "--out", out, "--events", event,
+        "--car-config", car_file, "--rules", rules_file)
     from hindcast_2026 import BRAKES, drop_from_profile
 
     row = pd.read_csv(ROOT / out / "runs.csv").iloc[-1]
     if str(row.converged) != "True":
         raise RuntimeError(f"{event}: solve did not pass the convergence rule; no prediction written")
-    drop = float(drop_from_profile(ROOT / out / "profiles" / f"{event}_original_350.npz", BRAKES))
+    drop = float(drop_from_profile(ROOT / out / "profiles" / f"{event}_original_{cap_kw}.npz", BRAKES))
     write_new(path, {**base, "status": "predicted", "call": verdict(drop), "model_drop_kmh": round(drop, 2),
                      "superclip_mj": round(float(row.superclip_mj), 2), "lap_s": round(float(row.lap_s), 3),
                      "proven_gap_s": round(float(row.optimality_gap_s), 4),
@@ -274,7 +291,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("stage", choices=["auto", "predict", "judge", "void", "close", "scoreboard"])
     ap.add_argument("event", nargs="?")
-    ap.add_argument("--year", type=int, default=2026)
+    ap.add_argument("--year", type=int, default=datetime.now(timezone.utc).year)
     ap.add_argument("--reason", help="why a judgement is voided (stage void)")
     args = ap.parse_args()
     now = datetime.now(timezone.utc)

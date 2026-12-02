@@ -1,0 +1,9 @@
+# Event energy rules for 2027, overriding configs/car_2027.yaml, one entry per race with its source,
+# added from the FIA's "Power Unit Information" document for that event (fia.com decision documents).
+# Each race needs harvest_per_lap_j (Maximum Recharge per lap, race, Overtake not active) and
+# superclip_max_w (the super-clip power limit), and the deployment curve's taper fields if the
+# document's MGU-K power-vs-speed chart differs from configs/car_2027.yaml.
+#
+# Sources:
+events: {}
+qualifying: {}

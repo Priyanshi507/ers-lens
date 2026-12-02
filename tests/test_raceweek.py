@@ -157,3 +157,22 @@ def test_a_closed_prediction_is_never_judged(tmp_path):
     assert decide(sessions, at("2026-11-30T09:00:00+00:00"), lambda e: r) == ("wait", "X")
     with pytest.raises(ValueError):
         raceweek.close_unjudged(path, "again", at("2026-11-30T09:00:00+00:00"))
+
+
+def test_a_season_predicts_only_with_its_protocol_and_limits(tmp_path, monkeypatch):
+    assert raceweek.season(2026, "Las Vegas Grand Prix") == (
+        "configs/car_2026.yaml", "configs/rules_2026_races.yaml", 350, "research log 2026-11-14 and 2026-11-21")
+    with pytest.raises(SystemExit, match="recharge limit"):
+        raceweek.season(2026, "Nowhere Grand Prix")
+    with pytest.raises(SystemExit, match="no race-week protocol"):
+        raceweek.season(2027, "Australian Grand Prix")
+    (tmp_path / "configs").mkdir()
+    (tmp_path / "configs" / "r.yaml").write_text(
+        "events:\n  A Grand Prix:\n    harvest_per_lap_j: 8.0e6\n  B Grand Prix:\n"
+        "    harvest_per_lap_j: 8.0e6\n    superclip_max_w: 375000.0\n")
+    monkeypatch.setattr(raceweek, "ROOT", tmp_path)
+    monkeypatch.setitem(raceweek.SEASONS, 2027, {"car": "configs/car_2027.yaml", "rules": "configs/r.yaml",
+                                                 "cap_kw": None, "protocol": "test"})
+    with pytest.raises(SystemExit, match="super-clip power limit"):
+        raceweek.season(2027, "A Grand Prix")
+    assert raceweek.season(2027, "B Grand Prix")[2:] == (375, "test")

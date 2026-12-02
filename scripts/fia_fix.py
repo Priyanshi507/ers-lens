@@ -75,6 +75,8 @@ def main():
     ap.add_argument("--altitude", action="store_true",
                     help="air density at each circuit's mean height (research log, 2026-11-18)")
     ap.add_argument("--tracks", default="results/tracks", help="folder of track files")
+    ap.add_argument("--car-config", help="car file for the original car, in place of configs/car_2026.yaml")
+    ap.add_argument("--rules", default="configs/rules_2026_races.yaml", help="event energy rules file")
     ap.add_argument("--recharge-mj", type=float,
                     help="one recharge limit per lap at every circuit, in place of the race's (research log, 2026-11-21)")
     ap.add_argument("--quali-rules", action="store_true", help="each event's qualifying recharge limit")
@@ -92,6 +94,8 @@ def main():
     from erslens.strategy import CONVERGED_S, at_altitude, REFINE_LADDER, clip_metrics, quali_rules, race_rules, solution_ok
     from erslens.track import demo_circuit
 
+    if args.car_config:
+        CARS["original"] = args.car_config
     events = ["demo"] if args.demo else args.events
     cars = {"original": CARS["original"]} if args.demo else {c: CARS[c] for c in args.cars}
     grid = {"dv": 0.5, "n_soc": 41} if args.quick else {}
@@ -105,7 +109,7 @@ def main():
         if e == "demo":
             return base
         try:
-            return (quali_rules if args.quali_rules or args.push_lap else race_rules)(base, e)
+            return (quali_rules if args.quali_rules or args.push_lap else race_rules)(base, e, args.rules)
         except KeyError:
             if args.assume_recharge_mj is None:
                 raise

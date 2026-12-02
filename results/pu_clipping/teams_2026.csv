@@ -1,0 +1,353 @@
+event,driver,team,team_name,maker
+Chinese Grand Prix,ANT,mercedes,Mercedes,Mercedes
+Chinese Grand Prix,RUS,mercedes,Mercedes,Mercedes
+Chinese Grand Prix,HAM,ferrari,Ferrari,Ferrari
+Chinese Grand Prix,LEC,ferrari,Ferrari,Ferrari
+Chinese Grand Prix,BEA,haas,Haas F1 Team,Ferrari
+Chinese Grand Prix,GAS,alpine,Alpine F1 Team,Mercedes
+Chinese Grand Prix,LAW,rb,RB F1 Team,Red Bull Ford
+Chinese Grand Prix,HAD,red_bull,Red Bull,Red Bull Ford
+Chinese Grand Prix,SAI,williams,Williams,Mercedes
+Chinese Grand Prix,COL,alpine,Alpine F1 Team,Mercedes
+Chinese Grand Prix,HUL,audi,Audi,Audi
+Chinese Grand Prix,LIN,rb,RB F1 Team,Red Bull Ford
+Chinese Grand Prix,BOT,cadillac,Cadillac F1 Team,Ferrari
+Chinese Grand Prix,OCO,haas,Haas F1 Team,Ferrari
+Chinese Grand Prix,PER,cadillac,Cadillac F1 Team,Ferrari
+Chinese Grand Prix,VER,red_bull,Red Bull,Red Bull Ford
+Chinese Grand Prix,ALO,aston_martin,Aston Martin,Honda
+Chinese Grand Prix,STR,aston_martin,Aston Martin,Honda
+Chinese Grand Prix,PIA,mclaren,McLaren,Mercedes
+Chinese Grand Prix,NOR,mclaren,McLaren,Mercedes
+Chinese Grand Prix,BOR,audi,Audi,Audi
+Chinese Grand Prix,ALB,williams,Williams,Mercedes
+Japanese Grand Prix,ANT,mercedes,Mercedes,Mercedes
+Japanese Grand Prix,PIA,mclaren,McLaren,Mercedes
+Japanese Grand Prix,LEC,ferrari,Ferrari,Ferrari
+Japanese Grand Prix,RUS,mercedes,Mercedes,Mercedes
+Japanese Grand Prix,NOR,mclaren,McLaren,Mercedes
+Japanese Grand Prix,HAM,ferrari,Ferrari,Ferrari
+Japanese Grand Prix,GAS,alpine,Alpine F1 Team,Mercedes
+Japanese Grand Prix,VER,red_bull,Red Bull,Red Bull Ford
+Japanese Grand Prix,LAW,rb,RB F1 Team,Red Bull Ford
+Japanese Grand Prix,OCO,haas,Haas F1 Team,Ferrari
+Japanese Grand Prix,HUL,audi,Audi,Audi
+Japanese Grand Prix,HAD,red_bull,Red Bull,Red Bull Ford
+Japanese Grand Prix,BOR,audi,Audi,Audi
+Japanese Grand Prix,LIN,rb,RB F1 Team,Red Bull Ford
+Japanese Grand Prix,SAI,williams,Williams,Mercedes
+Japanese Grand Prix,COL,alpine,Alpine F1 Team,Mercedes
+Japanese Grand Prix,PER,cadillac,Cadillac F1 Team,Ferrari
+Japanese Grand Prix,ALO,aston_martin,Aston Martin,Honda
+Japanese Grand Prix,BOT,cadillac,Cadillac F1 Team,Ferrari
+Japanese Grand Prix,ALB,williams,Williams,Mercedes
+Japanese Grand Prix,STR,aston_martin,Aston Martin,Honda
+Japanese Grand Prix,BEA,haas,Haas F1 Team,Ferrari
+Miami Grand Prix,ANT,mercedes,Mercedes,Mercedes
+Miami Grand Prix,NOR,mclaren,McLaren,Mercedes
+Miami Grand Prix,PIA,mclaren,McLaren,Mercedes
+Miami Grand Prix,RUS,mercedes,Mercedes,Mercedes
+Miami Grand Prix,VER,red_bull,Red Bull,Red Bull Ford
+Miami Grand Prix,HAM,ferrari,Ferrari,Ferrari
+Miami Grand Prix,COL,alpine,Alpine F1 Team,Mercedes
+Miami Grand Prix,LEC,ferrari,Ferrari,Ferrari
+Miami Grand Prix,SAI,williams,Williams,Mercedes
+Miami Grand Prix,ALB,williams,Williams,Mercedes
+Miami Grand Prix,BEA,haas,Haas F1 Team,Ferrari
+Miami Grand Prix,BOR,audi,Audi,Audi
+Miami Grand Prix,OCO,haas,Haas F1 Team,Ferrari
+Miami Grand Prix,LIN,rb,RB F1 Team,Red Bull Ford
+Miami Grand Prix,ALO,aston_martin,Aston Martin,Honda
+Miami Grand Prix,PER,cadillac,Cadillac F1 Team,Ferrari
+Miami Grand Prix,STR,aston_martin,Aston Martin,Honda
+Miami Grand Prix,BOT,cadillac,Cadillac F1 Team,Ferrari
+Miami Grand Prix,HUL,audi,Audi,Audi
+Miami Grand Prix,LAW,rb,RB F1 Team,Red Bull Ford
+Miami Grand Prix,GAS,alpine,Alpine F1 Team,Mercedes
+Miami Grand Prix,HAD,red_bull,Red Bull,Red Bull Ford
+Canadian Grand Prix,ANT,mercedes,Mercedes,Mercedes
+Canadian Grand Prix,HAM,ferrari,Ferrari,Ferrari
+Canadian Grand Prix,VER,red_bull,Red Bull,Red Bull Ford
+Canadian Grand Prix,LEC,ferrari,Ferrari,Ferrari
+Canadian Grand Prix,HAD,red_bull,Red Bull,Red Bull Ford
+Canadian Grand Prix,COL,alpine,Alpine F1 Team,Mercedes
+Canadian Grand Prix,LAW,rb,RB F1 Team,Red Bull Ford
+Canadian Grand Prix,GAS,alpine,Alpine F1 Team,Mercedes
+Canadian Grand Prix,SAI,williams,Williams,Mercedes
+Canadian Grand Prix,BEA,haas,Haas F1 Team,Ferrari
+Canadian Grand Prix,PIA,mclaren,McLaren,Mercedes
+Canadian Grand Prix,HUL,audi,Audi,Audi
+Canadian Grand Prix,BOR,audi,Audi,Audi
+Canadian Grand Prix,OCO,haas,Haas F1 Team,Ferrari
+Canadian Grand Prix,STR,aston_martin,Aston Martin,Honda
+Canadian Grand Prix,BOT,cadillac,Cadillac F1 Team,Ferrari
+Canadian Grand Prix,PER,cadillac,Cadillac F1 Team,Ferrari
+Canadian Grand Prix,NOR,mclaren,McLaren,Mercedes
+Canadian Grand Prix,RUS,mercedes,Mercedes,Mercedes
+Canadian Grand Prix,ALO,aston_martin,Aston Martin,Honda
+Canadian Grand Prix,ALB,williams,Williams,Mercedes
+Canadian Grand Prix,LIN,rb,RB F1 Team,Red Bull Ford
+Monaco Grand Prix,ANT,mercedes,Mercedes,Mercedes
+Monaco Grand Prix,HAM,ferrari,Ferrari,Ferrari
+Monaco Grand Prix,HAD,red_bull,Red Bull,Red Bull Ford
+Monaco Grand Prix,PIA,mclaren,McLaren,Mercedes
+Monaco Grand Prix,LAW,rb,RB F1 Team,Red Bull Ford
+Monaco Grand Prix,LIN,rb,RB F1 Team,Red Bull Ford
+Monaco Grand Prix,GAS,alpine,Alpine F1 Team,Mercedes
+Monaco Grand Prix,ALB,williams,Williams,Mercedes
+Monaco Grand Prix,OCO,haas,Haas F1 Team,Ferrari
+Monaco Grand Prix,ALO,aston_martin,Aston Martin,Honda
+Monaco Grand Prix,BOR,audi,Audi,Audi
+Monaco Grand Prix,RUS,mercedes,Mercedes,Mercedes
+Monaco Grand Prix,HUL,audi,Audi,Audi
+Monaco Grand Prix,COL,alpine,Alpine F1 Team,Mercedes
+Monaco Grand Prix,PER,cadillac,Cadillac F1 Team,Ferrari
+Monaco Grand Prix,SAI,williams,Williams,Mercedes
+Monaco Grand Prix,LEC,ferrari,Ferrari,Ferrari
+Monaco Grand Prix,STR,aston_martin,Aston Martin,Honda
+Monaco Grand Prix,NOR,mclaren,McLaren,Mercedes
+Monaco Grand Prix,BEA,haas,Haas F1 Team,Ferrari
+Monaco Grand Prix,BOT,cadillac,Cadillac F1 Team,Ferrari
+Monaco Grand Prix,VER,red_bull,Red Bull,Red Bull Ford
+Barcelona Grand Prix,HAM,ferrari,Ferrari,Ferrari
+Barcelona Grand Prix,RUS,mercedes,Mercedes,Mercedes
+Barcelona Grand Prix,NOR,mclaren,McLaren,Mercedes
+Barcelona Grand Prix,VER,red_bull,Red Bull,Red Bull Ford
+Barcelona Grand Prix,PIA,mclaren,McLaren,Mercedes
+Barcelona Grand Prix,HAD,red_bull,Red Bull,Red Bull Ford
+Barcelona Grand Prix,GAS,alpine,Alpine F1 Team,Mercedes
+Barcelona Grand Prix,LAW,rb,RB F1 Team,Red Bull Ford
+Barcelona Grand Prix,LIN,rb,RB F1 Team,Red Bull Ford
+Barcelona Grand Prix,COL,alpine,Alpine F1 Team,Mercedes
+Barcelona Grand Prix,BOR,audi,Audi,Audi
+Barcelona Grand Prix,SAI,williams,Williams,Mercedes
+Barcelona Grand Prix,OCO,haas,Haas F1 Team,Ferrari
+Barcelona Grand Prix,PER,cadillac,Cadillac F1 Team,Ferrari
+Barcelona Grand Prix,LEC,ferrari,Ferrari,Ferrari
+Barcelona Grand Prix,ANT,mercedes,Mercedes,Mercedes
+Barcelona Grand Prix,BEA,haas,Haas F1 Team,Ferrari
+Barcelona Grand Prix,ALB,williams,Williams,Mercedes
+Barcelona Grand Prix,ALO,aston_martin,Aston Martin,Honda
+Barcelona Grand Prix,HUL,audi,Audi,Audi
+Barcelona Grand Prix,BOT,cadillac,Cadillac F1 Team,Ferrari
+Barcelona Grand Prix,STR,aston_martin,Aston Martin,Honda
+Austrian Grand Prix,RUS,mercedes,Mercedes,Mercedes
+Austrian Grand Prix,VER,red_bull,Red Bull,Red Bull Ford
+Austrian Grand Prix,ANT,mercedes,Mercedes,Mercedes
+Austrian Grand Prix,PIA,mclaren,McLaren,Mercedes
+Austrian Grand Prix,HAM,ferrari,Ferrari,Ferrari
+Austrian Grand Prix,HAD,red_bull,Red Bull,Red Bull Ford
+Austrian Grand Prix,NOR,mclaren,McLaren,Mercedes
+Austrian Grand Prix,LEC,ferrari,Ferrari,Ferrari
+Austrian Grand Prix,LAW,rb,RB F1 Team,Red Bull Ford
+Austrian Grand Prix,LIN,rb,RB F1 Team,Red Bull Ford
+Austrian Grand Prix,BOR,audi,Audi,Audi
+Austrian Grand Prix,HUL,audi,Audi,Audi
+Austrian Grand Prix,GAS,alpine,Alpine F1 Team,Mercedes
+Austrian Grand Prix,BEA,haas,Haas F1 Team,Ferrari
+Austrian Grand Prix,COL,alpine,Alpine F1 Team,Mercedes
+Austrian Grand Prix,OCO,haas,Haas F1 Team,Ferrari
+Austrian Grand Prix,ALB,williams,Williams,Mercedes
+Austrian Grand Prix,ALO,aston_martin,Aston Martin,Honda
+Austrian Grand Prix,STR,aston_martin,Aston Martin,Honda
+Austrian Grand Prix,SAI,williams,Williams,Mercedes
+Austrian Grand Prix,PER,cadillac,Cadillac F1 Team,Ferrari
+Austrian Grand Prix,BOT,cadillac,Cadillac F1 Team,Ferrari
+Belgian Grand Prix,ANT,mercedes,Mercedes,Mercedes
+Belgian Grand Prix,LEC,ferrari,Ferrari,Ferrari
+Belgian Grand Prix,VER,red_bull,Red Bull,Red Bull Ford
+Belgian Grand Prix,HAM,ferrari,Ferrari,Ferrari
+Belgian Grand Prix,PIA,mclaren,McLaren,Mercedes
+Belgian Grand Prix,HAD,red_bull,Red Bull,Red Bull Ford
+Belgian Grand Prix,NOR,mclaren,McLaren,Mercedes
+Belgian Grand Prix,BOR,audi,Audi,Audi
+Belgian Grand Prix,LIN,rb,RB F1 Team,Red Bull Ford
+Belgian Grand Prix,COL,alpine,Alpine F1 Team,Mercedes
+Belgian Grand Prix,GAS,alpine,Alpine F1 Team,Mercedes
+Belgian Grand Prix,LAW,rb,RB F1 Team,Red Bull Ford
+Belgian Grand Prix,HUL,audi,Audi,Audi
+Belgian Grand Prix,BEA,haas,Haas F1 Team,Ferrari
+Belgian Grand Prix,ALB,williams,Williams,Mercedes
+Belgian Grand Prix,SAI,williams,Williams,Mercedes
+Belgian Grand Prix,OCO,haas,Haas F1 Team,Ferrari
+Belgian Grand Prix,BOT,cadillac,Cadillac F1 Team,Ferrari
+Belgian Grand Prix,ALO,aston_martin,Aston Martin,Honda
+Belgian Grand Prix,STR,aston_martin,Aston Martin,Honda
+Belgian Grand Prix,PER,cadillac,Cadillac F1 Team,Ferrari
+Belgian Grand Prix,RUS,mercedes,Mercedes,Mercedes
+Hungarian Grand Prix,NOR,mclaren,McLaren,Mercedes
+Hungarian Grand Prix,VER,red_bull,Red Bull,Red Bull Ford
+Hungarian Grand Prix,ANT,mercedes,Mercedes,Mercedes
+Hungarian Grand Prix,LEC,ferrari,Ferrari,Ferrari
+Hungarian Grand Prix,HAM,ferrari,Ferrari,Ferrari
+Hungarian Grand Prix,HAD,red_bull,Red Bull,Red Bull Ford
+Hungarian Grand Prix,RUS,mercedes,Mercedes,Mercedes
+Hungarian Grand Prix,LAW,rb,RB F1 Team,Red Bull Ford
+Hungarian Grand Prix,HUL,audi,Audi,Audi
+Hungarian Grand Prix,LIN,rb,RB F1 Team,Red Bull Ford
+Hungarian Grand Prix,BOR,audi,Audi,Audi
+Hungarian Grand Prix,GAS,alpine,Alpine F1 Team,Mercedes
+Hungarian Grand Prix,STR,aston_martin,Aston Martin,Honda
+Hungarian Grand Prix,ALO,aston_martin,Aston Martin,Honda
+Hungarian Grand Prix,COL,alpine,Alpine F1 Team,Mercedes
+Hungarian Grand Prix,OCO,haas,Haas F1 Team,Ferrari
+Hungarian Grand Prix,ALB,williams,Williams,Mercedes
+Hungarian Grand Prix,SAI,williams,Williams,Mercedes
+Hungarian Grand Prix,BEA,haas,Haas F1 Team,Ferrari
+Hungarian Grand Prix,PIA,mclaren,McLaren,Mercedes
+Hungarian Grand Prix,PER,cadillac,Cadillac F1 Team,Ferrari
+Hungarian Grand Prix,BOT,cadillac,Cadillac F1 Team,Ferrari
+Dutch Grand Prix,NOR,mclaren,McLaren,Mercedes
+Dutch Grand Prix,ANT,mercedes,Mercedes,Mercedes
+Dutch Grand Prix,RUS,mercedes,Mercedes,Mercedes
+Dutch Grand Prix,HAM,ferrari,Ferrari,Ferrari
+Dutch Grand Prix,LEC,ferrari,Ferrari,Ferrari
+Dutch Grand Prix,PIA,mclaren,McLaren,Mercedes
+Dutch Grand Prix,LAW,red_bull,Red Bull,Red Bull Ford
+Dutch Grand Prix,HUL,audi,Audi,Audi
+Dutch Grand Prix,ALO,aston_martin,Aston Martin,Honda
+Dutch Grand Prix,GAS,alpine,Alpine F1 Team,Mercedes
+Dutch Grand Prix,TSU,rb,RB F1 Team,Red Bull Ford
+Dutch Grand Prix,LIN,rb,RB F1 Team,Red Bull Ford
+Dutch Grand Prix,BOR,audi,Audi,Audi
+Dutch Grand Prix,COL,alpine,Alpine F1 Team,Mercedes
+Dutch Grand Prix,PER,cadillac,Cadillac F1 Team,Ferrari
+Dutch Grand Prix,SAI,williams,Williams,Mercedes
+Dutch Grand Prix,ALB,williams,Williams,Mercedes
+Dutch Grand Prix,BOT,cadillac,Cadillac F1 Team,Ferrari
+Dutch Grand Prix,OCO,haas,Haas F1 Team,Ferrari
+Dutch Grand Prix,STR,aston_martin,Aston Martin,Honda
+Dutch Grand Prix,BEA,haas,Haas F1 Team,Ferrari
+Dutch Grand Prix,VER,red_bull,Red Bull,Red Bull Ford
+Italian Grand Prix,ANT,mercedes,Mercedes,Mercedes
+Italian Grand Prix,RUS,mercedes,Mercedes,Mercedes
+Italian Grand Prix,VER,red_bull,Red Bull,Red Bull Ford
+Italian Grand Prix,NOR,mclaren,McLaren,Mercedes
+Italian Grand Prix,PIA,mclaren,McLaren,Mercedes
+Italian Grand Prix,HAM,ferrari,Ferrari,Ferrari
+Italian Grand Prix,GAS,alpine,Alpine F1 Team,Mercedes
+Italian Grand Prix,LIN,rb,RB F1 Team,Red Bull Ford
+Italian Grand Prix,COL,alpine,Alpine F1 Team,Mercedes
+Italian Grand Prix,TSU,rb,RB F1 Team,Red Bull Ford
+Italian Grand Prix,BOR,audi,Audi,Audi
+Italian Grand Prix,HUL,audi,Audi,Audi
+Italian Grand Prix,SAI,williams,Williams,Mercedes
+Italian Grand Prix,LAW,red_bull,Red Bull,Red Bull Ford
+Italian Grand Prix,BEA,haas,Haas F1 Team,Ferrari
+Italian Grand Prix,OCO,haas,Haas F1 Team,Ferrari
+Italian Grand Prix,ALB,williams,Williams,Mercedes
+Italian Grand Prix,PER,cadillac,Cadillac F1 Team,Ferrari
+Italian Grand Prix,BOT,cadillac,Cadillac F1 Team,Ferrari
+Italian Grand Prix,STR,aston_martin,Aston Martin,Honda
+Italian Grand Prix,ALO,aston_martin,Aston Martin,Honda
+Italian Grand Prix,LEC,ferrari,Ferrari,Ferrari
+Spanish Grand Prix,ANT,mercedes,Mercedes,Mercedes
+Spanish Grand Prix,VER,red_bull,Red Bull,Red Bull Ford
+Spanish Grand Prix,NOR,mclaren,McLaren,Mercedes
+Spanish Grand Prix,LEC,ferrari,Ferrari,Ferrari
+Spanish Grand Prix,RUS,mercedes,Mercedes,Mercedes
+Spanish Grand Prix,LAW,red_bull,Red Bull,Red Bull Ford
+Spanish Grand Prix,COL,alpine,Alpine F1 Team,Mercedes
+Spanish Grand Prix,PIA,mclaren,McLaren,Mercedes
+Spanish Grand Prix,LIN,rb,RB F1 Team,Red Bull Ford
+Spanish Grand Prix,HUL,audi,Audi,Audi
+Spanish Grand Prix,OCO,haas,Haas F1 Team,Ferrari
+Spanish Grand Prix,GAS,alpine,Alpine F1 Team,Mercedes
+Spanish Grand Prix,BOR,audi,Audi,Audi
+Spanish Grand Prix,TSU,rb,RB F1 Team,Red Bull Ford
+Spanish Grand Prix,ALB,williams,Williams,Mercedes
+Spanish Grand Prix,BEA,haas,Haas F1 Team,Ferrari
+Spanish Grand Prix,ALO,aston_martin,Aston Martin,Honda
+Spanish Grand Prix,BOT,cadillac,Cadillac F1 Team,Ferrari
+Spanish Grand Prix,SAI,williams,Williams,Mercedes
+Spanish Grand Prix,PER,cadillac,Cadillac F1 Team,Ferrari
+Spanish Grand Prix,STR,aston_martin,Aston Martin,Honda
+Spanish Grand Prix,HAM,ferrari,Ferrari,Ferrari
+Azerbaijan Grand Prix,RUS,mercedes,Mercedes,Mercedes
+Azerbaijan Grand Prix,VER,red_bull,Red Bull,Red Bull Ford
+Azerbaijan Grand Prix,HAD,red_bull,Red Bull,Red Bull Ford
+Azerbaijan Grand Prix,LEC,ferrari,Ferrari,Ferrari
+Azerbaijan Grand Prix,ANT,mercedes,Mercedes,Mercedes
+Azerbaijan Grand Prix,HAM,ferrari,Ferrari,Ferrari
+Azerbaijan Grand Prix,LIN,rb,RB F1 Team,Red Bull Ford
+Azerbaijan Grand Prix,OCO,haas,Haas F1 Team,Ferrari
+Azerbaijan Grand Prix,BEA,haas,Haas F1 Team,Ferrari
+Azerbaijan Grand Prix,SAI,williams,Williams,Mercedes
+Azerbaijan Grand Prix,HUL,audi,Audi,Audi
+Azerbaijan Grand Prix,LAW,rb,RB F1 Team,Red Bull Ford
+Azerbaijan Grand Prix,PIA,mclaren,McLaren,Mercedes
+Azerbaijan Grand Prix,PER,cadillac,Cadillac F1 Team,Ferrari
+Azerbaijan Grand Prix,BOR,audi,Audi,Audi
+Azerbaijan Grand Prix,BOT,cadillac,Cadillac F1 Team,Ferrari
+Azerbaijan Grand Prix,COL,alpine,Alpine F1 Team,Mercedes
+Azerbaijan Grand Prix,GAS,alpine,Alpine F1 Team,Mercedes
+Azerbaijan Grand Prix,NOR,mclaren,McLaren,Mercedes
+Azerbaijan Grand Prix,ALB,williams,Williams,Mercedes
+Azerbaijan Grand Prix,ALO,aston_martin,Aston Martin,Honda
+Azerbaijan Grand Prix,STR,aston_martin,Aston Martin,Honda
+Bahrain Grand Prix,VER,red_bull,Red Bull,Red Bull Ford
+Bahrain Grand Prix,ANT,mercedes,Mercedes,Mercedes
+Bahrain Grand Prix,HAM,ferrari,Ferrari,Ferrari
+Bahrain Grand Prix,LEC,ferrari,Ferrari,Ferrari
+Bahrain Grand Prix,HAD,red_bull,Red Bull,Red Bull Ford
+Bahrain Grand Prix,PIA,mclaren,McLaren,Mercedes
+Bahrain Grand Prix,LAW,rb,RB F1 Team,Red Bull Ford
+Bahrain Grand Prix,ALO,aston_martin,Aston Martin,Honda
+Bahrain Grand Prix,NOR,mclaren,McLaren,Mercedes
+Bahrain Grand Prix,LIN,rb,RB F1 Team,Red Bull Ford
+Bahrain Grand Prix,HUL,audi,Audi,Audi
+Bahrain Grand Prix,STR,aston_martin,Aston Martin,Honda
+Bahrain Grand Prix,COL,alpine,Alpine F1 Team,Mercedes
+Bahrain Grand Prix,BEA,haas,Haas F1 Team,Ferrari
+Bahrain Grand Prix,OCO,haas,Haas F1 Team,Ferrari
+Bahrain Grand Prix,GAS,alpine,Alpine F1 Team,Mercedes
+Bahrain Grand Prix,SAI,williams,Williams,Mercedes
+Bahrain Grand Prix,BOR,audi,Audi,Audi
+Bahrain Grand Prix,PER,cadillac,Cadillac F1 Team,Ferrari
+Bahrain Grand Prix,RUS,mercedes,Mercedes,Mercedes
+Bahrain Grand Prix,ALB,williams,Williams,Mercedes
+Bahrain Grand Prix,BOT,cadillac,Cadillac F1 Team,Ferrari
+Singapore Grand Prix,VER,red_bull,Red Bull,Red Bull Ford
+Singapore Grand Prix,LEC,ferrari,Ferrari,Ferrari
+Singapore Grand Prix,ANT,mercedes,Mercedes,Mercedes
+Singapore Grand Prix,NOR,mclaren,McLaren,Mercedes
+Singapore Grand Prix,PIA,mclaren,McLaren,Mercedes
+Singapore Grand Prix,HAM,ferrari,Ferrari,Ferrari
+Singapore Grand Prix,LAW,rb,RB F1 Team,Red Bull Ford
+Singapore Grand Prix,HUL,audi,Audi,Audi
+Singapore Grand Prix,RUS,mercedes,Mercedes,Mercedes
+Singapore Grand Prix,HAD,red_bull,Red Bull,Red Bull Ford
+Singapore Grand Prix,GAS,alpine,Alpine F1 Team,Mercedes
+Singapore Grand Prix,BEA,haas,Haas F1 Team,Ferrari
+Singapore Grand Prix,OCO,haas,Haas F1 Team,Ferrari
+Singapore Grand Prix,SAI,williams,Williams,Mercedes
+Singapore Grand Prix,LIN,rb,RB F1 Team,Red Bull Ford
+Singapore Grand Prix,ALO,aston_martin,Aston Martin,Honda
+Singapore Grand Prix,PER,cadillac,Cadillac F1 Team,Ferrari
+Singapore Grand Prix,ALB,williams,Williams,Mercedes
+Singapore Grand Prix,BOT,cadillac,Cadillac F1 Team,Ferrari
+Singapore Grand Prix,STR,aston_martin,Aston Martin,Honda
+Singapore Grand Prix,COL,alpine,Alpine F1 Team,Mercedes
+Singapore Grand Prix,BOR,audi,Audi,Audi
+United States Grand Prix,ANT,mercedes,Mercedes,Mercedes
+United States Grand Prix,LEC,ferrari,Ferrari,Ferrari
+United States Grand Prix,VER,red_bull,Red Bull,Red Bull Ford
+United States Grand Prix,HAM,ferrari,Ferrari,Ferrari
+United States Grand Prix,NOR,mclaren,McLaren,Mercedes
+United States Grand Prix,HAD,red_bull,Red Bull,Red Bull Ford
+United States Grand Prix,PIA,mclaren,McLaren,Mercedes
+United States Grand Prix,RUS,mercedes,Mercedes,Mercedes
+United States Grand Prix,LAW,rb,RB F1 Team,Red Bull Ford
+United States Grand Prix,GAS,alpine,Alpine F1 Team,Mercedes
+United States Grand Prix,HUL,audi,Audi,Audi
+United States Grand Prix,LIN,rb,RB F1 Team,Red Bull Ford
+United States Grand Prix,BOR,audi,Audi,Audi
+United States Grand Prix,OCO,haas,Haas F1 Team,Ferrari
+United States Grand Prix,STR,aston_martin,Aston Martin,Honda
+United States Grand Prix,ALO,aston_martin,Aston Martin,Honda
+United States Grand Prix,ALB,williams,Williams,Mercedes
+United States Grand Prix,SAI,williams,Williams,Mercedes
+United States Grand Prix,PER,cadillac,Cadillac F1 Team,Ferrari
+United States Grand Prix,BOT,cadillac,Cadillac F1 Team,Ferrari
+United States Grand Prix,COL,alpine,Alpine F1 Team,Mercedes
+United States Grand Prix,BEA,haas,Haas F1 Team,Ferrari

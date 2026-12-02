@@ -55,3 +55,13 @@ def test_group_excess_and_paths():
     assert g["excess"] == pytest.approx(0.075) and g["lo"] == pytest.approx(0.075) and g["races"] == 10
     assert teams_path(2026, False).name == "teams_2026.csv"
     assert teams_path(2027, True).parts[-2:] == ("raceweek_2027", "teams.csv")
+
+
+def test_robustness_default_pair_reproduces_y2():
+    import robustness
+
+    h, laps = robustness.hindcast_laps()
+    drops = laps.groupby("event").flat_out_drop_kmh.apply(list).to_dict()
+    j = robustness.judge(h.set_index("event").model_drop_kmh, drops, 3.0, 0.5)
+    assert len(j) == 16 and int(j.right.sum()) == 13
+    assert np.allclose(j.set_index("event").share.sort_index(), h.set_index("event").clip_share.sort_index())

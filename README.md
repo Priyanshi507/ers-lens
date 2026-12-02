@@ -269,7 +269,9 @@ cars do (Spearman 0.58, Y1 not held). Its size matches real cars at China, Japan
 the United States (0.6-1.4 times) and is 1.9-7 times too large at Canada, Azerbaijan, Belgium,
 Italy, Austria and the Netherlands (`scripts/hindcast_2026.py`). A first version of this comparison
 measured the model to the end of the straight, braking included, and reported Spearman 0.79 and 11 of
-16; the correction is in the research log (2026-11-14). So the model is used for the direction in
+16; the correction is in the research log (2026-11-14). The 13 of 16 does not hinge on the two
+cut-offs: re-judged at 20 pairs of threshold (2-5 km/h) and race cut (0.3-0.7 of laps), the call
+gets 10 to 15 right and beats the majority call at every pair (`scripts/robustness.py`). So the model is used for the direction in
 which a rule moves super-clipping, not for how much a real car clips or how circuits rank.
 Out of sample (protocol and race limits fixed before any data, research log 2026-11-14): at Mexico
 City the model, solved from the qualifying track before the race data was opened, said no clipping

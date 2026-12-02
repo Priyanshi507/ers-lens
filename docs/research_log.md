@@ -3313,3 +3313,15 @@ Pass marks:
 - R2: the Mexico City and Las Vegas verdicts (both right) are unchanged in all 20 pairs.
 Reported beside them: the number right of 16 at every pair, and how many races change verdict.
 
+## 2026-12-02 (later): Cut-offs, R1 and R2 judged: both held
+
+scripts/robustness.py, results/robustness. At the published pair (3 km/h, one half) it reproduces
+Y2 exactly (13 of 16) and both live verdicts.
+- R1 held: the call beats the majority call in 20 of 20 pairs. Right of 16, threshold by race cut
+  0.3 / 0.4 / 0.5 / 0.6 / 0.7: 2 km/h 15 15 14 13 13; 3 km/h 15 13 13 13 12; 4 km/h 14 13 13 12 11;
+  5 km/h 14 13 12 12 10. The majority call gets 8 to 13 right.
+- R2 held: Mexico City and Las Vegas are right in all 40 cases (Mexico's clip share 0.30 at most,
+  Las Vegas's at least 0.90 at 2 km/h and 3 km/h).
+At most 3 of the 16 verdicts change at any pair. The published pair is not the best-scoring one
+(2 km/h with 0.3 gets 15); it stays, since choosing a pair after seeing this grid would fit the
+cut-offs to the answer.

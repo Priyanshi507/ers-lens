@@ -83,6 +83,7 @@ saved solves.
 | 21 Nov | Predict Qatar's and Abu Dhabi's limits before the FIA | calls "below 8.5 MJ" written before the documents; a public May plan suggests Qatar's may be wrong |
 | 21 Nov | Limit advisor vs the FIA's choices | LA2 held: Spearman 0.86 over 17 circuits; LA3 not held (model too strict), as predicted |
 | 29 Nov | Qatar called automatically | clip, 19.9 km/h, pushed after qualifying |
+| 2 Dec | Cut-offs checked: 20 pairs of threshold and race cut | verdicts hold at every pair (R1, R2 held); published pair kept, not the best-scoring one |
 | 2 Dec | Real clipping by team and maker, from timing data | teams differ; maker grouping not significant (p = 0.20); Ferrari pattern registered as a 2027 hypothesis |
 | 2 Dec | 2027 season protocol registered before any 2027 session | refit before each race, adaptive range beside it; pass marks S1-S5 for the season |
 | 2 Dec | Calibrated forecasts: a probability and an 80% range, scored leave-one-race-out | 4 of 4 held: Brier 0.144 (hard rule 0.1875), size error 7.7 vs 12.0 km/h, 13 of 16 inside; range wide; now in every race-week prediction |

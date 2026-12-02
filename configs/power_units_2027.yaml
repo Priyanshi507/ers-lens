@@ -1,0 +1,9 @@
+# Power unit maker of each 2027 team, matched on a lower-case word of Jolpica's constructor name.
+# Copied from 2026 on 2 December 2026, before the 2027 list is confirmed: replace with the published
+# 2027 supply, with its source here, before the first 2027 race.
+makers:
+  Mercedes: [mercedes, mclaren, williams, alpine]
+  Ferrari: [ferrari, haas, cadillac]
+  Red Bull Ford: [red bull, racing bulls, rb f1]
+  Honda: [aston martin]
+  Audi: [audi, sauber]

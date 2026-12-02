@@ -3263,3 +3263,36 @@ Reading, written now: a small p-value means teams sharing a maker are more alike
 groupings of teams; it does not show the power unit is the cause, because clipping also follows
 each team's energy strategy and drag, and three makers have one or two teams. The descriptive
 excesses are reported either way.
+
+## 2026-12-02 (later): Real clipping by power unit maker, results
+
+Run once on the author's machine (team_map.py, then pu_clipping.py, commit e5f9ddd) and reproduced
+here byte for byte. 16 races, 8,018 clean laps, every driver matched (352 driver-races, 11 teams;
+Lawson is with Racing Bulls at some races and Red Bull at others, matched race by race).
+Does the maker matter beyond the team? Not shown: spread 0.0261, p = 0.195 over all 69,300
+regroupings. Teams sharing a maker are not more alike than chance groupings.
+Team excess over the field's clip share at the same race (percentage points, 95% race-resampled):
+Ferrari +9.7 (+3.9 to +17.1), Haas +6.1 (+1.7 to +12.4), Cadillac +5.2 (-1.1 to +13.2),
+McLaren +3.2, Mercedes +1.4, Aston Martin +1.1, Red Bull -0.8, Audi -2.3, Williams -2.7,
+Alpine -9.8 (-17.7 to -3.1), Racing Bulls -12.9 (-21.6 to -5.2).
+Maker means (teams weighted equally): Ferrari +7.0, Honda +1.1, Mercedes -2.0, Audi -2.3,
+Red Bull Ford -6.8.
+Reading: the teams differ more than their makers do. Within Mercedes the four teams run from +3.2 to
+-9.8, and within Red Bull Ford from -0.8 to -12.9, which points to each team's energy strategy or
+drag rather than the power unit. One pattern was seen only after looking: all three Ferrari-powered
+teams clip more than the field. Found this way, it is a question, not a finding; it is registered
+below as a hypothesis for races not yet run. Figure: docs/pu_clipping.png.
+
+## 2026-12-02 (later): Hypothesis HF, registered before Abu Dhabi 2026 and before any 2027 session
+
+HF: in races not yet run, teams with Ferrari power units clip more than the field.
+Test: every judged 2027 race-week race (judged as in the 2027 protocol), drivers matched to teams by
+scripts/team_map.py --raceweek --year 2027 and to makers by configs/power_units_2027.yaml (to be
+confirmed against the published 2027 supply, with its source, before the first 2027 race), measured
+by scripts/pu_clipping.py --raceweek --year 2027 with the same method as above. Statistic: the mean
+season excess of the Ferrari-powered teams, each team weighted equally; 95% interval from resampling
+races (2,000 draws, seed 0).
+Pass mark: HF held if the interval's lower end is above zero; not held otherwise. Fewer than 10
+judged races: no verdict. Judged once, after the last 2027 race.
+Abu Dhabi 2026, if judged, is run the same way (--raceweek --year 2026) and reported; one race
+decides nothing.

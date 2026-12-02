@@ -496,6 +496,16 @@ the direction right more reliably than the size.
 
 ![Calibrated probability of clipping and corrected speed drop against the model's drop](docs/calibrated_forecast.png)
 
+**Which cars clip in real races, by team and power unit maker.** Over 16 races (8,018 clean laps),
+each team's share of laps that clip is compared with the whole field's at the same race. Teams differ
+clearly (Ferrari +9.7 points, Racing Bulls -12.9), but grouping teams by power unit maker does not
+stand out from chance groupings (exact test over all 69,300 regroupings, p = 0.20): teams sharing a
+maker can be far apart. All three Ferrari-powered teams clip more than the field, a pattern seen only
+after looking, so it is registered as a hypothesis for the 2027 season instead of claimed
+(`scripts/pu_clipping.py`, research log 2026-12-02).
+
+![Clip-share excess over the field by team, grouped by power unit maker](docs/pu_clipping.png)
+
 **2027, registered in advance.** The whole 2027 season is forecast the same way with the ratified
 2027 power unit rules (deployment 300 kW, harvesting 375 kW), under a protocol written before any 2027
 session (research log, 2026-12-02): each race's probability and range are refitted on every race

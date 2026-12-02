@@ -44,3 +44,14 @@ def test_grouped_teams_give_a_small_p():
     assert t["relabellings"] == 69300 and t["p"] < 0.01
     shuffled = dict(zip(ex.index, ["M", "F", "R", "H", "M", "F", "R", "A", "M", "F", "M"]))
     assert pu.maker_test(ex, shuffled)["p"] > 0.2
+
+
+def test_group_excess_and_paths():
+    from team_map import teams_path
+
+    ex = pd.DataFrame([{"event": e, "team": t, "excess": v} for e in "ABCDEFGHIJ"
+                       for t, v in (("f1", 0.1), ("f2", 0.05), ("m1", -0.08))])
+    g = pu.group_excess(ex, ["f1", "f2"])
+    assert g["excess"] == pytest.approx(0.075) and g["lo"] == pytest.approx(0.075) and g["races"] == 10
+    assert teams_path(2026, False).name == "teams_2026.csv"
+    assert teams_path(2027, True).parts[-2:] == ("raceweek_2027", "teams.csv")

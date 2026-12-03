@@ -3453,3 +3453,24 @@ error race by race. Reading, written now: TP1 and TP2 held would mean a team's c
 that can be forecast from its past, and a team-specific forecast is worth registering for 2027;
 not held would mean the team differences, though real over a season, do not help predict the next
 race. Code: scripts/team_persistence.py.
+
+## 2026-12-03: Team persistence, TP1 held, TP2 not held as registered
+
+Run once on the author's machine after the predictions were pushed (commit 4041c01); reproduced
+here to the printed digits. 13 races (4 to 16), 140 team-race forecasts.
+- TP1 held: mean squared error 0.02166 against 0.02299 for the field, 6% lower. The gain is at the
+  races where teams differ most (Austria, Netherlands, Italy, Bahrain); at races where almost no one
+  clipped (Hungary, Azerbaijan, Singapore, United States) the forecast does worse than the field.
+- TP2 not held as registered: at Singapore no team clipped on any clean lap, every team's excess is
+  0, and the rank correlation for that race is undefined; the registered average then has no
+  interval. The plan did not say what to do with such a race, an oversight in the plan. Leaving out
+  races whose correlation is undefined, a rule decided after the run and reported only beside the
+  verdict: mean 0.264 over 12 races, 95% 0.096 to 0.430, positive at 10 of 12. The verdict stays
+  "not held as registered".
+- Unshrunk check (decides nothing): mean squared error 0.02285 (0.6% below the field), mean
+  Spearman 0.269: shrinking towards the field is what makes the forecast better than the field.
+Reading: a team's tendency to clip more or less than the field carries over from race to race, but
+weakly: it orders the teams somewhat better than chance and cuts the error by 6%. A team-specific
+forecast for 2027 is worth registering only as a reported addition, with races where no one clips
+handled in the plan from the start. scripts/team_persistence.py now reports the registered verdict
+and, labelled, the variant with such races left out.

@@ -1,0 +1,54 @@
+{
+  "pairs": 140,
+  "races": 13,
+  "mse": 0.021659,
+  "mse_baseline": 0.02299,
+  "TP1": {
+    "held": true
+  },
+  "TP2": {
+    "mean_rho": 0.263907,
+    "lo": null,
+    "hi": null,
+    "held": false
+  },
+  "TP2_undefined_races_left_out_after_the_run": {
+    "races": 12,
+    "left_out": [
+      "Singapore Grand Prix"
+    ],
+    "mean_rho": 0.263907,
+    "lo": 0.095544,
+    "hi": 0.429554,
+    "positive": 10,
+    "would_hold": true
+  },
+  "pairs_where_actual_varies": 130,
+  "unshrunk_check": {
+    "pairs": 140,
+    "races": 13,
+    "mse": 0.022852,
+    "mse_baseline": 0.02299,
+    "TP1": {
+      "held": true
+    },
+    "TP2": {
+      "mean_rho": 0.269271,
+      "lo": null,
+      "hi": null,
+      "held": false
+    },
+    "TP2_undefined_races_left_out_after_the_run": {
+      "races": 12,
+      "left_out": [
+        "Singapore Grand Prix"
+      ],
+      "mean_rho": 0.269271,
+      "lo": 0.095593,
+      "hi": 0.437983,
+      "positive": 10,
+      "would_hold": true
+    },
+    "pairs_where_actual_varies": 130
+  }
+}

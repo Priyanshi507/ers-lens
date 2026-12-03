@@ -32,19 +32,37 @@ def forecasts(ex: pd.DataFrame, order: list, shrink: float = SHRINK_RACES) -> pd
     return pd.DataFrame(rows)
 
 
-def scores(f: pd.DataFrame, draws: int = 2000, seed: int = 0) -> dict:
-    per_race = f.groupby("event").apply(lambda g: spearmanr(g.forecast, g.actual).statistic, include_groups=False)
+def rank_interval(per_race: np.ndarray, draws: int = 2000, seed: int = 0) -> tuple[float, float, float]:
     rng = np.random.default_rng(seed)
-    boots = [per_race.to_numpy()[rng.integers(0, len(per_race), len(per_race))].mean() for _ in range(draws)]
+    boots = [per_race[rng.integers(0, len(per_race), len(per_race))].mean() for _ in range(draws)]
+    return float(per_race.mean()), float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5))
+
+
+def scores(f: pd.DataFrame) -> dict:
+    """TP2 as registered gives no interval when a race's correlation is undefined (every team's
+    excess equal, as at Singapore); the variant leaving such races out was added after the run
+    and is reported beside it, labelled as such (research log 2026-12-03)."""
+    actual_varies = f.groupby("event").actual.transform("nunique") > 1
+    per_race = f.groupby("event").apply(
+        lambda g: spearmanr(g.forecast, g.actual).statistic if g.actual.nunique() > 1 else np.nan, include_groups=False)
     mse, base = float(((f.forecast - f.actual) ** 2).mean()), float((f.actual ** 2).mean())
-    rho, lo, hi = float(per_race.mean()), float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5))
+    _, lo, hi = rank_interval(per_race.to_numpy())
+    rho_d, lo_d, hi_d = rank_interval(per_race.dropna().to_numpy())
     return {"pairs": len(f), "races": int(f.event.nunique()), "mse": mse, "mse_baseline": base,
-            "TP1": {"held": mse < base}, "mean_rho": rho, "lo": lo, "hi": hi, "TP2": {"held": rho > 0 and lo > 0}}
+            "TP1": {"held": mse < base},
+            "TP2": {"mean_rho": rho_d, "lo": lo, "hi": hi, "held": bool(rho_d > 0 and lo > 0)},
+            "TP2_undefined_races_left_out_after_the_run": {
+                "races": int(per_race.notna().sum()), "left_out": sorted(per_race[per_race.isna()].index),
+                "mean_rho": rho_d, "lo": lo_d, "hi": hi_d, "positive": int((per_race.dropna() > 0).sum()),
+                "would_hold": bool(rho_d > 0 and lo_d > 0)},
+            "pairs_where_actual_varies": int(actual_varies.sum())}
 
 
 def rounded(x):
     if isinstance(x, dict):
         return {k: rounded(v) for k, v in x.items()}
+    if isinstance(x, float) and np.isnan(x):
+        return None
     return round(float(x), 6) if isinstance(x, (float, np.floating)) else x
 
 
@@ -61,9 +79,13 @@ def main():
     (OUT / "summary.json").write_text(json.dumps(rounded({**s, "unshrunk_check": plain}), indent=2) + "\n")
     print(by_race.round(5).to_string())
     print(f"TP1: MSE {s['mse']:.5f} vs field {s['mse_baseline']:.5f}: {'held' if s['TP1']['held'] else 'not held'}")
-    print(f"TP2: mean Spearman {s['mean_rho']:.3f} (95% {s['lo']:.3f} to {s['hi']:.3f}) over {s['races']} races: "
-          f"{'held' if s['TP2']['held'] else 'not held'}")
-    print(f"unshrunk check (decides nothing): MSE {plain['mse']:.5f}, mean Spearman {plain['mean_rho']:.3f}")
+    t2, d = s["TP2"], s["TP2_undefined_races_left_out_after_the_run"]
+    print(f"TP2 as registered: mean Spearman {t2['mean_rho']:.3f} (95% {t2['lo']:.3f} to {t2['hi']:.3f}): "
+          f"{'held' if t2['held'] else 'not held'}")
+    print(f"  leaving out races with no variation, added after the run: {d['mean_rho']:.3f} "
+          f"(95% {d['lo']:.3f} to {d['hi']:.3f}) over {d['races']} races, positive at {d['positive']}; left out {d['left_out']}")
+    print(f"unshrunk check (decides nothing): MSE {plain['mse']:.5f}, "
+          f"mean Spearman {plain['TP2_undefined_races_left_out_after_the_run']['mean_rho']:.3f}")
 
 
 if __name__ == "__main__":

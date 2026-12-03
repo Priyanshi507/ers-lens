@@ -28,3 +28,12 @@ def test_a_habit_is_found_and_noise_is_not():
     assert s["TP1"]["held"] and s["TP2"]["held"] and s["races"] == 13
     n = tp.scores(tp.forecasts(*synthetic(False)))
     assert not n["TP2"]["held"]
+
+
+def test_a_race_with_no_variation_breaks_the_registered_interval_and_is_reported():
+    ex, order = synthetic(True)
+    ex.loc[ex.event == order[10], "excess"] = 0.0
+    s = tp.scores(tp.forecasts(ex, order))
+    assert not s["TP2"]["held"] and np.isnan(s["TP2"]["lo"])
+    d = s["TP2_undefined_races_left_out_after_the_run"]
+    assert d["left_out"] == [order[10]] and d["races"] == 12 and d["would_hold"]

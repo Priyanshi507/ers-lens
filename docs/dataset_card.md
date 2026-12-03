@@ -59,5 +59,6 @@ the research log records all of them, including those that failed.
 
 ## Licence and citation
 
-Data: CC BY 4.0. Code: MIT. Not affiliated with Formula 1, the FIA, any team, OpenF1 or Jolpica.
+Data: CC BY-NC-SA 4.0 (non-commercial, share-alike), as required by the OpenF1 and Jolpica data it is
+derived from. Code: MIT. Not affiliated with Formula 1, the FIA, any team, OpenF1 or Jolpica.
 Cite the repository's Zenodo record: https://doi.org/10.5281/zenodo.24238737

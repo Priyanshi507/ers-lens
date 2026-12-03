@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/1398479036.svg)](https://doi.org/10.5281/zenodo.24238737)
 
-**Live site: [priyanshi507.github.io/ers-lens](https://priyanshi507.github.io/ers-lens/)**, how much lap time each 2026 F1 car lost to clipping, race by race and lap by lap. **[Rule checker](https://priyanshi507.github.io/ers-lens/rules.html)**: pick any two energy rules (2026 race or qualifying lap under either super-clipping limit, lift-and-coast, the 2027 rules) and see what changes at each circuit, beside what real cars did. **[Race forecasts](https://priyanshi507.github.io/ers-lens/forecasts.html)**: every race called before it is run and judged after it, read live from `predictions/`. **Open dataset**: [`results/dataset`](results/dataset) (16 races, 8,018 clean laps with team and power unit, FIA limits, model calls and forecasts; CC BY 4.0; `python scripts/export_dataset.py`).
+**Live site: [priyanshi507.github.io/ers-lens](https://priyanshi507.github.io/ers-lens/)**, how much lap time each 2026 F1 car lost to clipping, race by race and lap by lap. **[Rule checker](https://priyanshi507.github.io/ers-lens/rules.html)**: pick any two energy rules (2026 race or qualifying lap under either super-clipping limit, lift-and-coast, the 2027 rules) and see what changes at each circuit, beside what real cars did. **[Race forecasts](https://priyanshi507.github.io/ers-lens/forecasts.html)**: every race called before it is run and judged after it, read live from `predictions/`. **Open dataset**: [`results/dataset`](results/dataset) (16 races, 8,018 clean laps with team and power unit, FIA limits, model calls and forecasts; CC BY-NC-SA 4.0; `python scripts/export_dataset.py`).
 
 **What public telemetry can and cannot reveal about 2026 Formula 1 energy management.**
 
@@ -692,5 +692,6 @@ every solve on its own model, and predictions checked against real 2026 laps.
 
 ## Licence
 
-MIT. Independent work, not affiliated with Formula 1, the FIA or any team.
+Code: MIT. Data derived from OpenF1 and Jolpica (everything under `results/` and `predictions/`, and
+the site's data files): CC BY-NC-SA 4.0, the licence of those sources; non-commercial use only. Independent work, not affiliated with Formula 1, the FIA or any team.
 Contact: Priyanshi Sharma, [github.com/Priyanshi507](https://github.com/Priyanshi507).

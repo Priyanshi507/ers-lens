@@ -3474,3 +3474,15 @@ weakly: it orders the teams somewhat better than chance and cuts the error by 6%
 forecast for 2027 is worth registering only as a reported addition, with races where no one clips
 handled in the plan from the start. scripts/team_persistence.py now reports the registered verdict
 and, labelled, the variant with such races left out.
+
+## 2026-12-03: Correction, the data licence is CC BY-NC-SA 4.0, not CC BY 4.0
+
+The dataset card, the README and the Kaggle metadata said the data was CC BY 4.0. That was wrong.
+OpenF1 publishes its data under CC BY-NC-SA 4.0 (footer of openf1.org, read 3 December 2026), and
+Jolpica's terms say "The data is licensed under Creative Commons Attribution-NonCommercial-ShareAlike
+4.0 International (CC BY-NC-SA 4.0)" (TERMS.md in jolpica/jolpica-f1, read the same day). Share-alike
+means data derived from them must carry the same licence, and non-commercial means it may not be
+sold or used commercially. The data (results/, predictions/, the site's data files and the Kaggle
+dataset) is now CC BY-NC-SA 4.0; the code stays MIT. The Kaggle dataset was still private when this
+was found, so it was never published under the wrong licence there. Earlier entries are left as
+written; this entry supersedes the licence they state.

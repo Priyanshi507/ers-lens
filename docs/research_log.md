@@ -3486,3 +3486,27 @@ sold or used commercially. The data (results/, predictions/, the site's data fil
 dataset) is now CC BY-NC-SA 4.0; the code stays MIT. The Kaggle dataset was still private when this
 was found, so it was never published under the wrong licence there. Earlier entries are left as
 written; this entry supersedes the licence they state.
+
+## 2026-12-03: Correction, the 2027 rules do not contain the 2026 speed taper
+
+The audit entry of 2026-12-02 said that 2027 Section C Issue 3 (1 October 2026) keeps "the same
+taper", and the comment in configs/car_2027.yaml said so. That was wrong. It came from reading the
+PDF's extracted text, which drops the FIA's revision markup. Read on the rendered pages of Section C
+Issue 04 (19 October 2026, pages C71-C72), with the document's own convention (purple: changes
+relative to 2026, approved earlier; pink: changes relative to Issue 03):
+- C5.2.8: the 2026 speed formulas, "When Overtake is not active" (1800 - 5v below 340 km/h,
+  6900 - 20v to 345 km/h, zero above) and "When Overtake is active" (7100 - 20v below 355 km/h),
+  are struck through in purple, so they were already removed before Issue 04.
+- In their place: 350 kW when Overtake is active in the race, 300 kW in qualifying and when
+  Overtake is not active in the race, and 250 kW in power-limited periods on specified circuit
+  sectors. "Further limits apply ... in the form of curves dependent on car speed for Normal and
+  Low Grip conditions, the details of which may be found in FIA-F1-DOC-111", which is not public.
+- The sector clause (iii) appears twice on these pages: once with its speed formula struck through
+  in pink, once in black. Which one stands cannot be told from the document; nothing here uses it.
+- Unchanged by this: C5.2.7 375 kW, C5.2.9 4.5 MJ, C5.2.10 8.5 MJ reducible to 7 MJ.
+The entry of 2026-11-13 was right: the 2027 curves are in FIA-F1-DOC-111 and unknown, which is why
+scripts/forecast_2027.py solves each circuit for a family of curves and the README says the same.
+No value, prediction or result changes. configs/car_2027.yaml keeps the 2026 curve as one member of
+that family, now labelled an assumption. The 2027 race-week calls use that file, so each 2027 call
+rests on this assumption; the protocol already judges them against measured clipping, not against
+the curve.

@@ -3430,3 +3430,26 @@ them, the same order as Qatar's, and checked twice.
 The race and qualifying limits are entered in configs/rules_2026_races.yaml [11]. The race-week
 job will now predict the Abu Dhabi race from its qualifying on 5 December (O1, fourth race; the first
 predicted with the seam bridge and with the calibrated probability and range, both as registered).
+
+## 2026-12-03: Does a team's clipping carry over from race to race? Predictions before the run
+
+Why: a team-specific forecast for 2027 is only worth building if a team's tendency to clip more or
+less than the field persists; car speed does not explain it (SP1, SP2). Searched first: nothing in
+this repository looks at the order of races. The season means per team are published (team
+analysis, 2026-12-02); how they move from race to race has not been looked at.
+Data: results/pu_clipping/race_team_excess.csv (each team's clip-share excess over the field at
+each of the 16 races), in race date order (race_summary.csv).
+Forecaster, fixed now: before race k, each team's forecast excess is the sum of its excesses at
+races 1..k-1 divided by (the number of those races + 3), the mean of its past shrunk towards zero
+as if it had 3 more races at the field's share (3 is my pick, before any run). Baseline: zero, the
+field. Races 4 to 16 are forecast (13 races), so every forecast has at least 3 races behind it.
+Pass marks:
+- TP1: mean squared error of the forecast over every forecast team-race below the baseline's.
+- TP2: Spearman correlation between forecast and actual team excess, one per race, averaged over
+  the 13 races, above zero, with the 95% interval from resampling those races (2,000 draws, seed 0)
+  above zero.
+Reported, deciding nothing: the same without shrinking (plain past mean), and the mean squared
+error race by race. Reading, written now: TP1 and TP2 held would mean a team's clipping is a habit
+that can be forecast from its past, and a team-specific forecast is worth registering for 2027;
+not held would mean the team differences, though real over a season, do not help predict the next
+race. Code: scripts/team_persistence.py.

@@ -3412,3 +3412,21 @@ deploys) as the explanation the data have not ruled out; this test does not show
 For forecasting, a team-specific forecast built from car speed is not supported; a team's own
 clipping record is the candidate, to be registered before it is used. Figure:
 docs/speed_vs_clipping.png.
+
+## 2026-12-03: FL2 judged on the Abu Dhabi document: not held; Abu Dhabi limits entered
+
+FIA Doc 5 "Power Unit Information", Abu Dhabi Grand Prix (Round R23, Yas Island, centreline
+5.281 km), 3 December 2026 10:25 (PDF read from the fia.com decision documents): race 8.5 MJ
+without Overtake (9.0 with it), qualifying 6.5 MJ, free practice 9.0 MJ, out laps 9.0 MJ, power
+reduction rate 100 kW/s, power-limited distance 3065 m. Values read in the order the document prints
+them, the same order as Qatar's, and checked twice.
+- FL2 not held: the call (2026-11-21) was "race limit below 8.5 MJ"; the race limit is 8.5 MJ.
+- The rule (super-clipping of 4.0 MJ or more at 8.5 MJ means a lowered race limit) now fails at
+  Abu Dhabi (4.91 MJ) the same way it failed at Belgium, Barcelona and Japan (4.9-5.5 MJ, all
+  8.5 MJ): between about 4 and 5.5 MJ the FIA has kept 8.5 MJ four times and lowered once (Las
+  Vegas). The forward record is 1 of 2 (FL1 held, FL2 not held); two calls are weak evidence either
+  way, as registered.
+- The May plan's qualifying figure for Abu Dhabi (7 MJ) was not the final value either: 6.5 MJ.
+The race and qualifying limits are entered in configs/rules_2026_races.yaml [11]. The race-week
+job will now predict the Abu Dhabi race from its qualifying on 5 December (O1, fourth race; the first
+predicted with the seam bridge and with the calibrated probability and range, both as registered).

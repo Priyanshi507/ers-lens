@@ -1,0 +1,23 @@
+{
+  "event": "Abu Dhabi Grand Prix",
+  "year": 2026,
+  "made_utc": "2026-12-05T21:57+00:00",
+  "protocol": "research log 2026-11-14 and 2026-11-21",
+  "status": "predicted",
+  "call": "clip",
+  "model_drop_kmh": 25.11,
+  "superclip_mj": 4.11,
+  "lap_s": 80.954,
+  "proven_gap_s": 0.002,
+  "price_s_per_mj": 0.223,
+  "calibrated": {
+    "p_clip": 0.923,
+    "size_kmh": 12.0,
+    "size_80_kmh": [
+      2.0,
+      24.4
+    ],
+    "fitted_on": "16 hindcast races, research log 2026-12-02"
+  },
+  "code_commit": "600e10f"
+}

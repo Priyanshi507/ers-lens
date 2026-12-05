@@ -1,0 +1,2 @@
+event,car,cap_kw,lap_s,dp_pred_s,converged,harvest_mj,superclip_mj,superclip_s,superclip_m,longest_superclip_s,superclip_at_cap_share,peak_superclip_kw,clip_ratio,optimality_gap_s,seconds,coast_mj,coast_s,price_s_per_mj
+Abu Dhabi Grand Prix,original,350.0,80.95428643803821,80.957585412811,True,8.49111887100946,4.105774405484796,14.112882861150162,810.0,1.071274230197849,0.6211210787125641,350.0,0.0,0.0019825884572099994,1130.4,0.0,0.0,0.223236083984375

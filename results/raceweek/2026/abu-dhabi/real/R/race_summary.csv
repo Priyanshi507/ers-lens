@@ -1,0 +1,2 @@
+event,date,straight_m,boundary_m,skipped_straight_m,candidate_laps,clean_laps,drivers,clip_share,clip_s_mean,clip_s_lo,clip_s_hi,clip_frac_mean,drop_kmh_median,period,used
+Abu Dhabi Grand Prix,2026-12-06,990,2615,0,961,690,21,0.8753623188405797,3.771652780762702,3.6356295822224047,3.9099316202342504,0.3336752130808894,7.0,after,True

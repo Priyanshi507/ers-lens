@@ -90,7 +90,13 @@
         ],
         "fitted_on": "16 hindcast races, research log 2026-12-02"
       },
-      "code_commit": "600e10f"
+      "code_commit": "600e10f",
+      "judged_utc": "2026-12-06T21:58+00:00",
+      "real_clip_share": 0.875,
+      "real_drop_kmh_median": 7.0,
+      "real_clean_laps": 690,
+      "right": true,
+      "inside_80": true
     }
   ]
 }

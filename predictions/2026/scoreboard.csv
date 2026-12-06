@@ -1,5 +1,5 @@
 event,made_utc,status,call,model_drop_kmh,p_clip,size_80_kmh,real_clip_share,real_drop_kmh_median,right,inside_80,code_commit
-Abu Dhabi Grand Prix,2026-12-05T21:57+00:00,predicted,clip,25.11,0.923,"[2.0, 24.4]",,,,,600e10f
+Abu Dhabi Grand Prix,2026-12-05T21:57+00:00,predicted,clip,25.11,0.923,"[2.0, 24.4]",0.875,7.0,True,True,600e10f
 Las Vegas Grand Prix,2026-11-21T06:25+00:00,predicted,clip,24.11,,,0.902,12.0,True,,6e84779
 Mexico City Grand Prix,2026-11-14T18:46+00:00,predicted,no clip,0.86,,,0.178,1.0,True,,cc0cb97
 Qatar Grand Prix,2026-11-28T23:47+00:00,"closed, not judged",clip,19.88,,,,,,,4cdcd10

@@ -26,8 +26,7 @@ def load(teams_file: Path, year: int = 2026, raceweek: bool = False) -> tuple[pd
     if raceweek:
         import raceweek as rw
 
-        files = [ROOT / "results" / "raceweek" / str(year) / rw.slug(r["event"]) / "real" / "R" /
-                 f"{year}_{r['event'].lower().replace(' ', '_')}_R_per_lap.csv" for r in rw.judged(year, None)]
+        files = [rw.per_lap_file(year, r["event"]) for r in rw.judged(year, None)]
         laps = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
     else:
         summary = pd.read_csv(LAPS / "race_summary.csv")

@@ -85,3 +85,13 @@ def test_dataset_matches_the_published_numbers(tmp_path, monkeypatch):
     assert "(CC BY-NC-SA 4.0)" in meta["licenses"][0]["name"] and "CC BY-NC-SA 4.0" in meta["description"]
     from PIL import Image
     assert Image.open(tmp_path / "dataset-cover-image.png").size == (560, 280)
+
+
+def test_every_judged_race_has_its_laps():
+    import raceweek as rw
+
+    judged = rw.judged(2026, None)
+    assert {r["event"] for r in judged} >= {"Mexico City Grand Prix", "Las Vegas Grand Prix", "Abu Dhabi Grand Prix"}
+    for r in judged:
+        laps = pd.read_csv(rw.per_lap_file(2026, r["event"]))
+        assert set(laps.event) == {r["event"]} and len(laps) >= r["real_clean_laps"]

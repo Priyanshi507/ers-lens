@@ -41,6 +41,15 @@ def slug(event: str) -> str:
     return event.lower().replace(" grand prix", "").replace(" ", "-")
 
 
+# Judged by hand before this job existed (log 2026-11-14), so its laps are not under results/raceweek.
+MEASURED_BEFORE_JOB = {(2026, "Mexico City Grand Prix"): ROOT / "results" / "oos_real" / "R"}
+
+
+def per_lap_file(year: int, event: str) -> Path:
+    folder = MEASURED_BEFORE_JOB.get((year, event), ROOT / "results" / "raceweek" / str(year) / slug(event) / "real" / "R")
+    return folder / f"{year}_{event.lower().replace(' ', '_')}_R_per_lap.csv"
+
+
 def pred_path(year: int, event: str) -> Path:
     return PRED_DIR / str(year) / f"{slug(event)}.json"
 

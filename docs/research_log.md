@@ -3510,3 +3510,39 @@ No value, prediction or result changes. configs/car_2027.yaml keeps the 2026 cur
 that family, now labelled an assumption. The 2027 race-week calls use that file, so each 2027 call
 rests on this assumption; the protocol already judges them against measured clipping, not against
 the curve.
+
+## 2026-12-07: Abu Dhabi 2026 judged, the first race forecast with a probability and a range
+
+Made by the race-week job after qualifying (2026-12-05 21:57 UTC, code 600e10f) and judged after the
+race (2026-12-06 21:58 UTC), as registered (log 2026-11-14 and 2026-11-21; calibrated forecast
+recorded as in log 2026-12-02):
+- Call: clip (model drop 25.11 km/h). Real: clip share 0.875 on 690 clean laps of 961 candidates,
+  21 drivers, median full-throttle drop 7.0 km/h. Right.
+- Calibrated: P(clip) 0.923, size 12.0 km/h, 80% range 2.0-24.4 km/h. The real 7.0 km/h is inside.
+- Forward record of race-week calls: 3 judged, 3 right (Mexico City, Las Vegas, Abu Dhabi); Qatar
+  closed and not judged (log 2026-11-30). Three races decide nothing about calibration; the season
+  score S1-S5 needs 10 judged races and is not run.
+
+## 2026-12-07: 2026 power-unit articles re-checked on the rendered pages of the current rules
+
+Every 2026 value the model uses was read again on the rendered pages (C64-C65) of 2026 Section C
+Issue 21 (19 October 2026), the newest issue on fia.com on this date, not on extracted text (lesson
+of log 2026-12-03). That issue marks changes from Issue 20 in pink; everything below is black,
+so in force and unchanged:
+- C5.2.7: 350 kW. C5.2.8 i (Overtake not active): 1800 - 5v kW below 340 km/h, 6900 - 20v kW from
+  340 to 345 km/h, zero above, as in configs/car_2026.yaml. C5.2.9: 4 MJ. C5.2.10: 8.5 MJ per lap,
+  reducible to 7 MJ, plus up to 0.5 MJ under B7.2.
+- Issue 21 changes, in pink: C5.2.8 iii and iv now apply "during any power limited period"; the
+  qualifying floor of C5.2.10 a ii falls from 5 MJ to 4 MJ. Neither changes a value we use: our
+  lowest qualifying limit is 5 MJ (Italian Grand Prix), within both floors.
+Nothing changes in the model, the results or the paper.
+
+## 2026-12-07: Fix, pu_clipping.py --raceweek could not find Mexico City's laps (engineering)
+
+Run on the author's machine for the Abu Dhabi report that HF promises (log 2026-12-02), the script
+stopped: it looked for every judged race's laps under results/raceweek/, but Mexico City was judged by
+hand before the job existed and its laps are in results/oos_real/R (log 2026-11-14), as
+scripts/robustness.py already knew. scripts/raceweek.py now gives each judged race's per-lap file
+(per_lap_file), with that one exception listed, and pu_clipping.py uses it. New test: every judged
+2026 race has its per-lap file, with at least as many laps as were judged. No result was produced
+before the fix, so nothing changes.

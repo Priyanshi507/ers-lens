@@ -81,7 +81,7 @@ def test_dataset_matches_the_published_numbers(tmp_path, monkeypatch):
     assert races.set_index("event").wet_race["Bahrain Grand Prix"]
     import json
     meta = json.loads((tmp_path / "dataset-metadata.json").read_text())
-    assert meta["isPrivate"] is True and len(meta["resources"]) == 4
+    assert meta["isPrivate"] is False and len(meta["resources"]) == 4
     assert meta["licenses"] == [{"name": "CC-BY-NC-SA-4.0"}] and "CC BY-NC-SA 4.0" in meta["description"]
     from PIL import Image
     assert Image.open(tmp_path / "dataset-cover-image.png").size == (560, 280)

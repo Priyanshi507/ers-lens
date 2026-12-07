@@ -93,12 +93,13 @@ COLUMNS = {
 
 
 def kaggle_metadata(card: str) -> dict:
-    """isPrivate must be explicit: Kaggle's metadata update makes a dataset public when it is missing.
+    """isPrivate must be explicit: a metadata update without it makes a dataset public. The dataset was
+    made public on 2026-12-07, and Kaggle cannot make a public dataset private again.
     The licence name is the one Kaggle stores for it (read back 2026-12-07). It is CC BY-NC-SA because
     OpenF1 and Jolpica data are, and share-alike carries over to data derived from them."""
     return {"title": "F1 2026 battery clipping, measured every race",
             "subtitle": "Lap-by-lap full-throttle speed loss, teams, power units, FIA energy limits",
-            "id": "zenithbyte/f1-2026-battery-clipping", "isPrivate": True,
+            "id": "zenithbyte/f1-2026-battery-clipping", "isPrivate": False,
             "licenses": [{"name": "CC-BY-NC-SA-4.0"}],
             "keywords": ["energy", "sports", "automobiles and vehicles", "time series analysis"],
             "expectedUpdateFrequency": "monthly",

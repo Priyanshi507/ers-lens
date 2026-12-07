@@ -2,7 +2,7 @@
   "title": "F1 2026 battery clipping, measured every race",
   "subtitle": "Lap-by-lap full-throttle speed loss, teams, power units, FIA energy limits",
   "id": "zenithbyte/f1-2026-battery-clipping",
-  "isPrivate": true,
+  "isPrivate": false,
   "licenses": [
     {
       "name": "CC-BY-NC-SA-4.0"

@@ -3573,3 +3573,12 @@ It was private throughout and was never shown under either licence. The licence 
 CC BY-NC-SA 4.0 on the dataset page, and Kaggle's metadata read back gives "CC-BY-NC-SA-4.0" (one of
 the names listed in Kaggle's datasets_metadata.md). scripts/export_dataset.py now writes that name,
 and the test checks it exactly. The data licence itself is unchanged: CC BY-NC-SA 4.0.
+
+## 2026-12-07: Open dataset published on Kaggle
+
+zenithbyte/f1-2026-battery-clipping was made public on 2026-12-07, after its licence was set to
+CC BY-NC-SA 4.0 (entries above) and after the Abu Dhabi forecast was added (forecasts.csv, 4 rows).
+Contents are those of results/dataset at commit fcfeb6f: 16 races, 8,018 clean laps, 23 drivers,
+teams, power units, FIA limits, model calls and the race-week forecasts. Kaggle cannot make a public
+dataset private again, so scripts/export_dataset.py now writes isPrivate false; the README links it.
+New versions follow the same steps: export, check git status, kaggle datasets version.

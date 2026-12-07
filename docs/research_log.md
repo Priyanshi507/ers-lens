@@ -3546,3 +3546,21 @@ scripts/robustness.py already knew. scripts/raceweek.py now gives each judged ra
 (per_lap_file), with that one exception listed, and pu_clipping.py uses it. New test: every judged
 2026 race has its per-lap file, with at least as many laps as were judged. No result was produced
 before the fix, so nothing changes.
+
+## 2026-12-07: HF run on the judged 2026 race-week races, as promised; no verdict
+
+As registered (log 2026-12-02, HF): scripts/team_map.py --raceweek --year 2026, then
+scripts/pu_clipping.py --raceweek --year 2026, run on the author's machine after the fix above.
+Races: Mexico City, Las Vegas and Abu Dhabi (Qatar closed). 66 driver-races matched to 11 teams.
+- HF statistic: Ferrari-powered teams (Ferrari, Haas, Cadillac) +0.040 above the field, 95% interval
+  +0.006 to +0.073. Verdict: none, as registered: 3 races, fewer than the 10 that HF needs, and HF is
+  judged only on the 2027 races. One reason not to read the interval as evidence: resampling 3 races
+  can give only 10 different sets of races, so the interval is coarse.
+- Teams (mean race excess): McLaren +0.160 the highest, Audi -0.091 the lowest. Aston Martin had five
+  or more clean laps in only 1 of the 3 races, so its interval is that one race (and numpy warns
+  "Mean of empty slice" for the resamples that leave that race out; those are skipped, and the HF
+  statistic, which does not include Aston Martin, is unaffected).
+- Makers (mean of their teams): Audi -0.091, Red Bull Ford -0.010, Mercedes +0.012, Ferrari +0.040,
+  Honda +0.066 (one team, one race).
+Files: results/pu_clipping/raceweek_2026/ (teams.csv, race_team_excess.csv, team_excess.csv,
+maker_excess.csv, summary.json).

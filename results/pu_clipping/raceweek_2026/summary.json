@@ -1,0 +1,13 @@
+{
+  "races": 3,
+  "laps": 1509,
+  "unmatched": [],
+  "HF": {
+    "excess": 0.03975067261248762,
+    "lo": 0.005906718965138169,
+    "hi": 0.0729382044855729,
+    "races": 3,
+    "maker": "Ferrari",
+    "verdict": "too few races to judge"
+  }
+}

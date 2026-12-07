@@ -3564,3 +3564,12 @@ Races: Mexico City, Las Vegas and Abu Dhabi (Qatar closed). 66 driver-races matc
   Honda +0.066 (one team, one race).
 Files: results/pu_clipping/raceweek_2026/ (teams.csv, race_team_excess.csv, team_excess.csv,
 maker_excess.csv, summary.json).
+
+## 2026-12-07: Kaggle licence name corrected (engineering)
+
+The full name written on 2026-12-03, "Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA
+4.0)", was rejected by Kaggle ("You've specified an invalid license"), so the dataset kept CC BY 4.0.
+It was private throughout and was never shown under either licence. The licence was then set to
+CC BY-NC-SA 4.0 on the dataset page, and Kaggle's metadata read back gives "CC-BY-NC-SA-4.0" (one of
+the names listed in Kaggle's datasets_metadata.md). scripts/export_dataset.py now writes that name,
+and the test checks it exactly. The data licence itself is unchanged: CC BY-NC-SA 4.0.

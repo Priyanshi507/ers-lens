@@ -3666,3 +3666,42 @@ Reported only: the Miami back straight beside +4.6 km/h; Mexico City laps with H
 Detection Gap of Verstappen beside The Race's 10 km/h; a donut check leaving out |g - gap| < 0.05 s.
 Code: scripts/fia_pu_info.py downloads the FIA documents; the FIA values go into
 configs/overtake_2026.yaml, each read on its rendered page, before any code that opens speeds runs.
+
+## 2026-12-08: Overtake audit, FIA values read and amendments made before any data is opened
+
+The 20 FIA Power Unit Information documents obtained (all 2026 races in
+configs/rules_2026_races.yaml except the Dutch Grand Prix, whose document was not found under the
+FIA's usual file name, and the Bahrain Grand Prix at Sepang, likewise) were read on their rendered
+page 2, and Section B Iss 09 on its rendered pages B64-B66. Values are in configs/overtake_2026.yaml
+with a test of their consistency. No speed or lap data has been opened.
+
+Rules confirmed on rendered pages (B64-B66, black text): B7.2.1 b vii-ix (the FIA gives each race's
+Detection Gap, Detection Line and Activation Line), B7.2.2 b-e (Overtake disabled before the start
+until the leader first crosses the Detection Line; under the Safety Car until all cars have crossed
+the Control Line after it enters the pit entry road; in Low Grip Conditions; when the Race Director
+decides), B7.2.3 c (activated at the Activation Line if less than the Detection Gap behind another
+F1 car at the Detection Line, deactivated there otherwise). These match the registration.
+
+What the documents add, and the amendments they force, made now and before data:
+- From Miami (round 4) the race documents split the lap. In "Main Overtaking Zones" a car uses
+  Base-Standard, or Base-Overtake when Overtake is active. In the C5.2.8iii sectors every car uses
+  an alternative curve (Alt 1: 250 kW up to 310 km/h, then the standard curve) whatever its Overtake
+  state. So Overtake can change speed only outside those sectors. Amendment A1: a straight is an
+  Overtake-zone straight if the point of its top speed on the reference lap lies outside every
+  C5.2.8iii sector, and an alt-zone straight otherwise. OA1 to OA5 apply to Overtake-zone straights.
+  New prediction OA6 (placebo): pooled over alt-zone straights, the 95% interval of the jump
+  includes zero and the estimate is within +/-2 km/h. Australia, China and Japan have no such
+  sectors.
+- Monaco and Singapore use race-specific curves ("Rev 1"; Singapore's alt curve is "Alt 2") that the
+  documents give only as a chart. Amendment A2: no rule bound is computed for them, so they are left
+  out of OA3 and OA5; their jumps are still estimated.
+- The Spanish Grand Prix (Madrid) document gives Detection and Activation Lines as "TBC". Amendment
+  A3: Madrid is left out. Five documents mark one line "TBC" (Australia, Japan, Britain and Italy
+  the Detection Line, Azerbaijan the Activation Line); their published values
+  are used, and every verdict is also reported without those five races.
+- Amendment A4: Overtake-zone and alt-zone straights get separate pooled estimates; OA2 (below 285
+  km/h) and OA6 (alt zone) are both checks that no jump appears where the rules allow none.
+- The Detection Gap is 1.0 s in every document read.
+
+Not obtained: the Dutch Grand Prix document. If it is found before the first run that opens speeds,
+it is read the same way and added; otherwise the Dutch race is left out.

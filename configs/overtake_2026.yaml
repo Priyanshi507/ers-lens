@@ -1,0 +1,82 @@
+# Overtake settings of each 2026 race, read on the rendered page 2 of its FIA "Power Unit Information"
+# document (2026-12-08): https://www.fia.com/system/files/decision-document/2026_<name>_grand_prix_-_power_unit_information.pdf
+# Rules: Section B Iss 09 B7.2 (pages B64-B66); Section C Iss 21 C5.2.8 (page C64).
+# Lines are lap distances in metres; loops are the timing loops the document names. tbc lists values
+# the document marks "TBC". alt_sectors are the C5.2.8iii windows where every car uses the alt curve
+# in the race, Overtake or not; elsewhere ("Main Overtaking Zones") the standard and Overtake curves apply.
+# curves: base = C5.2.8 i and ii as written; rev1 = race-specific curves the document gives only as a chart.
+events:
+  Australia: {round: 1, centreline_m: 5278, detection_gap_s: 1.0, detection_line_m: 4650,
+              activation_line_m: 4713, detection_loop: L21, activation_loop: L22/SC1, curves: base,
+              alt_curve: null, alt_sectors: [], tbc: [detection_line]}
+  China: {round: 2, centreline_m: 5451, detection_gap_s: 1.0, detection_line_m: 5130,
+          activation_line_m: 5250, detection_loop: L22/SC1, activation_loop: L23, curves: base,
+          alt_curve: null, alt_sectors: [], tbc: []}
+  Japan: {round: 3, centreline_m: 5807, detection_gap_s: 1.0, detection_line_m: 5480,
+          activation_line_m: 5562, detection_loop: L24, activation_loop: L25/SC1, curves: base,
+          alt_curve: null, alt_sectors: [], tbc: [detection_line]}
+  Miami: {round: 4, centreline_m: 5412, detection_gap_s: 1.0, detection_line_m: 4908,
+          activation_line_m: 5057, detection_loop: L24, activation_loop: L25/SC1, curves: base,
+          alt_curve: Alt 1, alt_sectors: [[370, 1550], [3100, 3520]], tbc: []}
+  Canada: {round: 5, centreline_m: 4361, detection_gap_s: 1.0, detection_line_m: 3870,
+           activation_line_m: 3982, detection_loop: L18/SC1, activation_loop: L19, curves: base,
+           alt_curve: Alt 1, alt_sectors: [[220, 1200]], tbc: []}
+  Monaco Grand Prix: {round: 6, centreline_m: 3337, detection_gap_s: 1.0, detection_line_m: 2805,
+                      activation_line_m: 2950, detection_loop: L19, activation_loop: L20/SC1,
+                      curves: rev1, alt_curve: null, alt_sectors: [], tbc: []}
+  Barcelona Grand Prix: {round: 7, centreline_m: 4657, detection_gap_s: 1.0, detection_line_m: 4047,
+                         activation_line_m: 4271, detection_loop: L19, activation_loop: L20/SC1,
+                         curves: base, alt_curve: Alt 1,
+                         alt_sectors: [[820, 2100], [2520, 2850], [3480, 3750]], tbc: []}
+  Austria: {round: 8, centreline_m: 4236, detection_gap_s: 1.0, detection_line_m: 3936,
+            activation_line_m: 4088, detection_loop: L19, activation_loop: L20, curves: base,
+            alt_curve: Alt 1, alt_sectors: [[2170, 2960], [3720, 3920]], tbc: []}
+  British Grand Prix: {round: 9, centreline_m: 5891, detection_gap_s: 1.0, detection_line_m: 5560,
+                       activation_line_m: 5631, detection_loop: L25, activation_loop: L26,
+                       curves: base, alt_curve: Alt 1, alt_sectors: [[350, 1000], [4950, 5450]],
+                       tbc: [detection_line]}
+  Belgium: {round: 10, centreline_m: 7004, detection_gap_s: 1.0, detection_line_m: 6745,
+            activation_line_m: 6885, detection_loop: L27/SC1, activation_loop: L28, curves: base,
+            alt_curve: Alt 1, alt_sectors: [[2400, 4900]], tbc: []}
+  Hungarian Grand Prix: {round: 11, centreline_m: 4381, detection_gap_s: 1.0, detection_line_m: 3974,
+                         activation_line_m: 4121, detection_loop: L20/SC1, activation_loop: L21,
+                         curves: base, alt_curve: Alt 1, alt_sectors: [[1780, 2700], [3500, 4000]],
+                         tbc: []}
+  Italian Grand Prix: {round: 13, centreline_m: 5793, detection_gap_s: 1.0, detection_line_m: 5050,
+                       activation_line_m: 5249, detection_loop: L18, activation_loop: L19,
+                       curves: base, alt_curve: Alt 1, alt_sectors: [[2100, 2800]],
+                       tbc: [detection_line]}
+  Spanish Grand Prix: {round: 14, centreline_m: 5416, detection_gap_s: 1.0, detection_line_m: null,
+                       activation_line_m: null, detection_loop: L24, activation_loop: L25,
+                       curves: base, alt_curve: Alt 1, alt_sectors: [[1500, 5100]],
+                       tbc: [detection_line, activation_line]}
+  Azerbaijan Grand Prix: {round: 15, centreline_m: 6003, detection_gap_s: 1.0, detection_line_m: 4177,
+                          activation_line_m: 4270, detection_loop: L20, activation_loop: L21,
+                          curves: base, alt_curve: Alt 1,
+                          alt_sectors: [[300, 600], [1500, 2870], [3700, 4050]],
+                          tbc: [activation_line]}
+  Singapore Grand Prix: {round: 17, centreline_m: 4927, detection_gap_s: 1.0, detection_line_m: 4350,
+                         activation_line_m: 4430, detection_loop: L21, activation_loop: L22,
+                         curves: rev1, alt_curve: Alt 2,
+                         alt_sectors: [[400, 900], [1750, 2150], [2600, 3000]], tbc: []}
+  United States Grand Prix: {round: 18, centreline_m: 5513, detection_gap_s: 1.0,
+                             detection_line_m: 5326, activation_line_m: 5420, detection_loop: L21,
+                             activation_loop: L1, curves: base, alt_curve: Alt 1,
+                             alt_sectors: [[1300, 1850], [3700, 5250]], tbc: []}
+  Mexico City Grand Prix: {round: 19, centreline_m: 4304, detection_gap_s: 1.0, detection_line_m: 3871,
+                           activation_line_m: 4051, detection_loop: L20, activation_loop: L21/SC1,
+                           curves: base, alt_curve: Alt 1, alt_sectors: [[2000, 2900], [3600, 3950]],
+                           tbc: []}
+  Las Vegas Grand Prix: {round: 21, centreline_m: 6201, detection_gap_s: 1.0, detection_line_m: 5299,
+                         activation_line_m: 5400, detection_loop: L19, activation_loop: L20,
+                         curves: base, alt_curve: Alt 1, alt_sectors: [[300, 500], [1520, 3150]],
+                         tbc: []}
+  Qatar Grand Prix: {round: 22, centreline_m: 5419, detection_gap_s: 1.0, detection_line_m: 5020,
+                     activation_line_m: 5078, detection_loop: L24, activation_loop: L25/SC1,
+                     curves: base, alt_curve: Alt 1,
+                     alt_sectors: [[750, 1050], [1700, 3100], [3750, 4150]], tbc: []}
+  Abu Dhabi Grand Prix: {round: 23, centreline_m: 5281, detection_gap_s: 1.0, detection_line_m: 5052,
+                         activation_line_m: 5109, detection_loop: L23/SC1, activation_loop: L24,
+                         curves: base, alt_curve: Alt 1, alt_sectors: [[4300, 5000]], tbc: []}
+# Not read: Dutch Grand Prix (document not found under the usual name); Bahrain Grand Prix (held at
+# Sepang, same; excluded anyway as a wet race, log 2026-12-08).

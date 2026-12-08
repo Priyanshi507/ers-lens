@@ -1,6 +1,9 @@
+import sys
+
 import yaml
 
-import fia_pu_info as f
+sys.path.insert(0, "scripts")
+import fia_pu_info as f  # noqa: E402
 
 
 def test_every_race_has_a_document_name():

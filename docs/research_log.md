@@ -3705,3 +3705,33 @@ What the documents add, and the amendments they force, made now and before data:
 
 Not obtained: the Dutch Grand Prix document. If it is found before the first run that opens speeds,
 it is read the same way and added; otherwise the Dutch race is left out.
+
+## 2026-12-08: Overtake audit stage 1 code, before it is run
+
+src/erslens/overtake.py and scripts/overtake_audit.py implement the measurement registered above.
+Stage 1 writes no speed by Overtake status: per race, results/overtake/<race>/eligibility.csv (every
+car-lap's Detection Line time and gap, the gap at its next Control Line crossing, enabled, usable,
+eligible), straights.csv (reference-lap straights with zone, rule bound and needed offset) and
+overtake_messages.csv (the race-control messages used), plus results/overtake/validation.csv and
+validation.json. Stage 2, the speed jumps, is written only after V1 and V2 pass. Definitions fixed
+in the code:
+- The gap is to the latest crossing of the Detection Line by any other car (lapped cars count); the
+  V1 reference is the same at the next Control Line crossing, from OpenF1 lap start times. V1 is the
+  pooled median over all car-laps with a Control Line gap under 3 s, as registered; each race's
+  median is reported too.
+- Enabled: from each OVERTAKE ENABLED message until OVERTAKE DISABLED, a Safety Car or VSC
+  deployment or a red flag; disabled before the first OVERTAKE ENABLED. Messages naming one car are
+  ignored. V2 counts eligible stretches from the messages directly, independently of that rule, so
+  it can catch a fault in it.
+- A stretch (from the Activation Line on lap n to the one on lap n+1) is usable if lap n is not lap
+  1, the car pits on neither lap n nor n+1 and does not start lap n+1 from the pits, Overtake is
+  enabled from the Detection Line on lap n to the Activation Line on lap n+1, and the gap is known;
+  eligible if usable and the gap is under the Detection Gap.
+- Straights: full-throttle (98% or more) runs of 400 m or more on the qualifying reference lap, on a
+  5 m grid, lap distance scaled to the FIA centreline; a run across the Control Line is one
+  straight. Rule bound: entry speed of the run, mid-race fuel, straight-mode drag area (scaled 0.9
+  and 1.1 for the sensitivity), energy to spare; zero for alt-zone straights (both cars on the alt
+  curve); none for Monaco and Singapore (A2).
+Tests: tests/test_overtake.py and tests/test_overtake_audit.py (curves, race-control periods, line
+timing, gaps, straights across the line, rule bound, needed offset matching 28.4 and 34 km/h,
+eligibility and V2 on a synthetic race).

@@ -90,4 +90,3 @@ def test_line_crossings_recover_exact_times_from_noisy_starts():
     got = ot.line_crossings(laps)
     err = ((got - T0).dt.total_seconds() - laps["true"]).abs()
     assert err.max() < 0.05 and err.median() < 0.02
-

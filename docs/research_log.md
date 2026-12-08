@@ -3771,3 +3771,19 @@ V1's criterion is unchanged: pooled median of 0.10 s or less over car-laps withi
 now: if V1 still fails, no verdict OA1-OA6 is read under this registration, and the audit is
 reported as not validated. Test: on a synthetic race with date_start noise of 0.064 s, the rebuilt
 crossings are within 0.05 s of the truth (median under 0.02 s).
+
+## 2026-12-08: Overtake audit V1 FAILED again after A5; this registration ends without verdicts
+
+Rerun on Mexico City with A5 (code e55c602): V1 pooled median 0.116 s over 902 car-laps, against the
+unchanged 0.10 s. Not met. V2 passed (0 violations); 1,106 usable, 345 eligible. As committed before
+the rerun, no verdict OA1-OA6 is read under the registration of 2026-12-08, and the Overtake audit
+as registered is reported as not validated. No speed by Overtake status has been opened, here or
+elsewhere.
+
+What is learned: rebuilding the crossings from exact lap durations removed most of the difference
+(0.208 to 0.116 s). What remains mixes two things V1 cannot tell apart: the real change of a gap
+over the 433 m between the Detection Line and the Control Line, and the error of timing a car at the
+Detection Line from its own speed trace. V1 as designed compares gaps at two different places, so it
+would fail even with perfect timing if gaps change by about a tenth over that distance. That was a
+design error in V1, found only on the data. Any continuation is a new registration, labelled as made
+after this failure and before any outcome is opened.

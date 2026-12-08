@@ -64,6 +64,34 @@ def line_time(tel: pd.DataFrame, start: pd.Timestamp, centreline_m: float, line_
     return start + pd.to_timedelta(float(np.interp(target, d, t)), unit="s")
 
 
+def line_crossings(laps: pd.DataFrame) -> pd.Series:
+    """Each lap's Control Line crossing, rebuilt from exact lap durations. OpenF1 date_start carries
+    noise of about 0.06 s (research log 2026-12-08), while lap durations match the official timing to
+    the millisecond, so within each run of laps with known durations the crossings are a running sum
+    of durations plus one offset per car, fitted as the median over that run's date_starts."""
+    laps = laps.sort_values(["driver_number", "lap_number"])
+    start = pd.to_datetime(laps["date_start"], utc=True, format="ISO8601")
+    out = pd.Series(start.to_numpy(), index=laps.index)
+    for _, g in laps.groupby("driver_number"):
+        dur = g["lap_duration"].to_numpy(dtype=float)
+        num = g["lap_number"].to_numpy()
+        run = [0]
+        for i in range(1, len(g) + 1):
+            if i == len(g) or num[i] != num[i - 1] + 1 or np.isnan(dur[i - 1]):
+                idx = g.index[run]
+                if len(run) > 1:
+                    cum = np.concatenate([[0.0], np.cumsum(dur[run[:-1]])])
+                    known = start.loc[idx].notna().to_numpy()
+                    base = start.loc[idx][known] - pd.to_timedelta(cum[known], unit="s")
+                    if len(base):
+                        t0 = base.min() + (base - base.min()).median()
+                        out.loc[idx] = (t0 + pd.to_timedelta(cum, unit="s")).to_numpy()
+                run = [i]
+            else:
+                run.append(i)
+    return out.reindex(laps.index)
+
+
 def gaps_ahead(times: pd.Series) -> pd.Series:
     """Seconds since any other car crossed the same line, lapped cars included (B7.2.3 c)."""
     order = times.sort_values()

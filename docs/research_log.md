@@ -3754,3 +3754,20 @@ lap duration) and the V1 reference. scripts/overtake_timing_check.py tests this:
 lap durations, the next date_start should equal date_start plus lap_duration. What is done next
 depends on its result, and any change to the measurement or to V1 will be a dated amendment that
 keeps this failure on the record.
+
+## 2026-12-08: Overtake audit amendment A5, made after V1 failed: line crossings from exact lap durations
+
+scripts/overtake_timing_check.py on Mexico City: OpenF1 lap_duration equals Jolpica's lap time on
+all 1,364 laps (median and 95th percentile difference 0.000 s), but the next date_start differs from
+date_start plus lap_duration by a median of 0.053 s (sd 0.090 s, 5-95% -0.139 to +0.142 s, extremes
+-0.55 and +0.58 s), so each date_start carries noise of about 0.064 s. It enters both the detection
+time and the V1 reference and alone gives a median |V1 difference| near 0.09 s.
+
+Amendment A5 (decided after the failure, which stays on the record): each lap's Control Line
+crossing is rebuilt as a running sum of its car's exact lap durations plus one offset, fitted as the
+median of that car's date_starts over each run of consecutive laps with known durations
+(erslens.overtake.line_crossings). Both the detection time and the V1 reference use these crossings.
+V1's criterion is unchanged: pooled median of 0.10 s or less over car-laps within 3 s. Committed
+now: if V1 still fails, no verdict OA1-OA6 is read under this registration, and the audit is
+reported as not validated. Test: on a synthetic race with date_start noise of 0.064 s, the rebuilt
+crossings are within 0.05 s of the truth (median under 0.02 s).

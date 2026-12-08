@@ -71,3 +71,23 @@ def test_rule_bound_is_zero_below_290_and_positive_above():
 def test_needed_offset_matches_the_race_figures():
     assert ot.needed_offset_kmh(320.0, 1000.0) == pytest.approx(28.4, abs=0.05)
     assert ot.needed_offset_kmh(350.0, 1000.0) == pytest.approx(34.0, abs=0.05)
+
+
+def test_line_crossings_recover_exact_times_from_noisy_starts():
+    rng = np.random.default_rng(3)
+    rows = []
+    for number, offset in ((1, 0.0), (2, 0.4)):
+        t, true = offset, []
+        durations = 90 + rng.uniform(-1, 1, 40)
+        for lap, dur in enumerate(durations, start=1):
+            true.append(t)
+            noise = rng.normal(0, 0.064)
+            rows.append({"driver_number": number, "lap_number": lap, "true": t,
+                         "date_start": (T0 + pd.Timedelta(t + noise, unit="s")).isoformat(),
+                         "lap_duration": np.nan if lap == 20 else dur})
+            t += dur
+    laps = pd.DataFrame(rows).sample(frac=1, random_state=1)
+    got = ot.line_crossings(laps)
+    err = ((got - T0).dt.total_seconds() - laps["true"]).abs()
+    assert err.max() < 0.05 and err.median() < 0.02
+

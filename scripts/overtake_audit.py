@@ -34,7 +34,8 @@ def slug(event: str) -> str:
 
 def crossings(key: int, cfg: dict) -> pd.DataFrame:
     c, d, a = cfg["centreline_m"], cfg["detection_line_m"], cfg["activation_line_m"]
-    laps = openf1.race_laps(key)
+    laps = openf1.race_laps(key).copy()
+    laps["date_start"] = ot.line_crossings(laps).map(lambda x: None if pd.isna(x) else x.isoformat())
     pit_laps = {(int(p["driver_number"]), int(p["lap_number"])) for p in openf1.get("pit", ("session_key", key))
                 if p.get("lap_number") is not None}
     rows = []

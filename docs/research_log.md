@@ -3735,3 +3735,22 @@ in the code:
 Tests: tests/test_overtake.py and tests/test_overtake_audit.py (curves, race-control periods, line
 timing, gaps, straights across the line, rule bound, needed offset matching 28.4 and 34 km/h,
 eligibility and V2 on a synthetic race).
+
+## 2026-12-08: Overtake audit V1 FAILED on the first race; stage 2 stays blocked
+
+First run (Mexico City only, code 3e114d0): V1, registered as a pooled median |detection-line gap -
+Control Line gap| of 0.10 s or less over car-laps within 3 s, came out at 0.208 s over 904 car-laps.
+V1 is not met. V2 passed (0 violations). Race control carried the messages the design relies on
+(OVERTAKE ENABLED / DISABLED, SAFETY CAR DEPLOYED, RED FLAG; 3 enabled periods); 1,106 stretches
+usable, 334 eligible. No speed has been opened.
+
+Diagnosis so far, from results/overtake/mexico-city/eligibility.csv (gaps only): the signed
+difference has median +0.001 s (no offset), its median size is about 0.20 s in every band of gap
+from 0-0.5 s to 2-3 s, and per-driver medians range from -0.46 s to +0.25 s. Real changes of gap
+over the 433 m between the Detection Line and the Control Line would be larger for cars that are
+fighting than for cars 2-3 s apart; the even spread and the per-car pattern point instead to timing
+noise. Suspected source: OpenF1 date_start, which anchors both the detection time (lap start plus
+lap duration) and the V1 reference. scripts/overtake_timing_check.py tests this: with millisecond
+lap durations, the next date_start should equal date_start plus lap_duration. What is done next
+depends on its result, and any change to the measurement or to V1 will be a dated amendment that
+keeps this failure on the record.

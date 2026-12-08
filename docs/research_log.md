@@ -3582,3 +3582,87 @@ Contents are those of results/dataset at commit fcfeb6f: 16 races, 8,018 clean l
 teams, power units, FIA limits, model calls and the race-week forecasts. Kaggle cannot make a public
 dataset private again, so scripts/export_dataset.py now writes isPrivate false; the README links it.
 New versions follow the same steps: export, check git status, kaggle datasets version.
+
+## 2026-12-08: Overtake audit (OA), design and registered predictions, before any data is opened
+
+Question: how much straight-line speed did 2026 Overtake mode give a car that had it, straight by
+straight and race by race, compared with (a) the most the power rules allow and (b) what a pass on
+that straight needs? The FIA has said it will discuss changes for 2027 with the teams. Nothing in
+this entry has looked at speeds by Overtake status; the only data opened so far are rules texts,
+press reports and one other analysis, listed below.
+
+Already done by others (checked 2026-12-08):
+github.com/znemg/f1-overtake-eligibility-effect-analysis estimates the jump in top speed at the 1 s
+threshold for one race, Miami, with a guessed detection point (back straight +4.6 km/h, 95% 1.4-7.8;
+top straight -0.7, -4.3 to 2.9). Press: The Race (17 November 2026) reports a peak offset of 10 km/h
+for Hamilton on Verstappen at Mexico City and that a pass from 1 s behind on a 1 km straight needs
+28.4 km/h at 320 km/h and 34 km/h at 350 km/h. New here: every 2026 race; the FIA's own Detection
+Line, Activation Line and Detection Gap per race; Overtake-disabled periods from the FIA
+race-control messages; the gap to any car ahead, lapped cars included, as the rule states; and a
+rule bound and a needed offset for each straight.
+
+Rules (to be read on rendered pages before the first run; any change is a dated amendment made
+before data are opened):
+- Sporting B7.2.3 c (Section B Iss 09, read from extracted text): in a race, Overtake is activated
+  at the Activation Line if the car was less than the Detection Gap behind another F1 car when it
+  crossed the Detection Line, and deactivated there otherwise. It is disabled from the start until
+  the leader first crosses the Detection Line, during a Safety Car, in Low Grip Conditions and when
+  the Race Director decides (B7.2.2 b-e). Detection Gap, Detection Line and Activation Line are set
+  for each race (B7.2.1 b vii-ix) in its FIA Power Unit Information document.
+- Technical C5.2.8 (Section C Iss 21, rendered page C64, black): without Overtake, MGU-K power is at
+  most 1800 - 5v kW below 340 km/h, 6900 - 20v to 345, zero above; with Overtake, 7100 - 20v kW
+  below 355 km/h, zero above; both under the 350 kW cap of C5.2.7. So the two differ only above 290
+  km/h, and with Overtake full power lasts to 337.5 km/h. C5.2.10: 0.5 MJ more recharge on an
+  Overtake lap.
+
+Data: every 2026 race (not sprints) in configs/rules_2026_races.yaml with OpenF1 car data and a
+readable FIA document, dry only; Bahrain (Sepang, wet to dry) is excluded before any data are
+opened. Per race: car_data and laps for every car (OpenF1), race-control messages (OpenF1, FIA
+wording "OVERTAKE ENABLED" / "OVERTAKE DISABLED"), the FIA document's Detection Gap, Detection Line
+D, Activation Line A and centreline length C, and the track's straights from its qualifying
+reference lap (the model's track file): full-throttle runs of 400 m or more.
+
+Measurement, per car and lap:
+- Time at the Detection Line: from the car's official line crossing nearer to D (the start of the
+  lap or of the next one), plus or minus the time its own speed trace takes to cover the distance
+  between the line and D (D, or C - D). Gap g: that time minus the latest time any other car crossed
+  D before it (lapped cars count).
+- Eligible on the stretch from A on that lap to A on the next if g < Detection Gap, Overtake was
+  enabled at both crossings (race-control messages; Safety Car and VSC count as disabled until the
+  next "OVERTAKE ENABLED"), and the stretch is green. Laps 1 and pit laps are left out.
+- Outcome: top speed on each straight inside the stretch. This is the effect of having Overtake
+  available, not of pressing it (intention to treat).
+
+Estimator: sharp regression discontinuity in g at the Detection Gap, local linear, triangular
+kernel, MSE-optimal bandwidth, robust bias-corrected 95% interval clustered by driver (rdrobust
+2.1.2, PyPI), per straight of each race; a straight needs 20 laps on each side inside the bandwidth.
+Pooled estimates are inverse-variance weighted. Why this design: being close behind brings a tow
+that changes smoothly with the gap, while eligibility switches at the threshold, so the jump
+separates Overtake from slipstream; a plain eligible-minus-not difference mixes the two (the Miami
+analysis found raw differences of +3.6 to +11.5 km/h where its jumps were -0.8 to +4.6).
+
+Two references per straight, computed before any outcome is opened:
+- Rule bound: a point-mass run of the straight with configs/car_2026.yaml from its entry speed on
+  the qualifying reference lap, once with each C5.2.8 curve and unlimited energy. The difference in
+  top speed is the most the power rules can add with energy to spare (sensitivity: drag area
+  +/-10%).
+- Needed offset: v^2 x 1 s / L for top speed v and straight length L, the simple calculation The
+  Race uses, which gives its 28.4 km/h at 320 km/h on 1 km.
+
+Validation, which must pass before any verdict is read:
+- V1: for cars that cross the line within 3 s of the car ahead, the detection-line gap and the gap
+  at the official line crossings differ by a median of 0.10 s or less.
+- V2: no lap is eligible inside a period the race-control messages mark as disabled.
+
+Registered predictions:
+- OA1: pooled over straights whose reference top speed is 300 km/h or more, the jump is positive,
+  95% interval above zero.
+- OA2: pooled over straights whose reference top speed is below 285 km/h, the 95% interval includes
+  zero and the estimate is within +/-2 km/h (the curves differ only above 290 km/h).
+- OA3: the jump is below the rule bound on at least 80% of the straights where both exist.
+- OA4: the jump is below the needed offset on every straight of 300 km/h or more.
+- OA5: Spearman between rule bound and jump across straights is above 0.3.
+Reported only: the Miami back straight beside +4.6 km/h; Mexico City laps with Hamilton within the
+Detection Gap of Verstappen beside The Race's 10 km/h; a donut check leaving out |g - gap| < 0.05 s.
+Code: scripts/fia_pu_info.py downloads the FIA documents; the FIA values go into
+configs/overtake_2026.yaml, each read on its rendered page, before any code that opens speeds runs.

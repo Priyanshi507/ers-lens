@@ -3857,3 +3857,19 @@ Reported only: the isolation forest beside the change-point detector; Russell at
 the Safety Car); every alarm with its lap and the counts' windows. Four events cannot show that the
 monitor works in general; a pass is a reason to run it on every 2026 race, with its counts and exact
 binomial intervals, and nothing more.
+
+## 2026-12-12: Power-unit health monitor, V2 done on the documents' text; two Australia entries added
+
+V2 was registered as a check of every label value on the rendered FIA page. The browser used here
+downloads FIA PDFs without displaying them, so the check was a second, separate read of each
+document's text, compared with configs/pu_elements_2026.yaml by script, not a visual check.
+
+All 22 "PU Elements used per Driver up to now" documents agree with the config in every count (22
+cars, 7 elements), every car number and stand-in driver, and every document number, date and time.
+The Bahrain in-weekend Documents 14 and 30 agree too.
+
+The Australia in-weekend list was incomplete: it had Document 52 only. Documents 34 (Russell: ES,
+PU-CE, PU-ANC, 7 March) and 56 (Antonelli: PU-ANC, 8 March) are added; both already show in the
+China counts, so no count changes. Document 56 gives Antonelli's previously used PU-ANC as 2, which
+nothing earlier supports; the counts keep China's figure. No label, incident window or prediction
+changes. No telemetry has been opened.

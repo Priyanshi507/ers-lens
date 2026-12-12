@@ -1,11 +1,11 @@
 # Power-unit elements each car had used, from the FIA Technical Delegate's "PU Elements used per Driver
 # up to now" document of each 2026 race:
 # https://www.fia.com/system/files/decision-document/2026_<slug>_grand_prix_-_pu_elements_used_per_driver_up_to_now.pdf
-# Values transcribed from the documents' text on 2026-12-12; to be checked on the rendered pages before
-# any telemetry is opened (research log 2026-12-12). Australia has no such document; its row would be
-# all zeros before the first race. Times are the documents' own, local to the track; each is issued
-# before or around Free Practice 1, so it counts what was used up to the previous race plus anything
-# fitted for this one by then.
+# Values transcribed from the documents' text on 2026-12-12 and confirmed the same day by a second,
+# separate read of every document (research log 2026-12-12, V2). Australia has no such document;
+# its row would be all zeros before the first race. Times are the documents' own, local to the
+# track; each is issued before or around Free Practice 1, so it counts what was used up to the
+# previous race plus anything fitted for this one by then.
 # Counts follow the car, not the driver: when a driver stood in, the document kept the car's history
 # under the new name (Italy to Azerbaijan, Lawson carried car 6's counts and Tsunoda car 30's; Sao
 # Paulo, Hirakawa carried car 31's; Las Vegas on, Camara the same). So rows are keyed by seat
@@ -665,13 +665,18 @@ events:
 # unchanged, so this is a reattribution, not a new part; it is the one decrease the tests allow.
 reattributed:
   - {event: Italian Grand Prix, element: EXH, from: mercedes/12, to: mercedes/63}
-# New elements the FIA listed inside a weekend ("New PU Elements for this Competition"), read for the
-# pilot races so far. Each must show up in the next "up to now" document.
+# New elements the FIA listed inside a weekend ("New PU Elements for this Competition"). Read so far
+# for Australia (all four documents) and Bahrain. Each must show up in the next "up to now" document.
+# Australia Doc 14 only says every car starts the season with new elements. Doc 56 gives Antonelli's
+# previously used PU-ANC as 2, but nothing earlier records a second one and China's count after this
+# change is 2, so the counts keep China's figure.
 in_weekend:
   Australia:
+    - {doc: 34, issued: '2026-03-07 16:56', seat: mercedes/63, new: [ES, PU-CE, PU-ANC]}
     - {doc: 52, issued: '2026-03-08 12:23', seat: williams/55, new: [ES, PU-CE, PU-ANC]}
     - {doc: 52, issued: '2026-03-08 12:23', seat: aston_martin/18, new: [PU-ANC]}
     - {doc: 52, issued: '2026-03-08 12:23', seat: audi/5, new: [PU-ANC]}
+    - {doc: 56, issued: '2026-03-08 14:15', seat: mercedes/12, new: [PU-ANC]}
   Bahrain Grand Prix:
     - {doc: 14, issued: '2026-10-02 12:31', seat: red_bull/6, new: [ICE]}
     - {doc: 14, issued: '2026-10-02 12:31', seat: rb/41, new: [ICE, TC, EXH, PU-ANC]}

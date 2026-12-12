@@ -243,7 +243,7 @@ def forest_flags(X: np.ndarray, seed: int = 0, min_fit: int = FOREST_MIN_FIT,
 
 
 SC = re.compile(r"(?<!VIRTUAL )SAFETY CAR DEPLOYED")
-VSC = re.compile(r"VIRTUAL SAFETY CAR DEPLOYED")
+VSC = re.compile(r"\bVSC DEPLOYED|VIRTUAL SAFETY CAR DEPLOYED")
 ENDS = re.compile(r"IN THIS LAP|ENDING|TRACK CLEAR")
 
 

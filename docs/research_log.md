@@ -3945,3 +3945,25 @@ scripts/pu_health_pilot.py, configs/pu_health_2026.yaml):
 
 Tested only on synthetic laps (tests/test_pu_health.py, tests/test_pu_health_pilot.py). No speed,
 rpm or lap data for these races, and no row of laps.csv for them, has been opened.
+
+## 2026-12-12: Power-unit health monitor, first run stopped at the Sepang rule; VSC wording fixed before any verdict
+
+The first run (commit 2673ebe, pushed first) printed each race's bands and neutralised periods and
+stopped at the Hadjar rule, as designed. No signal, alarm or check was printed or saved.
+
+Cause: the 2026 race-control feed says "VSC DEPLOYED" and "VSC ENDING", not "VIRTUAL SAFETY CAR
+DEPLOYED", so no VSC was found in any race, and laps under one would have counted as green. The
+registered rule (laps under a VSC are left out) is unchanged; the code now reads both wordings.
+
+The race-control messages and classifications (read without telemetry) show VSCs in Canada on laps
+31-32, 46 and 53-54 and in Barcelona on laps 41-42 and 63-65. At Sepang: Safety Car on laps 9-12, a
+VSC from lap 43 (Albon stopped; classified with 41 laps), and a Safety Car on laps 45-51. Hadjar
+pitted on laps 9 (under the first Safety Car), 31 and 44 (under the VSC). The registered rule
+therefore picks the second Safety Car, and the problem lap is 44, his last lap completed before it.
+Stated before any result: lap 43 (VSC) and lap 44 (pit) are left out of the detector, so for bah-had
+PH1 can only be met by an alarm on lap 42. The restart laps he described (52 and 53) fall outside the
+window; any alarm there is reported only. Other problem laps from the classification: Russell in
+Canada 30 (29 laps classified, matching the report), Antonelli at Barcelona 62 (61 laps).
+
+Not monitored, by the registered teammate rule: Lawson in Canada (Lindblad did not start) and
+Hadjar at Monaco (Verstappen stopped on the formation lap).

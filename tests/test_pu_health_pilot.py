@@ -79,3 +79,13 @@ def test_pilot_runs_end_to_end_on_a_fake_race(monkeypatch, tmp_path):
     assert not {15, 16}.intersection(cars[44]["laps"])
     assert out["v1_rows"] and out["ph3_rows"]
     assert sum(len(c["episodes"]) for c in out["cars"] if c["healthy"]) <= 1
+
+
+def test_hadjar_rule_takes_the_safety_car_after_the_vsc_he_pitted_under():
+    t = lambda m: pd.Timestamp("2026-10-04 08:00", tz="UTC") + pd.Timedelta(minutes=m)  # noqa: E731
+    periods = [{"kind": "SC", "start": t(52), "end": t(58)}, {"kind": "VSC", "start": t(114), "end": t(131)},
+               {"kind": "SC", "start": t(116), "end": t(131)}]
+    car = pd.DataFrame([{"lap": n, "pit": n == 44, "start": t(2 * n + 25), "end": t(2 * n + 27)} for n in range(40, 47)]
+                       + [{"lap": 9, "pit": True, "start": t(51), "end": t(53)}])
+    car = car.sort_values("lap")
+    assert pilot.problem_lap("before_safety_car", 6, None, car, periods) == 44

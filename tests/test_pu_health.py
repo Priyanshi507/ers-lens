@@ -134,6 +134,18 @@ def test_neutral_periods_and_lap_overlap():
     assert not ph.overlaps(t(11), t(11.5), got, kinds=("SC",))
 
 
+def test_neutral_periods_read_the_2026_feed_wording():
+    t = lambda m: pd.Timestamp("2026-10-04 09:00", tz="UTC") + pd.Timedelta(minutes=m)  # noqa: E731
+    msgs = [{"date": t(0), "category": "SafetyCar", "message": "VSC DEPLOYED"},
+            {"date": t(1), "category": "Flag", "flag": "CLEAR", "scope": "Sector", "message": "CLEAR IN TRACK SECTOR 3"},
+            {"date": t(5), "category": "SafetyCar", "message": "SAFETY CAR DEPLOYED"},
+            {"date": t(18), "category": "SafetyCar", "message": "SAFETY CAR IN THIS LAP"},
+            {"date": t(30), "category": "SafetyCar", "message": "VSC DEPLOYED"},
+            {"date": t(32), "category": "SafetyCar", "message": "VSC ENDING"}]
+    got = [(p["kind"], p["start"], p["end"]) for p in ph.neutral_periods(msgs, t(60))]
+    assert got == [("VSC", t(0), t(18)), ("SC", t(5), t(18)), ("VSC", t(30), t(32))]
+
+
 def test_v1_compares_each_cars_last_five_laps_with_the_rest():
     rows = pd.DataFrame({"car": [1] * 20, "lap": range(2, 22), "rejected": [False] * 14 + [True] + [False] * 5})
     got = ph.v1(rows)

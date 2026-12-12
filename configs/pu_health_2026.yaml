@@ -16,3 +16,33 @@ problem_lap:
   mon-nor: 45
   bar-ant: after_last_classified
   bah-had: before_safety_car
+# Amendment A2 (research log 2026-12-12, "amendment A2"): the redesigned detector is developed on the
+# seven races above and judged once on the sixteen below, none of whose telemetry has been opened.
+a2:
+  test_races:
+    - {event: Australia, date: 2026-03-08}
+    - {event: China, date: 2026-03-15}
+    - {event: Japan, date: 2026-03-29}
+    - {event: Austria, date: 2026-06-28}
+    - {event: British Grand Prix, date: 2026-07-05}
+    - {event: Dutch Grand Prix, date: 2026-08-23}
+    - {event: Italian Grand Prix, date: 2026-09-06}
+    - {event: Spanish Grand Prix, date: 2026-09-13}
+    - {event: Azerbaijan Grand Prix, date: 2026-09-26}
+    - {event: Singapore Grand Prix, date: 2026-10-11}
+    - {event: United States Grand Prix, date: 2026-10-25}
+    - {event: Mexico City Grand Prix, date: 2026-11-01}
+    - {event: São Paulo Grand Prix, date: 2026-11-08}
+    - {event: Las Vegas Grand Prix, date: 2026-11-21}
+    - {event: Qatar Grand Prix, date: 2026-11-29}
+    - {event: Abu Dhabi Grand Prix, date: 2026-12-06}
+  problem_lap:
+    chn-ver: after_last_classified
+    aut-str: 45
+    sao-str: 30
+    qat-alo: 34
+  laps_completed:
+    chn-ver: 45
+    aut-str: 45
+    sao-str: 30
+    qat-alo: 34

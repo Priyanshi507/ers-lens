@@ -4011,3 +4011,117 @@ largest change probability on any car was 0.28 (median 0.06), against an alarm l
 
 Next: scripts/pu_health_funnel.py counts, per race, the laps left after each step (green, cleaning,
 a valid band, the own five-lap reference, a teammate on the same lap) and why bands were refused.
+
+## 2026-12-12: Power-unit health monitor, exploratory: where the laps were lost
+
+Exploratory, from scripts/pu_health_funnel.py on the seven pilot races. Of 6941 green car-laps,
+3590 survived the Finding-4 cleaning, 1798 had at least one valid band, 1304 had the car's own
+five-lap reference and 454 reached the detector with a teammate on the same lap.
+
+- The cleaning was written for the longest straight of a race and rejects whole laps. In Hungary it
+  rejected all 1297 green laps (no flat-out run 463, no braking 343, data ending before braking 281).
+  Elsewhere most rejections are telemetry gaps anywhere from the start of the lap to the braking point
+  of that one straight, not only on the straights the monitor uses.
+- The fixed distance bands start where the reference lap starts its straight, but most cars are still
+  on part throttle a few metres in: a median of 7 to 32 m into the band in Canada, Monaco, Miami and
+  Belgium, and 53 m in Bahrain. In Barcelona the only band (3825 to 4230 m) was refused on all 624
+  clean laps because drivers lifted about 397 m in, before the braking zone (lift and coast); in
+  Bahrain two of three bands were refused on 98% of laps.
+- The own five-lap reference and the same-lap teammate then removed three quarters of what was left.
+
+So the pilot measured the cleaning and the band rule more than the cars. The pilot verdicts stand.
+
+## 2026-12-12: Power-unit health monitor, amendment A2, new incidents and a redesigned detector registered before any telemetry of the test races is opened
+
+The seven pilot and control races are now development races: their telemetry has been opened and
+their four grade-A incidents have been seen, so they cannot judge a redesign. A2 is developed on them
+and judged once on the sixteen other 2026 races (configs/pu_health_2026.yaml, a2.test_races), whose
+telemetry has not been opened for this monitor.
+
+New labels (configs/pu_incidents_2026.yaml, read 2026-12-12 on the linked pages; laps completed from
+the formula1.com 2026 race results the same day). The search covered all sixteen races, in team and
+power-unit maker reports first and the press after; it is not exhaustive.
+- Monitored, grade A: Verstappen in China (ERS cooling, 45 of 56 laps), Stroll in Austria (Honda
+  retired the car after "unusual battery data"; its race report places the problem at the Turn 1 exit
+  on lap 45), Stroll in Sao Paulo (Honda: "an ERS issue ... on Lap 30"), Alonso in Qatar (battery
+  failure, lap 34; the lap is from karlobag.eu's account of Honda's report, matching the 34 laps
+  completed). Three of the four are Honda-powered Aston Martins, so this test leans on one maker.
+- Grade A but not monitorable: both Aston Martins in Mexico City (ERS cooling, pitted at the end of
+  lap 3, out after 5 laps), before any detector could have reference laps.
+- Grade B, kept so they are not counted as healthy: Bottas in the United States (suspected power unit,
+  48 laps by one source and 51 by another), Russell in Azerbaijan (no turbo after lifting for a late
+  yellow, won), and two Alonso stops where he suspected the engine and Honda found nothing in the data
+  (Azerbaijan, Las Vegas).
+- Not incidents: Hadjar in Australia (a power-unit failure in the press only; Australia has no parts
+  document and he did not finish, so he is neither monitored nor healthy); Colapinto's energy-store
+  failure in Singapore was in the Sprint; drivers running short of battery energy (Russell and
+  Hamilton in Japan, Antonelli on the last lap in Las Vegas, Russell in Abu Dhabi) is planned energy
+  management and those cars stay healthy, which is what PH2 and PH3 must tolerate. Reports found for
+  Singapore (Hadjar), Italy (Verstappen) and Britain (Russell) were from earlier seasons.
+- The FIA counts agree with the lag found before: car 18 shows a new energy store and control
+  electronics one race after Austria and one race after Sao Paulo, car 3 a new MGU-K one race after
+  China; nothing follows Qatar because Abu Dhabi is the last document.
+
+Problem laps (a2.problem_lap): 45, 30 and 34 as reported; China by the original rule, the lap after
+the last completed lap (46). The run stops if the classification it fetches gives a different number
+of laps completed for any of the four (a2.laps_completed).
+
+Signal, replacing the distance bands and the Finding-4 cleaning:
+- Gates, per race and straight (straights of 400 m or more from the race's reference lap, as before):
+  on every green, non-pit lap of every car take the longest run inside the straight with full
+  throttle and no brake. The lower gate is the 90th percentile of the speed at the run's first sample
+  plus 10 km/h, rounded up to 10 km/h; the upper gate is the 10th percentile of the run's highest speed
+  minus 10 km/h, rounded down to 10 km/h, and at most 280 km/h (below 290 km/h, where Overtake and the
+  standard MGU-K curve are the same). A straight is used if the gates are at least 40 km/h apart. This
+  places both gates inside the flat-out part of the straight, after the corner exit and before any
+  lift and coast.
+- Gate time: from the speed first reaching the lower gate to first reaching the upper gate, by linear
+  interpolation, valid only if both crossings lie inside the flat-out run, no two samples between
+  them are more than 60 m apart, and the speed is not stale between them (four equal samples in a
+  row more than 15 km/h below the run's peak, the Finding-4 rule applied only here). Bad data is
+  judged only inside the gate, never by whole-lap cleaning. A lap whose flat-out run ends below the
+  upper gate is recorded as "short", not as bad data (fewer than one lap in ten by construction);
+  short laps are reported per car and V1 counts them as rejected, since a failing car may be one.
+- s1: gate time minus the car's median over its previous five valid gate times on that straight.
+- s2: s1 minus the median s1 of the other cars with a valid s1 on the same straight and lap number,
+  if there are at least five (the field replaces the teammate: it cancels track, wind and rubber the
+  same way, survives a teammate's retirement, as in Qatar after lap 25, and one other failing car
+  barely moves a median of five or more).
+- x, per car and lap: the mean of s2 over the straights valid on that lap.
+
+Detector: the pilot's change-point detector on x, with the same hazard (1/50), alarm rule and
+MIN_EARLIER (3). Its prior scale is set on the development races to the median, over cars, of the
+standard deviation of x's lap-to-lap differences divided by the square root of 2. Baseline, reported
+only: the isolation forest on (mean s1, x).
+
+Development: the code runs first on the seven development races and reports coverage per race and per
+incident window. The values above (percentiles, the 10 km/h margins, the 40 km/h minimum, five other
+cars, five reference laps) may be changed once, in one dated entry before any test race is opened,
+and only to reach coverage; no value is chosen by looking at alarms on incident cars. Then they are
+frozen with the prior scale.
+
+Checks on the test races, which must pass before any prediction is read; if one fails, no prediction
+is read and this registration ends:
+- V1: the gate rules reject each car's last five green laps at no more than twice the rate of its
+  other green laps, pooled.
+- C1 (coverage): at least half of all green car-laps get an x, and at least 3 of the 4 monitored
+  incidents have an x on a lap of their window with at least four earlier x laps.
+
+Registered predictions on the test races:
+- PH1: the right car is flagged within the 3 laps up to and including the problem lap in at least
+  2 of the 4 monitored incidents. The pit-in lap of a retirement has no x, so the window may hold only
+  two laps; a sudden failure, as Sao Paulo is described, may give no warning.
+- PH2: alarm episodes on healthy cars (classified finishers with no listed incident in that race) are
+  at most 0.05 per car per race, pooled over the sixteen races, about one per race; the per-race counts
+  and an exact Poisson interval are reported. The pilot's "at most one in every race" is replaced
+  because over sixteen races it would turn one noisy race into a failure of the whole monitor.
+- PH3: on the car's laps with the dataset's clipping flag set (planned clipping), the alarm rate is at
+  most 1.5 times the rate on its other green laps, pooled. The pilot compared laps where both
+  teammates clip; with the field as reference, the car's own flag is the comparable case. The
+  dataset (results/dataset/laps.csv) has the flag for nine of the sixteen test races (China, Japan,
+  Austria, Netherlands, Italy, Spain, Azerbaijan, Singapore, United States), so PH3 is judged there.
+
+Reported only: the isolation forest; the Mexico City and grade-B cars with their x traces; the
+energy-management cases above; the development results. Four incidents cannot show that the monitor
+works in general; a pass is a reason to run it on the 2027 season as it happens, registered in the
+same way, and nothing more.

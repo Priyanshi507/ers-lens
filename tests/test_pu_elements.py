@@ -58,11 +58,28 @@ def test_new_elements_inside_a_weekend_reach_the_next_document():
 
 def test_incidents_name_real_seats_and_events():
     inc = yaml.safe_load(open(CONFIG.parent / "pu_incidents_2026.yaml"))["incidents"]
-    assert len({i["id"] for i in inc}) == len(inc) == 10
+    assert len({i["id"] for i in inc}) == len(inc) == 20
     for i in inc:
         assert i["seat"] in CFG["seats"] and i["event"] in CFG["events"], i["id"]
         assert i["grade"] in ("A", "B") and i["source"].startswith("https://"), i["id"]
-    assert sum(i["grade"] == "A" and i["in_race"] for i in inc) == 4
+    grade_a = [i for i in inc if i["grade"] == "A" and i["in_race"]]
+    assert len(grade_a) == 10
+    assert sorted(i["id"] for i in grade_a if not i.get("monitorable", True)) == ["mex-alo", "mex-str"]
+
+
+def test_a2_tests_only_races_the_pilot_never_used():
+    health = yaml.safe_load(open(CONFIG.parent / "pu_health_2026.yaml"))
+    inc = {i["id"]: i for i in yaml.safe_load(open(CONFIG.parent / "pu_incidents_2026.yaml"))["incidents"]}
+    pilot = {r["event"] for r in health["races"]}
+    test = [r["event"] for r in health["a2"]["test_races"]]
+    assert len(set(test)) == len(test) == 16 and not pilot & set(test)
+    assert set(test) | pilot == set(CFG["events"]) | {"Australia"}
+    monitored = {k for k, i in inc.items() if i["grade"] == "A" and i["in_race"] and i["event"] in test
+                 and i.get("monitorable", True)}
+    assert set(health["a2"]["problem_lap"]) == set(health["a2"]["laps_completed"]) == monitored
+    for k, rule in health["a2"]["problem_lap"].items():
+        done = health["a2"]["laps_completed"][k]
+        assert rule == "after_last_classified" or done <= rule <= done + 1, k
 
 
 def test_incident_windows_match_the_documents():

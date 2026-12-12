@@ -188,7 +188,8 @@ def main() -> int:
         print("V1 failed: the cleaning is amended first; no prediction is read.")
         return 1
     alarm_laps = {c["incident"]: c["alarm_laps"] for x in races for c in x["cars"] if c["incident"]}
-    grade_a = {i["id"] for i in incidents if i["grade"] == "A" and i["in_race"]}
+    pilot_events = {r["event"] for r in cfg["races"]}
+    grade_a = {i["id"] for i in incidents if i["grade"] == "A" and i["in_race"] and i["event"] in pilot_events}
     found = {k: v for x in races for k, v in x["problem_laps"].items()}
     problem = {k: found.get(k) for k in sorted(grade_a)}
     summary["ph1"] = ph.ph1(alarm_laps, problem)

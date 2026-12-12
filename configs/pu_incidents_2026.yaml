@@ -7,6 +7,7 @@
 # next_window, window_after: elements the FIA "up to now" counts (configs/pu_elements_2026.yaml) show
 # as new for that seat from this race's document to the next, and in the window after that. Red Bull's
 # ICE at Sepang was fitted before Free Practice 1 (Doc 14), so it is not the race-day battery problem.
+# monitorable: false marks a problem that starts before any detector could have reference laps.
 incidents:
   - id: chn-nor
     event: China
@@ -107,6 +108,110 @@ incidents:
     source: https://www.pitdebrief.com/post/russell-angry-with-power-issues-after-lap-1-dnf-at-2026-f1-belgian-gp/
     next_window: []
     window_after: [ICE, TC]
+    in_race: true
+  # Added 2026-12-12 for amendment A2, before any telemetry of these races is opened (research log).
+  # Laps completed are the formula1.com 2026 race results read the same day.
+  - id: chn-ver
+    event: China
+    seat: red_bull/3
+    grade: A
+    when: retired after 45 of 56 laps; the lap the problem began is not given
+    what: '"we had to retire the car with the ERS cooling issues" (Verstappen)'
+    source: https://www.formula1.com/en/latest/article/verstappen-reveals-reason-for-frustrating-retirement-in-china-as-he-admits.2DtXUxYR0zZozHp4l54ZpK
+    next_window: []
+    window_after: [MGU-K, PU-ANC]
+    in_race: true
+  - id: aut-str
+    event: Austria
+    seat: aston_martin/18
+    grade: A
+    when: from the Turn 1 exit on lap 45 of 71; 45 laps completed, retired on lap 46 (Krack)
+    what: '"retire the car on Lance''s side as a precaution, after seeing some unusual battery data" (Honda)'
+    source: https://honda.racing/f1/post/f1-2026-rd08-race
+    next_window: [EXH, ICE, PU-ANC, TC]
+    window_after: [ES, PU-CE]
+    in_race: true
+  - id: mex-alo
+    event: Mexico City Grand Prix
+    seat: aston_martin/14
+    grade: A
+    when: from the start; pitted at the end of lap 3 to cool the car, retired after 5 laps
+    what: '"our ERS cooling circuit got some stress in special circumstances" (Honda)'
+    source: https://formula1.com/en/latest/article/why-aston-martins-mexico-city-grand-prix-ended-after-five-laps.2j9GYm3FSjAOGu23hmaMTA
+    next_window: []
+    window_after: []
+    in_race: true
+    monitorable: false
+  - id: mex-str
+    event: Mexico City Grand Prix
+    seat: aston_martin/18
+    grade: A
+    when: from the start; pitted with Alonso at the end of lap 3, retired after 5 laps
+    what: the same ERS cooling problem as Alonso's (Honda)
+    source: https://formula1.com/en/latest/article/why-aston-martins-mexico-city-grand-prix-ended-after-five-laps.2j9GYm3FSjAOGu23hmaMTA
+    next_window: []
+    window_after: []
+    in_race: true
+    monitorable: false
+  - id: sao-str
+    event: São Paulo Grand Prix
+    seat: aston_martin/18
+    grade: A
+    when: lap 30 of 71; 30 laps completed
+    what: '"we suffered an ERS issue on Lance''s car on Lap 30" (Orihara, Honda)'
+    source: https://www.grandepremio.com/en/f1/honda-suspects-recurring-ers-problem-after-strolls-sao-paulo-gp-retirement/
+    next_window: []
+    window_after: [ES, PU-CE]
+    in_race: true
+  - id: qat-alo
+    event: Qatar Grand Prix
+    seat: aston_martin/14
+    grade: A
+    when: lap 34 of 57 (karlobag.eu, from Honda's report); 34 laps completed
+    what: '"Fernando was forced to retire with a battery failure" (Krack)'
+    source: https://www.formula1.com/en/latest/article/what-the-teams-said-race-day-in-qatar-2026.g6YbgxKkDW7Udph8h1Yti
+    next_window: []
+    window_after: []
+    in_race: true
+  - id: aze-alo
+    event: Azerbaijan Grand Prix
+    seat: aston_martin/14
+    grade: B
+    when: retired; lap not given
+    what: '"We suspect an engine problem" (Alonso); Honda found no issue in the data'
+    source: https://www.planetf1.com/news/fernando-alonso-honda-engine-2026-azerbaijan-grand-prix
+    next_window: [ES, EXH, ICE, PU-ANC, TC]
+    window_after: []
+    in_race: true
+  - id: aze-rus
+    event: Azerbaijan Grand Prix
+    seat: mercedes/63
+    grade: B
+    when: late, after lifting for a yellow flag, to the finish; he won
+    what: '"when I went back I had no turbo" (Russell); the team has not described it'
+    source: https://www.planetf1.com/news/george-russell-turbo-failure-azerbaijan-grand-prix-win
+    next_window: []
+    window_after: []
+    in_race: true
+  - id: usa-bot
+    event: United States Grand Prix
+    seat: cadillac/77
+    grade: B
+    when: sudden, braking into Turn 1; 48 of 56 laps (gmauthority) against "lap 51" (F1 video title)
+    what: suspected power-unit issue; part not named
+    source: https://gmauthority.com/blog/2026/10/only-one-cadillac-f1-car-finished-2026-u-s-grand-prix/
+    next_window: [EXH]
+    window_after: [ES, ICE, MGU-K, PU-ANC, PU-CE, TC]
+    in_race: true
+  - id: lvg-alo
+    event: Las Vegas Grand Prix
+    seat: aston_martin/14
+    grade: B
+    when: down on power all race, stopped on the final lap and classified
+    what: '"it felt like we had a PU issue" (Alonso); Honda found no issue in the data or maintenance'
+    source: https://www.planetf1.com/news/fernando-alonso-honda-las-vegas-gp-retirement
+    next_window: [EXH]
+    window_after: []
     in_race: true
 # Not graded yet: the Sepang formation laps, where the FIA tied power losses on Ferrari-powered and
 # other cars to low engine speed, low grip and wet-weather energy settings, fixed by software before

@@ -3967,3 +3967,28 @@ Canada 30 (29 laps classified, matching the report), Antonelli at Barcelona 62 (
 
 Not monitored, by the registered teammate rule: Lawson in Canada (Lindblad did not start) and
 Hadjar at Monaco (Verstappen stopped on the formation lap).
+
+## 2026-12-12: Power-unit health monitor, pilot verdicts
+
+Run on the pushed commit 1d9bb57, on all seven registered races. Every race's neutralised periods
+were found. At Sepang the rule picked Hadjar's second Safety Car (from 09:58:26 UTC), so his problem
+lap is 44, as stated in the entry before this one. Lawson in Canada, Hadjar at Monaco and Antonelli
+in Belgium were not monitored, because their teammates have no race laps.
+
+| Check | Result | Verdict |
+|---|---|---|
+| V1 | the cleaning rejected 0.470 of the last five green laps (745) and 0.484 of the others (6196) | pass |
+| PH1 | 0 of 4 grade-A incidents flagged within 3 laps of the problem lap | **fail** |
+| PH2 | 0 alarm episodes on cars with no reported problem, in every race | pass |
+| PH3 | alarm rate 0.000 on 198 laps where both teammates clip, 0.000 on 96 other laps | pass |
+
+The registered detector did not find the reported incidents, and this verdict stands. It raised no
+alarm on any car on any lap, so the PH2 and PH3 passes show only that it was silent, not that it
+tells a fault from planned clipping. Reported only: the isolation forest flagged 3 laps on cars
+with no reported problem and none on incident cars. V1 also shows that the cleaning rejects about
+half of all green laps, late or not.
+
+Anything changed after this point is exploratory. A changed detector has to be registered again and
+judged on races outside these seven. The first exploratory step is scripts/pu_health_diagnose.py,
+which reads only the pilot's output and reports, per car, how many laps the detector saw, how much
+s2 moves from lap to lap, and the largest change probability it reached.

@@ -1,0 +1,81 @@
+# Power-unit and ERS problems in 2026 races that a team or the FIA described, for the power-unit health
+# monitor (research log 2026-12-12). Read 2026-12-12 in the reports linked; laps as the reports give them.
+# Grade A: the team or FIA names the power unit, battery or electrical system and says when in the race.
+# Grade B: a power-unit problem is reported, but the part or the time in the race is not.
+# next_window, window_after: elements the FIA "up to now" counts (configs/pu_elements_2026.yaml) show
+# as new for that seat from this race's document to the next, and in the window after that. Red Bull's
+# ICE at Sepang was fitted before Free Practice 1 (Doc 14), so it is not the race-day battery problem.
+incidents:
+  - id: chn-nor
+    event: China
+    seat: mclaren/1
+    grade: B
+    when: before the start; the car did not leave the garage
+    what: electrical fault in a Mercedes power-unit component the car could not communicate with
+    source: https://racer.com/2026/03/15/mclaren-failed-to-make-chinese-gp-after-separate-power-unit-issues
+    next_window: []
+    window_after: [ES, PU-CE, PU-ANC]
+    in_race: false
+  - id: chn-pia
+    event: China
+    seat: mclaren/81
+    grade: B
+    when: on the grid; the car would not restart after the anthem
+    what: electrical fault in the same Mercedes component, of a different nature (Stella)
+    source: https://racer.com/2026/03/15/mclaren-failed-to-make-chinese-gp-after-separate-power-unit-issues
+    next_window: []
+    window_after: []
+    in_race: false
+  - id: can-rus
+    event: Canada
+    seat: mercedes/63
+    grade: A
+    when: lap 30, leading
+    what: '"an engine kill caused by a failure in the battery", heat damage seen after (Allison)'
+    source: https://www.crash.net/f1/news/1096268/1/mercedes-uncovers-details-george-russells-catastrophic-failure-f1-canadian-gp
+    next_window: []
+    window_after: [MGU-K, PU-ANC]
+    in_race: true
+  - id: mon-nor
+    event: Monaco Grand Prix
+    seat: mclaren/1
+    grade: A
+    when: lap 45 of 78, told to stop from P8; second battery-related problem of the weekend
+    what: power-unit problem; earlier fixes "made the problem worse" (Norris)
+    source: https://www.pitdebrief.com/post/norris-on-dnf-cause-and-lack-of-pace-at-2026-f1-monaco-gp/
+    next_window: [MGU-K, PU-ANC]
+    window_after: []
+    in_race: true
+  - id: bar-ant
+    event: Barcelona Grand Prix
+    seat: mercedes/12
+    grade: A
+    when: running second; lap not given
+    what: lost all electrical power; same broad part of the battery as Canada (Allison)
+    source: https://readmotorsport.com/2026/06/19/mercedes-confirms-battery-fault-behind-costly-dnfs-as-title-lead-shrinks/
+    next_window: []
+    window_after: [ICE, TC, EXH, ES, PU-CE, PU-ANC]
+    in_race: true
+  - id: bah-rus
+    event: Bahrain Grand Prix
+    seat: mercedes/63
+    grade: B
+    when: under the Safety Car with five laps left
+    what: sudden power-unit failure, "sensors misbehaving" (Lord); part not named
+    source: https://www.autosport.com/f1/news/russell-to-take-grid-penalty-in-singapore-due-to-sepang-retirement/10862556/
+    next_window: []
+    window_after: [ICE, TC, EXH, MGU-K, ES, PU-CE]
+    in_race: true
+  - id: bah-had
+    event: Bahrain Grand Prix
+    seat: red_bull/6
+    grade: A
+    when: the last couple of laps before the Safety Car and the first two after the restart
+    what: battery low, unable to defend on the straights; lost third to Hamilton and fourth to Leclerc
+    source: https://www.motorsport.com/f1/news/isack-hadjar-left-stunned-by-lewis-hamilton-after-malaysian-gp-battery-issue/10862304/
+    next_window: [ICE]
+    window_after: [ICE, TC, EXH, PU-ANC]
+    in_race: true
+# Not graded yet: the Sepang formation laps, where the FIA tied power losses on Ferrari-powered and
+# other cars to low engine speed, low grip and wet-weather energy settings, fixed by software before
+# the start. It is a calibration event, not a part failure, and falls before racing laps.

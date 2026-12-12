@@ -1,0 +1,680 @@
+# Power-unit elements each car had used, from the FIA Technical Delegate's "PU Elements used per Driver
+# up to now" document of each 2026 race:
+# https://www.fia.com/system/files/decision-document/2026_<slug>_grand_prix_-_pu_elements_used_per_driver_up_to_now.pdf
+# Values transcribed from the documents' text on 2026-12-12; to be checked on the rendered pages before
+# any telemetry is opened (research log 2026-12-12). Australia has no such document; its row would be
+# all zeros before the first race. Times are the documents' own, local to the track; each is issued
+# before or around Free Practice 1, so it counts what was used up to the previous race plus anything
+# fitted for this one by then.
+# Counts follow the car, not the driver: when a driver stood in, the document kept the car's history
+# under the new name (Italy to Azerbaijan, Lawson carried car 6's counts and Tsunoda car 30's; Sao
+# Paulo, Hirakawa carried car 31's; Las Vegas on, Camara the same). So rows are keyed by seat
+# (team / car number at the first race), and drivers lists who drove a seat where that differs.
+# Elements, in order: ICE, TC, EXH, MGU-K, ES, PU-CE, PU-ANC. Allowance for 2026: 4 of ICE, TC, EXH
+# (Section B 8.2.2, as the Bahrain documents state it).
+elements: [ICE, TC, EXH, MGU-K, ES, PU-CE, PU-ANC]
+seats:
+  mclaren/81: PIA
+  mclaren/1: NOR
+  mercedes/63: RUS
+  mercedes/12: ANT
+  red_bull/3: VER
+  red_bull/6: HAD
+  ferrari/16: LEC
+  ferrari/44: HAM
+  williams/23: ALB
+  williams/55: SAI
+  rb/41: LIN
+  rb/30: LAW
+  aston_martin/18: STR
+  aston_martin/14: ALO
+  haas/31: OCO
+  haas/87: BEA
+  audi/27: HUL
+  audi/5: BOR
+  alpine/10: GAS
+  alpine/43: COL
+  cadillac/11: PER
+  cadillac/77: BOT
+events:
+  China:
+    round: 2
+    slug: chinese
+    doc: 9
+    issued: '2026-03-13 06:50'
+    used:
+      mclaren/81: [1, 1, 1, 1, 1, 1, 1]
+      mclaren/1: [1, 1, 1, 1, 1, 1, 1]
+      mercedes/63: [1, 1, 1, 1, 2, 2, 2]
+      mercedes/12: [1, 1, 1, 1, 1, 1, 2]
+      red_bull/3: [1, 1, 1, 1, 1, 1, 1]
+      red_bull/6: [1, 1, 1, 1, 1, 1, 1]
+      ferrari/16: [1, 1, 1, 1, 1, 1, 1]
+      ferrari/44: [1, 1, 1, 1, 1, 1, 1]
+      williams/23: [1, 1, 1, 1, 1, 1, 1]
+      williams/55: [1, 1, 1, 1, 2, 2, 2]
+      rb/41: [1, 1, 1, 1, 1, 1, 1]
+      rb/30: [1, 1, 1, 1, 1, 1, 1]
+      aston_martin/18: [1, 1, 1, 1, 1, 1, 2]
+      aston_martin/14: [1, 1, 1, 1, 1, 1, 1]
+      haas/31: [1, 1, 1, 1, 1, 1, 1]
+      haas/87: [1, 1, 1, 1, 1, 1, 1]
+      audi/27: [1, 1, 1, 1, 1, 1, 1]
+      audi/5: [1, 1, 1, 1, 1, 1, 2]
+      alpine/10: [1, 1, 1, 1, 1, 1, 1]
+      alpine/43: [1, 1, 1, 1, 1, 1, 1]
+      cadillac/11: [1, 1, 1, 1, 1, 1, 1]
+      cadillac/77: [1, 1, 1, 1, 1, 1, 1]
+  Japan:
+    round: 3
+    slug: japanese
+    doc: 9
+    issued: '2026-03-27 07:30'
+    used:
+      mclaren/81: [1, 1, 1, 1, 1, 1, 1]
+      mclaren/1: [1, 1, 1, 1, 1, 1, 1]
+      mercedes/63: [1, 1, 1, 1, 2, 2, 2]
+      mercedes/12: [1, 1, 1, 1, 1, 1, 2]
+      red_bull/3: [1, 1, 1, 1, 1, 1, 1]
+      red_bull/6: [2, 2, 2, 2, 3, 3, 2]
+      ferrari/16: [1, 1, 1, 1, 1, 1, 1]
+      ferrari/44: [1, 1, 1, 1, 1, 1, 1]
+      williams/23: [1, 1, 1, 1, 1, 1, 1]
+      williams/55: [1, 1, 1, 1, 2, 2, 2]
+      rb/41: [1, 1, 1, 1, 1, 1, 1]
+      rb/30: [1, 1, 1, 1, 1, 1, 1]
+      aston_martin/18: [1, 1, 1, 1, 1, 1, 3]
+      aston_martin/14: [1, 1, 1, 1, 2, 2, 2]
+      haas/31: [1, 1, 1, 1, 1, 1, 2]
+      haas/87: [1, 1, 1, 1, 1, 1, 1]
+      audi/27: [1, 1, 1, 1, 1, 1, 1]
+      audi/5: [1, 1, 1, 1, 1, 1, 2]
+      alpine/10: [1, 1, 1, 1, 1, 1, 1]
+      alpine/43: [1, 1, 1, 1, 1, 1, 1]
+      cadillac/11: [1, 1, 1, 1, 1, 1, 1]
+      cadillac/77: [1, 1, 1, 1, 1, 2, 2]
+  Miami:
+    round: 4
+    slug: miami
+    doc: 9
+    issued: '2026-05-01 09:37'
+    used:
+      mclaren/81: [1, 1, 1, 1, 1, 1, 1]
+      mclaren/1: [1, 1, 1, 1, 3, 3, 2]
+      mercedes/63: [1, 1, 1, 1, 2, 2, 2]
+      mercedes/12: [1, 1, 1, 1, 1, 1, 2]
+      red_bull/3: [1, 1, 1, 2, 1, 1, 2]
+      red_bull/6: [2, 2, 2, 2, 3, 3, 2]
+      ferrari/16: [1, 1, 1, 1, 1, 1, 1]
+      ferrari/44: [1, 1, 1, 1, 1, 1, 1]
+      williams/23: [1, 1, 1, 1, 1, 1, 1]
+      williams/55: [1, 1, 1, 1, 2, 2, 2]
+      rb/41: [1, 1, 1, 1, 1, 1, 1]
+      rb/30: [1, 1, 2, 1, 1, 1, 1]
+      aston_martin/18: [1, 1, 1, 1, 2, 2, 3]
+      aston_martin/14: [1, 1, 1, 1, 2, 2, 3]
+      haas/31: [1, 1, 1, 1, 1, 1, 2]
+      haas/87: [1, 1, 1, 1, 1, 1, 1]
+      audi/27: [1, 1, 1, 2, 1, 1, 1]
+      audi/5: [1, 1, 1, 2, 1, 1, 2]
+      alpine/10: [1, 1, 1, 1, 1, 1, 1]
+      alpine/43: [1, 1, 1, 1, 1, 1, 1]
+      cadillac/11: [1, 1, 1, 1, 1, 1, 1]
+      cadillac/77: [1, 1, 1, 1, 1, 2, 2]
+  Canada:
+    round: 5
+    slug: canadian
+    doc: 12
+    issued: '2026-05-22 10:11'
+    used:
+      mclaren/81: [2, 2, 2, 1, 1, 1, 2]
+      mclaren/1: [2, 2, 2, 1, 3, 3, 3]
+      mercedes/63: [2, 2, 2, 1, 2, 2, 3]
+      mercedes/12: [2, 2, 2, 1, 2, 2, 3]
+      red_bull/3: [1, 1, 1, 2, 1, 1, 2]
+      red_bull/6: [2, 2, 2, 2, 4, 4, 2]
+      ferrari/16: [2, 2, 2, 2, 1, 2, 2]
+      ferrari/44: [2, 2, 2, 2, 1, 2, 2]
+      williams/23: [2, 2, 2, 1, 1, 1, 2]
+      williams/55: [2, 2, 2, 1, 2, 2, 3]
+      rb/41: [1, 1, 1, 1, 1, 1, 1]
+      rb/30: [1, 1, 2, 1, 1, 1, 1]
+      aston_martin/18: [2, 2, 2, 1, 3, 3, 4]
+      aston_martin/14: [2, 2, 2, 1, 2, 2, 4]
+      haas/31: [1, 1, 1, 1, 1, 2, 2]
+      haas/87: [1, 1, 2, 1, 2, 2, 1]
+      audi/27: [2, 2, 2, 3, 1, 1, 2]
+      audi/5: [1, 1, 1, 3, 1, 1, 2]
+      alpine/10: [2, 2, 2, 1, 1, 1, 2]
+      alpine/43: [2, 2, 2, 1, 1, 1, 2]
+      cadillac/11: [1, 1, 1, 1, 1, 1, 1]
+      cadillac/77: [1, 1, 1, 1, 1, 2, 2]
+  Monaco Grand Prix:
+    round: 6
+    slug: monaco
+    doc: 14
+    issued: '2026-06-05 10:28'
+    used:
+      mclaren/81: [2, 2, 2, 1, 1, 1, 2]
+      mclaren/1: [2, 2, 2, 1, 3, 3, 3]
+      mercedes/63: [2, 2, 2, 1, 2, 2, 3]
+      mercedes/12: [2, 2, 2, 1, 2, 2, 3]
+      red_bull/3: [1, 1, 1, 2, 1, 1, 2]
+      red_bull/6: [3, 3, 3, 2, 4, 4, 3]
+      ferrari/16: [2, 2, 2, 2, 2, 2, 2]
+      ferrari/44: [2, 2, 2, 2, 2, 2, 3]
+      williams/23: [2, 2, 2, 2, 1, 1, 3]
+      williams/55: [2, 2, 2, 1, 2, 2, 3]
+      rb/41: [2, 2, 2, 1, 1, 1, 2]
+      rb/30: [2, 2, 2, 1, 1, 1, 2]
+      aston_martin/18: [2, 2, 2, 2, 4, 4, 4]
+      aston_martin/14: [2, 2, 2, 2, 2, 2, 4]
+      haas/31: [2, 2, 2, 2, 1, 2, 3]
+      haas/87: [2, 2, 3, 2, 2, 2, 2]
+      audi/27: [2, 2, 2, 3, 1, 1, 2]
+      audi/5: [1, 1, 1, 3, 1, 2, 2]
+      alpine/10: [2, 2, 2, 1, 1, 1, 2]
+      alpine/43: [2, 2, 2, 1, 2, 2, 2]
+      cadillac/11: [2, 2, 2, 2, 1, 1, 2]
+      cadillac/77: [2, 2, 2, 2, 1, 2, 2]
+  Barcelona Grand Prix:
+    round: 7
+    slug: barcelona-catalunya
+    doc: 11
+    issued: '2026-06-12 09:33'
+    used:
+      mclaren/81: [2, 2, 2, 1, 1, 1, 2]
+      mclaren/1: [2, 2, 2, 2, 3, 3, 4]
+      mercedes/63: [2, 2, 2, 2, 2, 2, 4]
+      mercedes/12: [2, 2, 2, 1, 2, 2, 3]
+      red_bull/3: [1, 1, 1, 2, 1, 1, 2]
+      red_bull/6: [3, 3, 3, 2, 4, 4, 3]
+      ferrari/16: [2, 2, 2, 2, 2, 2, 2]
+      ferrari/44: [2, 2, 2, 2, 2, 2, 3]
+      williams/23: [2, 2, 2, 2, 2, 2, 3]
+      williams/55: [2, 2, 2, 1, 2, 2, 3]
+      rb/41: [2, 2, 2, 1, 1, 1, 2]
+      rb/30: [2, 2, 2, 1, 1, 1, 3]
+      aston_martin/18: [2, 2, 2, 3, 4, 4, 4]
+      aston_martin/14: [2, 2, 2, 3, 3, 3, 5]
+      haas/31: [2, 2, 2, 2, 1, 2, 3]
+      haas/87: [2, 2, 3, 2, 2, 2, 2]
+      audi/27: [2, 2, 2, 3, 1, 1, 2]
+      audi/5: [1, 1, 1, 3, 1, 2, 2]
+      alpine/10: [2, 2, 2, 1, 1, 1, 2]
+      alpine/43: [2, 2, 2, 1, 2, 2, 2]
+      cadillac/11: [2, 2, 2, 2, 1, 1, 3]
+      cadillac/77: [2, 2, 2, 2, 1, 2, 2]
+  Austria:
+    round: 8
+    slug: austrian
+    doc: 9
+    issued: '2026-06-26 09:30'
+    used:
+      mclaren/81: [2, 2, 2, 1, 1, 1, 2]
+      mclaren/1: [2, 2, 2, 2, 3, 3, 4]
+      mercedes/63: [2, 2, 2, 2, 2, 2, 4]
+      mercedes/12: [2, 2, 2, 1, 2, 2, 3]
+      red_bull/3: [2, 2, 2, 2, 1, 1, 3]
+      red_bull/6: [3, 3, 3, 2, 4, 4, 3]
+      ferrari/16: [2, 2, 2, 2, 2, 2, 2]
+      ferrari/44: [2, 2, 2, 2, 2, 2, 3]
+      williams/23: [3, 3, 2, 2, 3, 3, 4]
+      williams/55: [2, 2, 2, 1, 2, 2, 3]
+      rb/41: [2, 2, 2, 1, 1, 1, 2]
+      rb/30: [2, 2, 2, 1, 1, 1, 3]
+      aston_martin/18: [2, 2, 2, 3, 4, 4, 4]
+      aston_martin/14: [2, 2, 2, 4, 4, 4, 6]
+      haas/31: [2, 2, 2, 2, 2, 2, 3]
+      haas/87: [2, 2, 3, 2, 2, 2, 3]
+      audi/27: [3, 3, 3, 3, 1, 1, 3]
+      audi/5: [2, 2, 2, 3, 1, 2, 3]
+      alpine/10: [2, 2, 2, 1, 1, 1, 2]
+      alpine/43: [2, 2, 2, 1, 2, 2, 2]
+      cadillac/11: [2, 2, 2, 2, 2, 2, 3]
+      cadillac/77: [2, 2, 2, 2, 2, 2, 2]
+  British Grand Prix:
+    round: 9
+    slug: british
+    doc: 9
+    issued: '2026-07-03 08:58'
+    used:
+      mclaren/81: [2, 2, 2, 1, 2, 2, 3]
+      mclaren/1: [2, 2, 2, 2, 3, 3, 4]
+      mercedes/63: [3, 3, 3, 2, 3, 3, 5]
+      mercedes/12: [3, 3, 3, 1, 3, 3, 4]
+      red_bull/3: [2, 2, 2, 2, 2, 2, 3]
+      red_bull/6: [4, 4, 4, 2, 4, 4, 4]
+      ferrari/16: [3, 3, 2, 3, 3, 3, 3]
+      ferrari/44: [3, 3, 2, 3, 3, 3, 4]
+      williams/23: [3, 3, 3, 2, 3, 3, 4]
+      williams/55: [2, 2, 2, 1, 2, 3, 4]
+      rb/41: [2, 2, 2, 2, 2, 2, 2]
+      rb/30: [2, 2, 2, 2, 2, 2, 3]
+      aston_martin/18: [3, 3, 3, 3, 4, 4, 5]
+      aston_martin/14: [3, 3, 2, 4, 4, 4, 6]
+      haas/31: [2, 2, 2, 2, 3, 3, 3]
+      haas/87: [2, 2, 3, 2, 3, 3, 3]
+      audi/27: [3, 3, 3, 3, 1, 1, 4]
+      audi/5: [2, 2, 2, 3, 2, 3, 3]
+      alpine/10: [2, 2, 2, 1, 2, 2, 3]
+      alpine/43: [2, 2, 2, 1, 3, 3, 3]
+      cadillac/11: [2, 2, 2, 2, 2, 2, 3]
+      cadillac/77: [2, 2, 2, 2, 2, 2, 2]
+  Belgium:
+    round: 10
+    slug: belgian
+    doc: 8
+    issued: '2026-07-17 09:30'
+    used:
+      mclaren/81: [2, 2, 2, 1, 2, 2, 3]
+      mclaren/1: [2, 2, 2, 2, 3, 3, 4]
+      mercedes/63: [3, 3, 3, 2, 3, 3, 5]
+      mercedes/12: [3, 3, 3, 1, 3, 3, 4]
+      red_bull/3: [2, 2, 2, 2, 2, 2, 3]
+      red_bull/6: [4, 4, 4, 2, 4, 4, 4]
+      ferrari/16: [3, 3, 2, 3, 3, 3, 3]
+      ferrari/44: [3, 3, 2, 3, 3, 3, 4]
+      williams/23: [3, 3, 3, 2, 3, 3, 4]
+      williams/55: [3, 3, 3, 2, 2, 3, 4]
+      rb/41: [2, 2, 2, 2, 2, 2, 3]
+      rb/30: [3, 3, 3, 2, 2, 2, 4]
+      aston_martin/18: [3, 3, 3, 3, 5, 5, 5]
+      aston_martin/14: [3, 3, 2, 4, 4, 4, 6]
+      haas/31: [3, 3, 2, 3, 3, 3, 4]
+      haas/87: [3, 3, 3, 3, 3, 3, 3]
+      audi/27: [3, 3, 3, 3, 1, 1, 4]
+      audi/5: [2, 2, 2, 3, 2, 3, 3]
+      alpine/10: [3, 3, 3, 1, 2, 2, 3]
+      alpine/43: [3, 3, 2, 2, 3, 3, 3]
+      cadillac/11: [3, 3, 2, 3, 2, 2, 3]
+      cadillac/77: [3, 3, 2, 3, 2, 2, 3]
+  Hungarian Grand Prix:
+    round: 11
+    slug: hungarian
+    doc: 7
+    issued: '2026-07-24 09:30'
+    used:
+      mclaren/81: [3, 3, 2, 1, 2, 2, 3]
+      mclaren/1: [3, 3, 3, 2, 3, 4, 4]
+      mercedes/63: [3, 3, 3, 2, 3, 3, 5]
+      mercedes/12: [4, 3, 4, 2, 3, 3, 5]
+      red_bull/3: [3, 3, 3, 2, 2, 2, 3]
+      red_bull/6: [5, 5, 5, 2, 4, 4, 5]
+      ferrari/16: [3, 3, 2, 3, 3, 3, 3]
+      ferrari/44: [3, 3, 2, 3, 3, 3, 4]
+      williams/23: [3, 3, 3, 2, 3, 3, 4]
+      williams/55: [3, 3, 3, 2, 3, 4, 4]
+      rb/41: [2, 2, 2, 2, 2, 2, 3]
+      rb/30: [3, 3, 3, 2, 2, 2, 4]
+      aston_martin/18: [3, 3, 3, 4, 5, 5, 5]
+      aston_martin/14: [3, 3, 2, 4, 5, 5, 7]
+      haas/31: [3, 3, 2, 3, 3, 3, 4]
+      haas/87: [3, 3, 3, 3, 3, 3, 3]
+      audi/27: [3, 3, 3, 3, 1, 1, 4]
+      audi/5: [2, 2, 2, 3, 2, 3, 3]
+      alpine/10: [3, 3, 3, 2, 2, 2, 4]
+      alpine/43: [3, 3, 2, 2, 3, 3, 3]
+      cadillac/11: [3, 3, 2, 3, 3, 3, 3]
+      cadillac/77: [3, 3, 2, 3, 3, 3, 3]
+  Dutch Grand Prix:
+    round: 12
+    slug: dutch
+    doc: 7
+    issued: '2026-08-21 07:45'
+    used:
+      mclaren/81: [3, 3, 2, 1, 2, 2, 3]
+      mclaren/1: [3, 3, 3, 2, 3, 4, 4]
+      mercedes/63: [4, 4, 3, 2, 3, 3, 5]
+      mercedes/12: [4, 3, 4, 2, 3, 3, 5]
+      red_bull/3: [3, 3, 3, 2, 2, 2, 3]
+      red_bull/6: [5, 5, 5, 2, 4, 4, 5]
+      ferrari/16: [3, 3, 2, 3, 3, 3, 4]
+      ferrari/44: [3, 3, 2, 3, 3, 3, 4]
+      williams/23: [3, 3, 3, 2, 3, 3, 4]
+      williams/55: [3, 3, 3, 2, 3, 4, 4]
+      rb/41: [2, 2, 2, 2, 2, 2, 4]
+      rb/30: [3, 3, 3, 2, 2, 2, 4]
+      aston_martin/18: [3, 3, 3, 4, 5, 5, 5]
+      aston_martin/14: [3, 3, 2, 4, 5, 5, 7]
+      haas/31: [3, 3, 2, 3, 3, 3, 4]
+      haas/87: [3, 3, 3, 3, 3, 3, 3]
+      audi/27: [3, 3, 3, 3, 1, 1, 4]
+      audi/5: [2, 2, 2, 3, 2, 3, 4]
+      alpine/10: [3, 3, 3, 2, 2, 2, 4]
+      alpine/43: [3, 3, 2, 2, 3, 3, 3]
+      cadillac/11: [3, 3, 2, 3, 3, 3, 3]
+      cadillac/77: [3, 3, 2, 3, 3, 3, 3]
+  Italian Grand Prix:
+    round: 13
+    slug: italian
+    doc: 9
+    issued: '2026-09-04 08:30'
+    drivers: {red_bull/6: LAW, rb/30: TSU}
+    used:
+      mclaren/81: [3, 3, 2, 2, 2, 2, 3]
+      mclaren/1: [3, 3, 3, 2, 3, 4, 4]
+      mercedes/63: [4, 4, 4, 2, 3, 3, 5]
+      mercedes/12: [4, 3, 3, 2, 3, 3, 5]
+      red_bull/3: [3, 3, 3, 3, 2, 2, 3]
+      red_bull/6: [5, 5, 5, 3, 4, 4, 5]
+      ferrari/16: [3, 3, 3, 3, 3, 3, 4]
+      ferrari/44: [3, 3, 3, 3, 3, 3, 4]
+      williams/23: [4, 3, 3, 2, 3, 3, 4]
+      williams/55: [3, 3, 3, 2, 3, 4, 4]
+      rb/41: [3, 3, 3, 2, 2, 2, 4]
+      rb/30: [3, 3, 3, 2, 2, 2, 4]
+      aston_martin/18: [4, 4, 3, 4, 5, 5, 6]
+      aston_martin/14: [4, 4, 2, 4, 5, 5, 7]
+      haas/31: [3, 3, 2, 3, 3, 3, 4]
+      haas/87: [3, 3, 3, 3, 3, 3, 3]
+      audi/27: [4, 4, 4, 3, 1, 1, 5]
+      audi/5: [2, 2, 2, 3, 2, 3, 4]
+      alpine/10: [3, 3, 3, 2, 2, 2, 4]
+      alpine/43: [3, 3, 2, 2, 3, 3, 3]
+      cadillac/11: [3, 3, 2, 3, 3, 3, 3]
+      cadillac/77: [3, 3, 2, 3, 3, 3, 3]
+  Spanish Grand Prix:
+    round: 14
+    slug: spanish
+    doc: 9
+    issued: '2026-09-11 09:36'
+    drivers: {red_bull/6: LAW, rb/30: TSU}
+    used:
+      mclaren/81: [4, 3, 3, 2, 2, 2, 4]
+      mclaren/1: [4, 3, 3, 2, 3, 4, 4]
+      mercedes/63: [4, 4, 4, 3, 3, 3, 5]
+      mercedes/12: [5, 3, 3, 2, 4, 4, 5]
+      red_bull/3: [3, 3, 3, 3, 3, 3, 4]
+      red_bull/6: [6, 6, 6, 4, 4, 4, 7]
+      ferrari/16: [4, 4, 4, 3, 3, 3, 6]
+      ferrari/44: [4, 4, 4, 3, 3, 3, 6]
+      williams/23: [5, 3, 3, 2, 3, 4, 5]
+      williams/55: [4, 4, 3, 2, 3, 4, 4]
+      rb/41: [3, 3, 3, 2, 2, 2, 4]
+      rb/30: [3, 3, 3, 2, 2, 2, 5]
+      aston_martin/18: [4, 4, 3, 4, 5, 5, 6]
+      aston_martin/14: [4, 4, 2, 5, 6, 6, 7]
+      haas/31: [3, 3, 3, 3, 3, 3, 4]
+      haas/87: [4, 4, 4, 3, 3, 3, 4]
+      audi/27: [4, 4, 4, 3, 1, 1, 5]
+      audi/5: [3, 3, 3, 3, 3, 3, 5]
+      alpine/10: [4, 3, 3, 2, 2, 2, 5]
+      alpine/43: [4, 3, 2, 2, 3, 3, 4]
+      cadillac/11: [3, 3, 2, 3, 3, 3, 3]
+      cadillac/77: [3, 3, 2, 3, 3, 3, 3]
+  Azerbaijan Grand Prix:
+    round: 15
+    slug: azerbaijan
+    doc: 9
+    issued: '2026-09-24 08:30'
+    drivers: {red_bull/6: LAW, rb/30: TSU}
+    used:
+      mclaren/81: [4, 3, 3, 2, 2, 2, 4]
+      mclaren/1: [4, 3, 3, 2, 3, 4, 4]
+      mercedes/63: [4, 4, 4, 3, 3, 3, 5]
+      mercedes/12: [5, 3, 3, 2, 4, 4, 5]
+      red_bull/3: [3, 3, 3, 3, 3, 3, 4]
+      red_bull/6: [6, 6, 6, 4, 4, 4, 7]
+      ferrari/16: [4, 4, 4, 3, 3, 3, 6]
+      ferrari/44: [4, 4, 4, 3, 3, 3, 6]
+      williams/23: [5, 3, 3, 2, 3, 4, 5]
+      williams/55: [4, 4, 3, 2, 3, 4, 4]
+      rb/41: [3, 3, 3, 2, 2, 2, 4]
+      rb/30: [3, 3, 3, 2, 2, 2, 5]
+      aston_martin/18: [5, 5, 3, 5, 6, 5, 7]
+      aston_martin/14: [4, 4, 2, 5, 6, 6, 8]
+      haas/31: [3, 3, 3, 3, 3, 3, 4]
+      haas/87: [4, 4, 4, 4, 4, 4, 4]
+      audi/27: [4, 4, 4, 3, 1, 1, 5]
+      audi/5: [3, 3, 3, 3, 3, 3, 5]
+      alpine/10: [4, 3, 3, 2, 2, 2, 5]
+      alpine/43: [4, 3, 2, 2, 3, 3, 4]
+      cadillac/11: [3, 3, 2, 3, 3, 3, 3]
+      cadillac/77: [3, 3, 2, 3, 3, 3, 3]
+  Bahrain Grand Prix:
+    round: 16
+    slug: bahrain_grand_prix_in_malaysia
+    doc: 9
+    issued: '2026-10-02 08:30'
+    used:
+      mclaren/81: [4, 3, 3, 2, 3, 3, 4]
+      mclaren/1: [4, 3, 3, 2, 3, 4, 4]
+      mercedes/63: [4, 4, 4, 3, 3, 3, 5]
+      mercedes/12: [5, 3, 3, 2, 4, 4, 5]
+      red_bull/3: [4, 4, 4, 3, 3, 3, 5]
+      red_bull/6: [6, 6, 6, 4, 4, 4, 7]
+      ferrari/16: [4, 4, 4, 3, 3, 3, 6]
+      ferrari/44: [4, 4, 4, 3, 3, 3, 6]
+      williams/23: [5, 3, 3, 2, 3, 4, 5]
+      williams/55: [4, 4, 3, 2, 3, 4, 4]
+      rb/41: [4, 4, 4, 2, 2, 2, 5]
+      rb/30: [3, 3, 3, 2, 2, 2, 5]
+      aston_martin/18: [5, 6, 3, 5, 7, 6, 8]
+      aston_martin/14: [5, 5, 3, 5, 7, 6, 9]
+      haas/31: [4, 4, 4, 3, 3, 3, 5]
+      haas/87: [4, 4, 4, 4, 4, 4, 4]
+      audi/27: [4, 4, 4, 3, 2, 2, 5]
+      audi/5: [3, 3, 3, 3, 3, 3, 5]
+      alpine/10: [4, 3, 3, 2, 3, 3, 5]
+      alpine/43: [4, 3, 2, 2, 3, 3, 4]
+      cadillac/11: [4, 4, 3, 3, 3, 3, 4]
+      cadillac/77: [3, 3, 3, 3, 3, 3, 3]
+  Singapore Grand Prix:
+    round: 17
+    slug: singapore
+    doc: 10
+    issued: '2026-10-09 14:11'
+    used:
+      mclaren/81: [4, 3, 3, 2, 3, 3, 4]
+      mclaren/1: [4, 3, 3, 2, 3, 4, 4]
+      mercedes/63: [4, 4, 4, 3, 3, 3, 5]
+      mercedes/12: [5, 3, 3, 2, 4, 4, 5]
+      red_bull/3: [4, 4, 4, 3, 3, 3, 5]
+      red_bull/6: [7, 6, 6, 4, 4, 4, 7]
+      ferrari/16: [4, 4, 4, 3, 3, 3, 6]
+      ferrari/44: [4, 4, 4, 3, 3, 3, 6]
+      williams/23: [5, 3, 3, 2, 3, 4, 5]
+      williams/55: [4, 4, 3, 2, 3, 4, 4]
+      rb/41: [5, 5, 5, 2, 2, 2, 6]
+      rb/30: [4, 4, 4, 2, 2, 2, 6]
+      aston_martin/18: [5, 6, 3, 5, 7, 6, 8]
+      aston_martin/14: [5, 5, 3, 5, 7, 6, 9]
+      haas/31: [4, 4, 4, 3, 3, 3, 5]
+      haas/87: [4, 4, 4, 4, 4, 4, 4]
+      audi/27: [4, 4, 4, 3, 2, 2, 5]
+      audi/5: [3, 3, 3, 3, 3, 3, 5]
+      alpine/10: [4, 3, 3, 2, 3, 3, 5]
+      alpine/43: [5, 3, 2, 2, 3, 3, 4]
+      cadillac/11: [4, 4, 3, 3, 3, 3, 4]
+      cadillac/77: [4, 4, 3, 3, 3, 3, 4]
+  United States Grand Prix:
+    round: 18
+    slug: united_states
+    doc: 9
+    issued: '2026-10-23 08:30'
+    used:
+      mclaren/81: [4, 3, 3, 2, 3, 3, 4]
+      mclaren/1: [4, 3, 3, 2, 3, 4, 5]
+      mercedes/63: [5, 5, 5, 4, 4, 4, 5]
+      mercedes/12: [5, 3, 3, 2, 4, 4, 5]
+      red_bull/3: [4, 4, 4, 3, 3, 3, 5]
+      red_bull/6: [8, 7, 7, 4, 4, 4, 8]
+      ferrari/16: [4, 4, 4, 3, 3, 3, 6]
+      ferrari/44: [4, 4, 4, 3, 3, 3, 6]
+      williams/23: [5, 3, 3, 2, 3, 4, 5]
+      williams/55: [4, 4, 3, 2, 3, 4, 4]
+      rb/41: [5, 5, 5, 2, 2, 2, 6]
+      rb/30: [4, 4, 4, 2, 2, 2, 6]
+      aston_martin/18: [5, 6, 3, 5, 7, 6, 8]
+      aston_martin/14: [5, 6, 3, 5, 7, 6, 9]
+      haas/31: [4, 4, 4, 3, 3, 3, 5]
+      haas/87: [4, 4, 4, 4, 4, 4, 4]
+      audi/27: [4, 4, 4, 3, 2, 2, 5]
+      audi/5: [3, 3, 3, 3, 3, 3, 5]
+      alpine/10: [4, 3, 3, 2, 3, 3, 5]
+      alpine/43: [5, 3, 2, 2, 3, 3, 5]
+      cadillac/11: [4, 4, 3, 3, 3, 3, 4]
+      cadillac/77: [4, 4, 3, 3, 3, 3, 4]
+  Mexico City Grand Prix:
+    round: 19
+    slug: mexico_city
+    doc: 9
+    issued: '2026-10-30 08:30'
+    used:
+      mclaren/81: [4, 3, 3, 2, 3, 3, 5]
+      mclaren/1: [4, 3, 3, 2, 3, 4, 5]
+      mercedes/63: [5, 5, 5, 4, 4, 4, 5]
+      mercedes/12: [5, 3, 3, 2, 4, 4, 6]
+      red_bull/3: [4, 4, 4, 3, 3, 3, 5]
+      red_bull/6: [8, 7, 7, 4, 4, 4, 8]
+      ferrari/16: [4, 4, 4, 3, 3, 3, 6]
+      ferrari/44: [4, 4, 4, 3, 3, 3, 6]
+      williams/23: [5, 3, 3, 2, 3, 4, 5]
+      williams/55: [4, 4, 3, 2, 3, 4, 5]
+      rb/41: [6, 5, 5, 2, 2, 2, 6]
+      rb/30: [4, 4, 4, 2, 2, 2, 6]
+      aston_martin/18: [6, 7, 3, 5, 8, 7, 9]
+      aston_martin/14: [5, 6, 3, 5, 7, 6, 9]
+      haas/31: [4, 4, 4, 3, 3, 3, 5]
+      haas/87: [4, 4, 4, 4, 4, 4, 4]
+      audi/27: [4, 4, 4, 3, 2, 2, 5]
+      audi/5: [5, 5, 5, 4, 5, 5, 7]
+      alpine/10: [4, 3, 3, 2, 3, 3, 5]
+      alpine/43: [5, 3, 2, 2, 3, 4, 5]
+      cadillac/11: [4, 4, 4, 3, 3, 3, 4]
+      cadillac/77: [4, 4, 4, 3, 3, 3, 4]
+  São Paulo Grand Prix:
+    round: 20
+    slug: sao_paulo
+    doc: 8
+    issued: '2026-11-06 08:34'
+    drivers: {haas/31: HIR}
+    used:
+      mclaren/81: [4, 3, 3, 2, 3, 3, 5]
+      mclaren/1: [4, 3, 3, 2, 3, 4, 5]
+      mercedes/63: [5, 5, 5, 4, 4, 4, 5]
+      mercedes/12: [5, 3, 3, 2, 4, 4, 6]
+      red_bull/3: [4, 4, 4, 3, 3, 3, 5]
+      red_bull/6: [8, 7, 7, 4, 4, 4, 8]
+      ferrari/16: [4, 4, 4, 3, 3, 3, 6]
+      ferrari/44: [4, 4, 4, 3, 3, 3, 6]
+      williams/23: [5, 3, 3, 2, 3, 4, 5]
+      williams/55: [4, 4, 3, 2, 3, 4, 5]
+      rb/41: [6, 5, 5, 2, 3, 3, 6]
+      rb/30: [5, 5, 5, 2, 3, 3, 7]
+      aston_martin/18: [6, 7, 3, 5, 8, 7, 9]
+      aston_martin/14: [5, 6, 3, 5, 7, 6, 9]
+      haas/31: [4, 4, 4, 3, 3, 3, 5]
+      haas/87: [4, 4, 4, 4, 4, 4, 4]
+      audi/27: [4, 4, 4, 3, 3, 3, 5]
+      audi/5: [5, 5, 5, 4, 5, 5, 7]
+      alpine/10: [4, 3, 3, 2, 3, 3, 5]
+      alpine/43: [5, 3, 2, 2, 3, 4, 5]
+      cadillac/11: [4, 4, 4, 3, 3, 3, 4]
+      cadillac/77: [5, 5, 4, 4, 4, 4, 5]
+  Las Vegas Grand Prix:
+    round: 21
+    slug: las_vegas
+    doc: 7
+    issued: '2026-11-19 12:30'
+    drivers: {haas/31: CAM}
+    used:
+      mclaren/81: [4, 3, 3, 2, 3, 3, 5]
+      mclaren/1: [4, 3, 3, 2, 3, 4, 5]
+      mercedes/63: [6, 5, 5, 4, 4, 4, 6]
+      mercedes/12: [5, 3, 3, 2, 4, 4, 6]
+      red_bull/3: [5, 5, 5, 3, 3, 3, 6]
+      red_bull/6: [8, 7, 7, 4, 4, 4, 8]
+      ferrari/16: [5, 4, 4, 3, 3, 3, 6]
+      ferrari/44: [6, 5, 5, 4, 4, 4, 7]
+      williams/23: [5, 3, 3, 2, 3, 4, 5]
+      williams/55: [4, 4, 3, 2, 3, 4, 5]
+      rb/41: [7, 6, 5, 2, 3, 3, 6]
+      rb/30: [5, 5, 5, 2, 3, 3, 7]
+      aston_martin/18: [6, 7, 3, 5, 8, 7, 9]
+      aston_martin/14: [5, 6, 3, 5, 7, 6, 9]
+      haas/31: [4, 4, 4, 3, 3, 3, 6]
+      haas/87: [4, 4, 4, 4, 4, 4, 4]
+      audi/27: [4, 4, 4, 3, 3, 3, 5]
+      audi/5: [5, 5, 5, 4, 6, 6, 7]
+      alpine/10: [4, 3, 3, 2, 3, 3, 5]
+      alpine/43: [5, 3, 2, 2, 3, 4, 5]
+      cadillac/11: [5, 5, 4, 4, 3, 3, 5]
+      cadillac/77: [5, 5, 4, 4, 4, 4, 5]
+  Qatar Grand Prix:
+    round: 22
+    slug: qatar
+    doc: 8
+    issued: '2026-11-27 12:30'
+    drivers: {haas/31: CAM}
+    used:
+      mclaren/81: [5, 4, 3, 2, 3, 3, 6]
+      mclaren/1: [4, 4, 4, 2, 3, 4, 6]
+      mercedes/63: [6, 5, 5, 4, 4, 4, 6]
+      mercedes/12: [6, 4, 4, 2, 4, 4, 6]
+      red_bull/3: [5, 5, 5, 3, 3, 3, 6]
+      red_bull/6: [8, 7, 7, 4, 4, 4, 8]
+      ferrari/16: [5, 4, 4, 3, 3, 3, 6]
+      ferrari/44: [6, 5, 5, 4, 4, 4, 7]
+      williams/23: [5, 4, 4, 2, 3, 4, 5]
+      williams/55: [4, 5, 4, 2, 3, 4, 5]
+      rb/41: [7, 6, 5, 2, 3, 3, 6]
+      rb/30: [5, 5, 5, 2, 3, 3, 7]
+      aston_martin/18: [6, 7, 3, 5, 9, 8, 9]
+      aston_martin/14: [5, 6, 4, 5, 7, 6, 9]
+      haas/31: [4, 4, 4, 3, 3, 3, 6]
+      haas/87: [5, 5, 5, 5, 4, 4, 5]
+      audi/27: [4, 4, 4, 3, 3, 3, 5]
+      audi/5: [5, 5, 5, 4, 6, 6, 7]
+      alpine/10: [4, 4, 4, 2, 3, 3, 5]
+      alpine/43: [5, 4, 3, 2, 3, 4, 5]
+      cadillac/11: [5, 5, 4, 4, 3, 3, 5]
+      cadillac/77: [5, 5, 4, 4, 4, 4, 5]
+  Abu Dhabi Grand Prix:
+    round: 23
+    slug: abu_dhabi
+    doc: 10
+    issued: '2026-12-04 09:30'
+    drivers: {haas/31: CAM}
+    used:
+      mclaren/81: [5, 4, 4, 2, 3, 3, 6]
+      mclaren/1: [4, 4, 4, 2, 3, 4, 6]
+      mercedes/63: [6, 5, 5, 4, 4, 4, 6]
+      mercedes/12: [6, 4, 4, 2, 4, 4, 6]
+      red_bull/3: [5, 5, 5, 3, 3, 3, 6]
+      red_bull/6: [8, 7, 7, 4, 4, 4, 8]
+      ferrari/16: [5, 4, 4, 3, 3, 3, 6]
+      ferrari/44: [6, 5, 5, 4, 4, 4, 7]
+      williams/23: [5, 4, 4, 2, 3, 4, 5]
+      williams/55: [4, 5, 4, 2, 3, 4, 5]
+      rb/41: [7, 6, 5, 2, 3, 3, 6]
+      rb/30: [5, 5, 5, 2, 3, 3, 7]
+      aston_martin/18: [6, 7, 3, 5, 9, 8, 9]
+      aston_martin/14: [5, 6, 4, 5, 7, 6, 9]
+      haas/31: [4, 4, 4, 3, 3, 3, 6]
+      haas/87: [5, 5, 5, 5, 4, 4, 5]
+      audi/27: [4, 4, 4, 3, 3, 3, 5]
+      audi/5: [5, 5, 5, 4, 6, 6, 7]
+      alpine/10: [4, 4, 4, 2, 3, 3, 5]
+      alpine/43: [5, 4, 3, 2, 3, 4, 5]
+      cadillac/11: [5, 5, 4, 4, 3, 3, 5]
+      cadillac/77: [5, 5, 4, 4, 4, 4, 5]
+# The documents themselves move one exhaust between the two Mercedes cars from Italy on (quoted rows,
+# Dutch: "63 ... 4 4 3", "12 ... 4 3 4"; Italian: "63 ... 4 4 4", "12 ... 4 3 3"). The team total is
+# unchanged, so this is a reattribution, not a new part; it is the one decrease the tests allow.
+reattributed:
+  - {event: Italian Grand Prix, element: EXH, from: mercedes/12, to: mercedes/63}
+# New elements the FIA listed inside a weekend ("New PU Elements for this Competition"), read for the
+# pilot races so far. Each must show up in the next "up to now" document.
+in_weekend:
+  Australia:
+    - {doc: 52, issued: '2026-03-08 12:23', seat: williams/55, new: [ES, PU-CE, PU-ANC]}
+    - {doc: 52, issued: '2026-03-08 12:23', seat: aston_martin/18, new: [PU-ANC]}
+    - {doc: 52, issued: '2026-03-08 12:23', seat: audi/5, new: [PU-ANC]}
+  Bahrain Grand Prix:
+    - {doc: 14, issued: '2026-10-02 12:31', seat: red_bull/6, new: [ICE]}
+    - {doc: 14, issued: '2026-10-02 12:31', seat: rb/41, new: [ICE, TC, EXH, PU-ANC]}
+    - {doc: 14, issued: '2026-10-02 12:31', seat: alpine/43, new: [ICE]}
+    - {doc: 14, issued: '2026-10-02 12:31', seat: cadillac/77, new: [ICE, TC]}
+    - {doc: 30, issued: '2026-10-03 12:32', seat: rb/30, new: [ICE, TC, EXH, PU-ANC]}

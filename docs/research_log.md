@@ -3787,3 +3787,73 @@ Detection Line from its own speed trace. V1 as designed compares gaps at two dif
 would fail even with perfect timing if gaps change by about a tenth over that distance. That was a
 design error in V1, found only on the data. Any continuation is a new registration, labelled as made
 after this failure and before any outcome is opened.
+
+## 2026-12-12: Power-unit health monitor (PH), labels and design registered before any telemetry is opened
+
+Question: can public telemetry tell a power-unit or battery problem apart from planned super-clipping
+and from bad data, on the lap it starts or before? No speed, rpm or lap data has been opened for this
+entry; the only data read are FIA documents and the press reports listed in
+configs/pu_incidents_2026.yaml.
+
+Already done by others (checked 2026-12-12): no public work found that detects power-unit faults from
+F1 telemetry. arXiv 2603.01290 models ERS use with an HMM-POMDP on synthetic data only;
+github.com/Devesh6996/f1-energy-strategy and the ETH Onder group (arXiv 2512.21570, 2602.23056) plan
+energy use, they do not look for faults.
+
+Labels (configs/pu_elements_2026.yaml, configs/pu_incidents_2026.yaml, tests/test_pu_elements.py):
+- The FIA's "PU Elements used per Driver up to now" counts for 22 races (Australia has none), read
+  from the documents' text; the Bahrain document is under "bahrain_grand_prix_in_malaysia", the name
+  scripts/fia_pu_info.py could not find. Two things the counts show before any telemetry:
+  the counts follow the car, not the driver (Lawson, Tsunoda, Hirakawa and Camara carried the
+  history of the car they drove), and the documents move one exhaust from car 12 to car 63 between
+  the Dutch and Italian races with the team total unchanged.
+- Seven car-incidents that a team described (four grade A in a race). For none of them do the counts
+  show a new energy store in the window right after the race, and only Norris at Monaco shows any new
+  part there. Four show new parts one race later (Russell in Canada and at Sepang, Antonelli at
+  Barcelona, Norris in China); Piastri in China shows none in either window. Russell's Canada battery,
+  with heat damage, is followed by a new energy store only three races later (Austria to Britain). So the counts are lagged and partial (a
+  team can refit a used element, and a planned change looks the same); they are a secondary check, and
+  the incident list with its laps is the ground truth.
+
+Data: OpenF1 car_data (speed, rpm, n_gear, throttle), laps and race-control messages for the races
+with a grade-A in-race incident: Canada, Monaco, Barcelona, Bahrain (Sepang, wet to dry, kept because
+two incidents are there). Controls, chosen now: Miami, Belgium, Hungarian Grand Prix; before the run
+they are checked in the press for a reported power-unit problem, and one that has one is replaced by
+a dated amendment.
+
+Signal, per car, lap and straight (full-throttle runs of 400 m or more from the track file, as in the
+Overtake audit), only where the car is below 290 km/h, where the Overtake and standard MGU-K curves
+are the same (C5.2.8), so Overtake cannot cause an alarm:
+- s1: time to cover the straight's fixed distance band, minus the car's own median over its previous
+  five green laps on that straight.
+- s2: s1 minus the teammate's s1 on the same lap (cancels track, wind, fuel and planned clipping that
+  both cars share).
+- s3: rpm / speed in the gear used, against the car's own median; a jump here with no change in s1 is
+  bad data, not a fault.
+Laps the finding-4 cleaning removes are classed "bad data" and never "fault". Lap 1, pit laps and
+laps under Safety Car, VSC or red flag are left out.
+
+Detector: Bayesian online change-point detection (Adams and MacKay 2007) on s2 per car, Student-t
+predictive, constant hazard 1/50 laps. Alarm when the posterior probability that a change happened
+within the last 2 laps is above 0.5 on two laps in a row. Baseline for comparison: an isolation forest
+on (s1, s2, s3) fitted on the car's earlier green laps of the same race, contamination 0.02.
+
+Problem lap: the lap the report gives; for a retirement with no lap given, the lap after the car's
+last completed lap in the FIA classification; for Hadjar at Sepang, the last two laps before the
+Safety Car.
+
+Validation, which must pass before any verdict is read:
+- V1: the finding-4 cleaning removes the last five laps of each car at no more than twice the rate it
+  removes other laps; otherwise the cleaning is amended first, since faults come late.
+- V2: every label value is checked on the rendered FIA page; any change is a dated amendment.
+
+Registered predictions:
+- PH1: the right car is flagged within the 3 laps up to and including the problem lap in at least
+  2 of the 4 grade-A in-race incidents (a sudden battery kill may give no warning).
+- PH2: no more than 1 alarm per race on cars with no reported problem, in every pilot and control race.
+- PH3: on laps where both teammates clip (the dataset's clipping flag), the alarm rate is at most 1.5
+  times the rate on other green laps.
+Reported only: the isolation forest beside the change-point detector; Russell at Sepang (grade B, under
+the Safety Car); every alarm with its lap and the counts' windows. Four events cannot show that the
+monitor works in general; a pass is a reason to run it on every 2026 race, with its counts and exact
+binomial intervals, and nothing more.

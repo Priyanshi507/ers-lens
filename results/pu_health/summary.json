@@ -1,0 +1,112 @@
+{
+ "v1": {
+  "late_laps": 745,
+  "late_rate": 0.4697986577181208,
+  "other_laps": 6196,
+  "other_rate": 0.4843447385409942,
+  "pass": true
+ },
+ "v1_by_race": {
+  "Bahrain Grand Prix": {
+   "rejected": 213,
+   "green_laps": 783
+  },
+  "Barcelona Grand Prix": {
+   "rejected": 416,
+   "green_laps": 1040
+  },
+  "Belgium": {
+   "rejected": 425,
+   "green_laps": 709
+  },
+  "Canada": {
+   "rejected": 393,
+   "green_laps": 1053
+  },
+  "Hungarian Grand Prix": {
+   "rejected": 1297,
+   "green_laps": 1297
+  },
+  "Miami": {
+   "rejected": 365,
+   "green_laps": 858
+  },
+  "Monaco Grand Prix": {
+   "rejected": 242,
+   "green_laps": 1201
+  }
+ },
+ "ph1": {
+  "hits": {
+   "bah-had": false,
+   "bar-ant": false,
+   "can-rus": false,
+   "mon-nor": false
+  },
+  "pass": false,
+  "problem_laps": {
+   "bah-had": 44,
+   "bar-ant": 62,
+   "can-rus": 30,
+   "mon-nor": 45
+  }
+ },
+ "ph2": {
+  "per_race": {
+   "Canada": 0,
+   "Monaco Grand Prix": 0,
+   "Barcelona Grand Prix": 0,
+   "Bahrain Grand Prix": 0,
+   "Miami": 0,
+   "Belgium": 0,
+   "Hungarian Grand Prix": 0
+  },
+  "pass": true
+ },
+ "ph3": {
+  "clip_laps": 198,
+  "clip_rate": 0.0,
+  "other_laps": 96,
+  "other_rate": 0.0,
+  "pass": true
+ },
+ "reported": {
+  "incident_cars": {
+   "can-rus": {
+    "alarm_laps": [],
+    "forest_laps": []
+   },
+   "mon-nor": {
+    "alarm_laps": [],
+    "forest_laps": []
+   },
+   "bar-ant": {
+    "alarm_laps": [],
+    "forest_laps": []
+   },
+   "bar-alo": {
+    "alarm_laps": [],
+    "forest_laps": []
+   },
+   "bah-had": {
+    "alarm_laps": [],
+    "forest_laps": []
+   },
+   "bah-rus": {
+    "alarm_laps": [],
+    "forest_laps": []
+   }
+  },
+  "healthy_alarms": {
+   "Canada": {},
+   "Monaco Grand Prix": {},
+   "Barcelona Grand Prix": {},
+   "Bahrain Grand Prix": {},
+   "Miami": {},
+   "Belgium": {},
+   "Hungarian Grand Prix": {}
+  },
+  "healthy_alarm_rate_per_car": 0.0,
+  "forest_alarms_healthy": 3
+ }
+}

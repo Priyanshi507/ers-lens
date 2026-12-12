@@ -1,0 +1,16 @@
+Canada: 3 bands, longest straight 2710-3730 m, VSC 20:48:25-20:51:33, VSC 21:08:49-21:09:32, VSC 21:17:28-21:19:26
+  car 30 LAW: 0 teammates found, not monitored
+Monaco Grand Prix: 1 bands, longest straight 1425-1935 m, SC 14:20:02-14:29:41, SC 14:31:18-15:00:48
+  car 6 HAD: 0 teammates found, not monitored
+Barcelona Grand Prix: 1 bands, longest straight 2885-3300 m, VSC 13:59:03-14:01:20, VSC 14:29:52-14:33:35
+Bahrain Grand Prix: 3 bands, longest straight 4215-4915 m, SC 08:52:16-08:58:50, VSC 09:53:01-10:11:34, SC 09:58:26-10:11:34
+  car 6: Safety Car from 2026-10-04 09:58:26+00:00, problem laps [43, 44]
+Miami: 3 bands, longest straight 1700-2965 m, SC 17:12:15-17:24:07
+Belgium: 2 bands, longest straight 450-2290 m, SC 13:05:25-13:12:32, VSC 13:39:13-13:39:46, VSC 13:43:18-13:44:52
+  car 12 ANT: 0 teammates found, not monitored
+Hungarian Grand Prix: 1 bands, longest straight 1220-1625 m, VSC 14:22:55-14:24:13
+V1: last five laps rejected 0.470 of 745, other laps 0.484 of 6196: pass
+PH1: 0 of 4 flagged within 3 laps {'bah-had': False, 'bar-ant': False, 'can-rus': False, 'mon-nor': False}: FAIL
+PH2: alarm episodes on cars with no reported problem {'Canada': 0, 'Monaco Grand Prix': 0, 'Barcelona Grand Prix': 0, 'Bahrain Grand Prix': 0, 'Miami': 0, 'Belgium': 0, 'Hungarian Grand Prix': 0}: pass
+PH3: alarm rate 0.000 on 198 laps where both teammates clip, 0.000 on 96 other laps: pass
+Reported only: {"incident_cars": {"can-rus": {"alarm_laps": [], "forest_laps": []}, "mon-nor": {"alarm_laps": [], "forest_laps": []}, "bar-ant": {"alarm_laps": [], "forest_laps": []}, "bar-alo": {"alarm_laps": [], "forest_laps": []}, "bah-had": {"alarm_laps": [], "forest_laps": []}, "bah-rus": {"alarm_laps": [], "forest_laps": []}}, "healthy_alarms": {"Canada": {}, "Monaco Grand Prix": {}, "Barcelona Grand Prix": {}, "Bahrain Grand Prix": {}, "Miami": {}, "Belgium": {}, "Hungarian Grand Prix": {}}, "healthy_alarm_rate_per_car": 0.0, "forest_alarms_healthy": 3}

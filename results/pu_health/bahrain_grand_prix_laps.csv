@@ -1,0 +1,11 @@
+car,driver,lap,s1,s2,s3,alarm,forest,healthy,incident
+5,BOR,37,-0.0974,-0.034,0.00718,False,False,True,
+14,ALO,53,-0.0834,-0.0634,,False,False,True,
+16,LEC,53,0.0318,-0.0475,,False,False,True,
+16,LEC,54,-0.0544,-0.1922,,False,False,True,
+18,STR,53,-0.02,0.0634,,False,False,True,
+27,HUL,37,-0.0634,0.034,-0.00983,False,False,True,
+30,LAW,52,-0.1196,0.0657,0.01312,False,False,True,
+41,LIN,52,-0.1853,-0.0657,0.00714,False,False,True,
+44,HAM,53,0.0793,0.0475,-0.00152,False,False,True,
+44,HAM,54,0.1378,0.1922,,False,False,True,

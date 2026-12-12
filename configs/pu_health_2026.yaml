@@ -1,0 +1,18 @@
+# Power-unit health monitor pilot (research log 2026-12-12). event is the name in
+# configs/pu_elements_2026.yaml and configs/pu_incidents_2026.yaml; date is the race day, used to find
+# the OpenF1 sessions and the rows of results/dataset/laps.csv.
+year: 2026
+races:
+  - {event: Canada, date: 2026-05-24, role: pilot}
+  - {event: Monaco Grand Prix, date: 2026-06-07, role: pilot}
+  - {event: Barcelona Grand Prix, date: 2026-06-14, role: pilot}
+  - {event: Bahrain Grand Prix, date: 2026-10-04, role: pilot}
+  - {event: Miami, date: 2026-05-03, role: control}
+  - {event: Belgium, date: 2026-07-19, role: control}
+  - {event: Hungarian Grand Prix, date: 2026-07-26, role: control}
+# How each incident's problem lap is found (research log, "code, before it is run").
+problem_lap:
+  can-rus: 30
+  mon-nor: 45
+  bar-ant: after_last_classified
+  bah-had: before_safety_car

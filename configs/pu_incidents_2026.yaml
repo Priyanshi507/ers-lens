@@ -1,7 +1,9 @@
 # Power-unit and ERS problems in 2026 races that a team or the FIA described, for the power-unit health
 # monitor (research log 2026-12-12). Read 2026-12-12 in the reports linked; laps as the reports give them.
 # Grade A: the team or FIA names the power unit, battery or electrical system and says when in the race.
-# Grade B: a power-unit problem is reported, but the part or the time in the race is not.
+# Grade B: a power-unit problem is reported, but the part or the time in the race is not, or only the
+# driver described it (added 2026-12-12, before any telemetry, from the press check of the pilot and
+# control races; research log).
 # next_window, window_after: elements the FIA "up to now" counts (configs/pu_elements_2026.yaml) show
 # as new for that seat from this race's document to the next, and in the window after that. Red Bull's
 # ICE at Sepang was fitted before Free Practice 1 (Doc 14), so it is not the race-day battery problem.
@@ -75,6 +77,36 @@ incidents:
     source: https://www.motorsport.com/f1/news/isack-hadjar-left-stunned-by-lewis-hamilton-after-malaysian-gp-battery-issue/10862304/
     next_window: [ICE]
     window_after: [ICE, TC, EXH, PU-ANC]
+    in_race: true
+  - id: mon-ver
+    event: Monaco Grand Prix
+    seat: red_bull/3
+    grade: B
+    when: on the formation lap; power lost as the clutch was released at the start
+    what: '"We have identified what the issue is" (Mekies); part not named'
+    source: https://www.motorsport.com/f1/news/red-bull-finds-cause-of-max-verstappens-dnf-planned-engine-change-after-monaco/10828370/
+    next_window: []
+    window_after: [ICE, TC, EXH, PU-ANC]
+    in_race: false
+  - id: bar-alo
+    event: Barcelona Grand Prix
+    seat: aston_martin/14
+    grade: B
+    when: retired; lap not given
+    what: '"I just knew that it was a battery problem" (Alonso); the team has not described it'
+    source: https://www.dive-bomb.com/article/battery-failure-ends-alonso-s-race-early-in-barcelona-as-aston-martin-woes-continue
+    next_window: [MGU-K, ES, PU-CE, PU-ANC]
+    window_after: [ICE, TC]
+    in_race: true
+  - id: bel-rus
+    event: Belgium
+    seat: mercedes/63
+    grade: B
+    when: lap 1, from Turn 1; the car then collided with Hamilton at Les Combes and retired
+    what: '"the battery decided not to recharge at Turn 1", then no boost (Russell)'
+    source: https://www.pitdebrief.com/post/russell-angry-with-power-issues-after-lap-1-dnf-at-2026-f1-belgian-gp/
+    next_window: []
+    window_after: [ICE, TC]
     in_race: true
 # Not graded yet: the Sepang formation laps, where the FIA tied power losses on Ferrari-powered and
 # other cars to low engine speed, low grip and wet-weather energy settings, fixed by software before

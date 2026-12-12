@@ -3873,3 +3873,75 @@ PU-CE, PU-ANC, 7 March) and 56 (Antonelli: PU-ANC, 8 March) are added; both alre
 China counts, so no count changes. Document 56 gives Antonelli's previously used PU-ANC as 2, which
 nothing earlier supports; the counts keep China's figure. No label, incident window or prediction
 changes. No telemetry has been opened.
+
+## 2026-12-12: Power-unit health monitor, amendment A1 and the pilot code, before any telemetry is opened
+
+In-weekend parts lists, now read for all four pilot races: Canada (Documents 16, 29, 65, 89), Monaco
+(19, 33, 46; Document 12 was recalled) and Barcelona (15, 18, 32) join Australia and Bahrain in
+configs/pu_elements_2026.yaml. Every entry shows up in the next "up to now" counts except Stroll's
+Monaco PU-ANC (Document 19, "previously used 4"; Barcelona still counts 4), kept as not_in_next.
+
+Correction to the first entry of today: "only Norris at Monaco shows any new part there" was wrong,
+since Hadjar at Sepang shows a new ICE too. Both were fitted before the race (Monaco Documents 33 and
+46; Bahrain Document 14), so for the seven original incidents no part fitted after the incident shows
+in the window right after the race. Russell's Canada window after (MGU-K, PU-ANC) was fitted at
+Monaco on the Friday (Document 19).
+
+A1, control races. The press check found a reported power-unit problem in Belgium (Russell, lap 1:
+"the battery decided not to recharge at Turn 1"), so the registered rule replaces it. The next races
+checked carry such reports too (Dutch: both Haas cars retired amid reported Ferrari power-unit
+concerns; Italian: Stroll had "energy issues at the beginning" before retiring with a hydraulic
+problem), and the season page lists power-unit or battery failures in several early rounds, so a clean
+replacement is not on offer. Amended rule: the controls stay Miami, Belgium and
+Hungarian Grand Prix, and PH2's "cars with no reported problem" becomes cars that Jolpica classifies
+as finishers and that are not in the incident list. Retired cars are left out of PH2 whatever the
+stated cause (Miami: Hulkenberg, "technical issue"; Hungary: both Cadillacs, a suspected gearbox and
+an unstated cause); their alarms are reported. In the reports read, no finishing car in the three
+controls had a power-unit problem.
+
+A1, incidents. Three entries added as grade B, which now also covers a problem only the driver
+described: bel-rus (above), bar-alo (Alonso at Barcelona, "a battery problem", lap not given) and
+mon-ver (Verstappen at Monaco, failure on the formation lap). PH1 still counts the four grade-A
+in-race incidents. Alonso's Barcelona window right after the race holds a new ES, PU-CE, MGU-K and
+PU-ANC, the first listed incident with a new energy store there.
+
+Pilot definitions, fixed in code before the run (src/erslens/pu_health.py,
+scripts/pu_health_pilot.py, configs/pu_health_2026.yaml):
+- Reference: the fastest valid qualifying lap from OpenF1; each race lap's integrated distance is
+  scaled to its length. Straights as in the Overtake audit (400 m or more flat out); one that crosses
+  the control line is dropped. Band: from the straight's start to where the reference first reaches
+  280 km/h, kept if 200 m or longer. A car's band time counts only if it is flat out through the band
+  (the project's full-throttle mask), stays below 290 km/h and has no gap over 60 m.
+- s1 per band: band time minus the median of the car's previous five usable laps on that band (usable:
+  green and not bad data). s1 and s2 are summed over the bands valid for both teammates on a lap where
+  both laps are usable. s3: median rpm/speed in the highest gear with three or more samples in the
+  valid bands, relative to the median of the previous five usable laps in that gear.
+- Neutralised laps: any lap overlapping a Safety Car, VSC or red-flag period, which runs from its
+  race-control message to the first later message saying IN THIS LAP, ENDING or TRACK CLEAR, or a
+  green or clear track flag. Bad data: the finding-4 cleaning (lap_quality on the longest flat-out
+  straight that does not touch the line), without the 107% pace filter.
+- Detector: BOCPD with a Normal-Gamma prior (mean 0, kappa 0.1, alpha 1, beta 0.01 s^2) and hazard 1/50.
+  The state is the length of the current segment counting the newest lap, so "a change within the last
+  2 laps" is P(length <= 2). Alarm on a lap when that is above 0.5 on it and on the car's previous
+  detector lap, and the mean s2 of those two laps is above the median of all earlier s2 (slower than
+  the teammate), with at least three earlier laps. Consecutive alarms are one episode: PH2 counts
+  episodes, PH1 and PH3 use alarm laps.
+- Because s1 is taken against the previous five laps, a lasting loss shows in s2 as a step of about
+  three laps that then fades; the detector is built for the onset. A teammate's pit stop can raise a
+  car's s2 for a few laps in the same way, and any alarm that causes counts against PH2.
+- Isolation forest (reported only): numpy, 100 trees, a subsample of up to 256, fitted on the car's
+  earlier detector laps (10 or more), flagging a lap whose score is above the 98% quantile of the
+  training scores; seeded by car number and lap.
+- Problem laps: can-rus 30; mon-nor 45; bar-ant the laps Jolpica says it completed, plus one; bah-had
+  the last lap completed before the Safety Car deploys. If the Sepang race had more than one Safety
+  Car, it is the first one after a VSC under which Hadjar pitted (he pitted under the VSC after Albon
+  stopped, then the Safety Car came out; motorsport.com). If no Safety Car fits, the script stops
+  before any verdict and an amendment fixes it.
+- PH1: an alarm on a lap from P-2 to P; an incident car with no data counts as not flagged. PH3: cars
+  counted in PH2, detector laps where both teammates have a row in results/dataset/laps.csv, laps
+  where both clip against the rest; 0 against 0 passes, any alarm on clipping laps against none on
+  the rest fails. V1: pooled over the seven races on green laps, each car's last five green laps
+  against its others. If V1 fails the script writes only the V1 counts and reads no prediction.
+
+Tested only on synthetic laps (tests/test_pu_health.py, tests/test_pu_health_pilot.py). No speed,
+rpm or lap data for these races, and no row of laps.csv for them, has been opened.

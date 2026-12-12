@@ -665,8 +665,10 @@ events:
 # unchanged, so this is a reattribution, not a new part; it is the one decrease the tests allow.
 reattributed:
   - {event: Italian Grand Prix, element: EXH, from: mercedes/12, to: mercedes/63}
-# New elements the FIA listed inside a weekend ("New PU Elements for this Competition"). Read so far
-# for Australia (all four documents) and Bahrain. Each must show up in the next "up to now" document.
+# New elements the FIA listed inside a weekend ("New PU Elements for this Competition"). Read for
+# Australia (all four documents), Canada, Monaco, Barcelona and Bahrain: the four pilot races and the
+# opener. Each must show up in the next "up to now" document, except where not_in_next says it does not:
+# Monaco Doc 19 lists a new PU-ANC for Stroll ("previously used 4"), but Barcelona still counts 4.
 # Australia Doc 14 only says every car starts the season with new elements. Doc 56 gives Antonelli's
 # previously used PU-ANC as 2, but nothing earlier records a second one and China's count after this
 # change is 2, so the counts keep China's figure.
@@ -677,6 +679,41 @@ in_weekend:
     - {doc: 52, issued: '2026-03-08 12:23', seat: aston_martin/18, new: [PU-ANC]}
     - {doc: 52, issued: '2026-03-08 12:23', seat: audi/5, new: [PU-ANC]}
     - {doc: 56, issued: '2026-03-08 14:15', seat: mercedes/12, new: [PU-ANC]}
+  Canada:
+    - {doc: 16, issued: '2026-05-22 12:31', seat: red_bull/6, new: [ICE, TC, EXH, PU-ANC]}
+    - {doc: 16, issued: '2026-05-22 12:31', seat: rb/41, new: [ICE, TC, EXH, PU-ANC]}
+    - {doc: 16, issued: '2026-05-22 12:31', seat: rb/30, new: [ICE, TC, PU-ANC]}
+    - {doc: 16, issued: '2026-05-22 12:31', seat: haas/31, new: [ICE, TC, EXH, MGU-K, PU-ANC]}
+    - {doc: 16, issued: '2026-05-22 12:31', seat: haas/87, new: [ICE, TC, EXH, MGU-K, PU-ANC]}
+    - {doc: 16, issued: '2026-05-22 12:31', seat: cadillac/11, new: [ICE, TC, EXH, MGU-K, PU-ANC]}
+    - {doc: 16, issued: '2026-05-22 12:31', seat: cadillac/77, new: [ICE, TC, EXH, MGU-K]}
+    - {doc: 16, issued: '2026-05-22 12:31', seat: aston_martin/18, new: [MGU-K]}
+    - {doc: 16, issued: '2026-05-22 12:31', seat: aston_martin/14, new: [MGU-K]}
+    - {doc: 16, issued: '2026-05-22 12:31', seat: ferrari/16, new: [ES]}
+    - {doc: 16, issued: '2026-05-22 12:31', seat: ferrari/44, new: [ES]}
+    - {doc: 16, issued: '2026-05-22 12:31', seat: audi/5, new: [PU-CE]}
+    - {doc: 29, issued: '2026-05-22 18:32', seat: williams/23, new: [MGU-K, PU-ANC]}
+    - {doc: 29, issued: '2026-05-22 18:32', seat: alpine/43, new: [ES, PU-CE]}
+    - {doc: 65, issued: '2026-05-23 16:02', seat: ferrari/44, new: [PU-ANC]}
+    - {doc: 89, issued: '2026-05-24 13:01', seat: aston_martin/18, new: [ES, PU-CE], note: 'changed under parc ferme, so a pit-lane start'}
+  Monaco Grand Prix:
+    - {doc: 19, issued: '2026-06-05 13:34', seat: aston_martin/14, new: [ES, PU-CE, MGU-K]}
+    - {doc: 19, issued: '2026-06-05 13:34', seat: mercedes/63, new: [MGU-K, PU-ANC]}
+    - {doc: 19, issued: '2026-06-05 13:34', seat: aston_martin/18, new: [MGU-K, PU-ANC], not_in_next: [PU-ANC]}
+    - {doc: 33, issued: '2026-06-05 17:01', seat: mclaren/1, new: [PU-ANC]}
+    - {doc: 46, issued: '2026-06-06 12:43', seat: williams/23, new: [ES, PU-CE]}
+    - {doc: 46, issued: '2026-06-06 12:43', seat: mclaren/1, new: [MGU-K]}
+    - {doc: 46, issued: '2026-06-06 12:43', seat: cadillac/11, new: [PU-ANC]}
+  Barcelona Grand Prix:
+    - {doc: 15, issued: '2026-06-12 14:16', seat: red_bull/3, new: [ICE, TC, EXH, PU-ANC]}
+    - {doc: 15, issued: '2026-06-12 14:16', seat: audi/27, new: [ICE, TC, EXH, PU-ANC]}
+    - {doc: 15, issued: '2026-06-12 14:16', seat: audi/5, new: [ICE, TC, EXH, PU-ANC]}
+    - {doc: 15, issued: '2026-06-12 14:16', seat: haas/31, new: [ES]}
+    - {doc: 15, issued: '2026-06-12 14:16', seat: cadillac/11, new: [ES, PU-CE]}
+    - {doc: 15, issued: '2026-06-12 14:16', seat: cadillac/77, new: [ES]}
+    - {doc: 15, issued: '2026-06-12 14:16', seat: haas/87, new: [PU-ANC]}
+    - {doc: 18, issued: '2026-06-12 17:00', seat: williams/23, new: [ICE, TC, PU-ANC]}
+    - {doc: 32, issued: '2026-06-13 12:48', seat: williams/23, new: [ES, PU-CE]}
   Bahrain Grand Prix:
     - {doc: 14, issued: '2026-10-02 12:31', seat: red_bull/6, new: [ICE]}
     - {doc: 14, issued: '2026-10-02 12:31', seat: rb/41, new: [ICE, TC, EXH, PU-ANC]}

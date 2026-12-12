@@ -51,12 +51,14 @@ def test_new_elements_inside_a_weekend_reach_the_next_document():
                 assert all(nxt[CFG["elements"].index(el)] >= 2 for el in c["new"]), c
                 continue
             window = NEW[(NEW["from_event"] == event) & (NEW["seat"] == c["seat"])]
-            assert set(c["new"]) <= set(window["element"]), c
+            expected = set(c["new"]) - set(c.get("not_in_next", []))
+            assert expected <= set(window["element"]), c
+            assert not set(c.get("not_in_next", [])) & set(window["element"]), c
 
 
 def test_incidents_name_real_seats_and_events():
     inc = yaml.safe_load(open(CONFIG.parent / "pu_incidents_2026.yaml"))["incidents"]
-    assert len({i["id"] for i in inc}) == len(inc) == 7
+    assert len({i["id"] for i in inc}) == len(inc) == 10
     for i in inc:
         assert i["seat"] in CFG["seats"] and i["event"] in CFG["events"], i["id"]
         assert i["grade"] in ("A", "B") and i["source"].startswith("https://"), i["id"]

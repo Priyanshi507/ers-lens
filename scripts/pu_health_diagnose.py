@@ -21,7 +21,11 @@ def main() -> int:
     print("green laps rejected by the cleaning:", summary["v1_by_race"])
     rows = []
     for f in sorted(OUT.glob("*_laps.csv")):
-        laps = pd.read_csv(f)
+        try:
+            laps = pd.read_csv(f)
+        except pd.errors.EmptyDataError:
+            print(f"{f.stem}: no detector laps")
+            continue
         for (car, driver), g in laps.groupby(["car", "driver"]):
             g = g.sort_values("lap")
             p = ph.bocpd(g["s2"].to_numpy()) if len(g) else np.zeros(0)

@@ -3992,3 +3992,22 @@ Anything changed after this point is exploratory. A changed detector has to be r
 judged on races outside these seven. The first exploratory step is scripts/pu_health_diagnose.py,
 which reads only the pilot's output and reports, per car, how many laps the detector saw, how much
 s2 moves from lap to lap, and the largest change probability it reached.
+
+## 2026-12-12: Power-unit health monitor, exploratory: the detector barely saw the races
+
+Exploratory, after the verdicts above, from the pilot's own output (results/pu_health). The
+detector received 454 car-laps out of 6941 green car-laps (6.5%): none in Barcelona or Hungary
+(the cleaning rejected all 1297 green laps there), 10 in Bahrain and 12 in Belgium. A car had a
+median of 7.5 detector laps in the race, scattered rather than consecutive.
+
+None of the four grade-A incidents had a detector lap inside its window. Russell's last one in
+Canada was lap 27 (window 28 to 30), Norris at Monaco and Hadjar at Sepang had none, and Barcelona
+had none at all. So PH1 could not have been met by any detector on this input; the failure is about
+coverage before it is about detection. The verdict above still stands, and the lesson for a new
+registration is that coverage of each incident window has to be a precondition checked like V1.
+
+Where the detector did run, s2 moved by a median of 0.17 s from one lap to the next, and the
+largest change probability on any car was 0.28 (median 0.06), against an alarm level of 0.5.
+
+Next: scripts/pu_health_funnel.py counts, per race, the laps left after each step (green, cleaning,
+a valid band, the own five-lap reference, a teammate on the same lap) and why bands were refused.

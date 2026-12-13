@@ -274,9 +274,10 @@ def overlaps(start: pd.Timestamp, end: pd.Timestamp, periods: list[dict], kinds=
 
 
 def v1(rows: pd.DataFrame, last: int = 5, factor: float = 2.0) -> dict:
-    """rows: one per green lap with columns car, lap, rejected. Passes if the cleaning rejects each
-    car's last `last` laps at no more than `factor` times the rate of its other laps, pooled."""
-    final = rows.groupby("car")["lap"].transform(lambda s: s >= np.sort(s.to_numpy())[-min(last, len(s))])
+    """rows: one per green lap, or per green lap and straight, with columns car, lap, rejected. Passes if
+    the cleaning rejects each car's last `last` laps at no more than `factor` times the rate of its other
+    laps, pooled over rows."""
+    final = rows.groupby("car")["lap"].transform(lambda s: s >= np.unique(s.to_numpy())[-min(last, s.nunique())])
     late, other = rows.loc[final, "rejected"], rows.loc[~final, "rejected"]
     r_late = float(late.mean()) if len(late) else 0.0
     r_other = float(other.mean()) if len(other) else 0.0
@@ -297,10 +298,10 @@ def ph2(episodes_per_race: dict, limit: int = 1) -> dict:
     return {"per_race": episodes_per_race, "pass": all(n <= limit for n in episodes_per_race.values())}
 
 
-def ph3(laps: pd.DataFrame, factor: float = 1.5) -> dict:
-    """laps: one row per detector lap where both teammates have a clipping flag, with columns
-    both_clip and alarm."""
-    clip, other = laps[laps["both_clip"]], laps[~laps["both_clip"]]
+def ph3(laps: pd.DataFrame, factor: float = 1.5, flag: str = "both_clip") -> dict:
+    """laps: one row per detector lap with a clipping flag, with columns `flag` (in the pilot, both
+    teammates clip) and alarm."""
+    clip, other = laps[laps[flag]], laps[~laps[flag]]
     r_clip = float(clip["alarm"].mean()) if len(clip) else 0.0
     r_other = float(other["alarm"].mean()) if len(other) else 0.0
     return {"clip_laps": int(len(clip)), "clip_rate": r_clip, "other_laps": int(len(other)),

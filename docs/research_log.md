@@ -4125,3 +4125,29 @@ Reported only: the isolation forest; the Mexico City and grade-B cars with their
 energy-management cases above; the development results. Four incidents cannot show that the monitor
 works in general; a pass is a reason to run it on the 2027 season as it happens, registered in the
 same way, and nothing more.
+
+## 2026-12-13: Power-unit health monitor, A2 code, before it is run
+
+scripts/pu_health_a2.py and src/erslens/pu_gates.py implement amendment A2. No race data has been read
+with this code. Where the registration left a detail open, the code settles it as follows, and these
+choices are fixed with the rest:
+- Straights are the pilot's: 400 m or more on the race's reference lap, and a straight that crosses the
+  control line is left out, because a lap's telemetry ends at the line.
+- The flat-out run is the longest, by distance, of the unbroken full-throttle, no-brake runs inside the
+  straight; its start speed is the speed at its first sample. Gates use every green lap of every car.
+- A crossing counts as inside the run only if both samples that bracket it belong to the run. Each gate
+  reading on a green lap is ok or one of: short (the run's top speed is below the upper gate), outside,
+  gap, stale, no_run (no full-throttle sample in the straight), missing (the lap does not cover the
+  straight). V1 counts every reading that is not ok as rejected, per lap and straight, with each car's
+  last five green laps found by lap number.
+- C1's denominator is the green laps that have telemetry, the funnel's "green" count (6941 on the
+  development races); a lap has an x if at least one straight gives it an s2.
+- The detector's prior is the pilot's Normal-Gamma prior (0, 0.1, 1, beta) with beta set so that
+  sqrt(beta / alpha), 0.1 s in the pilot, equals the prior scale. The prior scale uses the sample
+  standard deviation and the car-races with at least three x values.
+- PH2's denominator is the healthy car-races with at least five x laps, the fewest on which the alarm
+  rule can fire. PH3 uses the healthy cars' x laps that have a flag in results/dataset/laps.csv,
+  matched by race date and driver.
+- The development run prints gates, coverage, incident windows, V1, C1 and the prior scale, and never
+  runs the detector. The test run refuses to start, before it reads any data, until this log has a dated
+  entry whose heading says "A2 values frozen" and configs/pu_health_2026.yaml has a2.prior_scale.

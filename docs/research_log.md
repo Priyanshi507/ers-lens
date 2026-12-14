@@ -4202,3 +4202,20 @@ a2.prior_scale 0.0988 s in configs/pu_health_2026.yaml, as printed by the run. T
 sixteen test races is made once, as registered: if V1 or C1 fails there, no prediction is read and this
 registration ends; a fast circuit can leave a test race uncovered, as Belgium was, and that is part of
 the result.
+
+## 2026-12-14 (later): Power-unit health monitor, A2 test run stopped at Australia's lap table; Australia not loaded, before any test result
+
+The first test run (commit 1f454a0) stopped on its first race: OpenF1's lap table for the 2026
+Australian race holds 45 of the 1,003 laps Jolpica times, and erslens.openf1 refuses a race below 90%.
+It stopped before any telemetry was read, so no gate time, x, check or alarm exists for any test race,
+and nothing was written to results/pu_health_a2/test. This lap table has been known to be incomplete
+since 2026-10-30, when the rule that such a race is reported as not loaded was made; the A2
+registration listed all sixteen races without applying that rule, an oversight.
+
+Amendment, made before any test result exists: Australia is listed in a2.not_loaded and reported as not
+loaded, as the 2026-10-30 rule does for every other analysis. It has no registered incident (Hadjar's
+failure there was ruled out above), and it is not among the nine races where PH3 is judged, so PH1 and
+PH3 are unchanged; V1, C1 and PH2 are taken over the fifteen other test races. So that no other race
+can fail this way after some races are loaded, the test run now checks the lap table of every test race
+before it reads any telemetry, and stops with every incomplete race listed (exit 2) for a dated
+amendment to settle. No frozen value changes. The test run is started again.

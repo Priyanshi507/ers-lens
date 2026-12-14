@@ -2,15 +2,18 @@
 flat-out part of each straight, referenced to the field.
 
     ERSLENS_SOURCE=openf1 python scripts/pu_health_a2.py          development, the seven pilot races
-    ERSLENS_SOURCE=openf1 python scripts/pu_health_a2.py --test   the sixteen test races, once
+    ERSLENS_SOURCE=openf1 python scripts/pu_health_a2.py --test   the test races, once
 
 Development reports the gates, coverage per race and per incident window, V1, C1 and the prior scale.
 It never runs the detector, so no value can be chosen by looking at alarms. The test run refuses to
 start, before it reads anything, until docs/research_log.md has a dated entry whose heading says
-"A2 values frozen" and configs/pu_health_2026.yaml has a2.prior_scale. Writes results/pu_health_a2/.
+"A2 values frozen" and configs/pu_health_2026.yaml has a2.prior_scale. A test race listed in
+a2.not_loaded is reported and skipped; every other test race's lap table is checked before any
+telemetry is read. Writes results/pu_health_a2/.
 
-Exit codes: 0 done; 1 V1 or C1 failed on the test races, so no prediction is read; 2 a problem lap or
-a laps-completed count does not match its registration; 3 the test run was refused.
+Exit codes: 0 done; 1 V1 or C1 failed on the test races, so no prediction is read; 2 a lap table is
+incomplete, or a problem lap or a laps-completed count does not match its registration; 3 the test run
+was refused.
 """
 import argparse
 import json
@@ -217,15 +220,31 @@ def test(cfg: dict, incidents: list[dict]) -> int:
         print(f"Test run refused: {why}. No test-race data was read.")
         return 3
     a2, scale = cfg["a2"], float(cfg["a2"]["prior_scale"])
-    events = {r["event"] for r in a2["test_races"]}
+    skip = a2.get("not_loaded", {})
+    if set(skip) - {r["event"] for r in a2["test_races"]}:
+        raise ValueError(f"a2.not_loaded names races that are not test races: {sorted(skip)}")
+    test_races = [r for r in a2["test_races"] if r["event"] not in skip]
+    events = {r["event"] for r in test_races}
     monitored = {i["id"] for i in incidents if i["grade"] == "A" and i["in_race"] and i["event"] in events
                  and i.get("monitorable", True)}
     if monitored != set(a2["problem_lap"]):
         raise ValueError(f"monitored incidents {sorted(monitored)} differ from a2.problem_lap")
+    for event, why_not in skip.items():
+        print(f"{event}: not loaded ({why_not})")
+    incomplete = []
+    for r in test_races:
+        try:
+            openf1.race_laps(openf1.session_key(cfg["year"], pd.Timestamp(r["date"]), "R"))
+        except LookupError as e:
+            incomplete.append(f"{r['event']}: {e}")
+    if incomplete:
+        print("Stopped before any telemetry was read: " + "; ".join(incomplete)
+              + ". A dated amendment must settle it before any verdict.")
+        return 2
     dataset = pd.read_csv(ROOT / "results" / "dataset" / "laps.csv")
     races, reports = [], []
     try:
-        for r in a2["test_races"]:
+        for r in test_races:
             race = load_race(r, cfg["year"])
             check_laps_completed(race, incidents, a2["laps_completed"])
             races.append(race)
@@ -236,7 +255,7 @@ def test(cfg: dict, incidents: list[dict]) -> int:
     v1, c1 = checks(races, reports)
     out = OUT / "test"
     out.mkdir(parents=True, exist_ok=True)
-    summary = {"races": reports, "v1": v1, "c1": c1, "prior_scale": scale}
+    summary = {"races": reports, "not_loaded": skip, "v1": v1, "c1": c1, "prior_scale": scale}
     if not (v1["pass"] and c1["pass"]):
         write(out / "summary.json", summary)
         print("A check failed: no prediction is read and this registration ends.")

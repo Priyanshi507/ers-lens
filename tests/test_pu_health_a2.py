@@ -157,3 +157,48 @@ def test_test_run_stops_when_laps_completed_differ(race, capsys):
     assert a2.test(cfg, incidents) == 2
     assert "29 laps completed, 30 registered" in capsys.readouterr().out
     assert not (a2.OUT / "test" / "summary.json").exists()
+
+
+def test_test_run_skips_a_race_listed_as_not_loaded(race, monkeypatch, capsys):
+    cfg, incidents, log = race
+    monkeypatch.setattr(a2.pg, "C1_WINDOWS", 1)
+    log.write_text(log.read_text() + "## 2026-12-14: Power-unit health monitor, A2 values frozen\n")
+    cfg["a2"]["prior_scale"] = 0.03
+    cfg["a2"]["test_races"].append({"event": "Australia", "date": "2026-03-08"})
+    cfg["a2"]["not_loaded"] = {"Australia": "OpenF1 lap table holds 45 of the 1,003 laps Jolpica times"}
+    session_key = a2.openf1.session_key
+    monkeypatch.setattr(a2.openf1, "session_key", lambda year, date, kind: pytest.fail("read Australia")
+                        if date.month == 3 else session_key(year, date, kind))
+    assert a2.test(cfg, incidents) == 0
+    out = json.loads((a2.OUT / "test" / "summary.json").read_text())
+    assert list(out["not_loaded"]) == ["Australia"] and [r["event"] for r in out["races"]] == ["Canada"]
+    assert "Australia: not loaded" in capsys.readouterr().out
+
+
+def test_test_run_checks_every_lap_table_before_any_telemetry(race, monkeypatch, capsys):
+    cfg, incidents, log = race
+    log.write_text(log.read_text() + "## 2026-12-14: Power-unit health monitor, A2 values frozen\n")
+    cfg["a2"]["prior_scale"] = 0.03
+    cfg["a2"]["test_races"].append({"event": "Australia", "date": "2026-03-08"})
+    race_laps = a2.openf1.race_laps
+
+    def laps(key):
+        if key == 9:
+            raise LookupError("OpenF1 lap table has 45 of the 1003 laps Jolpica times")
+        return race_laps(key)
+
+    monkeypatch.setattr(a2.openf1, "session_key", lambda year, date, kind: 9 if date.month == 3 else 1)
+    monkeypatch.setattr(a2.openf1, "race_laps", laps)
+    monkeypatch.setattr(a2.openf1, "driver_race", lambda *a: pytest.fail("read telemetry"))
+    assert a2.test(cfg, incidents) == 2
+    assert "Australia: OpenF1 lap table has 45" in capsys.readouterr().out
+    assert not (a2.OUT / "test" / "summary.json").exists()
+
+
+def test_not_loaded_must_name_a_test_race(race):
+    cfg, incidents, log = race
+    log.write_text(log.read_text() + "## 2026-12-14: Power-unit health monitor, A2 values frozen\n")
+    cfg["a2"]["prior_scale"] = 0.03
+    cfg["a2"]["not_loaded"] = {"Austrlia": "typo"}
+    with pytest.raises(ValueError, match="not test races"):
+        a2.test(cfg, incidents)

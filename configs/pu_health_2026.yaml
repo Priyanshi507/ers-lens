@@ -21,6 +21,9 @@ problem_lap:
 a2:
   # Frozen 2026-12-14 from the second development run (research log, "A2 values frozen").
   prior_scale: 0.0988
+  # A test race whose OpenF1 lap table cannot be loaded (research log 2026-12-14, "Australia not loaded").
+  not_loaded:
+    Australia: OpenF1 lap table holds 45 of the 1,003 laps Jolpica times
   test_races:
     - {event: Australia, date: 2026-03-08}
     - {event: China, date: 2026-03-15}

@@ -4151,3 +4151,33 @@ choices are fixed with the rest:
 - The development run prints gates, coverage, incident windows, V1, C1 and the prior scale, and never
   runs the detector. The test run refuses to start, before it reads any data, until this log has a dated
   entry whose heading says "A2 values frozen" and configs/pu_health_2026.yaml has a2.prior_scale.
+
+## 2026-12-14: Power-unit health monitor, A2 development run and its one change of a value, before any test race is opened
+
+The development run (scripts/pu_health_a2.py on the seven development races, 2026-12-14) did not run
+the detector, so no alarm has been seen. V1 passes: the gate rules reject 0.104 of 732 gate readings
+on each car's last five green laps and 0.105 of 6127 on its other laps. Coverage is 3236 of 6941 green
+car-laps (47%), below the 50% that C1 needs; 3 of the 4 incident windows are ready; the prior scale is
+0.101 s. Canada (89% of green car-laps with an x), Monaco (81%), Bahrain (77%) and Miami (85%) are
+covered; Barcelona, Belgium and Hungary have no straight that passes the gate rules.
+
+Why, from the gates of each straight (results/pu_health_a2/development/summary.json):
+- Belgium: the lower gate is 320 km/h on two straights and 270 km/h on the third, where the upper gate
+  is 280 (the registered cap) and 250 km/h, so at least one run in ten starts above 300 km/h on the
+  first two. The cap keeps Overtake out of the signal and is not among the values that may change, so
+  Belgium stays uncovered.
+- Hungary: lower gates of 300 and 310 km/h against upper gates of 160 km/h. The run starts and peaks
+  do not form one pattern, and the pilot's cleaning also found no usable Hungary lap; the gate table
+  alone cannot say why. No listed value fixes it, so Hungary stays uncovered.
+- Barcelona: the second straight's lower gate (260 km/h) is above its upper gate (220 km/h), as
+  expected from the lift before braking found by the funnel. The first straight (2885 to 3305 m) has
+  gates at 240 and 270 km/h, 30 km/h apart, below the 40 km/h minimum.
+- Also below 40 km/h apart: Bahrain 230-250 and 200-220 km/h, Miami 240-240 km/h.
+
+The one change: a straight is used if its gates are at least 30 km/h apart, not 40. On the development
+races it adds one straight, Barcelona's first, and moves no gate. It is the smallest change of a
+listed value that can reach coverage: Barcelona has 1040 green car-laps, and the covered races give an
+x to 77 to 89% of theirs. Changing a margin or a percentile instead would move every gate on every
+straight. Nothing else changes. The development run is repeated with this value, and the values are
+then frozen with that run's prior scale in the next dated entry; if coverage is still below 50%, that
+entry says so and no value changes again.

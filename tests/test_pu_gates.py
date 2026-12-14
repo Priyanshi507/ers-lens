@@ -77,13 +77,14 @@ def test_flat_run_takes_the_longest_run_by_distance():
     assert pg.flat_run(d, np.zeros(len(d), bool), 0.0, 999.0) is None
 
 
-def test_gates_round_outward_cap_at_280_and_need_40_kmh():
-    samples = pd.DataFrame({"straight": [0] * 10 + [1] * 10,
-                            "start_kmh": list(range(140, 150)) + [235.0] * 10,
-                            "peak_kmh": list(range(300, 310)) + [300.0] * 10})
+def test_gates_round_outward_cap_at_280_and_need_30_kmh():
+    samples = pd.DataFrame({"straight": [0] * 10 + [1] * 10 + [2] * 10,
+                            "start_kmh": list(range(140, 150)) + [235.0] * 10 + [245.0] * 10,
+                            "peak_kmh": list(range(300, 310)) + [300.0] * 10 + [300.0] * 10})
     g = pg.gates(samples).set_index("straight")
     assert (g.at[0, "lower_kmh"], g.at[0, "upper_kmh"], g.at[0, "used"]) == (160.0, 280.0, True)
-    assert (g.at[1, "lower_kmh"], g.at[1, "upper_kmh"], g.at[1, "used"]) == (250.0, 280.0, False)
+    assert (g.at[1, "lower_kmh"], g.at[1, "upper_kmh"], g.at[1, "used"]) == (250.0, 280.0, True)
+    assert (g.at[2, "lower_kmh"], g.at[2, "upper_kmh"], g.at[2, "used"]) == (260.0, 280.0, False)
 
 
 def test_s1_uses_the_previous_five_valid_gate_times_of_the_same_car_and_straight():

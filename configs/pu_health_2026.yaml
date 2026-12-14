@@ -19,6 +19,8 @@ problem_lap:
 # Amendment A2 (research log 2026-12-12, "amendment A2"): the redesigned detector is developed on the
 # seven races above and judged once on the sixteen below, none of whose telemetry has been opened.
 a2:
+  # Frozen 2026-12-14 from the second development run (research log, "A2 values frozen").
+  prior_scale: 0.0988
   test_races:
     - {event: Australia, date: 2026-03-08}
     - {event: China, date: 2026-03-15}

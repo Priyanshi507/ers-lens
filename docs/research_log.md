@@ -4181,3 +4181,24 @@ x to 77 to 89% of theirs. Changing a margin or a percentile instead would move e
 straight. Nothing else changes. The development run is repeated with this value, and the values are
 then frozen with that run's prior scale in the next dated entry; if coverage is still below 50%, that
 entry says so and no value changes again.
+
+## 2026-12-14: Power-unit health monitor, A2 values frozen, before any test race is opened
+
+The development run was repeated with gates that need to be 30 km/h apart (commit 5c89cfd), and again
+did not run the detector, so no alarm has been seen on any race. Barcelona's first straight (2885 to
+3305 m, gates 240 and 270 km/h) is now used and gives an x to 862 of its 1040 green car-laps (83%); no
+other straight or gate changed, and Belgium and Hungary stay uncovered. V1 passes: the gate rules
+reject 0.099 of 841 gate readings on each car's last five green laps and 0.098 of 7058 on its other
+laps. C1 passes: 4098 of 6941 green car-laps have an x (59%), and all 4 incident windows are ready. The
+prior scale, the median over car-races of sd(lap-to-lap change in x)/sqrt(2), is 0.0988 s (0.101 s in
+the first run).
+
+From here no value changes. Frozen: the values in src/erslens/pu_gates.py at 5c89cfd (percentiles 0.90
+and 0.10, margin and rounding 10 km/h, cap 280 km/h, minimum gap 30 km/h, longest gap 60 m, stale after
+4 equal speeds more than 15 km/h below the run's peak, previous-5-lap reference, at least 5 other cars,
+C1 at 50% with 3 ready windows), the pilot's detector settings in src/erslens/pu_health.py (hazard
+1/50, alarm probability 0.5 on two steps in a row, at least 3 earlier steps, the prior's shape), and
+a2.prior_scale 0.0988 s in configs/pu_health_2026.yaml, as printed by the run. The test run on the
+sixteen test races is made once, as registered: if V1 or C1 fails there, no prediction is read and this
+registration ends; a fast circuit can leave a test race uncovered, as Belgium was, and that is part of
+the result.

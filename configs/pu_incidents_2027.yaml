@@ -1,0 +1,12 @@
+# Power-unit incidents in the 2027 races, for design A3 (research log 2026-12-15). Within three days of
+# each race, team and power-unit maker race reports are searched first and the press after; the race goes
+# under searched with the date of the search, even if nothing is found, and is committed before
+# scripts/pu_health_a3.py --race is run on it.
+#
+# Each incident: id, event, seat (team/car number), grade (A: the team or maker attributes a retirement or
+# a loss of power in the race to the power unit, ERS, battery, energy store, MGU-K or control electronics;
+# B: suspected or not confirmed), in_race, problem_lap (the lap reported, or after_last_classified for a
+# retirement with no lap given), sources (links), note. Running short of energy or planned energy
+# management is not an incident.
+searched: {}
+incidents: []

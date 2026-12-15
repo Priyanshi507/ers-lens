@@ -1,0 +1,6 @@
+# Power-unit health monitor, design A3 (research log 2026-12-15): the 2027 races it is judged on. Each
+# race is added before it is run, with event (the name used in configs/pu_incidents_2027.yaml), date
+# (race day) and detection_gap_s from that race's FIA Power Unit Information document (1.0 when the
+# document is not found).
+year: 2027
+races: []

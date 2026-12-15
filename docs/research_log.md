@@ -4401,3 +4401,26 @@ lap-time baseline, the parts counts. Each race's labels and output are committed
 verdict before its end; any change during the season is a dated amendment, and the frozen run is reported
 beside it. One season holds perhaps eight incidents, mostly from a few makers; a pass would show that the
 monitor works there, not that it works in general.
+
+## 2026-12-15 (later): Power-unit health monitor, A3 code written, before it is run on any race
+
+The A3 code is src/erslens/pu_bins.py and scripts/pu_health_a3.py, with tests on made-up tables
+(tests/test_pu_bins.py, tests/test_pu_health_a3.py). No race has been read for it. Details the registration
+left open, settled here before any output:
+- Crossings: the first Control Line crossing of the race has no car ahead, so its gap counts as unlimited.
+  Lap 1 starts from the grid, so it has no crossing; lap 2 is therefore clear only if Overtake was disabled
+  from the start of lap 1 to the end of lap 2. Each car's last timed lap adds the crossing that ends it.
+- Wet: a lap number is not green for any car if any car ran intermediate or wet tyres on that lap number.
+- Low Grip Conditions: the wording of the race-control message is not known. A period starts at a message
+  containing LOW GRIP and ends at the first later one that also contains END, NO LONGER, LIFTED, CANCEL or
+  WITHDRAWN, or at the end of the race. Every such message is printed in development and kept in the
+  output, so the rule can be checked against what race control wrote.
+- Bins above the highest speed of a lap's run are skipped, as are bins A2's validity rule rejects.
+- Lap time for the baseline: OpenF1 lap durations.
+- Development uses the incidents of configs/pu_incidents_2026.yaml only to choose healthy car-races; it
+  prints each incident's last ten laps (lap, x, S) for the record, which are not used to set anything.
+- A 2027 race is refused, before any 2027 data is read, unless the log has the "A3 values frozen" entry,
+  every frozen value is in configs/pu_health_2026.yaml, the race's labels are recorded as searched in
+  configs/pu_incidents_2027.yaml, and every grade-A in-race incident there has a problem lap.
+
+Next: run development on the 2026 races and record its output in a dated entry.

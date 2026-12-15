@@ -4219,3 +4219,28 @@ PH3 are unchanged; V1, C1 and PH2 are taken over the fifteen other test races. S
 can fail this way after some races are loaded, the test run now checks the lap table of every test race
 before it reads any telemetry, and stops with every incomplete race listed (exit 2) for a dated
 amendment to settle. No frozen value changes. The test run is started again.
+
+## 2026-12-15: Power-unit health monitor, A2 test run: V1 passes, C1 fails, registration ends
+
+The registered test run was made once, on commit ac7bbeb, over the fifteen loaded test races (Australia
+not loaded, entry above). Every lap table loaded and every laps-completed count matched its
+registration.
+
+| Check | Result | Verdict |
+|---|---|---|
+| V1 | gate rules reject 0.117 of 2,149 gate readings on each car's last five green laps, 0.121 of 17,191 on its other laps | pass |
+| C1 share | 8,971 of 15,053 green car-laps have an x (60%), at least 50% needed | pass |
+| C1 windows | 1 of 4 incident windows ready, at least 3 needed | fail |
+
+Only qat-alo was ready (x on laps 32, 33 and 34). China, Austria and São Paulo, the races of chn-ver,
+aut-str and sao-str, had no usable straight, so no car there has an x; Japan had none either. The
+other eleven races had 71% to 88% of their green car-laps with an x.
+
+C1 failed, so, as registered, the detector was not run, no alarm exists for any test race, and PH1,
+PH2 and PH3 have no verdict. This registration ends here. The run wrote results/pu_health_a2/test/
+summary.json, which holds gates and coverage and nothing from the detector.
+
+The sixteen test races have now been read for gates and coverage, though never by the detector. Any
+change to A2 from here is exploratory: it can be developed on 2026 races, but a confirmatory test has to
+be judged on races whose telemetry has not been read, which in practice means 2027 races. Why four of
+the fifteen races had no usable straight is read next from the gate table, as an exploratory note.

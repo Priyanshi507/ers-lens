@@ -4244,3 +4244,35 @@ The sixteen test races have now been read for gates and coverage, though never b
 change to A2 from here is exploratory: it can be developed on 2026 races, but a confirmatory test has to
 be judged on races whose telemetry has not been read, which in practice means 2027 races. Why four of
 the fifteen races had no usable straight is read next from the gate table, as an exploratory note.
+
+## 2026-12-15 (later): Power-unit health monitor, exploratory: why four A2 test races had no usable straight
+
+Exploratory, read after the registration ended; nothing here changes A2 or any verdict. Gate table from
+results/pu_health_a2/test/summary.json (gates and coverage only; the detector never ran):
+
+| Race | Straight (m) | Lower gate | Upper gate | Reason not used |
+|---|---|---|---|---|
+| China | 1000-1445 | 250 | 250 | gates equal |
+| China | 1640-2260 | 220 | 220 | gates equal |
+| China | 3315-4640 | 300 | 280 (cap) | lower above upper |
+| Japan | 1790-2245 | 270 | 240 | lower above upper |
+| Japan | 2985-3720 | 290 | 250 | lower above upper |
+| Austria | 505-1235 | 300 | 280 (cap) | lower above upper |
+| Austria | 1450-2045 | 290 | 280 (cap) | lower above upper |
+| Austria | 3085-3545 | 290 | 270 | lower above upper |
+| São Paulo | 710-1205 | 280 | 280 (cap) | gates equal |
+
+On no straight of these four races do the cars share a 30 km/h band of flat-out acceleration below
+280 km/h. Two things close it. The lower gate follows the 90th percentile of the speed where each lap's
+flat-out run starts, so when one run in ten starts late (a part-throttle corner exit, or a run split by a
+short lift) the gate rises to 290-300 km/h, as in Austria and on China's back straight. The upper gate
+follows the 10th percentile of each run's peak, so when one run in ten ends early it falls, as in Japan;
+and it can never pass 280 km/h, the cap that keeps gate times below 290 km/h, where Overtake and the
+standard MGU-K curve are the same. The same cause lost Belgium and Hungary in development. Three of the
+four registered incidents happened on these circuits, so the method was blind where it was needed.
+
+Lesson for any later design: one shared gate per straight, set from the tails of every car's runs, fails
+on power-limited and fast-entry circuits. A design that uses each lap's own flat-out run over whatever
+range below 280 km/h it covers, compared with the field at the same speeds, would not need every car to
+share a band. Such a design is new work: it can be developed on 2026 races, and judged only on races
+whose telemetry has not been read.

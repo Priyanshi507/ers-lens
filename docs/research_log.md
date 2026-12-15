@@ -4276,3 +4276,128 @@ on power-limited and fast-entry circuits. A design that uses each lap's own flat
 range below 280 km/h it covers, compared with the field at the same speeds, would not need every car to
 share a band. Such a design is new work: it can be developed on 2026 races, and judged only on races
 whose telemetry has not been read.
+
+## 2026-12-15 (later): Power-unit health monitor, A3 registered before any code: binned acceleration against the field, one-sided CUSUM, judged on the 2027 races
+
+The question is unchanged from 2026-12-12: can public telemetry tell a power-unit or battery problem apart
+from planned energy management and from bad data, on the lap it starts or before? A2 ended at C1. A3 is a
+new design, made after every 2026 race has been read for gates, so it is developed on 2026 races and judged
+only on 2027 races, whose telemetry does not exist yet. No A3 code exists and no data has been read for it.
+
+Why this design, and what was weighed against it:
+- Signal: the method of bins, the standard way to measure a machine's power curve from field data (IEC
+  61400-12-1, wind turbines). Measurements are grouped into fixed speed bins and compared bin by bin, so each
+  lap counts for whichever bins its own flat-out run covers, and no straight needs a speed band that every
+  car shares, which is what A2 lacked on four test circuits.
+- Reference: the other cars on the same lap, straight and bin. As in engine condition monitoring, where a
+  measurement becomes a deviation from what a reference expects in the same conditions, the field is the
+  reference here: track, wind, rubber, fuel load and every power limit that applies to all cars alike
+  (the 2027 speed curves of FIA-F1-DOC-111, the power-limited sectors) cancel without being known.
+- Detector: a one-sided CUSUM (Page 1954), the standard monitor for a lasting shift in process control. A
+  fault only makes a car slower, so one side is enough; it has one threshold, set from a stated false-alarm
+  rate, and for that rate it is the fastest detector of a shift of the size it is tuned to (Lorden 1971,
+  Moustakides 1986). A2's change-point detector needed a tuned prior and gave a probability that is harder
+  to hold to a false-alarm budget.
+- Rejected: a physics model of each car (power from speed, acceleration, mass and drag area), because mass,
+  drag area and the 2027 curves are not public; machine-learning anomaly detectors (isolation forest,
+  autoencoders), because about eight monitorable incidents a season can neither tune nor validate them and
+  an engineer cannot read why one fired; A2's shared gates, for the reason in the entry above.
+
+Rules it rests on (2027 Section C, read on rendered pages, entry of 2026-12-03): the MGU-K may give 350 kW
+when Overtake is active in the race, 300 kW when it is not, 250 kW in power-limited periods on specified
+sectors, under further speed curves in FIA-F1-DOC-111. So in 2027 Overtake changes the power at every
+speed, not only above 290 km/h as in 2026, and staying below 290 km/h no longer keeps it out. The field
+cancels what all cars share, but not Overtake, which some cars have on a lap and others do not, so laps
+where a car may have had it are left out. The rule assumed is 2026's (Sporting B7.2.3 c: active if less
+than the Detection Gap behind another car at the Detection Line). The 2027 Sporting Regulations' Overtake
+articles are read on rendered pages before the first 2027 race; if they differ, a dated amendment is made
+before any 2027 telemetry is read.
+
+Data: OpenF1 car_data (speed, throttle, brake), laps, stints and race-control messages; laps completed
+from the FIA classification; the Detection Gap from each race's FIA Power Unit Information document
+(1.0 s in every 2026 document read; 1.0 s where a 2027 document is not found).
+
+Signal, per car and lap:
+- Green lap: not lap 1, not a pit-in or pit-out lap, not under Safety Car, VSC or red flag, not in Low Grip
+  Conditions declared by race control, and no car on intermediate or wet tyres during it.
+- Clear lap: a green lap on which the car could not have had Overtake. Its gap to the car ahead on the road
+  (lapped cars included; crossings from exact lap durations, amendment A5 of the Overtake audit) is at least
+  the Detection Gap plus 1.0 s at the Control Line crossings that start laps n-1, n and n+1, or race control
+  has Overtake disabled from the start of lap n-1 to the end of lap n. The Detection Line can lie anywhere,
+  so the Overtake state anywhere on lap n is decided between those crossings. The margin is about eight
+  times the 0.116 s by which A5's timing still differed on Mexico City, and it also keeps out most of the
+  tow. The share of green car-laps this removes is reported per race.
+- Straights and flat-out runs as in A2: full-throttle runs of 400 m or more on the race's reference lap,
+  none across the Control Line; on each lap, the longest unbroken full-throttle, no-brake run inside the
+  straight.
+- Bins: 10 km/h wide, edges from 150 to 300 km/h. Below 150 km/h these cars are held back by grip and gear
+  changes more than by power; above 300 km/h acceleration is small and set by energy-management choices
+  that differ from car to car (clipping), which would read as faults. A bin's time is from the run first
+  reaching its lower edge to first reaching its upper edge, by linear interpolation, valid only if both
+  crossings are bracketed by samples of the run, no two samples between them are more than 60 m apart, and
+  the speed is not stale (A2's rule).
+- Cell: s = ln(the car's bin time / the median bin time of the other cars with a valid time in that bin, on
+  that straight and lap, on clear laps), if there are at least five; positive means slower.
+- x: the median of the car's cells on the lap, if it has at least three; a median, so one bad bin cannot
+  move it.
+
+Detector, per car and race:
+- Reference: the median x over the car's first five laps with an x in the race; monitoring starts at the
+  sixth. z = (x - reference) / sigma, capped at 4, where sigma is frozen from development by A2's rule (the
+  median over healthy car-races of the standard deviation of x's lap-to-lap changes, divided by sqrt 2).
+- S = max(0, S_previous + z - 0.5), so the CUSUM is tuned to a shift of one sigma; laps with no x are skipped
+  and S carries over. Alarm when S > h; S is reset to 0 after an alarm. Alarms less than five laps apart are
+  one episode.
+- h: the smallest value on the grid 3.5, 4.0, ... 20 at which alarm episodes on healthy development
+  car-races are at most 0.02 per car-race. From 3.5 up, no single lap can raise an alarm. If no value meets
+  0.02, the design stops there and the next entry says so.
+- Healthy: a classified finisher with no incident of any grade listed for that race, with at least ten laps
+  with an x.
+- Baseline, set and judged the same way and reported beside A3: the same CUSUM on lap time against the field
+  (ln of the car's lap time over the median of the other clear cars on that lap). If it flags as many
+  incidents as A3 at the same false-alarm rate, A3 adds nothing over lap times, and that is reported.
+
+Development, on every 2026 race whose lap table loads (Australia does not): the code reports per race the
+green and clear car-laps, coverage (car-laps with an x), sigma, the false-alarm rate at each h, the chosen h,
+the baseline, and the x and S traces of the eight incident windows (bah-had, can-rus, mon-nor, bar-ant,
+chn-ver, aut-str, sao-str, qat-alo). The bin edges, the five other cars, the three cells, the five reference
+laps and the 1.0 s margin may be changed once, in one dated entry, only to raise coverage or to bring the
+healthy false-alarm rate down; the incident traces are printed for the record and no value is chosen by
+them. The same rules apply to the 2026 races, although Overtake there changed power only above
+290 km/h, so that development coverage is what 2027 can expect.
+
+Freeze, before the first 2027 race: one dated entry whose heading says "A3 values frozen" gives sigma, h,
+the commit, and C1's share threshold, which is three quarters of the pooled development coverage, rounded
+down to 5%. That commit is tagged a3-frozen and pushed, so anyone can check the date. The 2027 run refuses
+to start without that entry and those values, as A2's did.
+
+Labels for 2027, recorded for each race before A3 is run on it: within three days of the race, team and
+power-unit maker race reports are searched first and the press after, for power-unit, ERS, battery,
+energy-store, MGU-K or control-electronics problems in the race. Grades as in A2: A when the team or maker
+attributes a retirement or a loss of power in the race to one of them, B when it is suspected or not
+confirmed; running short of energy or planned energy management is not an incident. Each entry goes into
+configs/pu_incidents_2027.yaml with its links and problem lap (A2's rule), and is committed; only then is
+A3 run on that race and its output committed. The frozen code gives the same output whenever it runs, so
+running it after the labels cannot change it, and labels written before the output is seen cannot be shaped
+by it. The FIA parts counts are reported, not used as labels.
+
+Checks, judged once after the last 2027 race over all loaded 2027 races; if one fails, no prediction is read
+and this registration ends:
+- V1: each car's last five green laps have no x at no more than twice the rate of its other green laps,
+  pooled.
+- C1: the share of green car-laps with an x is at least the frozen threshold, and at least half of the
+  grade-A incidents whose car completed ten laps or more have a ready window (an x on a lap of the window,
+  with at least five earlier laps with an x).
+
+Registered predictions on the 2027 races:
+- PH1: the right car alarms within the 3 laps up to and including the problem lap in at least half of the
+  grade-A incidents with a ready window, with an exact binomial 95% interval. With fewer than four such
+  incidents, PH1 has no verdict and the count is reported.
+- PH2: alarm episodes on healthy car-races are at most 0.05 per car-race, pooled, about one per race with 22
+  cars, with per-race counts and an exact Poisson interval. h is set at 0.02 on 2026, so this allows the rate
+  to rise two and a half times on races the design has not seen.
+Reported only: lead time (laps from first alarm to problem lap), grade-B and unmonitorable cars, the
+lap-time baseline, the parts counts. Each race's labels and output are committed as the season goes, with no
+verdict before its end; any change during the season is a dated amendment, and the frozen run is reported
+beside it. One season holds perhaps eight incidents, mostly from a few makers; a pass would show that the
+monitor works there, not that it works in general.

@@ -110,7 +110,8 @@ def load_race(race: dict, year: int, detection_gap: float) -> dict:
                 bin_rows += [{"car": number, "lap": lap_no, **b}
                              for b in pb.bin_times(arrays, pg.runs(arrays, table), table, edges)]
     lap_df = pd.DataFrame(lap_rows)
-    cell_rows = pb.cells(pd.DataFrame(bin_rows, columns=["car", "lap", "straight", "bin", "time_s"]))
+    bin_df = pd.DataFrame(bin_rows, columns=["car", "lap", "straight", "bin", "time_s"])
+    cell_rows = pb.cells(bin_df)
     x = pb.lap_x(cell_rows)
     y = pb.lap_time_y(lap_df[lap_df["clear"]][["car", "lap", "lap_s"]])
     green, n_clear = int(lap_df["green"].sum()), int(lap_df["clear"].sum())
@@ -120,7 +121,8 @@ def load_race(race: dict, year: int, detection_gap: float) -> dict:
         print(f"  race control, low grip: {text}")
     return {"event": race["event"], "date": date, "periods": periods, "names": names,
             "classified": a2.pilot.results(year, date), "laps": lap_df, "x": x, "y": y,
-            "cells": cell_rows, "low_grip_messages": low_grip_text, "wet_laps": sorted(wet)}
+            "bins": bin_df, "cells": cell_rows, "key": key, "low_grip_messages": low_grip_text,
+            "wet_laps": sorted(wet)}
 
 
 def series(frame: pd.DataFrame, col: str) -> dict[int, tuple[np.ndarray, np.ndarray]]:

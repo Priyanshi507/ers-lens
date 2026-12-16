@@ -207,6 +207,14 @@ def _car(key: int, number: int, *window) -> pd.DataFrame:
     return car.sort_values("date").reset_index(drop=True)
 
 
+def stint_compound(stints: list[dict], lap: int) -> str | None:
+    """The compound of the latest-starting stint that covers `lap`. OpenF1 can leave a stint's lap_end
+    empty although a later stint follows it, so an open stint covers a lap only until the next one starts."""
+    covering = [s for s in stints if s.get("lap_start") is not None and s["lap_start"] <= lap
+                and (s.get("lap_end") is None or lap <= s["lap_end"])]
+    return max(covering, key=lambda s: s["lap_start"])["compound"] if covering else None
+
+
 def driver_race(key: int, acronym: str) -> pd.DataFrame:
     d = drivers(key)
     row = d[d["name_acronym"] == acronym]
@@ -228,8 +236,7 @@ def driver_race(key: int, acronym: str) -> pd.DataFrame:
             continue
         n = int(lap.lap_number)
         df.insert(0, "lap", n)
-        df["compound"] = next((s["compound"] for s in stints
-                               if s["lap_start"] is not None and s["lap_start"] <= n <= (s["lap_end"] or n)), None)
+        df["compound"] = stint_compound(stints, n)
         df["pit_in"] = n in pit_laps
         df["pit_out"] = bool(lap.is_pit_out_lap)
         frames.append(df)

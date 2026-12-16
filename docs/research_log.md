@@ -4499,3 +4499,60 @@ measurement and B0 rely on are archived with checksums, because F1's timing arch
 requests without an F1 TV token since about 15 October 2026 (FastF1 issue 978) and ERS-Lens depends on
 OpenF1 alone.
 A3 runs on the same races and its alarms are reported beside the table. It is not scored here.
+
+## 2026-12-16 (later): Power-unit health monitor, A3 development run 1: no alarm level meets the target, a tyre bug found, and what follows
+
+The development run was made once on commit b0cc8bd (A3 code as in 9c27ea6). Its output, in full in the
+author's terminal and in results/pu_health_a3/development/summary.json:
+
+| Item | Result |
+|---|---|
+| Races loaded | 22 (Australia not loaded, as in A2) |
+| Green car-laps with an x | 4,978 of 17,730 (28%); C1's share for 2027 would be 0.20 |
+| Races with no x | Canada, Bahrain, Hungary, Japan, Dutch, São Paulo; Las Vegas 2% |
+| Noise scale sigma | 0.04996, from 206 healthy car-races |
+| h | none on the grid 3.5 to 20 meets 0.02 alarm episodes per healthy car-race |
+| Lap-time baseline | sigma 0.00519, no h either |
+| V1 | 0.711 of 1,927 late green laps without x, 0.776 of 19,746 others: pass |
+| Incident windows | none of the eight ready (printed for the record only) |
+
+Checked against sources before anything else:
+- Low Grip. Bahrain, Dutch and São Paulo have no green lap because race control declared Low Grip
+  Conditions before the start and never ended them. That is the rule working: under Sporting Regulations
+  B1.5.12 (Issue 6, 28 April 2026) Normal Grip Conditions may only be declared during qualifying, so a
+  declaration on race day holds for the whole race, and in Low Grip Conditions maximum ERS deployment is
+  reduced (FIA, refinements to the 2026 regulations, April 2026). These races are rightly not green.
+- Canada. The run calls laps 1 to 66 wet. The race reports say the track was dry at the start and every
+  car that started on intermediates was on slicks by lap 5 (PlanetF1, Canadian GP race report). The cause
+  is in openf1.driver_race: it took the first stint whose range held the lap, and a stint with an empty
+  lap_end held every later lap. That is a bug, not a design question: the registration says a lap is not
+  green when a car is on intermediate or wet tyres during it, and the code did not do that. Fixed with
+  openf1.stint_compound (the latest-starting stint that covers the lap; an open stint ends where the next
+  starts), with tests. This changes no registered value. Run 1 is kept on record and superseded.
+- Japan and Hungary have clear laps but no x, and Las Vegas has almost none. Not explained yet. The V1
+  counts (21,673 rows) do not match the 17,730 green car-laps either. Both are read from the exploratory
+  script below before the corrected run is recorded.
+
+Why no h can be found, as far as can be said without more output. Even independent noise cannot meet
+0.02 at h 20 or below when a car-race has many values, because the reference, a median of five values,
+has its own error (about 0.54 sigma) and that error stays in every later z of a CUSUM tuned to one sigma.
+A simulation with independent standard normal values, 4,000 car-races each, the registered k, cap and
+episode rule: with 25 values per car-race, 0.03 at h 12 and 0.003 at h 20; with 40 values, 0.033 at h 20.
+This should have been checked when A3 was registered and was not. The 2026 data fail even at h 20, so
+something more is likely: each car's acceleration against the field wandering within a race (energy
+management, tyres). scripts/pu_health_a3_explore.py measures both: lag-1 autocorrelation, sd(x) over the
+noise scale, the mean shift after the reference, false-alarm rates for 5 to 15 reference laps, and the
+same with each car-race's values shuffled, which keeps reference error and removes wandering. It also
+prints, per race, clear cars per lap, bin times per straight, cells and the stints that made laps wet.
+
+Fixed now, before the corrected run or any exploratory output is read:
+1. The corrected development run is the one that counts. If some h on the grid meets 0.02, A3 goes on as
+   registered.
+2. If none does, the registration's one allowed change is used, and only on the number of reference laps:
+   the smallest of 6, 7, ... 15 at which some h on the grid meets 0.02 on healthy car-races. The baseline
+   takes the same number and reports its own h, or none. C1's "at least five earlier laps with an x"
+   becomes the same number, since monitoring cannot start before the reference is complete. sigma, k, the
+   cap, the grid and the target do not change. The incident traces are not used.
+3. If no number from 6 to 15 meets it, A3 stops, and the next entry says so with the exploratory
+   measurements beside it.
+4. The exploratory output decides nothing beyond rule 2. It is recorded either way.

@@ -129,3 +129,20 @@ def test_jolpica_race_dated_a_day_later_still_matches(monkeypatch):
     assert "2026/22/results.json?limit=100" in seen and list(out.seconds) == [95.0]
     with pytest.raises(LookupError):
         openf1.jolpica_laps(2026, pd.Timestamp("2026-11-10"))
+
+
+def test_stint_compound_open_stint_ends_where_the_next_starts():
+    stints = [{"lap_start": 1, "lap_end": None, "compound": "INTERMEDIATE"},
+              {"lap_start": 5, "lap_end": 66, "compound": "MEDIUM"}]
+    assert openf1.stint_compound(stints, 3) == "INTERMEDIATE"
+    assert openf1.stint_compound(stints, 5) == "MEDIUM"
+    assert openf1.stint_compound(stints, 40) == "MEDIUM"
+
+
+def test_stint_compound_last_open_stint_runs_on_and_gaps_have_none():
+    stints = [{"lap_start": 1, "lap_end": 20, "compound": "HARD"},
+              {"lap_start": 30, "lap_end": None, "compound": "WET"},
+              {"lap_start": None, "lap_end": None, "compound": "SOFT"}]
+    assert openf1.stint_compound(stints, 25) is None
+    assert openf1.stint_compound(stints, 50) == "WET"
+    assert openf1.stint_compound([], 3) is None

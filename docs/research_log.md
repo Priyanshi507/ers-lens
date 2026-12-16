@@ -4424,3 +4424,78 @@ left open, settled here before any output:
   configs/pu_incidents_2027.yaml, and every grade-A in-race incident there has a problem lap.
 
 Next: run development on the 2026 races and record its output in a dated entry.
+
+## 2026-12-16: Blind 2027 test of public energy estimators, registered before any code and any 2027 session
+
+Why: at least eight public projects now estimate 2026 energy use from the speed trace (listed in the review
+of 2026-12-16, kept outside the repository), and almost all check themselves only on their own simulators.
+No two are scored on the same thing, so no one can say which, if any, is right. Blind prospective tests
+settle this kind of question in other fields: CASP for protein structure (predictions of structures not
+yet released, scored by independent assessors since 1994) and the prospective Soccer Prediction Challenge
+(Machine Learning, Springer). This entry sets up the same design for the 2027 season, the first with a
+300 kW MGU-K outside Overtake and 375 kW harvesting, so every model built on 2026 is judged out of sample.
+The 2027 season protocol (2026-12-02) and A3 (2026-12-15) are unchanged; ERS-Lens enters the test like
+anyone else.
+
+Targets: what public data reveals after each race, measured by frozen code, per car:
+- T1, clipped: the car clips if half or more of its clean laps have a full-throttle speed drop of 3 km/h
+  or more on the longest flat-out straight (the season protocol's rule, applied to one car). Forecast as a
+  probability.
+- T2, drop: the median full-throttle speed drop in km/h over the car's clean laps on that straight.
+  Forecast as a median and an 80% interval (10th and 90th percentiles).
+- T3, top speed: the median top speed in km/h over the same laps. Forecast as a median and an 80% interval.
+Measurement: the race-week judging path of the season protocol (OpenF1 race laps, track from the event's
+qualifying with the seam bridged, longest flat-out straight, scripts/derate_analysis.analyse_driver for
+clean laps). A car is scored if it has at least 10 clean laps; a race is scored if at least 10 cars are.
+Not scored, and reported: wet races (intermediate or wet tyres used by any car on a third or more of the laps),
+cancelled or red-flag-shortened races, and races whose OpenF1 data cannot be read within seven days.
+The battery's state is not a target: no public source gives it for 2027. Only observable effects are
+scored, and the write-up will say so.
+
+Entries:
+- A file per entrant and race, one row per car number: p_clip, drop_q10, drop_q50, drop_q90,
+  top_q10, top_q50, top_q90, with q10 <= q50 <= q90. A missing car or target is filled with the baseline
+  B0 for that entrant, so leaving out hard cases cannot help.
+- On time means GitHub received it (the pull request's opening time, or the push time of the commit
+  that adds it, as the GitHub API reports) before the race's scheduled start in the FIA timetable.
+  Committer dates are not used, as anyone can set them. Late entries are published and not scored.
+- An entrant who misses a race is scored with B0 for that race, so choosing races cannot help.
+- Each entrant gives one line on the method. Code may stay private. Entries are published as received.
+- Anyone may enter. Invitations are sent by the author, not by any automated account.
+
+Baselines, entered by the author under the same deadline:
+- B0, "same as 2026": for each car, its team's 2026 value at the same circuit. T1 is the share of the
+  team's 2026 clean laps there that clipped; the T2 and T3 medians are the mean of the team's two car
+  medians there. The 10th and 90th percentiles are that median plus the 10th and 90th percentiles of
+  (car median minus its team's mean) over all scored 2026 car-races, so B0's intervals are as wide as
+  teammates differ. At a circuit not raced in 2026, the team's median over all 2026 circuits; for a team
+  new in 2027, the field's.
+- B1, persistence: the car's own value at its previous scored 2027 race; B0 before the first.
+- E1, ERS-Lens: the season protocol's calibrated forecast for T1 and T2 at race level, given to every car,
+  and the 2027 model car's top speed on that straight for T3. E1's T3 interval comes from the 2026
+  hindcast residuals of the same quantity, computed by the committed code before the first race.
+
+Scoring, proper rules only:
+- T1: Brier score.
+- T2 and T3: interval score of Gneiting and Raftery (2007) for the 80% interval plus absolute error of the
+  median, combined as the weighted interval score of Bracher et al. (2021, PLoS Computational Biology).
+- Per race, an entrant's score on a target is the mean over scored cars. Skill = 1 - score / score of B0.
+- Season table: mean skill over scored races, per target. Uncertainty from a bootstrap over races.
+
+Registered questions, judged once after the last 2027 race over all scored races (N):
+- BT1: E1 beats B0 on T1 (lower mean Brier score), by a one-sided Diebold-Mariano test on per-race score
+  differences at the 0.05 level (Diebold and Mariano 1995, with the small-sample correction of Harvey,
+  Leybourne and Newbold 1997).
+- BT2: E1 beats B0 on T2, same test.
+- BT3: E1 beats B0 on T3, same test.
+- BT4: B1 beats B0 on T1, same test. Whether last race says more than last year is a finding in itself.
+If N is below 10, nothing is declared held or not held, and the numbers are reported. Other entrants are
+compared with B0 the same way, reported but not registered, since their entries are not known now.
+
+Before the first 2027 race: the scoring and measurement code is committed with tests, run once as a dry
+run on the last four 2026 races with B0 built from the 2026 races before them (testing the pipeline only;
+those results decide nothing), and tagged blind-2027-v1 by the author. All 2026 OpenF1 responses the
+measurement and B0 rely on are archived with checksums, because F1's timing archive has refused
+requests without an F1 TV token since about 15 October 2026 (FastF1 issue 978) and ERS-Lens depends on
+OpenF1 alone.
+A3 runs on the same races and its alarms are reported beside the table. It is not scored here.

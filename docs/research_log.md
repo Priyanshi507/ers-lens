@@ -4556,3 +4556,46 @@ Fixed now, before the corrected run or any exploratory output is read:
 3. If no number from 6 to 15 meets it, A3 stops, and the next entry says so with the exploratory
    measurements beside it.
 4. The exploratory output decides nothing beyond rule 2. It is recorded either way.
+## 2026-12-20: ERS-Lens Gauge, pilot G0 registered before any broadcast reading is taken
+
+Why: the world feed showed some cars' battery state of charge in early 2026 races and then mostly
+stopped. Those on-screen values are the only public readings of the quantity finding 1 says speed
+alone cannot recover. The gauge is a state-space estimate of each car's charge through a race from
+public data (the FIA limits in configs/, the finding-2 power drop, throttle and braking, Overtake
+periods), with credible bands that widen where the data cannot pin charge down. This pilot asks
+only whether it tracks the broadcast readings on one race before more work goes into it.
+
+Readings (transcribed by hand from Formula 1's own free highlights and clips of the 2026 Australian
+Grand Prix race; only numbers and timestamps are recorded, no frames are stored or published): one
+row per car per on-screen reading, with driver code, lap from the timing tower, location as the
+nearest named stretch or corner, value as shown (percent, or a bar read to the nearest 5%), source
+link, video time and clarity (clear or partial). Format and checks: scripts/gauge_readings.py.
+
+Blinding: the readings file stays in data/gauge/ (not in git). Only its SHA-256 and the counts
+printed by `gauge_readings.py check` are committed. The gauge code, its settings and the table that
+turns each named location into lap distance (midpoint of the stretch on the qualifying reference
+lap) are frozen in a commit before the file enters the repository or is shared with anyone
+building the model. Nothing about the model is tuned on these readings, before or after.
+
+G0, data gate: at least 15 clear readings with driver and lap, from at least 4 drivers. If Australia
+has fewer, readings are added in this fixed order before any modelling: China, Japan, Hungary. If
+the four races together still fall short, the pilot stops and the gauge is reported as not
+checkable against broadcast readings.
+
+G1, primary test, judged once on the frozen code: Spearman rank correlation between the gauge's
+posterior median at each clear reading (that car, that lap, that lap distance) and the displayed
+value. G1 holds only if the correlation is at least 0.5 and beats both car-blind baselines by at
+least 0.1:
+- B1: the optimal solver's within-lap charge profile for the race under its 2026 race rules (the
+  scripts/race_plan.py lap table, low car), read at the same lap distance; the same for every car.
+- B2: distance since the end of the previous full-throttle straight on the qualifying reference
+  lap, the same for every car.
+A permutation p-value for the gauge's correlation is reported beside it. Spearman is used because
+the broadcast scale (percent of what) is not published, so only order is compared.
+
+Reported, not judged: coverage of the 80% bands after a linear map from the model's energy to the
+displayed scale, fitted leave-one-out over the readings.
+
+If G1 fails, the gauge is reported as not validated on these races, with the readings and the
+frozen code published as they are; any further attempt is a new registration made after this
+result.

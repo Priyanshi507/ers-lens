@@ -4790,3 +4790,30 @@ The change, D1d, for real laps only (solver laps have no stale data and are not 
 The rpm check cannot catch a stale speed near the top speed while rpm still updates; such a sample can
 move the end-speed feature by its distance from the true speed, which the fitted noise then carries.
 Nothing else in D1, D1a, D1b, D1c, GA1 or GA2 changes.
+
+## 2026-12-20 (later): ERS-Lens Gauge, amendment D1e: the official timing speeds as a second measurement, before any fit or reading
+
+Why: under D1d Hungary keeps 175 straight-laps of 1,760 (about 8 per car); its car speed channel holds
+values for seconds where the car must be speeding up (759 of 880 usable laps refused on the first straight).
+Japan and China keep 934 and 1,177. A gauge for Hungary built on that channel alone would be the prior.
+
+What exists: OpenF1's laps table carries three speeds from the official timing system for every lap of
+every car: i1_speed and i2_speed (the two intermediate points) and st_speed (the speed trap). They come
+from the timing loops, not from the car's data channel, so the stale speed does not reach them. The
+repository read st_speed once before (2026-12-02, qualifying only, team speeds against clipping); it has
+not been used for laps or charge. OpenF1's documentation does not say where the points are.
+
+The change, D1e:
+- Each point's distance on the lap is estimated in `gauge.py features` from that race's own clean laps
+  (the laps the fit may use): the 5 m grid distance at which the laps' integrated-distance speed traces
+  differ least from the timing value, by the median absolute difference over laps
+  (erslens.gauge.locate_point). A point is used only if that median is at most 3 km/h, a limit set now,
+  before any location is seen, and if at least 20 clean laps carry a value.
+- A used point adds one feature per lap: the timing speed, compared with the solver lap's speed at the
+  same distance (scaled to the solver track's length as the straights are), with its own per-car offset
+  and noise as every feature has. The tow rule applies at the moment the car passes the point.
+- Laps excluded for any reason in D1 (lap 1, pit, SC/VSC/red, wet, Overtake) stay excluded. Cars with no
+  car data stay out (China: ALB, BOR, NOR, PIA), because the Overtake and tow rules need their position.
+Known: a point in a corner is read where the solver's speed hardly changes with charge; the fit then
+learns that it says little. The two sources measure speed differently, which the per-car offset holds
+as long as the difference does not drift. Nothing else in D1 to D1d, GA1 or GA2 changes.

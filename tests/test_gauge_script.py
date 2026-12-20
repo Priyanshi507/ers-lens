@@ -63,12 +63,14 @@ def test_fit_and_score_run_end_to_end_on_made_up_files(tmp_path, monkeypatch):
     rng = np.random.default_rng(0)
     truth = {0: rng.integers(0, S, 30), 1: rng.integers(0, S, 30)}
     top = speed[:, (d > 1000) & (d < 2000)].max(axis=1)
-    Y = np.full((2, 30, 1, 2), np.nan)
+    Y = np.full((2, 30, 2, 2), np.nan)
     for c in (0, 1):
         Y[c, 1:, 0, 0] = top[truth[c][1:]] + rng.normal(0, 0.3, 29)
         Y[c, 1:, 0, 1] = speed[truth[c][1:], np.searchsorted(d, 1990.0)] + rng.normal(0, 0.3, 29)
+        Y[c, 1:, 1, 0] = speed[truth[c][1:], np.searchsorted(d, 1500.0)] + rng.normal(0, 0.3, 29)
     np.savez(tmp_path / "china_features.npz", cars=np.array([4, 81]), drivers=np.array(["NOR", "PIA"]), Y=Y,
-             windows=np.array([[1000.0, 1990.0]]), reference_length_m=L, straight_ends_m=np.array([1990.0]))
+             windows=np.array([[1000.0, 1990.0]]), points_m=np.array([1500.0]), point_names=np.array(["st_speed"]),
+             reference_length_m=L, straight_ends_m=np.array([1990.0]))
     corners = tmp_path / "corners.yaml"
     corners.write_text(yaml.safe_dump({"China": {"corners": {"T1": 300.0, "T2": 1500.0, "T3": 3000.0}}}))
     readings = tmp_path / "r.csv"

@@ -206,3 +206,24 @@ def test_equal_runs_finds_only_long_runs():
     v = np.array([1, 1, 1, 2, 3, 3, 3, 3, 4], float)
     assert g.equal_runs(v, 3) == [(0, 2), (4, 7)]
     assert g.equal_runs(v, 5) == []
+
+
+def test_locate_point_finds_where_a_timing_speed_was_taken():
+    rng = np.random.default_rng(3)
+    d = np.arange(0.0, 2000.0, 15.0)
+    laps, values = [], []
+    for _ in range(40):
+        top = rng.uniform(300, 330)
+        v = np.where(d < 1200, 150 + (top - 150) * d / 1200, top - (d - 1200) * 0.2)
+        laps.append((d + rng.uniform(-5, 5), v + rng.normal(0, 0.5, d.size)))
+        values.append(np.interp(900.0, d, v) + rng.normal(0, 0.5))
+    where, miss = g.locate_point(laps, np.array(values), np.arange(0.0, 2000.0, 5.0))
+    assert abs(where - 900.0) <= 15.0 and miss < 1.5
+
+
+def test_point_features_read_the_solver_speed_at_each_point():
+    d = np.arange(0.0, 1000.0, 10.0)
+    v = np.vstack([d / 10, d / 5])
+    F = g.point_features(d, v, np.array([100.0, 505.0]))
+    assert F.shape == (2, 2, 2) and np.isnan(F[..., 1]).all()
+    assert np.allclose(F[:, :, 0], [[10.0, 50.5], [20.0, 101.0]])

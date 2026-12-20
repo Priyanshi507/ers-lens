@@ -73,6 +73,25 @@ def window_features(distance_m: np.ndarray, speed_kmh: np.ndarray, start_m: floa
     return (float(v.max()), end), "ok"
 
 
+def locate_point(laps: list[tuple[np.ndarray, np.ndarray]], values: np.ndarray,
+                 grid_m: np.ndarray) -> tuple[float, float]:
+    """Where on the lap an official timing speed is taken (amendment D1e): the grid distance at which the laps'
+    own speeds differ least from it, by the median absolute difference over laps, and that median."""
+    R = np.array([np.abs(np.interp(grid_m, d, v) - x) for (d, v), x in zip(laps, values)])
+    med = np.median(R, axis=0)
+    i = int(np.argmin(med))
+    return float(grid_m[i]), float(med[i])
+
+
+def point_features(distance_m: np.ndarray, speed_kmh: np.ndarray, points_m: np.ndarray) -> np.ndarray:
+    """(levels, points, features) from solver laps: the speed at each timing point as the first feature;
+    the second is NaN, so the fit leaves it out."""
+    out = np.full((speed_kmh.shape[0], len(points_m), len(FEATURES)), np.nan)
+    for s in range(speed_kmh.shape[0]):
+        out[s, :, 0] = np.interp(points_m, distance_m, speed_kmh[s])
+    return out
+
+
 def level_features(distance_m: np.ndarray, speed_kmh: np.ndarray, windows: list[tuple[float, float]]) -> np.ndarray:
     """(levels, straights, features) from solver laps given as (levels, points) arrays."""
     out = np.full((speed_kmh.shape[0], len(windows), len(FEATURES)), np.nan)

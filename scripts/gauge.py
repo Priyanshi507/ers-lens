@@ -32,6 +32,9 @@ YEAR = 2026
 # The G0 order after amendment GA2: Australia's OpenF1 lap table is incomplete, so it cannot be measured.
 EVENTS = {"China": "2026-03-15", "Japan": "2026-03-29", "Hungarian Grand Prix": "2026-07-26"}
 TOW_S = 1.0
+TRAPS = ("i1_speed", "i2_speed", "st_speed")   # OpenF1 laps: official timing speeds at three fixed points
+TRAP_MAX_RESIDUAL_KMH = 3.0
+TRAP_GRID_M = 5.0
 # Overtake eligibility is read from 4 s interval samples; line timing alone carries about 0.1 s of noise
 # (research log 2026-12-08/09), so a car this close at the Detection Line is treated as possibly enabled.
 OVERTAKE_MARGIN_S = 0.25
@@ -194,7 +197,8 @@ def features(event: str) -> None:
             tels[int(d.driver_number)] = (d.name_acronym, tel)
     wet = wet_laps(pd.concat([t[["lap", "compound"]].drop_duplicates() for _, t in tels.values()]))
     cars = sorted(tels)
-    Y = np.full((len(cars), n_laps, len(windows), len(g.FEATURES)), np.nan)
+    Y = np.full((len(cars), n_laps, len(windows) + len(TRAPS), len(g.FEATURES)), np.nan)
+    clean = []
     for ci, number in enumerate(cars):
         acronym, tel = tels[number]
         win = openf1.lap_windows(laps[laps["driver_number"] == number]).set_index("lap_number")
@@ -223,6 +227,7 @@ def features(event: str) -> None:
                       else "wet" if n in wet else "Overtake" if n in overtake else "")
             status = {}
             if not reason:
+                clean.append((ci, number, n, w, lap, iv))
                 for k, (a, b) in enumerate(windows):
                     t0 = w["start"] + pd.to_timedelta(float(np.interp(a, lap["distance_m"], lap["time_s"])), unit="s")
                     gap = nearest_interval(iv, t0)
@@ -235,9 +240,42 @@ def features(event: str) -> None:
                     if got:
                         Y[ci, n - 1, k] = got
             rows.append({"car": number, "driver": acronym, "lap": n, "excluded": reason, **status})
+    value = laps.drop_duplicates(["driver_number", "lap_number"]).set_index(["driver_number", "lap_number"])
+    grid = np.arange(0.0, ref_len, TRAP_GRID_M)
+    points, located = np.full(len(TRAPS), np.nan), []
+    for j, name in enumerate(TRAPS):
+        have = [(lap, float(value.loc[(number, n), name])) for _, number, n, _, lap, _ in clean
+                if (number, n) in value.index and pd.notna(value.loc[(number, n), name])]
+        if len(have) < 20:
+            located.append((name, None, None, len(have)))
+            continue
+        d_m, resid = g.locate_point([(lap["distance_m"].to_numpy(), lap["speed_kmh"].to_numpy()) for lap, _ in have],
+                                    np.array([x for _, x in have]), grid)
+        located.append((name, d_m, resid, len(have)))
+        if resid <= TRAP_MAX_RESIDUAL_KMH:
+            points[j] = d_m
+    by_key = {(r["car"], r["lap"]): r for r in rows}
+    for ci, number, n, w, lap, iv in clean:
+        row = by_key[(number, n)]
+        for j, name in enumerate(TRAPS):
+            col = len(windows) + j
+            if np.isnan(points[j]):
+                row[f"t_{name}"] = "unlocated"
+                continue
+            x = value.loc[(number, n), name] if (number, n) in value.index else np.nan
+            if pd.isna(x):
+                row[f"t_{name}"] = "no value"
+                continue
+            t0 = w["start"] + pd.to_timedelta(float(np.interp(points[j], lap["distance_m"], lap["time_s"])), unit="s")
+            gap = nearest_interval(iv, t0)
+            if gap is None or gap < TOW_S:
+                row[f"t_{name}"] = "no interval" if gap is None else "tow"
+                continue
+            row[f"t_{name}"] = "used"
+            Y[ci, n - 1, col, 0] = float(x)
     OUT.mkdir(parents=True, exist_ok=True)
     np.savez(OUT / f"{slug(event)}_features.npz", cars=np.array(cars), drivers=np.array([tels[c][0] for c in cars]),
-             Y=Y, windows=np.array(windows), reference_length_m=ref_len,
+             Y=Y, windows=np.array(windows), points_m=points, point_names=np.array(TRAPS), reference_length_m=ref_len,
              straight_ends_m=table["end_m"].to_numpy(dtype=float))
     report = pd.DataFrame(rows)
     report.to_csv(OUT / f"{slug(event)}_laps.csv", index=False)
@@ -249,7 +287,14 @@ def features(event: str) -> None:
             counts = report[f"s{k}"].value_counts()
             print(f"straight {k} ({windows[k][0]:.0f}-{windows[k][1]:.0f} m): "
                   + ", ".join(f"{s} {c}" for s, c in counts.items()))
-    print(f"straight-laps with features: {int(np.isfinite(Y[..., 0]).sum())}")
+    for name, d_m, resid, n_have in located:
+        where = "too few laps" if d_m is None else (f"at {d_m:.0f} m, median miss {resid:.1f} km/h, "
+                                                     + ("used" if resid <= TRAP_MAX_RESIDUAL_KMH else "not used"))
+        counts = report[f"t_{name}"].value_counts() if f"t_{name}" in report else pd.Series(dtype=int)
+        print(f"timing point {name} ({n_have} clean laps with a value): {where}; "
+              + ", ".join(f"{s} {c}" for s, c in counts.items()))
+    print(f"straight-laps with features: {int(np.isfinite(Y[:, :, :len(windows), 0]).sum())}, "
+          f"timing-point readings: {int(np.isfinite(Y[:, :, len(windows):, 0]).sum())}")
     print(f"cars with no telemetry: {sorted(set(openf1.drivers(key)['name_acronym']) - {a for a, _ in tels.values()})}")
 
 
@@ -308,7 +353,9 @@ def fit(event: str) -> None:
     bad = [k for k in ("ok", "ok_start", "ok_end") if not np.all(lv[k])]
     if bad:
         raise SystemExit(f"{event}: a solver lap failed its checks ({', '.join(bad)}); not fitting")
-    F_mid, F_start, F_end = (g.level_features(lv["distance_m"], lv[k], windows)
+    points = ft["points_m"] * scale if "points_m" in ft.files else np.array([])
+    F_mid, F_start, F_end = (np.concatenate([g.level_features(lv["distance_m"], lv[k], windows),
+                                             g.point_features(lv["distance_m"], lv[k], points)], axis=1)
                              for k in ("speed_kmh", "speed_kmh_start", "speed_kmh_end"))
     Y = {int(c): ft["Y"][i] for i, c in enumerate(ft["cars"])}
     F = g.fuel_features(F_start, F_mid, F_end, ft["Y"].shape[1], float(lv["race_fuel_kg"]))

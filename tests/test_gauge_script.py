@@ -56,7 +56,9 @@ def test_fit_and_score_run_end_to_end_on_made_up_files(tmp_path, monkeypatch):
     speed = np.tile(np.where((d > 1000) & (d < 2000), 200 + (d - 1000) / 10, 150.0), (S, 1))
     speed[:, (d > 1000) & (d < 2000)] += 3.0 * np.arange(S)[:, None]
     charge = np.tile(g.LEVELS_J[:, None], (1, n))
-    np.savez(tmp_path / "china_levels.npz", distance_m=d, speed_kmh=speed, charge_j=charge,
+    np.savez(tmp_path / "china_levels.npz", distance_m=d, speed_kmh=speed, speed_kmh_start=speed - 2.0,
+             speed_kmh_end=speed + 2.0, race_fuel_kg=70.0, charge_j=charge,
+             ok=np.ones(S, bool), ok_start=np.ones(S, bool), ok_end=np.ones(S, bool),
              d_slow_m=500.0, length_m=L)
     rng = np.random.default_rng(0)
     truth = {0: rng.integers(0, S, 30), 1: rng.integers(0, S, 30)}

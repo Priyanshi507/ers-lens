@@ -92,6 +92,31 @@ def test_saturating_response_pins_charge_only_for_cars_that_cross_the_bend():
             assert fit.gamma[c].max(axis=1).mean() < 0.5
 
 
+def test_fuel_features_read_full_half_and_no_fuel_laps():
+    S, K = 3, 2
+    F_mid = np.zeros((S, K, 2))
+    F_start, F_end = F_mid - 4.0, F_mid + 4.0
+    F = g.fuel_features(F_start, F_mid, F_end, n_laps=4, fuel_kg=70.0)
+    assert F.shape == (4, S, K, 2)
+    assert np.allclose(F[:, 0, 0, 0], [-4.0, -2.0, 0.0, 2.0])
+
+
+def test_fuel_trend_is_absorbed_when_modelled():
+    F, _, truth, offsets = planted(sensitivity=2.0)
+    F, _ = saturating(F, truth, offsets)
+    n = len(truth[0])
+    Fl = g.fuel_features(F - 6.0, F, F + 6.0, n, 70.0)
+    rng = np.random.default_rng(2)
+    Y = {c: Fl[np.arange(n), truth[c]] + offsets[c][None] + rng.normal(0, 0.5, size=(n, *F.shape[1:]))
+         for c in truth}
+    for y in Y.values():
+        y[0] = np.nan
+    hit = lambda fit: np.mean([np.mean(np.argmax(fit.gamma[c], 1)[1:] == truth[c][1:]) for c in Y
+                               if truth[c].min() < 4 < truth[c].max()])
+    assert hit(g.fit(Y, Fl)) > 0.6
+    assert hit(g.fit(Y, Fl)) > hit(g.fit(Y, F)) + 0.1
+
+
 def test_flat_solver_features_leave_the_posterior_wide():
     F, Y, _, _ = planted(sensitivity=0.0)
     fit = g.fit(Y, F)

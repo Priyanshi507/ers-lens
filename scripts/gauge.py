@@ -55,21 +55,30 @@ def levels(event: str) -> None:
     car = race_rules(load_car_params(CAR), event)
     assert car.es_capacity_j == g.LEVELS_J[-1], "levels assume the 4 MJ window"
     track = load_track(ROOT / "results" / "tracks" / f"{event}.npz")
-    k = int(np.argmin(braking_envelope(track, dp_car(car))))   # where solve_refined starts its lap
-    speed, charge, lap_s, gap_s, ok = [], [], [], [], []
-    for lv in g.LEVELS_J:
-        sol = solve_refined(track, car, soc0_frac=lv / car.es_capacity_j)
-        speed.append(np.roll(sol.out["v"] * 3.6, k))
-        charge.append(np.roll(sol.out["soc"], k))
-        lap_s.append(sol.lap_time_sim_s)
-        gap_s.append(sol.optimality_gap_s)
-        ok.append(solution_ok(sol))
-        print(f"{event}: {lv / 1e6:g} MJ lap {lap_s[-1]:.3f} s, gap {gap_s[-1]:.3f} s, {'ok' if ok[-1] else 'NOT ok'}",
-              flush=True)
+    saved = {}
+    # solve_refined runs at half the car's fuel (optimal.race_car), so these give full, half and no race fuel.
+    for name, fuel_kg in (("", car.fuel_kg), ("_start", 2 * car.fuel_kg), ("_end", 0.0)):
+        fc = car.with_(fuel_kg=fuel_kg)
+        k = int(np.argmin(braking_envelope(track, dp_car(fc))))   # where solve_refined starts this lap
+        if not name:
+            d_slow_m = float(track.distance_m[k])
+        speed, charge, lap_s, gap_s, ok = [], [], [], [], []
+        for lv in g.LEVELS_J:
+            sol = solve_refined(track, fc, soc0_frac=lv / car.es_capacity_j)
+            speed.append(np.roll(sol.out["v"] * 3.6, k))
+            charge.append(np.roll(sol.out["soc"], k))
+            lap_s.append(sol.lap_time_sim_s)
+            gap_s.append(sol.optimality_gap_s)
+            ok.append(solution_ok(sol))
+            print(f"{event} fuel {fuel_kg / 2:g} kg: {lv / 1e6:g} MJ lap {lap_s[-1]:.3f} s, gap {gap_s[-1]:.3f} s, "
+                  f"{'ok' if ok[-1] else 'NOT ok'}", flush=True)
+        saved.update({f"speed_kmh{name}": np.array(speed), f"lap_s{name}": np.array(lap_s),
+                      f"gap_s{name}": np.array(gap_s), f"ok{name}": np.array(ok)})
+        if not name:
+            saved["charge_j"] = np.array(charge)
     OUT.mkdir(parents=True, exist_ok=True)
-    np.savez(OUT / f"{slug(event)}_levels.npz", distance_m=track.distance_m, speed_kmh=np.array(speed),
-             charge_j=np.array(charge), d_slow_m=float(track.distance_m[k]),
-             length_m=float(track.length_m), lap_s=np.array(lap_s), gap_s=np.array(gap_s), ok=np.array(ok))
+    np.savez(OUT / f"{slug(event)}_levels.npz", distance_m=track.distance_m, d_slow_m=d_slow_m,
+             length_m=float(track.length_m), race_fuel_kg=float(car.fuel_kg), **saved)
 
 
 def corner_distances(ref_xy: np.ndarray, ref_d: np.ndarray, corners: list[dict]) -> dict:
@@ -248,8 +257,15 @@ def fit(event: str) -> None:
     ft = np.load(OUT / f"{slug(event)}_features.npz")
     scale = float(lv["length_m"]) / float(ft["reference_length_m"])
     windows = [(a * scale, b * scale) for a, b in ft["windows"]]
-    F = g.level_features(lv["distance_m"], lv["speed_kmh"], windows)
+    if "speed_kmh_start" not in lv:
+        raise SystemExit(f"{event}: levels file has no full- and no-fuel laps; run `gauge.py levels` again (D1c)")
+    bad = [k for k in ("ok", "ok_start", "ok_end") if not np.all(lv[k])]
+    if bad:
+        raise SystemExit(f"{event}: a solver lap failed its checks ({', '.join(bad)}); not fitting")
+    F_mid, F_start, F_end = (g.level_features(lv["distance_m"], lv[k], windows)
+                             for k in ("speed_kmh", "speed_kmh_start", "speed_kmh_end"))
     Y = {int(c): ft["Y"][i] for i, c in enumerate(ft["cars"])}
+    F = g.fuel_features(F_start, F_mid, F_end, ft["Y"].shape[1], float(lv["race_fuel_kg"]))
     res = g.fit(Y, F)
     cars = [int(c) for c in ft["cars"]]
     np.savez(OUT / f"{slug(event)}_posterior.npz", cars=np.array(cars), F=F, sigma=res.sigma,
@@ -262,11 +278,12 @@ def fit(event: str) -> None:
     pd.DataFrame(rows).to_csv(OUT / f"{slug(event)}_lap_charge.csv", index=False)
     summary = {"event": event, "loglik": res.loglik, "iterations": res.iterations,
                "sigma_kmh": res.sigma.round(3).tolist(),
-               "level_features": np.round(F, 2).tolist(),
+               "level_features_mid_fuel": np.round(F_mid, 2).tolist(),
+               "fuel_effect_kmh_median": float(np.nanmedian(F_end - F_start)),
                "modes_per_car": {str(c): len(res.modes[c]) for c in cars},
                "mean_top_posterior": float(np.mean([res.gamma[c].max(axis=1).mean() for c in cars]))}
     (OUT / f"{slug(event)}_fit.json").write_text(json.dumps(summary, indent=1))
-    print(json.dumps({k: v for k, v in summary.items() if k != "level_features"}, indent=1))
+    print(json.dumps({k: v for k, v in summary.items() if k != "level_features_mid_fuel"}, indent=1))
 
 
 def refused(readings: Path) -> str | None:

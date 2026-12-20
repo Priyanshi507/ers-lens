@@ -4739,3 +4739,30 @@ GA1 or GA2 changes.
 Known and not changed: fuel burn and tyre wear move speeds over a race and are not modelled; a trend of
 either kind can be read as a change of charge. China's race has no telemetry for ALB, BOR, NOR and PIA;
 a reading of those cars would get the prior only.
+
+## 2026-12-20 (later): ERS-Lens Gauge, amendment D1c: fuel burn taken from the solver, before any fit or reading
+
+Why: D1b left fuel burn unmodelled. A car is about 70 kg lighter at the flag than at the start, which
+raises speeds on the straights steadily through a race, and a steady rise is what a slow fall in charge
+looks like to the model, so leaving it out biases every lap's reading by its position in the race.
+
+What was tried first and dropped: a straight-line trend in lap number in each car's offset, fitted by EM.
+On the synthetic tests it failed (recovery of the planted levels fell from passing to 0.24 and 0.29, and
+the dropped-straight offset test failed): a trend in the offset and a slow drift of charge explain the
+same data, so a free trend takes away the very signal the gauge reads. A trend must come from outside the
+speed data.
+
+The change, D1c: the solver laps are run at three fuel loads, full (70 kg), half (35 kg, the D1 laps) and
+empty, at each of the nine charge levels (27 solves per race). Lap l of n (l from 0) is taken to carry
+70 kg x (1 - l/n), burnt at a constant rate to empty at the flag, and its level features are read
+piecewise linearly between the three loads (erslens.gauge.fuel_features). The offset stays one constant
+per car, straight and feature, as in D1. Each load's laps are unrolled with that load's own lap start.
+`gauge.py fit` refuses unless every solve at every load passed its checks, and prints the median change of
+a feature from full to empty. The synthetic test planted a 12 km/h full-to-empty effect: with it modelled
+the planted levels were recovered on two-thirds of laps of both cars whose charge crossed the middle
+level; with it left out, recovery on those cars fell to 0.0 and 0.27.
+
+Known and not changed: tyre wear, track evolution and wind are not modelled. Pit stops do not add fuel in
+2026, so the constant burn is broken only by safety-car and VSC laps, which burn less; those laps are
+already out of the fit (D1), but they shift the fuel of every later lap a little. Nothing else in D1, D1a,
+D1b, GA1 or GA2 changes.

@@ -76,9 +76,25 @@ class Fit:
     iterations: int
 
 
+def fuel_features(F_start: np.ndarray, F_mid: np.ndarray, F_end: np.ndarray, n_laps: int,
+                  fuel_kg: float) -> np.ndarray:
+    """(laps, levels, straights, features): the level features at each lap's fuel load (amendment D1c).
+
+    The solver laps are run at full, half and no race fuel; lap l carries fuel_kg * (1 - l / n_laps)
+    (l from 0), burnt at a constant rate per lap, and its features are read piecewise linearly between them.
+    """
+    fuel = fuel_kg * (1.0 - np.arange(n_laps) / n_laps)
+    half = fuel_kg / 2.0
+    hi = (fuel >= half)[:, None, None, None]
+    u_hi = ((fuel - half) / half)[:, None, None, None]
+    u_lo = (fuel / half)[:, None, None, None]
+    return np.where(hi, F_mid[None] + u_hi * (F_start - F_mid)[None], F_end[None] + u_lo * (F_mid - F_end)[None])
+
+
 def _emission_loglik(y: np.ndarray, F: np.ndarray, b: np.ndarray, sigma: np.ndarray) -> np.ndarray:
-    """(laps, levels). Missing features (NaN) add nothing, so a lap without any carries the state only."""
-    r = y[:, None] - F[None] - b[None, None]
+    """(laps, levels). F is (laps, levels, straights, features), b the car's offset (straights, features).
+    Missing features (NaN) add nothing, so a lap without any carries the state only."""
+    r = y[:, None] - F - b[None, None]
     ll = -0.5 * (r / sigma) ** 2 - np.log(sigma) - 0.5 * np.log(2 * np.pi)
     return np.nansum(np.where(np.isnan(r), np.nan, ll), axis=(2, 3))
 
@@ -103,7 +119,7 @@ def forward_backward(logB: np.ndarray, T: np.ndarray, prior: np.ndarray) -> tupl
 def _offset_step(y: np.ndarray, gamma: np.ndarray, F: np.ndarray) -> np.ndarray:
     seen = ~np.isnan(y)
     n_seen = seen.sum(axis=0)
-    expect = np.einsum("ls,skf->lkf", gamma, F)
+    expect = np.einsum("ls,lskf->lkf", gamma, F)
     return np.where(n_seen > 0, np.nansum(y - expect, axis=0) / np.maximum(n_seen, 1), 0.0)
 
 
@@ -119,8 +135,10 @@ def _car_em(y, F, b, sigma, T, prior, n_iter, tol):
 
 
 def fit(Y: dict, F: np.ndarray, T: np.ndarray | None = None, n_iter: int = 500, tol: float = 1e-8) -> Fit:
-    """Y: car -> (laps, straights, features), NaN where a lap or straight is not used. F: (levels, straights,
-    features). A straight or feature the solver could not read (NaN in any level) is dropped.
+    """Y: car -> (laps, straights, features), NaN where a lap or straight is not used, every car with the
+    race's laps. F: (levels, straights, features), or (laps, levels, straights, features) when the level
+    features change over the race (fuel_features). A straight or feature the solver could not read (NaN at
+    any level or lap) is dropped.
 
     1. EM over all cars for the offsets and the per-straight noise.
     2. With that noise fixed, each car's EM is restarted from the offset that puts its laps at each of the
@@ -128,31 +146,36 @@ def fit(Y: dict, F: np.ndarray, T: np.ndarray | None = None, n_iter: int = 500, 
        and the offset down fits about as well, so EM alone would pick one shift and report bands narrower
        than the data allow (amendment D1a). The car's posterior mixes the distinct solutions by likelihood.
     """
-    T = transition_matrix(F.shape[0]) if T is None else T
-    S = F.shape[0]
+    n_laps = next(iter(Y.values())).shape[0]
+    if F.ndim == 3:
+        F = np.broadcast_to(F, (n_laps, *F.shape))
+    S = F.shape[1]
+    T = transition_matrix(S) if T is None else T
     prior = np.full(S, 1.0 / S)
-    usable = ~np.isnan(F).any(axis=0)
-    F = np.where(usable[None], F, 0.0)
+    usable = ~np.isnan(F).any(axis=(0, 1))
+    F = np.where(usable[None, None], F, 0.0)
     Y = {c: np.where(usable[None], y, np.nan) for c, y in Y.items()}
+
     def start(y, s):
         with warnings.catch_warnings():
             warnings.simplefilter("ignore", RuntimeWarning)   # a straight a car never used
-            return np.nan_to_num(np.nanmean(y - F[s][None], axis=0))
+            return np.nan_to_num(np.nanmean(y - F[:, s], axis=0))
 
     mid = S // 2
     b = {c: start(y, mid) for c, y in Y.items()}
-    resid = np.concatenate([(y - F[mid][None] - b[c][None]) for c, y in Y.items()])
+    resid = np.concatenate([(y - F[:, mid] - b[c][None]) for c, y in Y.items()])
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", RuntimeWarning)
         sigma = np.maximum(np.nan_to_num(np.nanstd(resid, axis=0), nan=1.0), SIGMA_FLOOR_KMH)
+    shape = F.shape[2:]
     prev, it = -np.inf, 0
     for it in range(1, n_iter + 1):
-        num, den, total = np.zeros(F.shape[1:]), np.zeros(F.shape[1:]), 0.0
+        num, den, total = np.zeros(shape), np.zeros(shape), 0.0
         for c, y in Y.items():
             gamma, _, ll = forward_backward(_emission_loglik(y, F, b[c], sigma), T, prior)
             total += ll
             b[c] = _offset_step(y, gamma, F)
-            r2 = np.einsum("ls,lskf->lkf", gamma, (y[:, None] - F[None] - b[c][None, None]) ** 2)
+            r2 = np.einsum("ls,lskf->lkf", gamma, (y[:, None] - F - b[c][None, None]) ** 2)
             num += np.where(np.isnan(y), 0.0, r2).sum(axis=0)
             den += (~np.isnan(y)).sum(axis=0)
         sigma = np.maximum(np.sqrt(np.where(den > 0, num / np.maximum(den, 1), sigma ** 2)), SIGMA_FLOOR_KMH)

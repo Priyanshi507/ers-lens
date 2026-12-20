@@ -192,3 +192,9 @@ def test_weighted_quantile():
     assert g.weighted_quantile(v, w, 0.5) == 1.0
     assert g.weighted_quantile(v, w, 0.6) == 2.0
     assert g.weighted_quantile(v, w, 1.0) == 3.0
+
+
+def test_equal_runs_finds_only_long_runs():
+    v = np.array([1, 1, 1, 2, 3, 3, 3, 3, 4], float)
+    assert g.equal_runs(v, 3) == [(0, 2), (4, 7)]
+    assert g.equal_runs(v, 5) == []

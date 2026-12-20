@@ -252,6 +252,51 @@ def features(event: str) -> None:
     print(f"cars with no telemetry: {sorted(set(openf1.drivers(key)['name_acronym']) - {a for a, _ in tels.values()})}")
 
 
+def frozen(event: str) -> None:
+    """Every run of equal speeds that made `features` refuse a straight, with the other channels over the
+    same samples. A stale record repeats every channel; a car holding its speed on a straight does not
+    hold its rpm to the unit. Diagnostic only: it changes no file the fit reads."""
+    from erslens import openf1
+
+    date = pd.Timestamp(EVENTS[event])
+    key = openf1.session_key(YEAR, date, "R")
+    ft = np.load(OUT / f"{slug(event)}_features.npz")
+    report = pd.read_csv(OUT / f"{slug(event)}_laps.csv")
+    windows = [tuple(w) for w in ft["windows"]]
+    rows = []
+    for acronym, hits in report.groupby("driver"):
+        cols = [f"s{k}" for k in range(len(windows)) if f"s{k}" in hits]
+        hits = hits[(hits[cols] == "frozen_channel").any(axis=1)]
+        if hits.empty:
+            continue
+        tel = openf1.driver_race(key, acronym)
+        for r in hits.itertuples():
+            lap = tel[tel["lap"] == r.lap]
+            for k, (a, b) in enumerate(windows):
+                if getattr(r, f"s{k}", None) != "frozen_channel":
+                    continue
+                w = lap[(lap["distance_m"] >= a) & (lap["distance_m"] <= b)]
+                v = w["speed_kmh"].to_numpy()
+                for i, j in g.equal_runs(v):
+                    run = w.iloc[i:j + 1]
+                    rows.append({"driver": acronym, "lap": r.lap, "straight": k, "samples": j - i + 1,
+                                 "speed_kmh": v[i], "below_window_max_kmh": float(v.max() - v[i]),
+                                 "rpm_values": run["rpm"].nunique(), "throttle_values": run["throttle"].nunique(),
+                                 "gear_values": run["gear"].nunique(), "ends_window": j == len(v) - 1,
+                                 "seconds": float(run["time_s"].iloc[-1] - run["time_s"].iloc[0])})
+    out = pd.DataFrame(rows)
+    out.to_csv(OUT / f"{slug(event)}_frozen_runs.csv", index=False)
+    if out.empty:
+        print(f"{event}: no refused straights")
+        return
+    stale = out["rpm_values"] == 1
+    near = out["below_window_max_kmh"] <= 2
+    print(f"{event}: {len(out)} runs on {out.groupby(['driver', 'lap', 'straight']).ngroups} refused straight-laps")
+    print(f"  rpm also frozen: {int(stale.sum())}; within 2 km/h of the window's top speed: {int(near.sum())}; "
+          f"both: {int((stale & near).sum())}; reach the window's end: {int(out['ends_window'].sum())}")
+    print(out[["samples", "seconds", "below_window_max_kmh", "rpm_values"]].describe().round(2).to_string())
+
+
 def fit(event: str) -> None:
     lv = np.load(OUT / f"{slug(event)}_levels.npz")
     ft = np.load(OUT / f"{slug(event)}_features.npz")
@@ -387,13 +432,13 @@ def score(readings: Path, n_perm: int = 10000) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["levels", "corners", "features", "fit", "score"])
+    ap.add_argument("step", choices=["levels", "corners", "features", "frozen", "fit", "score"])
     ap.add_argument("--event", default="China", choices=list(EVENTS))
     ap.add_argument("--readings", type=Path, default=ROOT / "data" / "gauge" / "readings_2026.csv")
     args = ap.parse_args()
     if args.step == "score":
         return score(args.readings)
-    {"levels": levels, "corners": corners, "features": features, "fit": fit}[args.step](args.event)
+    {"levels": levels, "corners": corners, "features": features, "frozen": frozen, "fit": fit}[args.step](args.event)
     return 0
 
 

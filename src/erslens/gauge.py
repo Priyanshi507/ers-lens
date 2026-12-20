@@ -29,6 +29,19 @@ MAX_GAP_M = 60.0          # as scripts/derate_analysis: a larger gap can hide a 
 FROZEN_RUN = 10           # as scripts/derate_analysis: this many equal speeds in a row is a frozen channel
 
 
+def equal_runs(v: np.ndarray, min_len: int = FROZEN_RUN) -> list[tuple[int, int]]:
+    """(first, last) index of each run of at least min_len equal values in a row."""
+    out, i = [], 0
+    while i < len(v):
+        j = i
+        while j + 1 < len(v) and v[j + 1] == v[i]:
+            j += 1
+        if j - i + 1 >= min_len:
+            out.append((i, j))
+        i = j + 1
+    return out
+
+
 def window_features(distance_m: np.ndarray, speed_kmh: np.ndarray, start_m: float,
                     end_m: float) -> tuple[tuple[float, float] | None, str]:
     """Top speed on a straight and the speed at its end point (amendment D1b).
@@ -44,12 +57,8 @@ def window_features(distance_m: np.ndarray, speed_kmh: np.ndarray, start_m: floa
     edges = [d[0] - start_m, end_m - d[-1]]
     if max(edges) > MAX_GAP_M or (len(d) > 1 and np.diff(d).max() > MAX_GAP_M):
         return None, "telemetry_gap"
-    same = np.concatenate([[False], v[1:] == v[:-1]])
-    run = 0
-    for s in same:
-        run = run + 1 if s else 0
-        if run + 1 >= FROZEN_RUN:
-            return None, "frozen_channel"
+    if equal_runs(v):
+        return None, "frozen_channel"
     end = float(np.interp(end_m, distance_m, speed_kmh))
     return (float(v.max()), end), "ok"
 

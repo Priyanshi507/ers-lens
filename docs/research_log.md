@@ -4599,3 +4599,58 @@ displayed scale, fitted leave-one-out over the readings.
 If G1 fails, the gauge is reported as not validated on these races, with the readings and the
 frozen code published as they are; any further attempt is a new registration made after this
 result.
+
+## 2026-12-20 (later): ERS-Lens Gauge, amendment GA1 and the model's design D1, before any reading and any code
+
+GA1, when the broadcast is read. The 2026-12-20 entry had the readings transcribed by hand before the
+gauge was built. Instead they are transcribed after it is frozen, from screen captures of the videos,
+so the model stays blind:
+1. D1 below is coded, tested, and frozen in a commit tagged gauge-g0-frozen before any reading is taken
+   by anyone.
+2. Readings are then transcribed from Formula 1's own free videos (formula1.com and the Formula 1 YouTube
+   channel), with the same columns, numbers only, no frames kept. A reading that cannot be read clearly
+   from a capture is read by Priyanshi Sharma from the playing video and marked "by hand" in note; one
+   that cannot be read either way is left out.
+3. The G0 data gate is counted, the file's SHA-256 is committed, and Priyanshi Sharma re-reads five rows
+   chosen by the first eight hex digits of that SHA-256 as a seed (numpy default_rng, rows drawn without
+   replacement among clear rows) against the videos. Any row she reads differently is corrected and
+   reported before the frozen code is run once.
+Everything else in the 2026-12-20 entry stands: G0, G1, B1, B2, the reported coverage, and the rule that
+nothing is tuned on the readings.
+
+D1, the model. Finding 1 says one car's battery energy cannot be read from one straight: an unknown
+function of speed (engine power against drag) absorbs it. That function belongs to the car, not the lap,
+so it cancels when the same car's laps are compared with each other. D1 uses only that lap-to-lap
+variation, and lets the lap-time-optimal solver say how a car's straights change with its charge.
+
+- Latent state: the car's charge at the start of each racing lap, on the race_plan grid of nine levels
+  (0, 0.5, ..., 4 MJ). A hidden Markov model over laps, so inference is exact (forward-backward), with
+  no sampling noise. A Kalman filter is not used because the state is bounded and the solver's
+  response to it saturates; a particle filter is not needed on a nine-state grid.
+- Transition, fixed now: stay 0.6, one level up or down 0.2 each, folded back at the ends. First racing
+  lap: uniform over the nine levels.
+- What each level predicts: one solve_refined per level for the race under its 2026 race rules
+  (scripts/race_plan.py settings, low car, start level = end level), giving a speed trace and a charge
+  trace over the lap. On each straight of the qualifying reference lap found by
+  erslens.overtake.straights (98% throttle, at least 400 m), two features: top speed, and the
+  full-throttle speed drop from that top to the straight's end.
+- Emission: the car's real feature on straight k, lap l, is the level's feature plus a constant for
+  that car and straight plus Gaussian noise. The constants (one per car and straight) and the noise
+  scale (one per straight and feature, shared by all cars) are fitted by EM with the HMM. The constants
+  are why absolute charge across cars is not claimed: any common shift goes into them, and the
+  write-up says so.
+- Laps not used for emission (state still carried through them): laps 1 and pit in/out laps, Safety
+  Car and VSC laps, laps with any car's intermediate or wet tyres, laps in which the car had Overtake
+  enabled (erslens.overtake), and a straight on which the car was within 1.0 s of the car ahead at the
+  straight's start (tow), from OpenF1 intervals.
+- Charge at a reading: the posterior over the lap's start level is mixed through that level's charge
+  trace at the reading's lap distance, plus a straight line from the start level to the next lap's
+  start level over the lap, so the lap's net change is carried. The posterior median is G1's estimate;
+  the 10th and 90th percentiles give the 80% band.
+- Lap distance of a reading: the midpoint of the named stretch on the qualifying reference lap, from a
+  table written with the code and frozen with it.
+
+What is expected, said now so it can be checked: the bands may come out nearly as wide as the window.
+If the solver's features barely change with charge on Albert Park's straights, the posterior stays
+near uniform and G1 will likely fail. That is a finding about what public data can show, and will be
+reported as such.

@@ -146,3 +146,10 @@ def test_stint_compound_last_open_stint_runs_on_and_gaps_have_none():
     assert openf1.stint_compound(stints, 25) is None
     assert openf1.stint_compound(stints, 50) == "WET"
     assert openf1.stint_compound([], 3) is None
+
+
+def test_reference_choice_skips_a_fast_lap_whose_length_disagrees():
+    assert openf1.consistent_choice([5385.0, 5760.0, 5755.0, 5770.0, np.nan]) == 1
+    assert openf1.consistent_choice([5760.0, 5385.0, 5755.0, 5770.0]) == 0
+    with pytest.raises(LookupError):
+        openf1.consistent_choice([5760.0, np.nan, np.nan])

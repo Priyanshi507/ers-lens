@@ -16,11 +16,12 @@ def main():
     ap.add_argument("--events", nargs="+", default=["Australia", "China", "Miami", "Canada"])
     ap.add_argument("--year", type=int, default=2026)
     ap.add_argument("--out", default="results/tracks")
+    ap.add_argument("--replace", action="store_true", help="rebuild events whose track file exists")
     args = ap.parse_args()
     Path(args.out).mkdir(parents=True, exist_ok=True)
     for e in args.events:
         path = Path(args.out) / f"{e}.npz"
-        if path.exists():
+        if path.exists() and not args.replace:
             print(f"{e}: kept {path} (every result so far used it)")
             continue
         try:
@@ -29,7 +30,7 @@ def main():
             print(f"SKIPPED {e}: {err}")
             continue
         save_track(track, path)
-        print(f"{e}: {track.n} points, {track.distance_m[-1]:.0f} m")
+        print(f"{e}: {track.n} points, {track.length_m:.0f} m")
 
 
 if __name__ == "__main__":

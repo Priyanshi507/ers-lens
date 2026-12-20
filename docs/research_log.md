@@ -4817,3 +4817,38 @@ The change, D1e:
 Known: a point in a corner is read where the solver's speed hardly changes with charge; the fit then
 learns that it says little. The two sources measure speed differently, which the per-car offset holds
 as long as the difference does not drift. Nothing else in D1 to D1d, GA1 or GA2 changes.
+
+## 2026-12-20 (later): Japan's reference lap is 7% short; every model result at Japan used a wrong track
+
+Found while checking the Gauge's data (`gauge.py carcheck`, patch 0149): Japan's race laps integrate to
+1.07 times the length of its qualifying reference lap; in China and Hungary the ratio is 1.00.
+
+Checked against official values:
+- Every saved track against the FIA centreline length of its circuit (configs/overtake_2026.yaml, read
+  from the FIA Power Unit Information documents), new scripts/check_tracks.py: 19 tracks lie at 0.980 to
+  1.015 of the centreline; Japan's (results/tracks/Japan.npz, commit beb08d8, 2026-11-01) is 5,385 m
+  against 5,807 m, 0.927.
+- The solver's Japan laps take 79.3 to 81.5 s (Gauge levels, 2026-12-20); the official pole was 1:28.778
+  (FIA qualifying classification, Suzuka, 28 March 2026). A track missing about 7% of the lap's distance
+  with its speeds right gives a lap about that much too fast, which is what the solver shows.
+- The Gauge's OpenF1 reference lap for Japan is also short (5,380 m), so the fault is in that lap's
+  car data in both sources, not in one loader.
+The bounds 0.975 and 1.02 were set after seeing these ratios; Japan lies far outside any bound that
+keeps the other 19.
+
+The change: a reference lap is now the fastest valid lap whose integrated length is within 1% of the
+median length of the five fastest drivers' best laps (erslens.openf1.reference_choice). Every study that
+reads openf1.reference_lap uses it from this commit on: the Gauge, the Overtake audit and the health
+monitor (A2, A3). scripts/export_tracks.py gains --replace to rebuild one track; Japan's is rebuilt with
+OpenF1 data on the author's machine, so it no longer comes from the same source as the other tracks
+(FastF1, 2026-11-01).
+
+What the wrong track touched, all left as recorded (no verdict is changed after the fact):
+- every model result at Japan since 2026-11-01: the Strategy Lab hindcast rows, the 2027 forecast and
+  the race-week checks that include Japan. The hindcast's Japan misses (real drop 46 km/h against 20.6,
+  and "far above its range") may be partly this error; that is a question for the re-run, not a finding.
+- the health monitor's "Japan has clear laps but no x" (A2/A3, not explained yet) used Japan's short
+  reference for its bands.
+- the Gauge: Japan's corners, straights, timing-point scaling and solver levels must be rebuilt.
+To do, each reported as a correction beside the original: re-run Japan's rows of the hindcast and of
+the forecast on the rebuilt track; re-run A3's development run with the checked reference.

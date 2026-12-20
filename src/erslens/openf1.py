@@ -256,27 +256,65 @@ def deleted_laps(messages: list[dict]) -> set[tuple[int, float]]:
     return out
 
 
-def fastest_valid_lap(laps: pd.DataFrame, deleted: set[tuple[int, float]]) -> pd.Series:
+REF_CANDIDATES = 5          # fastest laps, one per driver, whose lengths are compared
+REF_LENGTH_TOL = 0.01       # a reference lap's integrated length must be within this of their median
+
+
+def valid_laps(laps: pd.DataFrame, deleted: set[tuple[int, float]]) -> pd.DataFrame:
+    """Timed laps that are not out laps and whose time race control did not delete, fastest first."""
     laps = laps[laps["lap_duration"].notna() & ~laps["is_pit_out_lap"].fillna(False).astype(bool)]
     keep = [(int(r.driver_number), round(float(r.lap_duration), 3)) not in deleted for r in laps.itertuples()]
-    laps = laps[np.asarray(keep, bool)]
+    return laps[np.asarray(keep, bool)].sort_values("lap_duration")
+
+
+def fastest_valid_lap(laps: pd.DataFrame, deleted: set[tuple[int, float]]) -> pd.Series:
+    laps = valid_laps(laps, deleted)
     if laps.empty:
         raise LookupError("no valid timed lap")
-    return laps.loc[laps["lap_duration"].idxmin()]
+    return laps.iloc[0]
 
 
-def reference_lap(key: int, pos_unit_m: float) -> tuple[pd.DataFrame, np.ndarray | None]:
-    """The fastest valid lap of a session as car data, and its elevation along distance if available."""
-    laps = pd.DataFrame(get("laps", ("session_key", key)))
-    lap = fastest_valid_lap(laps, deleted_laps(get("race_control", ("session_key", key))))
+def _lap_car(key: int, lap: pd.Series) -> tuple[pd.DataFrame | None, tuple]:
     start = _utc([lap["date_start"]]).iloc[0]
     end = start + pd.to_timedelta(lap["lap_duration"], unit="s")
     pad = pd.Timedelta(2, unit="s")
     window = (("date>", (start - pad).isoformat()), ("date<", (end + pad).isoformat()))
+    return slice_lap(_car(key, int(lap["driver_number"]), *window), start, end), window
+
+
+def consistent_choice(lengths: list[float]) -> int:
+    """Index of the first (fastest) lap whose length is within REF_LENGTH_TOL of the median of the lengths
+    known; a lap with a gap or a slipped channel in its car data integrates to the wrong length."""
+    known = [x for x in lengths if np.isfinite(x)]
+    if len(known) < 3:
+        raise LookupError("fewer than 3 fast laps with car data to check the reference lap against")
+    med = float(np.median(known))
+    for i, x in enumerate(lengths):
+        if np.isfinite(x) and abs(x / med - 1.0) <= REF_LENGTH_TOL:
+            return i
+    raise LookupError("no fast lap agrees with the others' length")
+
+
+def reference_choice(key: int) -> tuple[pd.Series, pd.DataFrame, tuple]:
+    """The session's fastest valid lap whose integrated length agrees with the other fast laps (each
+    driver's best, the five fastest drivers), with its car data and request window."""
+    laps = valid_laps(pd.DataFrame(get("laps", ("session_key", key))),
+                      deleted_laps(get("race_control", ("session_key", key))))
+    best = laps.drop_duplicates("driver_number").head(REF_CANDIDATES)
+    if best.empty:
+        raise LookupError("no valid timed lap")
+    cars = [_lap_car(key, lap) for _, lap in best.iterrows()]
+    lengths = [float(df["distance_m"].iloc[-1]) if df is not None else np.nan for df, _ in cars]
+    i = consistent_choice(lengths)
+    return best.iloc[i], cars[i][0], cars[i][1]
+
+
+def reference_lap(key: int, pos_unit_m: float) -> tuple[pd.DataFrame, np.ndarray | None]:
+    """The session's reference lap (reference_choice) as car data, and its elevation along distance if
+    available."""
+    lap, df, window = reference_choice(key)
+    start = _utc([lap["date_start"]]).iloc[0]
     number = int(lap["driver_number"])
-    df = slice_lap(_car(key, number, *window), start, end)
-    if df is None:
-        raise LookupError("no car data for the reference lap")
     loc = pd.DataFrame(get("location", ("session_key", key), ("driver_number", number), *window))
     elevation = None
     if not loc.empty and "z" in loc:

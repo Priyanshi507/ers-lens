@@ -122,8 +122,7 @@ def reference_lap_xy(key_q: int):
     from erslens.ingest import POS_UNIT_M
 
     ref, _ = openf1.reference_lap(key_q, POS_UNIT_M)
-    laps = pd.DataFrame(openf1.get("laps", ("session_key", key_q)))
-    lap = openf1.fastest_valid_lap(laps, openf1.deleted_laps(openf1.get("race_control", ("session_key", key_q))))
+    lap, _, _ = openf1.reference_choice(key_q)
     start = pd.Timestamp(lap["date_start"])
     pad = pd.Timedelta(2, unit="s")
     end = start + pd.to_timedelta(lap["lap_duration"], unit="s")

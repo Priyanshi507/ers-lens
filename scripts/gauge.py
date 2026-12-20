@@ -343,6 +343,43 @@ def frozen(event: str) -> None:
     print(out[["samples", "seconds", "below_window_max_kmh", "rpm_values"]].describe().round(2).to_string())
 
 
+def carcheck(event: str) -> None:
+    """How each car's race data lines up with its laps: sample spacing, repeated timestamps and speeds, the
+    integrated lap length against the qualifying reference, and the lap's top speed against its official
+    speed trap. Diagnostic only."""
+    from erslens import openf1
+    from erslens.ingest import POS_UNIT_M
+
+    date = pd.Timestamp(EVENTS[event])
+    key, key_q = openf1.session_key(YEAR, date, "R"), openf1.session_key(YEAR, date, "Q")
+    ref, _ = openf1.reference_lap(key_q, POS_UNIT_M)
+    ref_len = float(ref["distance_m"].iloc[-1])
+    laps = openf1.race_laps(key)
+    rows = []
+    for d in openf1.drivers(key).itertuples():
+        number = int(d.driver_number)
+        car = openf1._car(key, number)
+        if car.empty:
+            continue
+        dt = car["date"].diff().dt.total_seconds().to_numpy()[1:]
+        same = (car["speed"].to_numpy()[1:] == car["speed"].to_numpy()[:-1])
+        mine = laps[(laps["driver_number"] == number) & laps["lap_duration"].notna()]
+        tel = openf1.driver_race(key, d.name_acronym)
+        per_lap = tel.groupby("lap").agg(length_m=("distance_m", "last"), top_kmh=("speed_kmh", "max")) if len(tel) else None
+        st = mine.set_index("lap_number")["st_speed"] if "st_speed" in mine else pd.Series(dtype=float)
+        both = per_lap.join(st, how="inner").dropna() if per_lap is not None else pd.DataFrame()
+        rows.append({"driver": d.name_acronym, "samples": len(car), "median_dt_s": float(np.median(dt)),
+                     "repeated_time": float(np.mean(dt == 0)), "dt_over_1s": float(np.mean(dt > 1.0)),
+                     "repeated_speed": float(np.mean(same)),
+                     "lap_length_ratio": float(np.median(per_lap["length_m"]) / ref_len) if per_lap is not None else np.nan,
+                     "top_minus_trap_kmh": float(np.median(both["top_kmh"] - both["st_speed"])) if len(both) else np.nan})
+    out = pd.DataFrame(rows)
+    OUT.mkdir(parents=True, exist_ok=True)
+    out.to_csv(OUT / f"{slug(event)}_carcheck.csv", index=False)
+    print(f"{event}: reference lap {ref_len:.0f} m")
+    print(out.round(3).to_string(index=False))
+
+
 def fit(event: str) -> None:
     lv = np.load(OUT / f"{slug(event)}_levels.npz")
     ft = np.load(OUT / f"{slug(event)}_features.npz")
@@ -480,13 +517,13 @@ def score(readings: Path, n_perm: int = 10000) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["levels", "corners", "features", "frozen", "fit", "score"])
+    ap.add_argument("step", choices=["levels", "corners", "features", "frozen", "carcheck", "fit", "score"])
     ap.add_argument("--event", default="China", choices=list(EVENTS))
     ap.add_argument("--readings", type=Path, default=ROOT / "data" / "gauge" / "readings_2026.csv")
     args = ap.parse_args()
     if args.step == "score":
         return score(args.readings)
-    {"levels": levels, "corners": corners, "features": features, "frozen": frozen, "fit": fit}[args.step](args.event)
+    {"levels": levels, "corners": corners, "features": features, "frozen": frozen, "carcheck": carcheck, "fit": fit}[args.step](args.event)
     return 0
 
 

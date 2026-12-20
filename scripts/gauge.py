@@ -1,0 +1,370 @@
+"""ERS-Lens Gauge, design D1 and amendments GA1 and D1a (docs/research_log.md, 2026-12-20).
+
+    python scripts/gauge.py levels   --event Australia   # nine solver laps (GPU: ERSLENS_DP_BACKEND=cuda)
+    python scripts/gauge.py corners  --event Australia   # corner distances, frozen with the code
+    ERSLENS_SOURCE=openf1 python scripts/gauge.py features --event Australia
+    python scripts/gauge.py fit      --event Australia
+    python scripts/gauge.py score    --event Australia --readings data/gauge/readings_australia_2026.csv
+
+levels, corners, features and fit read no broadcast reading. score runs once, after the code is frozen
+(tag gauge-g0-frozen) and the readings file's SHA-256 is in the research log; it refuses otherwise.
+"""
+import argparse
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from erslens import gauge as g  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "results" / "gauge"
+CORNERS = ROOT / "configs" / "gauge_corners_2026.yaml"
+CAR = ROOT / "configs" / "car_2026_q_low.yaml"
+YEAR = 2026
+EVENTS = {"Australia": "2026-03-08", "China": "2026-03-15", "Japan": "2026-03-29",
+          "Hungarian Grand Prix": "2026-07-26"}   # the G0 order
+TOW_S = 1.0
+# Overtake eligibility is read from 4 s interval samples; line timing alone carries about 0.1 s of noise
+# (research log 2026-12-08/09), so a car this close at the Detection Line is treated as possibly enabled.
+OVERTAKE_MARGIN_S = 0.25
+NEAREST_S = 5.0
+START = 4          # B1: race_plan's start level, 2 MJ
+FROZEN_TAG = "gauge-g0-frozen"
+FROZEN_FILES = ["src/erslens/gauge.py", "scripts/gauge.py", "scripts/gauge_readings.py", str(CORNERS.relative_to(ROOT))]
+
+
+def slug(event: str) -> str:
+    return event.lower().replace(" ", "_")
+
+
+def levels(event: str) -> None:
+    from erslens.ingest import load_track
+    from erslens.optimal import dp_car, solve_refined
+    from erslens.params import load_car_params
+    from erslens.physics import braking_envelope
+    from erslens.strategy import race_rules, solution_ok
+
+    car = race_rules(load_car_params(CAR), event)
+    assert car.es_capacity_j == g.LEVELS_J[-1], "levels assume the 4 MJ window"
+    track = load_track(ROOT / "results" / "tracks" / f"{event}.npz")
+    k = int(np.argmin(braking_envelope(track, dp_car(car))))   # where solve_refined starts its lap
+    speed, charge, flat, lap_s, gap_s, ok = [], [], [], [], [], []
+    for lv in g.LEVELS_J:
+        sol = solve_refined(track, car, soc0_frac=lv / car.es_capacity_j)
+        speed.append(np.roll(sol.out["v"] * 3.6, k))
+        charge.append(np.roll(sol.out["soc"], k))
+        flat.append(np.roll(g.flat_out(sol.out), k))
+        lap_s.append(sol.lap_time_sim_s)
+        gap_s.append(sol.optimality_gap_s)
+        ok.append(solution_ok(sol))
+        print(f"{event}: {lv / 1e6:g} MJ lap {lap_s[-1]:.3f} s, gap {gap_s[-1]:.3f} s, {'ok' if ok[-1] else 'NOT ok'}",
+              flush=True)
+    OUT.mkdir(parents=True, exist_ok=True)
+    np.savez(OUT / f"{slug(event)}_levels.npz", distance_m=track.distance_m, speed_kmh=np.array(speed),
+             charge_j=np.array(charge), flat=np.array(flat), d_slow_m=float(track.distance_m[k]),
+             length_m=float(track.length_m), lap_s=np.array(lap_s), gap_s=np.array(gap_s), ok=np.array(ok))
+
+
+def corner_distances(ref_xy: np.ndarray, ref_d: np.ndarray, corners: list[dict]) -> dict:
+    """Lap distance of each corner marker: the reference-lap point nearest to it, as FastF1's
+    CircuitInfo.add_marker_distance does."""
+    out = {}
+    for c in corners:
+        xy = np.array([c["trackPosition"]["x"], c["trackPosition"]["y"]], float)
+        i = int(np.argmin(((ref_xy - xy) ** 2).sum(axis=1)))
+        out[f"T{int(c['number'])}{c.get('letter') or ''}"] = round(float(ref_d[i]), 1)
+    return out
+
+
+def corners(event: str) -> None:
+    import requests
+
+    from erslens import openf1
+
+    key_q = openf1.session_key(YEAR, pd.Timestamp(EVENTS[event]), "Q")
+    session = openf1.get("sessions", ("session_key", key_q))[0]
+    url = f"https://api.multiviewer.app/api/v1/circuits/{session['circuit_key']}/{YEAR}"
+    res = requests.get(url, timeout=60, headers={"User-Agent": "ers-lens research"})
+    res.raise_for_status()
+    ref, xy, _ = reference_lap_xy(key_q)
+    table = corner_distances(xy, ref["distance_m"].to_numpy(), res.json()["corners"])
+    saved = yaml.safe_load(CORNERS.read_text()) if CORNERS.exists() else {}
+    saved[event] = {"source": url, "reference_length_m": round(float(ref["distance_m"].iloc[-1]), 1),
+                    "corners": table}
+    CORNERS.write_text(yaml.safe_dump(saved, sort_keys=False))
+    print(f"{event}: {len(table)} corners -> {CORNERS.relative_to(ROOT)}")
+    for name, d in table.items():
+        print(f"  {name}: {d:.0f} m")
+
+
+def reference_lap_xy(key_q: int):
+    """The qualifying reference lap (openf1.reference_lap) with its x, y position at each sample."""
+    from erslens import openf1
+    from erslens.ingest import POS_UNIT_M
+
+    ref, _ = openf1.reference_lap(key_q, POS_UNIT_M)
+    laps = pd.DataFrame(openf1.get("laps", ("session_key", key_q)))
+    lap = openf1.fastest_valid_lap(laps, openf1.deleted_laps(openf1.get("race_control", ("session_key", key_q))))
+    start = pd.Timestamp(lap["date_start"])
+    pad = pd.Timedelta(2, unit="s")
+    end = start + pd.to_timedelta(lap["lap_duration"], unit="s")
+    loc = pd.DataFrame(openf1.get("location", ("session_key", key_q), ("driver_number", int(lap["driver_number"])),
+                                  ("date>", (start - pad).isoformat()), ("date<", (end + pad).isoformat())))
+    t = (pd.to_datetime(loc["date"], utc=True, format="ISO8601") - start).dt.total_seconds().to_numpy()
+    order = np.argsort(t)
+    ts = ref["time_s"].to_numpy()
+    xy = np.column_stack([np.interp(ts, t[order], loc[c].to_numpy(float)[order]) for c in ("x", "y")])
+    return ref, xy, start
+
+
+def location_m(text: str, table: dict, length_m: float) -> float:
+    """Lap distance of a reading's location: a corner ("T5"), the midpoint going forward from one corner to
+    another ("T5-T6"), or "main straight", the midpoint from the last corner to the first across the Control
+    Line."""
+    if text == "main straight":
+        a, b = max(table.values()), min(table.values()) + length_m
+    elif "-" in text:
+        x, y = text.split("-")
+        a, b = table[x], table[y]
+        b = b + length_m if b < a else b
+    else:
+        return float(table[text])
+    return float(((a + b) / 2) % length_m)
+
+
+def windows_of(table: pd.DataFrame) -> list[tuple[float, float]]:
+    """A straight that crosses the Control Line keeps only its part after the line, since laps are cut there."""
+    return [(float(r.start_m), float(r.end_m)) if r.end_m > r.start_m else (0.0, float(r.end_m))
+            for r in table.itertuples()]
+
+
+def nearest_interval(iv: pd.DataFrame, t: pd.Timestamp) -> float | None:
+    """The car's interval to the car ahead at time t, from the nearest OpenF1 sample within NEAREST_S; None if
+    there is no sample that close. A lapped car's "+1 LAP" is not a number, so it reads as far away."""
+    if iv.empty:
+        return None
+    i = int(np.argmin(np.abs((iv["date"] - t).dt.total_seconds().to_numpy())))
+    if abs((iv["date"].iloc[i] - t).total_seconds()) > NEAREST_S:
+        return None
+    v = iv["interval"].iloc[i]
+    return float("inf") if pd.isna(v) else float(v)
+
+
+def features(event: str) -> None:
+    import derate_analysis as da
+
+    from erslens import openf1
+    from erslens import overtake as ot
+    from erslens import pu_health as ph
+    from erslens.ingest import POS_UNIT_M
+    from erslens.pu_bins import wet_laps
+
+    date = pd.Timestamp(EVENTS[event])
+    key, key_q = openf1.session_key(YEAR, date, "R"), openf1.session_key(YEAR, date, "Q")
+    ref, _ = openf1.reference_lap(key_q, POS_UNIT_M)
+    ref_len = float(ref["distance_m"].iloc[-1])
+    table = ot.straights(ref["distance_m"].to_numpy(), ref["speed_kmh"].to_numpy(), ref["throttle"].to_numpy(),
+                         centreline_m=ref_len, alt_sectors=[])
+    windows = windows_of(table)
+    cfg = yaml.safe_load((ROOT / "configs" / "overtake_2026.yaml").read_text())["events"][event]
+    laps = openf1.race_laps(key)
+    messages = openf1.get("race_control", ("session_key", key))
+    session_end = openf1.lap_windows(laps)["end"].max()
+    periods = ph.neutral_periods(messages, session_end)
+    enabled = ot.enabled_intervals(messages, session_end)
+    n_laps = int(laps["lap_number"].max())
+    tels, rows = {}, []
+    for d in openf1.drivers(key).itertuples():
+        tel = openf1.driver_race(key, d.name_acronym)
+        if not tel.empty:
+            tels[int(d.driver_number)] = (d.name_acronym, tel)
+    wet = wet_laps(pd.concat([t[["lap", "compound"]].drop_duplicates() for _, t in tels.values()]))
+    cars = sorted(tels)
+    Y = np.full((len(cars), n_laps, len(windows), len(g.FEATURES)), np.nan)
+    for ci, number in enumerate(cars):
+        acronym, tel = tels[number]
+        win = openf1.lap_windows(laps[laps["driver_number"] == number]).set_index("lap_number")
+        win = win[~win.index.duplicated()]
+        iv = pd.DataFrame(openf1.get("intervals", ("session_key", key), ("driver_number", number)))
+        if not iv.empty:
+            iv["date"] = pd.to_datetime(iv["date"], utc=True, format="ISO8601")
+            iv["interval"] = pd.to_numeric(iv["interval"], errors="coerce")
+            iv = iv.sort_values("date").reset_index(drop=True)
+        by_lap = {int(n): lap.reset_index(drop=True) for n, lap in tel.groupby("lap")}
+        overtake = set()
+        for n, lap in by_lap.items():
+            if n not in win.index:
+                continue
+            t_det = ot.line_time(lap, win.loc[n, "start"], cfg["centreline_m"], cfg["detection_line_m"])
+            if not any(a <= t_det <= b for a, b in enabled):
+                continue
+            gap = nearest_interval(iv, t_det)
+            if gap is None or gap < cfg["detection_gap_s"] + OVERTAKE_MARGIN_S:
+                overtake |= {n, n + 1}    # activated after the Detection Line, used into the next lap
+        for n, lap in by_lap.items():
+            w = win.loc[n] if n in win.index else None
+            reason = ("lap 1" if n == 1 else "no lap window" if w is None
+                      else "pit" if bool(lap["pit_in"].iloc[0] or lap["pit_out"].iloc[0])
+                      else "SC/VSC/red" if ph.overlaps(w["start"], w["end"], periods)
+                      else "wet" if n in wet else "Overtake" if n in overtake else "")
+            used = 0
+            if not reason:
+                for k, (a, b) in enumerate(windows):
+                    t0 = w["start"] + pd.to_timedelta(float(np.interp(a, lap["distance_m"], lap["time_s"])), unit="s")
+                    gap = nearest_interval(iv, t0)
+                    if gap is None or gap < TOW_S:
+                        continue
+                    m, _ = da.lap_quality(lap, a, b)
+                    if m:
+                        Y[ci, n - 1, k] = [m[f] for f in g.FEATURES]
+                        used += 1
+            rows.append({"car": number, "driver": acronym, "lap": n, "excluded": reason, "straights_used": used})
+    OUT.mkdir(parents=True, exist_ok=True)
+    np.savez(OUT / f"{slug(event)}_features.npz", cars=np.array(cars), drivers=np.array([tels[c][0] for c in cars]),
+             Y=Y, windows=np.array(windows), reference_length_m=ref_len,
+             straight_ends_m=table["end_m"].to_numpy(dtype=float))
+    report = pd.DataFrame(rows)
+    report.to_csv(OUT / f"{slug(event)}_laps.csv", index=False)
+    print(f"{event}: {len(cars)} cars, {n_laps} laps, straights "
+          + ", ".join(f"{a:.0f}-{b:.0f} m" for a, b in windows))
+    print(report["excluded"].replace("", "used").value_counts().to_string())
+    print(f"straight-laps with features: {int(np.isfinite(Y[..., 0]).sum())}")
+
+
+def fit(event: str) -> None:
+    lv = np.load(OUT / f"{slug(event)}_levels.npz")
+    ft = np.load(OUT / f"{slug(event)}_features.npz")
+    scale = float(lv["length_m"]) / float(ft["reference_length_m"])
+    windows = [(a * scale, b * scale) for a, b in ft["windows"]]
+    F = g.level_features(lv["distance_m"], lv["speed_kmh"], lv["flat"], windows)
+    Y = {int(c): ft["Y"][i] for i, c in enumerate(ft["cars"])}
+    res = g.fit(Y, F)
+    cars = [int(c) for c in ft["cars"]]
+    np.savez(OUT / f"{slug(event)}_posterior.npz", cars=np.array(cars), F=F, sigma=res.sigma,
+             gamma=np.array([res.gamma[c] for c in cars]), xi=np.array([res.xi[c] for c in cars]))
+    rows = []
+    for c, d in zip(cars, ft["drivers"]):
+        for i, gam in enumerate(res.gamma[c]):
+            rows.append({"car": c, "driver": str(d), "lap": i + 1,
+                         **{f"q{int(q * 100)}_mj": g.weighted_quantile(g.LEVELS_J, gam, q) / 1e6 for q in (0.1, 0.5, 0.9)}})
+    pd.DataFrame(rows).to_csv(OUT / f"{slug(event)}_lap_charge.csv", index=False)
+    summary = {"event": event, "loglik": res.loglik, "iterations": res.iterations,
+               "sigma_kmh": res.sigma.round(3).tolist(),
+               "level_features": np.round(F, 2).tolist(),
+               "modes_per_car": {str(c): len(res.modes[c]) for c in cars},
+               "mean_top_posterior": float(np.mean([res.gamma[c].max(axis=1).mean() for c in cars]))}
+    (OUT / f"{slug(event)}_fit.json").write_text(json.dumps(summary, indent=1))
+    print(json.dumps({k: v for k, v in summary.items() if k != "level_features"}, indent=1))
+
+
+def refused(readings: Path) -> str | None:
+    git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)  # noqa: E731
+    if git("rev-parse", "-q", "--verify", f"refs/tags/{FROZEN_TAG}").returncode != 0:
+        return f"no tag {FROZEN_TAG}: freeze the code first"
+    if git("diff", "--quiet", FROZEN_TAG, "--", *FROZEN_FILES).returncode != 0:
+        return f"the Gauge code or corner table differs from {FROZEN_TAG}"
+    sha = hashlib.sha256(readings.read_bytes()).hexdigest()
+    if sha not in (ROOT / "docs" / "research_log.md").read_text():
+        return f"the readings file's SHA-256 {sha} is not in docs/research_log.md"
+    return None
+
+
+def distance_since_straight(d: float, ends: np.ndarray, length_m: float) -> float:
+    return float(np.min((d - ends) % length_m))
+
+
+def spearman(x, y) -> float:
+    """An undefined correlation (one side all equal) counts as 0 (amendment D1a)."""
+    import warnings
+
+    from scipy.stats import spearmanr
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        r = spearmanr(x, y).statistic
+    return 0.0 if not np.isfinite(r) else float(r)
+
+
+def score(event: str, readings: Path, n_perm: int = 10000) -> int:
+    import gauge_readings as gr
+
+    why = refused(readings)
+    if why:
+        print(f"refused: {why}")
+        return 3
+    counts = gr.check(readings)
+    df = pd.read_csv(readings)
+    df = df[(df["race"] == event) & (df["clarity"] == "clear")].reset_index(drop=True)
+    lv = np.load(OUT / f"{slug(event)}_levels.npz")
+    ft = np.load(OUT / f"{slug(event)}_features.npz")
+    post = np.load(OUT / f"{slug(event)}_posterior.npz")
+    table = yaml.safe_load(CORNERS.read_text())[event]
+    ref_len = float(ft["reference_length_m"])
+    scale = float(lv["length_m"]) / ref_len
+    car_of = {str(d): i for i, d in enumerate(ft["drivers"])}
+    rows = []
+    for r in df.itertuples():
+        d_ref = location_m(r.location, table["corners"], ref_len)
+        d = d_ref * scale
+        if r.driver in car_of:
+            i = car_of[r.driver]
+            vals, w = g.reading_samples(post["gamma"][i], post["xi"][i], int(r.lap), d, lv["charge_j"],
+                                        lv["distance_m"], float(lv["d_slow_m"]), float(lv["length_m"]))
+        else:   # no telemetry for this car: the prior only
+            vals = np.array([np.interp(d, lv["distance_m"], lv["charge_j"][s]) for s in range(len(g.LEVELS_J))])
+            w = np.full(len(vals), 1.0 / len(vals))
+        rows.append({"driver": r.driver, "lap": int(r.lap), "location": r.location, "displayed": float(r.displayed),
+                     "gauge_q10_mj": g.weighted_quantile(vals, w, 0.1) / 1e6,
+                     "gauge_mj": g.weighted_quantile(vals, w, 0.5) / 1e6,
+                     "gauge_q90_mj": g.weighted_quantile(vals, w, 0.9) / 1e6,
+                     "b1_mj": float(np.interp(d, lv["distance_m"], lv["charge_j"][START])) / 1e6,
+                     "b2_m": distance_since_straight(d_ref, ft["straight_ends_m"], ref_len)})
+    out = pd.DataFrame(rows)
+    shown = out["displayed"].to_numpy()
+    rho = {k: spearman(out[c], shown) for k, c in (("gauge", "gauge_mj"), ("b1", "b1_mj"), ("b2", "b2_m"))}
+    rng = np.random.default_rng(0)
+    perm = np.array([spearman(out["gauge_mj"], rng.permutation(shown)) for _ in range(n_perm)])
+    p = float((1 + np.sum(perm >= rho["gauge"])) / (1 + n_perm))
+    held = bool(counts["gate_g0"] and rho["gauge"] >= 0.5 and rho["gauge"] >= rho["b1"] + 0.1
+                and rho["gauge"] >= rho["b2"] + 0.1)
+    covered = []
+    for i in range(len(out)):
+        rest = out.drop(index=i)
+        if rest["gauge_mj"].nunique() < 2:
+            break
+        slope, icpt = np.polyfit(rest["gauge_mj"], rest["displayed"], 1)
+        lo, hi = sorted(icpt + slope * out.loc[i, ["gauge_q10_mj", "gauge_q90_mj"]].to_numpy(float))
+        covered.append(lo <= out.loc[i, "displayed"] <= hi)
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    result = {"event": event, "commit": commit, "g0": counts, "n_clear": len(out), "spearman": rho,
+              "gauge_permutation_p": p, "g1_held": held,
+              "coverage_80_reported": float(np.mean(covered)) if covered else None}
+    OUT.mkdir(parents=True, exist_ok=True)
+    out.to_csv(OUT / f"{slug(event)}_readings_scored.csv", index=False)
+    (OUT / f"{slug(event)}_g1.json").write_text(json.dumps(result, indent=1))
+    print(json.dumps(result, indent=1))
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("step", choices=["levels", "corners", "features", "fit", "score"])
+    ap.add_argument("--event", default="Australia", choices=list(EVENTS))
+    ap.add_argument("--readings", type=Path, default=ROOT / "data" / "gauge" / "readings_australia_2026.csv")
+    args = ap.parse_args()
+    if args.step == "score":
+        return score(args.event, args.readings)
+    {"levels": levels, "corners": corners, "features": features, "fit": fit}[args.step](args.event)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

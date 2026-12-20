@@ -1,0 +1,212 @@
+"""ERS-Lens Gauge, design D1 (research log 2026-12-20): each car's charge through a race from public data.
+
+A hidden Markov model over racing laps on the nine race_plan charge levels. What a level predicts on each
+straight comes from the lap-time-optimal solver; a constant per car and straight absorbs what finding 1 says
+cannot be separated from charge (engine power against drag), so only lap-to-lap variation informs it.
+"""
+import warnings
+from dataclasses import dataclass
+
+import numpy as np
+from scipy.special import logsumexp
+
+LEVELS_J = np.linspace(0.0, 4e6, 9)
+FEATURES = ("top_speed_kmh", "flat_out_drop_kmh")
+SIGMA_FLOOR_KMH = 0.3   # OpenF1 speed is whole km/h; rounding alone has a standard deviation of 0.29
+
+
+def transition_matrix(n: int = len(LEVELS_J), stay: float = 0.6, step: float = 0.2) -> np.ndarray:
+    """A move off either end of the grid stays on the end level."""
+    T = np.zeros((n, n))
+    for i in range(n):
+        T[i, i] += stay
+        T[i, min(i + 1, n - 1)] += step
+        T[i, max(i - 1, 0)] += step
+    return T
+
+
+def flat_out(out: dict, tol_w: float = 1.0) -> np.ndarray:
+    """Points of a solver lap at full throttle: not lifting and coasting, and harvesting nothing but
+    super-clipping (jaxsim: harvest = engine + brake + lift-and-coast, superclip = the engine part taken at
+    full throttle, coast = the lift-and-coast part, all in W). A real car super-clips at full throttle too."""
+    harvest, superclip, coast = (np.asarray(out[k], float) for k in ("harvest", "superclip", "coast"))
+    return (coast <= tol_w) & (harvest - superclip - coast <= tol_w)
+
+
+def run_features(distance_m: np.ndarray, speed_kmh: np.ndarray, flat: np.ndarray, start_m: float,
+                 end_m: float) -> tuple[float, float] | None:
+    """Top speed and full-throttle drop on one straight, the way scripts/derate_analysis.lap_quality reads a
+    real lap: the peak of the flat-out samples in [start_m, end_m + 100], and the drop from it to the end of
+    the unbroken flat-out run after it."""
+    win = np.flatnonzero((distance_m >= start_m) & (distance_m <= end_m + 100.0))
+    if len(win) < 5 or not flat[win].any():
+        return None
+    v, f = speed_kmh[win], flat[win]
+    peak = int(np.argmax(np.where(f, v, -np.inf)))
+    last = peak
+    while last + 1 < len(f) and f[last + 1]:
+        last += 1
+    return float(v[peak]), float(v[peak] - v[last])
+
+
+def level_features(distance_m: np.ndarray, speed_kmh: np.ndarray, flat: np.ndarray,
+                   windows: list[tuple[float, float]]) -> np.ndarray:
+    """(levels, straights, features) from solver laps given as (levels, points) arrays."""
+    out = np.full((speed_kmh.shape[0], len(windows), len(FEATURES)), np.nan)
+    for s in range(speed_kmh.shape[0]):
+        for k, (a, b) in enumerate(windows):
+            got = run_features(distance_m, speed_kmh[s], flat[s], a, b)
+            if got is not None:
+                out[s, k] = got
+    return out
+
+
+@dataclass
+class Fit:
+    offset: dict          # car -> (straights, features), from the car's most likely mode
+    sigma: np.ndarray     # (straights, features)
+    gamma: dict           # car -> (laps, levels): posterior of each lap's level, mixed over modes
+    xi: dict              # car -> (laps - 1, levels, levels): posterior of consecutive pairs, mixed over modes
+    modes: dict           # car -> list of (weight, log-likelihood, offset)
+    loglik: float
+    iterations: int
+
+
+def _emission_loglik(y: np.ndarray, F: np.ndarray, b: np.ndarray, sigma: np.ndarray) -> np.ndarray:
+    """(laps, levels). Missing features (NaN) add nothing, so a lap without any carries the state only."""
+    r = y[:, None] - F[None] - b[None, None]
+    ll = -0.5 * (r / sigma) ** 2 - np.log(sigma) - 0.5 * np.log(2 * np.pi)
+    return np.nansum(np.where(np.isnan(r), np.nan, ll), axis=(2, 3))
+
+
+def forward_backward(logB: np.ndarray, T: np.ndarray, prior: np.ndarray) -> tuple[np.ndarray, np.ndarray, float]:
+    n, S = logB.shape
+    with np.errstate(divide="ignore"):
+        logT = np.log(T)
+    la = np.empty((n, S))
+    la[0] = np.log(prior) + logB[0]
+    for t in range(1, n):
+        la[t] = logsumexp(la[t - 1][:, None] + logT, axis=0) + logB[t]
+    lb = np.zeros((n, S))
+    for t in range(n - 2, -1, -1):
+        lb[t] = logsumexp(logT + (logB[t + 1] + lb[t + 1])[None, :], axis=1)
+    ll = float(logsumexp(la[-1]))
+    gamma = np.exp(la + lb - ll)
+    xi = np.exp(la[:-1, :, None] + logT[None] + (logB[1:] + lb[1:])[:, None, :] - ll)
+    return gamma, xi, ll
+
+
+def _offset_step(y: np.ndarray, gamma: np.ndarray, F: np.ndarray) -> np.ndarray:
+    seen = ~np.isnan(y)
+    n_seen = seen.sum(axis=0)
+    expect = np.einsum("ls,skf->lkf", gamma, F)
+    return np.where(n_seen > 0, np.nansum(y - expect, axis=0) / np.maximum(n_seen, 1), 0.0)
+
+
+def _car_em(y, F, b, sigma, T, prior, n_iter, tol):
+    prev = -np.inf
+    for _ in range(n_iter):
+        gamma, xi, ll = forward_backward(_emission_loglik(y, F, b, sigma), T, prior)
+        if ll - prev < tol * max(1.0, abs(ll)):
+            break
+        prev = ll
+        b = _offset_step(y, gamma, F)
+    return b, gamma, xi, ll
+
+
+def fit(Y: dict, F: np.ndarray, T: np.ndarray | None = None, n_iter: int = 500, tol: float = 1e-8) -> Fit:
+    """Y: car -> (laps, straights, features), NaN where a lap or straight is not used. F: (levels, straights,
+    features). A straight or feature the solver could not read (NaN in any level) is dropped.
+
+    1. EM over all cars for the offsets and the per-straight noise.
+    2. With that noise fixed, each car's EM is restarted from the offset that puts its laps at each of the
+       levels in turn. Where the solver's features change evenly with charge, shifting every lap up a level
+       and the offset down fits about as well, so EM alone would pick one shift and report bands narrower
+       than the data allow (amendment D1a). The car's posterior mixes the distinct solutions by likelihood.
+    """
+    T = transition_matrix(F.shape[0]) if T is None else T
+    S = F.shape[0]
+    prior = np.full(S, 1.0 / S)
+    usable = ~np.isnan(F).any(axis=0)
+    F = np.where(usable[None], F, 0.0)
+    Y = {c: np.where(usable[None], y, np.nan) for c, y in Y.items()}
+    def start(y, s):
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)   # a straight a car never used
+            return np.nan_to_num(np.nanmean(y - F[s][None], axis=0))
+
+    mid = S // 2
+    b = {c: start(y, mid) for c, y in Y.items()}
+    resid = np.concatenate([(y - F[mid][None] - b[c][None]) for c, y in Y.items()])
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        sigma = np.maximum(np.nan_to_num(np.nanstd(resid, axis=0), nan=1.0), SIGMA_FLOOR_KMH)
+    prev, it = -np.inf, 0
+    for it in range(1, n_iter + 1):
+        num, den, total = np.zeros(F.shape[1:]), np.zeros(F.shape[1:]), 0.0
+        for c, y in Y.items():
+            gamma, _, ll = forward_backward(_emission_loglik(y, F, b[c], sigma), T, prior)
+            total += ll
+            b[c] = _offset_step(y, gamma, F)
+            r2 = np.einsum("ls,lskf->lkf", gamma, (y[:, None] - F[None] - b[c][None, None]) ** 2)
+            num += np.where(np.isnan(y), 0.0, r2).sum(axis=0)
+            den += (~np.isnan(y)).sum(axis=0)
+        sigma = np.maximum(np.sqrt(np.where(den > 0, num / np.maximum(den, 1), sigma ** 2)), SIGMA_FLOOR_KMH)
+        if total - prev < tol * max(1.0, abs(total)):
+            prev = total
+            break
+        prev = total
+    offset, gam, xis, modes, total = {}, {}, {}, {}, 0.0
+    for c, y in Y.items():
+        found = []
+        for s in range(S):
+            bc, g, x, ll = _car_em(y, F, start(y, s), sigma, T, prior, n_iter, tol)
+            if not any(np.allclose(bc, f[0], atol=1e-3) for f in found):
+                found.append((bc, g, x, ll))
+        lls = np.array([f[3] for f in found])
+        w = np.exp(lls - logsumexp(lls))
+        gam[c] = sum(wi * f[1] for wi, f in zip(w, found))
+        xis[c] = sum(wi * f[2] for wi, f in zip(w, found))
+        best = int(np.argmax(lls))
+        offset[c] = found[best][0]
+        modes[c] = [(float(wi), float(f[3]), f[0]) for wi, f in zip(w, found)]
+        total += float(logsumexp(lls))
+    return Fit(offset, sigma, gam, xis, modes, total, it)
+
+
+def lap_position(lap: int, d_m: float, n_laps: int, d_slow_m: float, length_m: float) -> tuple[int, int, float]:
+    """Which solver lap a reading falls in, as (from-lap index, to-lap index, fraction through it).
+
+    A solver lap runs from the slowest point to the slowest point (optimal.start_at_slowest_point), and a
+    racing lap's level is its charge there. Laps are numbered from 1; indices are 0-based.
+    """
+    i = lap - 1
+    if d_m >= d_slow_m:
+        a, u = i, (d_m - d_slow_m) / length_m
+    else:
+        a, u = i - 1, (d_m - d_slow_m + length_m) / length_m
+    if a < 0:   # before the first slowest point of the race: only the first lap's level is known
+        return 0, 0, float(u)
+    a = min(a, n_laps - 1)
+    return a, min(a + 1, n_laps - 1), float(u)
+
+
+def reading_samples(gamma: np.ndarray, xi: np.ndarray, lap: int, d_m: float, charge_j: np.ndarray,
+                    distance_m: np.ndarray, d_slow_m: float, length_m: float) -> tuple[np.ndarray, np.ndarray]:
+    """Charge values and their posterior weights at one reading: each pair of levels (a, b) gives level a's
+    neutral-lap charge at d_m plus a straight line from a to b over the solver lap (D1)."""
+    a, b, u = lap_position(lap, d_m, gamma.shape[0], d_slow_m, length_m)
+    shape = np.array([np.interp(d_m, distance_m, charge_j[s]) for s in range(charge_j.shape[0])])
+    levels = LEVELS_J[: charge_j.shape[0]]
+    if b > a:
+        w = xi[a]
+    else:
+        w = np.diag(gamma[a])
+    values = shape[:, None] + u * (levels[None, :] - levels[:, None])
+    return values.ravel(), w.ravel() / w.sum()
+
+
+def weighted_quantile(values: np.ndarray, weights: np.ndarray, q: float) -> float:
+    order = np.argsort(values)
+    cum = np.cumsum(weights[order])
+    return float(values[order][min(np.searchsorted(cum, q * cum[-1]), len(cum) - 1)])

@@ -4654,3 +4654,45 @@ What is expected, said now so it can be checked: the bands may come out nearly a
 If the solver's features barely change with charge on Albert Park's straights, the posterior stays
 near uniform and G1 will likely fail. That is a finding about what public data can show, and will be
 reported as such.
+
+## 2026-12-20 (later): ERS-Lens Gauge, amendment D1a, from synthetic tests of the D1 code, before any race data or reading
+
+Written with the code (src/erslens/gauge.py, scripts/gauge.py), before the code has read any race, and
+before any reading exists. Each change comes from writing or testing the code on made-up data.
+
+1. Offsets and charge trade off per car. Where the solver's features change evenly with charge, a car's
+   laps can all move up a level while its offset moves down, and the fit is nearly as good. EM settles
+   on one such shift, so its bands would be narrower than the data allow; on made-up data with an even
+   response, two of four cars came out at the wrong shift with confident posteriors. Instead: one EM over
+   all cars gives the noise per straight; then each car's EM is restarted from each of the nine shifts
+   with that noise fixed, and the distinct solutions are mixed by likelihood. On made-up data this keeps
+   lap-to-lap changes (over 80% of laps right relative to each other) and widens the bands where absolute
+   charge is not identifiable; where the response bends (more charge stops helping), cars whose laps
+   cross the bend are placed (over 60% of laps exactly right) and cars that stay on one side are not.
+2. A lap's level is its charge at the solver lap's start, the slowest point of the lap (where
+   optimal.solve_refined starts), not the Control Line. A reading before that point belongs to the
+   previous solver lap; a reading before the race's first slowest point uses lap 1's level only.
+3. Straights come from the qualifying reference lap (openf1.reference_lap); a straight that crosses the
+   Control Line keeps only its part after the line, since race laps are cut there. Solver laps use the
+   same windows scaled by the ratio of lap lengths. A straight or feature the solver cannot read at some
+   level is dropped for all cars.
+4. Tow: the car's OpenF1 interval to the car ahead at the time it reaches the straight's start, from the
+   nearest sample within 5 s. No sample that close: the straight is dropped. A lapped car ("+1 LAP")
+   counts as far.
+5. Overtake: during an enabled period (erslens.overtake), a car within the Detection Gap plus 0.25 s of
+   the car ahead when it crosses the Detection Line, or with no interval sample within 5 s, is treated
+   as enabled; that lap and the next are not used for emission (the Overtake activated before the Control
+   Line runs into the next lap). The 0.25 s covers the line-timing noise of about 0.1 s found on
+   2026-12-08/09. Australia's Detection Line is the value in configs/overtake_2026.yaml, which the FIA
+   document marks TBC; an error there only moves which laps are dropped.
+6. Locations: a reading's location is a corner ("T5"), a stretch from one corner forward to another
+   ("T5-T6", its midpoint), or "main straight" (from the last corner to the first across the Control
+   Line, its midpoint). Corner distances are the corner markers of the MultiViewer circuit data that
+   FastF1 uses, each placed at the nearest point of the qualifying reference lap's OpenF1 position trace,
+   the way FastF1's add_marker_distance does. They are written to configs/gauge_corners_2026.yaml by
+   `scripts/gauge.py corners` and frozen with the code. scripts/gauge_readings.py now refuses any other
+   location text.
+7. An undefined Spearman correlation (all values on one side equal, as B1 and B2 are for readings at
+   the same place) counts as 0.
+8. `scripts/gauge.py score` refuses to run unless the tag gauge-g0-frozen exists, the Gauge code and
+   corner table are unchanged since it, and the readings file's SHA-256 is in this log.

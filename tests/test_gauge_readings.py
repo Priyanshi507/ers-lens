@@ -15,8 +15,8 @@ def write(path, rows):
         w.writerows(rows)
 
 
-def row(driver="NOR", lap="5", displayed="62", unit="percent", clarity="clear"):
-    return ["Australia", driver, lap, "main straight", displayed, unit,
+def row(driver="NOR", lap="5", displayed="62", unit="percent", clarity="clear", location="main straight"):
+    return ["Australia", driver, lap, location, displayed, unit,
             "https://www.youtube.com/watch?v=x", "1:23", clarity, ""]
 
 
@@ -37,12 +37,20 @@ def test_gate_fails_with_too_few_drivers(tmp_path):
 
 
 @pytest.mark.parametrize("bad", [row(driver="Norris"), row(lap="5a"), row(displayed="120"),
-                                 row(unit="MJ"), row(clarity="maybe")])
+                                 row(unit="MJ"), row(clarity="maybe"),
+                                 row(location="near the pit wall"), row(location="T5 to T6")])
 def test_bad_rows_are_rejected(tmp_path, bad):
     p = tmp_path / "r.csv"
     write(p, [bad])
     with pytest.raises(ValueError):
         gr.check(p)
+
+
+@pytest.mark.parametrize("place", ["T5", "T9A", "T5-T6", "T14-T1", "main straight"])
+def test_location_vocabulary(tmp_path, place):
+    p = tmp_path / "r.csv"
+    write(p, [row(location=place)])
+    assert gr.check(p)["rows"] == 1
 
 
 def test_wrong_columns_are_rejected(tmp_path):

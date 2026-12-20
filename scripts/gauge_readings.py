@@ -9,6 +9,7 @@ SHA-256 and the gate counts are committed, so the model cannot be tuned on it.
 import argparse
 import csv
 import hashlib
+import re
 import sys
 from pathlib import Path
 
@@ -18,6 +19,9 @@ COLUMNS = ["race", "driver", "lap", "location", "displayed", "unit", "source_url
            "clarity", "note"]
 UNITS = {"percent", "bar_estimate_percent"}
 CLARITY = {"clear", "partial"}
+# Turn numbers as the circuit map gives them (configs/gauge_corners_2026.yaml): a corner, a stretch from one
+# corner to the next, or the main straight across the Control Line.
+LOCATION = re.compile(r"^(T\d+[A-Z]?(-T\d+[A-Z]?)?|main straight)$")
 MIN_READINGS = 15
 MIN_DRIVERS = 4
 
@@ -40,6 +44,9 @@ def check(path: Path) -> dict:
                 errors.append(f"line {i}: displayed must be 0-100")
         except ValueError:
             errors.append(f"line {i}: displayed must be a number")
+        if not LOCATION.match(r["location"]):
+            errors.append(f"line {i}: location must be a corner such as T5, a stretch such as T5-T6, "
+                          "or main straight")
         if r["unit"] not in UNITS:
             errors.append(f"line {i}: unit must be one of {sorted(UNITS)}")
         if r["clarity"] not in CLARITY:

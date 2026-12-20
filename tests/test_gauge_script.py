@@ -57,7 +57,7 @@ def test_fit_and_score_run_end_to_end_on_made_up_files(tmp_path, monkeypatch):
     speed[:, (d > 1000) & (d < 2000)] += 3.0 * np.arange(S)[:, None]
     charge = np.tile(g.LEVELS_J[:, None], (1, n))
     flat = np.tile((d > 1000) & (d < 2000), (S, 1))
-    np.savez(tmp_path / "australia_levels.npz", distance_m=d, speed_kmh=speed, charge_j=charge, flat=flat,
+    np.savez(tmp_path / "china_levels.npz", distance_m=d, speed_kmh=speed, charge_j=charge, flat=flat,
              d_slow_m=500.0, length_m=L)
     rng = np.random.default_rng(0)
     truth = {0: rng.integers(0, S, 30), 1: rng.integers(0, S, 30)}
@@ -66,24 +66,25 @@ def test_fit_and_score_run_end_to_end_on_made_up_files(tmp_path, monkeypatch):
     for c in (0, 1):
         Y[c, 1:, 0, 0] = top[truth[c][1:]] + rng.normal(0, 0.3, 29)
         Y[c, 1:, 0, 1] = 0.0
-    np.savez(tmp_path / "australia_features.npz", cars=np.array([4, 81]), drivers=np.array(["NOR", "PIA"]), Y=Y,
+    np.savez(tmp_path / "china_features.npz", cars=np.array([4, 81]), drivers=np.array(["NOR", "PIA"]), Y=Y,
              windows=np.array([[1000.0, 1990.0]]), reference_length_m=L, straight_ends_m=np.array([1990.0]))
     corners = tmp_path / "corners.yaml"
-    corners.write_text(yaml.safe_dump({"Australia": {"corners": {"T1": 300.0, "T2": 1500.0, "T3": 3000.0}}}))
+    corners.write_text(yaml.safe_dump({"China": {"corners": {"T1": 300.0, "T2": 1500.0, "T3": 3000.0}}}))
     readings = tmp_path / "r.csv"
-    rows = [["Australia", "NOR" if i % 2 else "PIA", str(5 + i), "T2", str(10 * i % 100), "percent",
+    rows = [["China", "NOR" if i % 2 else "PIA", str(5 + i), "T2", str(10 * i % 100), "percent",
              "https://www.youtube.com/watch?v=x", "1:00", "clear", ""] for i in range(16)]
-    rows.append(["Australia", "VER", "7", "T2-T3", "50", "percent", "https://www.youtube.com/watch?v=x", "1:00",
+    rows.append(["China", "VER", "7", "T2-T3", "50", "percent", "https://www.youtube.com/watch?v=x", "1:00",
                  "clear", ""])
     pd.DataFrame(rows, columns=["race", "driver", "lap", "location", "displayed", "unit", "source_url",
                                 "video_time", "clarity", "note"]).to_csv(readings, index=False)
     monkeypatch.setattr(gs, "OUT", tmp_path)
     monkeypatch.setattr(gs, "CORNERS", corners)
     monkeypatch.setattr(gs, "refused", lambda path: None)
-    gs.fit("Australia")
-    assert gs.score("Australia", readings, n_perm=200) == 0
-    result = json.loads((tmp_path / "australia_g1.json").read_text())
+    gs.fit("China")
+    assert gs.score(readings, n_perm=200) == 0
+    result = json.loads((tmp_path / "g1.json").read_text())
     assert result["n_clear"] == 17 and set(result["spearman"]) == {"gauge", "b1", "b2"}
-    scored = pd.read_csv(tmp_path / "australia_readings_scored.csv")
+    assert result["races"] == ["China"]
+    scored = pd.read_csv(tmp_path / "readings_scored.csv")
     assert (scored["gauge_q10_mj"] <= scored["gauge_mj"]).all() and (scored["gauge_mj"] <= scored["gauge_q90_mj"]).all()
     assert scored.loc[scored["driver"] == "VER", "gauge_mj"].iloc[0] == pytest.approx(2.0, abs=0.5)

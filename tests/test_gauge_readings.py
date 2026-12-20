@@ -16,7 +16,7 @@ def write(path, rows):
 
 
 def row(driver="NOR", lap="5", displayed="62", unit="percent", clarity="clear", location="main straight"):
-    return ["Australia", driver, lap, location, displayed, unit,
+    return ["China", driver, lap, location, displayed, unit,
             "https://www.youtube.com/watch?v=x", "1:23", clarity, ""]
 
 
@@ -51,6 +51,15 @@ def test_location_vocabulary(tmp_path, place):
     p = tmp_path / "r.csv"
     write(p, [row(location=place)])
     assert gr.check(p)["rows"] == 1
+
+
+def test_australia_is_not_a_g0_race_any_more(tmp_path):
+    p = tmp_path / "r.csv"
+    bad = row()
+    bad[0] = "Australia"
+    write(p, [bad])
+    with pytest.raises(ValueError):
+        gr.check(p)
 
 
 def test_wrong_columns_are_rejected(tmp_path):

@@ -1,10 +1,10 @@
 """ERS-Lens Gauge, design D1 and amendments GA1 and D1a (docs/research_log.md, 2026-12-20).
 
-    python scripts/gauge.py levels   --event Australia   # nine solver laps (GPU: ERSLENS_DP_BACKEND=cuda)
-    python scripts/gauge.py corners  --event Australia   # corner distances, frozen with the code
-    ERSLENS_SOURCE=openf1 python scripts/gauge.py features --event Australia
-    python scripts/gauge.py fit      --event Australia
-    python scripts/gauge.py score    --event Australia --readings data/gauge/readings_australia_2026.csv
+    python scripts/gauge.py levels   --event China   # nine solver laps (GPU: ERSLENS_DP_BACKEND=cuda)
+    ERSLENS_SOURCE=openf1 python scripts/gauge.py corners  --event China   # corner distances, frozen with the code
+    ERSLENS_SOURCE=openf1 python scripts/gauge.py features --event China
+    python scripts/gauge.py fit      --event China
+    python scripts/gauge.py score    --readings data/gauge/readings_2026.csv   # every race in the file
 
 levels, corners, features and fit read no broadcast reading. score runs once, after the code is frozen
 (tag gauge-g0-frozen) and the readings file's SHA-256 is in the research log; it refuses otherwise.
@@ -29,8 +29,8 @@ OUT = ROOT / "results" / "gauge"
 CORNERS = ROOT / "configs" / "gauge_corners_2026.yaml"
 CAR = ROOT / "configs" / "car_2026_q_low.yaml"
 YEAR = 2026
-EVENTS = {"Australia": "2026-03-08", "China": "2026-03-15", "Japan": "2026-03-29",
-          "Hungarian Grand Prix": "2026-07-26"}   # the G0 order
+# The G0 order after amendment GA2: Australia's OpenF1 lap table is incomplete, so it cannot be measured.
+EVENTS = {"China": "2026-03-15", "Japan": "2026-03-29", "Hungarian Grand Prix": "2026-07-26"}
 TOW_S = 1.0
 # Overtake eligibility is read from 4 s interval samples; line timing alone carries about 0.1 s of noise
 # (research log 2026-12-08/09), so a car this close at the Detection Line is treated as possibly enabled.
@@ -293,16 +293,7 @@ def spearman(x, y) -> float:
     return 0.0 if not np.isfinite(r) else float(r)
 
 
-def score(event: str, readings: Path, n_perm: int = 10000) -> int:
-    import gauge_readings as gr
-
-    why = refused(readings)
-    if why:
-        print(f"refused: {why}")
-        return 3
-    counts = gr.check(readings)
-    df = pd.read_csv(readings)
-    df = df[(df["race"] == event) & (df["clarity"] == "clear")].reset_index(drop=True)
+def reading_rows(event: str, df: pd.DataFrame) -> list[dict]:
     lv = np.load(OUT / f"{slug(event)}_levels.npz")
     ft = np.load(OUT / f"{slug(event)}_features.npz")
     post = np.load(OUT / f"{slug(event)}_posterior.npz")
@@ -321,12 +312,31 @@ def score(event: str, readings: Path, n_perm: int = 10000) -> int:
         else:   # no telemetry for this car: the prior only
             vals = np.array([np.interp(d, lv["distance_m"], lv["charge_j"][s]) for s in range(len(g.LEVELS_J))])
             w = np.full(len(vals), 1.0 / len(vals))
-        rows.append({"driver": r.driver, "lap": int(r.lap), "location": r.location, "displayed": float(r.displayed),
+        rows.append({"race": event, "driver": r.driver, "lap": int(r.lap), "location": r.location,
+                     "displayed": float(r.displayed),
                      "gauge_q10_mj": g.weighted_quantile(vals, w, 0.1) / 1e6,
                      "gauge_mj": g.weighted_quantile(vals, w, 0.5) / 1e6,
                      "gauge_q90_mj": g.weighted_quantile(vals, w, 0.9) / 1e6,
                      "b1_mj": float(np.interp(d, lv["distance_m"], lv["charge_j"][START])) / 1e6,
                      "b2_m": distance_since_straight(d_ref, ft["straight_ends_m"], ref_len)})
+    return rows
+
+
+def score(readings: Path, n_perm: int = 10000) -> int:
+    """G1 over every clear reading in the file, all its races pooled (G0 counts them together)."""
+    import gauge_readings as gr
+
+    why = refused(readings)
+    if why:
+        print(f"refused: {why}")
+        return 3
+    counts = gr.check(readings)
+    df = pd.read_csv(readings)
+    df = df[df["clarity"] == "clear"]
+    rows = []
+    for event in EVENTS:
+        if (df["race"] == event).any():
+            rows += reading_rows(event, df[df["race"] == event])
     out = pd.DataFrame(rows)
     shown = out["displayed"].to_numpy()
     rho = {k: spearman(out[c], shown) for k, c in (("gauge", "gauge_mj"), ("b1", "b1_mj"), ("b2", "b2_m"))}
@@ -344,12 +354,12 @@ def score(event: str, readings: Path, n_perm: int = 10000) -> int:
         lo, hi = sorted(icpt + slope * out.loc[i, ["gauge_q10_mj", "gauge_q90_mj"]].to_numpy(float))
         covered.append(lo <= out.loc[i, "displayed"] <= hi)
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    result = {"event": event, "commit": commit, "g0": counts, "n_clear": len(out), "spearman": rho,
-              "gauge_permutation_p": p, "g1_held": held,
+    result = {"races": sorted(out["race"].unique().tolist()), "commit": commit, "g0": counts,
+              "n_clear": len(out), "spearman": rho, "gauge_permutation_p": p, "g1_held": held,
               "coverage_80_reported": float(np.mean(covered)) if covered else None}
     OUT.mkdir(parents=True, exist_ok=True)
-    out.to_csv(OUT / f"{slug(event)}_readings_scored.csv", index=False)
-    (OUT / f"{slug(event)}_g1.json").write_text(json.dumps(result, indent=1))
+    out.to_csv(OUT / "readings_scored.csv", index=False)
+    (OUT / "g1.json").write_text(json.dumps(result, indent=1))
     print(json.dumps(result, indent=1))
     return 0
 
@@ -357,11 +367,11 @@ def score(event: str, readings: Path, n_perm: int = 10000) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("step", choices=["levels", "corners", "features", "fit", "score"])
-    ap.add_argument("--event", default="Australia", choices=list(EVENTS))
-    ap.add_argument("--readings", type=Path, default=ROOT / "data" / "gauge" / "readings_australia_2026.csv")
+    ap.add_argument("--event", default="China", choices=list(EVENTS))
+    ap.add_argument("--readings", type=Path, default=ROOT / "data" / "gauge" / "readings_2026.csv")
     args = ap.parse_args()
     if args.step == "score":
-        return score(args.event, args.readings)
+        return score(args.readings)
     {"levels": levels, "corners": corners, "features": features, "fit": fit}[args.step](args.event)
     return 0
 

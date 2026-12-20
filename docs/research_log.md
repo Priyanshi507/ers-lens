@@ -4696,3 +4696,16 @@ before any reading exists. Each change comes from writing or testing the code on
    the same place) counts as 0.
 8. `scripts/gauge.py score` refuses to run unless the tag gauge-g0-frozen exists, the Gauge code and
    corner table are unchanged since it, and the readings file's SHA-256 is in this log.
+
+## 2026-12-20 (later): ERS-Lens Gauge, amendment GA2: Australia replaced by the next race in the G0 order, before any reading
+
+Running `scripts/gauge.py features` stopped at Australia's lap table: OpenF1 holds 45 of the 1,003 laps
+Jolpica times. This was already known (not loaded since the probe of 2026-10-30; a2.not_loaded in
+configs/pu_health_2026.yaml) and should have been checked before the 2026-12-20 entry named Australia.
+No reading of any race has been taken, so the change cannot be steered by the readings:
+- Australia is dropped. The G0 order becomes China, then Japan, then the Hungarian Grand Prix; the gate
+  (at least 15 clear readings from at least 4 drivers) counts all readings taken so far, and races are
+  added in that order only while it is not met.
+- Readings go to one file, data/gauge/readings_2026.csv, with the race in its race column;
+  scripts/gauge_readings.py refuses any other race. G1 pools every clear reading in the file.
+- Everything else in the 2026-12-20 entries, GA1 and D1a stands.

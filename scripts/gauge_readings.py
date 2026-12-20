@@ -3,7 +3,7 @@
 The readings file stays in data/gauge/ (ignored by git) until the gauge code is frozen; only its
 SHA-256 and the gate counts are committed, so the model cannot be tuned on it.
 
-    python scripts/gauge_readings.py template          # writes the empty file once
+    python scripts/gauge_readings.py template          # writes the empty file once (data/gauge/readings_2026.csv)
     python scripts/gauge_readings.py check             # validates it, prints counts and SHA-256
 """
 import argparse
@@ -14,7 +14,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT = ROOT / "data" / "gauge" / "readings_australia_2026.csv"
+DEFAULT = ROOT / "data" / "gauge" / "readings_2026.csv"
+RACES = ("China", "Japan", "Hungarian Grand Prix")   # the G0 order after amendment GA2
 COLUMNS = ["race", "driver", "lap", "location", "displayed", "unit", "source_url", "video_time",
            "clarity", "note"]
 UNITS = {"percent", "bar_estimate_percent"}
@@ -34,6 +35,8 @@ def check(path: Path) -> dict:
         rows = list(reader)
     errors = []
     for i, r in enumerate(rows, start=2):
+        if r["race"] not in RACES:
+            errors.append(f"line {i}: race must be one of {list(RACES)}")
         if not r["driver"].strip() or len(r["driver"].strip()) != 3 or not r["driver"].isupper():
             errors.append(f"line {i}: driver must be a three-letter code such as NOR")
         if not r["lap"].strip().isdigit():

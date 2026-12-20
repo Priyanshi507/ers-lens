@@ -146,9 +146,17 @@ def test_window_features_refuse_gaps_and_frozen_speed():
     keep = (d < 300) | (d > 400)
     assert g.window_features(d[keep], v[keep], 0.0, 790.0) == (None, "telemetry_gap")
     assert g.window_features(d, v, 0.0, 1100.0) == (None, "telemetry_gap")
-    frozen = v.copy()
-    frozen[20:30] = 250.0
-    assert g.window_features(d, frozen, 0.0, 790.0) == (None, "frozen_channel")
+    rpm = 9000.0 + np.arange(100) % 7
+    stale = v.copy()
+    stale[20:24] = 250.0
+    assert g.window_features(d, stale, 0.0, 790.0, rpm=rpm) == (None, "stale_speed")
+    assert g.window_features(d, stale, 0.0, 790.0)[1] == "ok"
+    plateau = v.copy()
+    plateau[60:80] = 320.0
+    assert g.window_features(d, plateau, 0.0, 790.0, rpm=rpm)[1] == "ok"
+    record = rpm.copy()
+    record[60:80] = 9003.0
+    assert g.window_features(d, plateau, 0.0, 790.0, rpm=record) == (None, "frozen_record")
     assert g.window_features(d[:3], v[:3], 0.0, 20.0) == (None, "too_few_samples")
 
 

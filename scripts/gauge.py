@@ -229,7 +229,8 @@ def features(event: str) -> None:
                     if gap is None or gap < TOW_S:
                         status[f"s{k}"] = "no interval" if gap is None else "tow"
                         continue
-                    got, why = g.window_features(lap["distance_m"].to_numpy(), lap["speed_kmh"].to_numpy(), a, b)
+                    got, why = g.window_features(lap["distance_m"].to_numpy(), lap["speed_kmh"].to_numpy(), a, b,
+                                                     rpm=lap["rpm"].to_numpy())
                     status[f"s{k}"] = "used" if got else why
                     if got:
                         Y[ci, n - 1, k] = got
@@ -266,18 +267,18 @@ def frozen(event: str) -> None:
     rows = []
     for acronym, hits in report.groupby("driver"):
         cols = [f"s{k}" for k in range(len(windows)) if f"s{k}" in hits]
-        hits = hits[(hits[cols] == "frozen_channel").any(axis=1)]
+        hits = hits[hits[cols].isin(["frozen_channel", "stale_speed", "frozen_record"]).any(axis=1)]
         if hits.empty:
             continue
         tel = openf1.driver_race(key, acronym)
         for r in hits.itertuples():
             lap = tel[tel["lap"] == r.lap]
             for k, (a, b) in enumerate(windows):
-                if getattr(r, f"s{k}", None) != "frozen_channel":
+                if getattr(r, f"s{k}", None) not in ("frozen_channel", "stale_speed", "frozen_record"):
                     continue
                 w = lap[(lap["distance_m"] >= a) & (lap["distance_m"] <= b)]
                 v = w["speed_kmh"].to_numpy()
-                for i, j in g.equal_runs(v):
+                for i, j in g.equal_runs(v, g.STALE_RUN):
                     run = w.iloc[i:j + 1]
                     rows.append({"driver": acronym, "lap": r.lap, "straight": k, "samples": j - i + 1,
                                  "speed_kmh": v[i], "below_window_max_kmh": float(v.max() - v[i]),

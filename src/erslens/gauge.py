@@ -26,7 +26,9 @@ def transition_matrix(n: int = len(LEVELS_J), stay: float = 0.6, step: float = 0
 
 
 MAX_GAP_M = 60.0          # as scripts/derate_analysis: a larger gap can hide a speed change
-FROZEN_RUN = 10           # as scripts/derate_analysis: this many equal speeds in a row is a frozen channel
+FROZEN_RUN = 10           # as scripts/derate_analysis: this many equal samples in a row
+STALE_RUN = 4             # as scripts/derate_analysis: equal speeds where the car must be changing speed
+STALE_MARGIN_KMH = 15.0   # as scripts/derate_analysis: below the top speed by this much, the car is not at a plateau
 
 
 def equal_runs(v: np.ndarray, min_len: int = FROZEN_RUN) -> list[tuple[int, int]]:
@@ -42,12 +44,16 @@ def equal_runs(v: np.ndarray, min_len: int = FROZEN_RUN) -> list[tuple[int, int]
     return out
 
 
-def window_features(distance_m: np.ndarray, speed_kmh: np.ndarray, start_m: float,
-                    end_m: float) -> tuple[tuple[float, float] | None, str]:
+def window_features(distance_m: np.ndarray, speed_kmh: np.ndarray, start_m: float, end_m: float,
+                    rpm: np.ndarray | None = None) -> tuple[tuple[float, float] | None, str]:
     """Top speed on a straight and the speed at its end point (amendment D1b).
 
     Purely kinematic, so it reads a solver lap and a real lap the same way, and lift-and-coast, super-clipping
     and an early lift all show in the end speed without deciding what the driver's throttle meant.
+    rpm is given for real laps only, which are checked for stale speed (amendment D1d): 4 equal speeds in a
+    row more than 15 km/h below the window's top speed, where the car must be speeding up or slowing down,
+    or 10 equal samples in a row with rpm unchanged too, a repeated record. Equal speeds near the top speed
+    with rpm alive are a car holding its speed and are kept.
     Returns (features, "ok") or (None, why the window cannot be read).
     """
     win = np.flatnonzero((distance_m >= start_m) & (distance_m <= end_m))
@@ -57,8 +63,12 @@ def window_features(distance_m: np.ndarray, speed_kmh: np.ndarray, start_m: floa
     edges = [d[0] - start_m, end_m - d[-1]]
     if max(edges) > MAX_GAP_M or (len(d) > 1 and np.diff(d).max() > MAX_GAP_M):
         return None, "telemetry_gap"
-    if equal_runs(v):
-        return None, "frozen_channel"
+    if rpm is not None:
+        r = rpm[win]
+        if any(v[i] < v.max() - STALE_MARGIN_KMH for i, _ in equal_runs(v, STALE_RUN)):
+            return None, "stale_speed"
+        if any(len(np.unique(r[i:j + 1])) == 1 for i, j in equal_runs(v, FROZEN_RUN)):
+            return None, "frozen_record"
     end = float(np.interp(end_m, distance_m, speed_kmh))
     return (float(v.max()), end), "ok"
 

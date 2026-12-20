@@ -4766,3 +4766,27 @@ Known and not changed: tyre wear, track evolution and wind are not modelled. Pit
 2026, so the constant burn is broken only by safety-car and VSC laps, which burn less; those laps are
 already out of the fit (D1), but they shift the fuel of every later lap a little. Nothing else in D1, D1a,
 D1b, GA1 or GA2 changes.
+
+## 2026-12-20 (later): ERS-Lens Gauge, amendment D1d: stale speed told apart from a car holding its speed, before any fit or reading
+
+Why: D1b refused a straight with 10 equal speeds in a row anywhere in it. scripts/derate_analysis, where
+that limit came from, says repeats near the top speed are genuine, and a car that super-clips or meets
+its drag limit does hold its speed; refusing those straights would drop exactly the laps that show the
+battery running out. In Hungary the rule refused 681 straight-laps.
+
+What was looked at: `gauge.py frozen` listed every run of 10 or more equal speeds on a refused straight,
+with the other channels over it. China: 228 runs, 130 within 2 km/h of the straight's top speed, 78 with
+rpm unchanged too. Japan: 108 runs, 68 near the top, 26 with rpm unchanged. Hungary: 790 runs, median
+37 km/h below the top speed, 157 near the top, 72 with rpm unchanged. No speed, fit or reading was used
+to choose the rule below; its limits are derate_analysis's, set on 2026 data before the Gauge existed.
+
+The change, D1d, for real laps only (solver laps have no stale data and are not checked):
+- 4 equal speeds in a row more than 15 km/h below the straight's top speed refuse it as "stale_speed":
+  there the car is speeding up or slowing down, so a held value is a channel that stopped updating
+  (derate_analysis STALE_RUN and STALE_MARGIN_KMH);
+- 10 equal samples in a row with rpm unchanged too refuse it as "frozen_record", a repeated record
+  (derate_analysis FROZEN_ANYWHERE_RUN);
+- equal speeds within 15 km/h of the top speed with rpm changing are a car holding its speed, and kept.
+The rpm check cannot catch a stale speed near the top speed while rpm still updates; such a sample can
+move the end-speed feature by its distance from the true speed, which the fitted noise then carries.
+Nothing else in D1, D1a, D1b, D1c, GA1 or GA2 changes.

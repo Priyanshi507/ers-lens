@@ -108,19 +108,31 @@ def test_straights_the_solver_cannot_read_are_dropped():
     assert all(np.allclose(fit.offset[c][1], 0.0) for c in Y)
 
 
-def test_flat_out_counts_super_clipping_but_not_braking_or_coasting():
-    out = {"harvest": np.array([0.0, 2e5, 3e5, 1e5, 0.0]), "superclip": np.array([0.0, 2e5, 0.0, 0.0, 0.0]),
-           "coast": np.array([0.0, 0.0, 0.0, 1e5, 0.0])}
-    assert g.flat_out(out).tolist() == [True, True, False, False, True]
-
-
-def test_run_features_reads_peak_and_drop_to_end_of_flat_run():
+def test_window_features_read_top_and_end_speed_from_speed_alone():
     d = np.arange(0.0, 1000.0, 10.0)
-    v = np.concatenate([np.linspace(200, 320, 60), np.linspace(318, 310, 20), np.linspace(300, 120, 20)])
-    flat = np.concatenate([np.ones(80, bool), np.zeros(20, bool)])
-    top, drop = g.run_features(d, v, flat, 0.0, 790.0)
-    assert top == pytest.approx(320.0) and drop == pytest.approx(10.0)
-    assert g.run_features(d, v, np.zeros(100, bool), 0.0, 790.0) is None
+    v = np.concatenate([np.linspace(200, 320, 60), np.linspace(318, 300, 20), np.linspace(290, 120, 20)])
+    got, why = g.window_features(d, v, 0.0, 790.0)
+    assert why == "ok" and got[0] == pytest.approx(320.0) and got[1] == pytest.approx(300.0)
+
+
+def test_window_features_refuse_gaps_and_frozen_speed():
+    d = np.arange(0.0, 1000.0, 10.0)
+    v = np.linspace(200.0, 320.0, 100)
+    keep = (d < 300) | (d > 400)
+    assert g.window_features(d[keep], v[keep], 0.0, 790.0) == (None, "telemetry_gap")
+    assert g.window_features(d, v, 0.0, 1100.0) == (None, "telemetry_gap")
+    frozen = v.copy()
+    frozen[20:30] = 250.0
+    assert g.window_features(d, frozen, 0.0, 790.0) == (None, "frozen_channel")
+    assert g.window_features(d[:3], v[:3], 0.0, 20.0) == (None, "too_few_samples")
+
+
+def test_level_features_shape_and_missing_windows():
+    d = np.arange(0.0, 1000.0, 10.0)
+    speed = np.tile(np.linspace(200.0, 320.0, 100), (3, 1)) + np.arange(3)[:, None]
+    F = g.level_features(d, speed, [(0.0, 500.0), (2000.0, 2500.0)])
+    assert F.shape == (3, 2, 2) and np.isnan(F[:, 1]).all()
+    assert np.allclose(np.diff(F[:, 0, 0]), 1.0)
 
 
 @pytest.mark.parametrize("lap,d,expected", [

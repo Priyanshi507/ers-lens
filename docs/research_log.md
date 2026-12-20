@@ -4556,6 +4556,7 @@ Fixed now, before the corrected run or any exploratory output is read:
 3. If no number from 6 to 15 meets it, A3 stops, and the next entry says so with the exploratory
    measurements beside it.
 4. The exploratory output decides nothing beyond rule 2. It is recorded either way.
+
 ## 2026-12-20: ERS-Lens Gauge, pilot G0 registered before any broadcast reading is taken
 
 Why: the world feed showed some cars' battery state of charge in early 2026 races and then mostly
@@ -4709,3 +4710,32 @@ No reading of any race has been taken, so the change cannot be steered by the re
 - Readings go to one file, data/gauge/readings_2026.csv, with the race in its race column;
   scripts/gauge_readings.py refuses any other race. G1 pools every clear reading in the file.
 - Everything else in the 2026-12-20 entries, GA1 and D1a stands.
+
+## 2026-12-20 (later): ERS-Lens Gauge, amendment D1b: one speed-only feature definition for solver and real laps, before any fit or reading
+
+What was run: the nine solver laps for China, Japan and Hungary (Kaggle T4 GPUs; every solve passed its
+checks, optimality gaps at most 0.002 s), and `gauge.py features` on the three races with a count of why
+each straight of each usable lap was or was not read. No fit has been run and no reading exists.
+
+What it showed. D1 read real laps with scripts/derate_analysis.lap_quality, which was built for straights
+that end in hard braking and wants an unbroken full-throttle run. Most 2026 race straights fail it:
+straight-laps read were 562 of 1,816 in China, 287 of 1,263 in Japan and 14 of 1,760 in Hungary, the
+rejections mostly "no_braking_decel", "no_flat_out" and "data_ends_before_braking". Those are not data
+faults: a race straight that ends in a lift, or is driven with lift-and-coast, is exactly the energy
+management the gauge is meant to see. The solver side had a related fault: its full-throttle mask (no
+harvest but super-clipping, no coasting) counts braking as full throttle when the harvest limit stops
+braking harvest, which gave China's last straight a 229 km/h "drop" at the 0 MJ level.
+
+The change, D1b: both sides use one kinematic reading of each straight window (the reference lap's
+full-throttle run, as before): the top speed in the window, and the speed at the window's end point
+(erslens.gauge.window_features). No throttle, brake or harvest classification is involved, so a lift,
+a super-clip or an early brake all show in the end speed. A real window is refused only for data faults,
+with scripts/derate_analysis's limits: fewer than 5 samples, a gap over 60 m inside the window or at
+either edge, or 10 equal speeds in a row. On the solver laps, the end speed does not change with charge on
+some straights (where the solver is already braking at the reference lift point); the fit then learns a
+wide noise there and those straights inform little, which is the honest outcome. Nothing else in D1, D1a,
+GA1 or GA2 changes.
+
+Known and not changed: fuel burn and tyre wear move speeds over a race and are not modelled; a trend of
+either kind can be read as a change of charge. China's race has no telemetry for ALB, BOR, NOR and PIA;
+a reading of those cars would get the prior only.

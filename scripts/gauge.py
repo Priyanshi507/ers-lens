@@ -56,12 +56,11 @@ def levels(event: str) -> None:
     assert car.es_capacity_j == g.LEVELS_J[-1], "levels assume the 4 MJ window"
     track = load_track(ROOT / "results" / "tracks" / f"{event}.npz")
     k = int(np.argmin(braking_envelope(track, dp_car(car))))   # where solve_refined starts its lap
-    speed, charge, flat, lap_s, gap_s, ok = [], [], [], [], [], []
+    speed, charge, lap_s, gap_s, ok = [], [], [], [], []
     for lv in g.LEVELS_J:
         sol = solve_refined(track, car, soc0_frac=lv / car.es_capacity_j)
         speed.append(np.roll(sol.out["v"] * 3.6, k))
         charge.append(np.roll(sol.out["soc"], k))
-        flat.append(np.roll(g.flat_out(sol.out), k))
         lap_s.append(sol.lap_time_sim_s)
         gap_s.append(sol.optimality_gap_s)
         ok.append(solution_ok(sol))
@@ -69,7 +68,7 @@ def levels(event: str) -> None:
               flush=True)
     OUT.mkdir(parents=True, exist_ok=True)
     np.savez(OUT / f"{slug(event)}_levels.npz", distance_m=track.distance_m, speed_kmh=np.array(speed),
-             charge_j=np.array(charge), flat=np.array(flat), d_slow_m=float(track.distance_m[k]),
+             charge_j=np.array(charge), d_slow_m=float(track.distance_m[k]),
              length_m=float(track.length_m), lap_s=np.array(lap_s), gap_s=np.array(gap_s), ok=np.array(ok))
 
 
@@ -159,8 +158,6 @@ def nearest_interval(iv: pd.DataFrame, t: pd.Timestamp) -> float | None:
 
 
 def features(event: str) -> None:
-    import derate_analysis as da
-
     from erslens import openf1
     from erslens import overtake as ot
     from erslens import pu_health as ph
@@ -223,10 +220,10 @@ def features(event: str) -> None:
                     if gap is None or gap < TOW_S:
                         status[f"s{k}"] = "no interval" if gap is None else "tow"
                         continue
-                    m, why = da.lap_quality(lap, a, b)
-                    status[f"s{k}"] = "used" if m else why
-                    if m:
-                        Y[ci, n - 1, k] = [m[f] for f in g.FEATURES]
+                    got, why = g.window_features(lap["distance_m"].to_numpy(), lap["speed_kmh"].to_numpy(), a, b)
+                    status[f"s{k}"] = "used" if got else why
+                    if got:
+                        Y[ci, n - 1, k] = got
             rows.append({"car": number, "driver": acronym, "lap": n, "excluded": reason, **status})
     OUT.mkdir(parents=True, exist_ok=True)
     np.savez(OUT / f"{slug(event)}_features.npz", cars=np.array(cars), drivers=np.array([tels[c][0] for c in cars]),
@@ -251,7 +248,7 @@ def fit(event: str) -> None:
     ft = np.load(OUT / f"{slug(event)}_features.npz")
     scale = float(lv["length_m"]) / float(ft["reference_length_m"])
     windows = [(a * scale, b * scale) for a, b in ft["windows"]]
-    F = g.level_features(lv["distance_m"], lv["speed_kmh"], lv["flat"], windows)
+    F = g.level_features(lv["distance_m"], lv["speed_kmh"], windows)
     Y = {int(c): ft["Y"][i] for i, c in enumerate(ft["cars"])}
     res = g.fit(Y, F)
     cars = [int(c) for c in ft["cars"]]

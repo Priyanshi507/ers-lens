@@ -11,7 +11,7 @@ import numpy as np
 from scipy.special import logsumexp
 
 LEVELS_J = np.linspace(0.0, 4e6, 9)
-FEATURES = ("top_speed_kmh", "flat_out_drop_kmh")
+FEATURES = ("top_speed_kmh", "end_speed_kmh")
 SIGMA_FLOOR_KMH = 0.3   # OpenF1 speed is whole km/h; rounding alone has a standard deviation of 0.29
 
 
@@ -25,37 +25,41 @@ def transition_matrix(n: int = len(LEVELS_J), stay: float = 0.6, step: float = 0
     return T
 
 
-def flat_out(out: dict, tol_w: float = 1.0) -> np.ndarray:
-    """Points of a solver lap at full throttle: not lifting and coasting, and harvesting nothing but
-    super-clipping (jaxsim: harvest = engine + brake + lift-and-coast, superclip = the engine part taken at
-    full throttle, coast = the lift-and-coast part, all in W). A real car super-clips at full throttle too."""
-    harvest, superclip, coast = (np.asarray(out[k], float) for k in ("harvest", "superclip", "coast"))
-    return (coast <= tol_w) & (harvest - superclip - coast <= tol_w)
+MAX_GAP_M = 60.0          # as scripts/derate_analysis: a larger gap can hide a speed change
+FROZEN_RUN = 10           # as scripts/derate_analysis: this many equal speeds in a row is a frozen channel
 
 
-def run_features(distance_m: np.ndarray, speed_kmh: np.ndarray, flat: np.ndarray, start_m: float,
-                 end_m: float) -> tuple[float, float] | None:
-    """Top speed and full-throttle drop on one straight, the way scripts/derate_analysis.lap_quality reads a
-    real lap: the peak of the flat-out samples in [start_m, end_m + 100], and the drop from it to the end of
-    the unbroken flat-out run after it."""
-    win = np.flatnonzero((distance_m >= start_m) & (distance_m <= end_m + 100.0))
-    if len(win) < 5 or not flat[win].any():
-        return None
-    v, f = speed_kmh[win], flat[win]
-    peak = int(np.argmax(np.where(f, v, -np.inf)))
-    last = peak
-    while last + 1 < len(f) and f[last + 1]:
-        last += 1
-    return float(v[peak]), float(v[peak] - v[last])
+def window_features(distance_m: np.ndarray, speed_kmh: np.ndarray, start_m: float,
+                    end_m: float) -> tuple[tuple[float, float] | None, str]:
+    """Top speed on a straight and the speed at its end point (amendment D1b).
+
+    Purely kinematic, so it reads a solver lap and a real lap the same way, and lift-and-coast, super-clipping
+    and an early lift all show in the end speed without deciding what the driver's throttle meant.
+    Returns (features, "ok") or (None, why the window cannot be read).
+    """
+    win = np.flatnonzero((distance_m >= start_m) & (distance_m <= end_m))
+    if len(win) < 5:
+        return None, "too_few_samples"
+    d, v = distance_m[win], speed_kmh[win]
+    edges = [d[0] - start_m, end_m - d[-1]]
+    if max(edges) > MAX_GAP_M or (len(d) > 1 and np.diff(d).max() > MAX_GAP_M):
+        return None, "telemetry_gap"
+    same = np.concatenate([[False], v[1:] == v[:-1]])
+    run = 0
+    for s in same:
+        run = run + 1 if s else 0
+        if run + 1 >= FROZEN_RUN:
+            return None, "frozen_channel"
+    end = float(np.interp(end_m, distance_m, speed_kmh))
+    return (float(v.max()), end), "ok"
 
 
-def level_features(distance_m: np.ndarray, speed_kmh: np.ndarray, flat: np.ndarray,
-                   windows: list[tuple[float, float]]) -> np.ndarray:
+def level_features(distance_m: np.ndarray, speed_kmh: np.ndarray, windows: list[tuple[float, float]]) -> np.ndarray:
     """(levels, straights, features) from solver laps given as (levels, points) arrays."""
     out = np.full((speed_kmh.shape[0], len(windows), len(FEATURES)), np.nan)
     for s in range(speed_kmh.shape[0]):
         for k, (a, b) in enumerate(windows):
-            got = run_features(distance_m, speed_kmh[s], flat[s], a, b)
+            got, _ = window_features(distance_m, speed_kmh[s], a, b)
             if got is not None:
                 out[s, k] = got
     return out

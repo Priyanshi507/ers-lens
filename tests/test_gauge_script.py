@@ -56,8 +56,7 @@ def test_fit_and_score_run_end_to_end_on_made_up_files(tmp_path, monkeypatch):
     speed = np.tile(np.where((d > 1000) & (d < 2000), 200 + (d - 1000) / 10, 150.0), (S, 1))
     speed[:, (d > 1000) & (d < 2000)] += 3.0 * np.arange(S)[:, None]
     charge = np.tile(g.LEVELS_J[:, None], (1, n))
-    flat = np.tile((d > 1000) & (d < 2000), (S, 1))
-    np.savez(tmp_path / "china_levels.npz", distance_m=d, speed_kmh=speed, charge_j=charge, flat=flat,
+    np.savez(tmp_path / "china_levels.npz", distance_m=d, speed_kmh=speed, charge_j=charge,
              d_slow_m=500.0, length_m=L)
     rng = np.random.default_rng(0)
     truth = {0: rng.integers(0, S, 30), 1: rng.integers(0, S, 30)}
@@ -65,7 +64,7 @@ def test_fit_and_score_run_end_to_end_on_made_up_files(tmp_path, monkeypatch):
     Y = np.full((2, 30, 1, 2), np.nan)
     for c in (0, 1):
         Y[c, 1:, 0, 0] = top[truth[c][1:]] + rng.normal(0, 0.3, 29)
-        Y[c, 1:, 0, 1] = 0.0
+        Y[c, 1:, 0, 1] = speed[truth[c][1:], np.searchsorted(d, 1990.0)] + rng.normal(0, 0.3, 29)
     np.savez(tmp_path / "china_features.npz", cars=np.array([4, 81]), drivers=np.array(["NOR", "PIA"]), Y=Y,
              windows=np.array([[1000.0, 1990.0]]), reference_length_m=L, straight_ends_m=np.array([1990.0]))
     corners = tmp_path / "corners.yaml"

@@ -215,18 +215,19 @@ def features(event: str) -> None:
                       else "pit" if bool(lap["pit_in"].iloc[0] or lap["pit_out"].iloc[0])
                       else "SC/VSC/red" if ph.overlaps(w["start"], w["end"], periods)
                       else "wet" if n in wet else "Overtake" if n in overtake else "")
-            used = 0
+            status = {}
             if not reason:
                 for k, (a, b) in enumerate(windows):
                     t0 = w["start"] + pd.to_timedelta(float(np.interp(a, lap["distance_m"], lap["time_s"])), unit="s")
                     gap = nearest_interval(iv, t0)
                     if gap is None or gap < TOW_S:
+                        status[f"s{k}"] = "no interval" if gap is None else "tow"
                         continue
-                    m, _ = da.lap_quality(lap, a, b)
+                    m, why = da.lap_quality(lap, a, b)
+                    status[f"s{k}"] = "used" if m else why
                     if m:
                         Y[ci, n - 1, k] = [m[f] for f in g.FEATURES]
-                        used += 1
-            rows.append({"car": number, "driver": acronym, "lap": n, "excluded": reason, "straights_used": used})
+            rows.append({"car": number, "driver": acronym, "lap": n, "excluded": reason, **status})
     OUT.mkdir(parents=True, exist_ok=True)
     np.savez(OUT / f"{slug(event)}_features.npz", cars=np.array(cars), drivers=np.array([tels[c][0] for c in cars]),
              Y=Y, windows=np.array(windows), reference_length_m=ref_len,
@@ -236,7 +237,13 @@ def features(event: str) -> None:
     print(f"{event}: {len(cars)} cars, {n_laps} laps, straights "
           + ", ".join(f"{a:.0f}-{b:.0f} m" for a, b in windows))
     print(report["excluded"].replace("", "used").value_counts().to_string())
+    for k in range(len(windows)):
+        if f"s{k}" in report:
+            counts = report[f"s{k}"].value_counts()
+            print(f"straight {k} ({windows[k][0]:.0f}-{windows[k][1]:.0f} m): "
+                  + ", ".join(f"{s} {c}" for s, c in counts.items()))
     print(f"straight-laps with features: {int(np.isfinite(Y[..., 0]).sum())}")
+    print(f"cars with no telemetry: {sorted(set(openf1.drivers(key)['name_acronym']) - {a for a, _ in tels.values()})}")
 
 
 def fit(event: str) -> None:

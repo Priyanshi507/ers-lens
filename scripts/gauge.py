@@ -465,7 +465,7 @@ def trace(event: str) -> None:
     print(f"saved {out.relative_to(ROOT)}")
 
 
-def fit(event: str) -> None:
+def fit(event: str, fuel_scale: float = 1.0) -> None:
     lv = np.load(OUT / f"{slug(event)}_levels.npz")
     ft = np.load(OUT / f"{slug(event)}_features.npz")
     scale = float(lv["length_m"]) / float(ft["reference_length_m"])
@@ -480,24 +480,35 @@ def fit(event: str) -> None:
                                              g.point_features(lv["distance_m"], lv[k], points)], axis=1)
                              for k in ("speed_kmh", "speed_kmh_start", "speed_kmh_end"))
     Y = {int(c): ft["Y"][i] for i, c in enumerate(ft["cars"])}
-    F = g.fuel_features(F_start, F_mid, F_end, ft["Y"].shape[1], float(lv["race_fuel_kg"]))
+    F = g.fuel_features(F_start, F_mid, F_end, ft["Y"].shape[1], float(lv["race_fuel_kg"]), fuel_scale)
+    tag = "" if fuel_scale == 1.0 else f"_fuel{fuel_scale:g}x"
     res = g.fit(Y, F)
     cars = [int(c) for c in ft["cars"]]
-    np.savez(OUT / f"{slug(event)}_posterior.npz", cars=np.array(cars), F=F, sigma=res.sigma,
+    np.savez(OUT / f"{slug(event)}{tag}_posterior.npz", cars=np.array(cars), F=F, sigma=res.sigma,
              gamma=np.array([res.gamma[c] for c in cars]), xi=np.array([res.xi[c] for c in cars]))
     rows = []
     for c, d in zip(cars, ft["drivers"]):
         for i, gam in enumerate(res.gamma[c]):
             rows.append({"car": c, "driver": str(d), "lap": i + 1,
                          **{f"q{int(q * 100)}_mj": g.weighted_quantile(g.LEVELS_J, gam, q) / 1e6 for q in (0.1, 0.5, 0.9)}})
-    pd.DataFrame(rows).to_csv(OUT / f"{slug(event)}_lap_charge.csv", index=False)
-    summary = {"event": event, "loglik": res.loglik, "iterations": res.iterations,
+    charge = pd.DataFrame(rows)
+    charge.to_csv(OUT / f"{slug(event)}{tag}_lap_charge.csv", index=False)
+    summary = {"event": event, "fuel_scale": fuel_scale, "loglik": res.loglik, "iterations": res.iterations,
                "sigma_kmh": res.sigma.round(3).tolist(),
                "level_features_mid_fuel": np.round(F_mid, 2).tolist(),
                "fuel_effect_kmh_median": float(np.nanmedian(F_end - F_start)),
                "modes_per_car": {str(c): len(res.modes[c]) for c in cars},
                "mean_top_posterior": float(np.mean([res.gamma[c].max(axis=1).mean() for c in cars]))}
-    (OUT / f"{slug(event)}_fit.json").write_text(json.dumps(summary, indent=1))
+    primary = OUT / f"{slug(event)}_lap_charge.csv"
+    if tag and primary.exists():
+        base = pd.read_csv(primary)
+        both = base.merge(charge, on=["car", "lap"], suffixes=("", "_s"))
+        diff = both["q50_mj_s"] - both["q50_mj"]
+        early, late = both["lap"] <= both["lap"].max() / 3, both["lap"] > 2 * both["lap"].max() / 3
+        summary["against_primary"] = {"median_abs_q50_change_mj": float(diff.abs().median()),
+                                      "mean_q50_change_first_third_mj": float(diff[early].mean()),
+                                      "mean_q50_change_last_third_mj": float(diff[late].mean())}
+    (OUT / f"{slug(event)}{tag}_fit.json").write_text(json.dumps(summary, indent=1))
     print(json.dumps({k: v for k, v in summary.items() if k != "level_features_mid_fuel"}, indent=1))
 
 
@@ -605,10 +616,14 @@ def main() -> int:
     ap.add_argument("step", choices=["levels", "corners", "features", "frozen", "carcheck", "trace", "fit", "score"])
     ap.add_argument("--event", default="China", choices=list(EVENTS))
     ap.add_argument("--readings", type=Path, default=ROOT / "data" / "gauge" / "readings_2026.csv")
+    ap.add_argument("--fuel-scale", type=float, default=1.0,
+                    help="fit only: multiply the solver's fuel effect (D1g sensitivity fit; scoring uses 1)")
     args = ap.parse_args()
     if args.step == "score":
         return score(args.readings)
-    {"levels": levels, "corners": corners, "features": features, "frozen": frozen, "carcheck": carcheck, "trace": trace, "fit": fit}[args.step](args.event)
+    if args.step == "fit":
+        return fit(args.event, args.fuel_scale)
+    {"levels": levels, "corners": corners, "features": features, "frozen": frozen, "carcheck": carcheck, "trace": trace}[args.step](args.event)
     return 0
 
 

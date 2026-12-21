@@ -4877,3 +4877,26 @@ The change, D1f (all races):
   minimum stay. Under D1e, from race laps, China's points were at 1,335, 2,910 and 4,470 m and Japan's at
   2,090, 4,635 and 5,060 m; the qualifying locations are reported beside them as a check.
 Nothing else in D1 to D1e, GA1 or GA2 changes.
+
+## 2026-12-21 (later): ERS-Lens Gauge, amendment D1g: how much the fuel correction matters, measured by a second fit, before any reading
+
+What was seen: the solver laps (Kaggle, 81 solves, every one passed its checks) put full fuel against
+empty at 0.47 s a lap in Hungary, 0.66 s in Japan and 0.76 s in China, about 0.07 to 0.11 s per 10 kg.
+Published rules of thumb are larger: about 0.3 to 0.4 s per 10 kg (for one, a Prost team simulation of
+Catalunya in 2001 gave 0.32 s, as quoted in a forum). The reason is in the solver: its corner speeds are
+fixed from the reference lap (Track.v_limit_ms) and its braking does not depend on mass
+(physics.brake_decel), so mass acts only through acceleration on the straights. The Gauge reads straight
+speeds, so much of the lap-time gap does not reach it, but a heavier car also leaves corners slower, so
+D1c may correct too little.
+
+A check that does not work, tried and dropped: a residual trend over the race. On made-up data with a
+drift the model did not carry, the fitted charge absorbed the drift and the residual trend stayed near
+zero; a drift shared by all cars is exactly what a falling battery looks like. Only the readings, or a
+fuel effect fixed from outside, can tell them apart.
+
+The change, D1g: `gauge.py fit --fuel-scale 3` fits again with the solver's fuel effect tripled (the
+ratio of the rules of thumb to the solver's lap-time effect, a probe of the size, not an estimate), writes
+its files under a _fuel3x name, and reports against the primary fit the median change in each lap's
+median charge and the mean change in the first and last thirds of the race. The primary fit (scale 1,
+D1c) is the only one scored for G1; the scale-3 fit is reported beside it, so the reader sees how far the
+pilot's answer leans on the fuel correction. Nothing else in D1 to D1f, GA1 or GA2 changes.

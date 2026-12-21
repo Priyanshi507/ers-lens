@@ -128,7 +128,7 @@ class Fit:
 
 
 def fuel_features(F_start: np.ndarray, F_mid: np.ndarray, F_end: np.ndarray, n_laps: int,
-                  fuel_kg: float) -> np.ndarray:
+                  fuel_kg: float, scale: float = 1.0) -> np.ndarray:
     """(laps, levels, straights, features): the level features at each lap's fuel load (amendment D1c).
 
     The solver laps are run at full, half and no race fuel; lap l carries fuel_kg * (1 - l / n_laps)
@@ -139,7 +139,8 @@ def fuel_features(F_start: np.ndarray, F_mid: np.ndarray, F_end: np.ndarray, n_l
     hi = (fuel >= half)[:, None, None, None]
     u_hi = ((fuel - half) / half)[:, None, None, None]
     u_lo = (fuel / half)[:, None, None, None]
-    return np.where(hi, F_mid[None] + u_hi * (F_start - F_mid)[None], F_end[None] + u_lo * (F_mid - F_end)[None])
+    F = np.where(hi, F_mid[None] + u_hi * (F_start - F_mid)[None], F_end[None] + u_lo * (F_mid - F_end)[None])
+    return F_mid[None] + scale * (F - F_mid[None])
 
 
 def _emission_loglik(y: np.ndarray, F: np.ndarray, b: np.ndarray, sigma: np.ndarray) -> np.ndarray:

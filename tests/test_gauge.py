@@ -237,3 +237,9 @@ def test_seconds_into_scales_the_reference_lap_share():
     d = np.array([0.0, 1000.0, 2000.0])
     t = np.array([0.0, 20.0, 40.0])
     assert g.seconds_into(d, t, 1000.0, 44.0) == 22.0
+
+
+def test_fuel_scale_multiplies_only_the_fuel_effect():
+    F_mid = np.zeros((3, 2, 2))
+    F = g.fuel_features(F_mid - 4.0, F_mid, F_mid + 4.0, n_laps=4, fuel_kg=70.0, scale=3.0)
+    assert np.allclose(F[:, 0, 0, 0], [-12.0, -6.0, 0.0, 6.0])

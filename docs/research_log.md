@@ -4970,3 +4970,26 @@ No broadcast reading had been transcribed when this entry was written.
 - results/gauge/hungarian_grand_prix_features.npz: e6c2d79ec13d846e572563a45067ec3499c29892019b3727ef6302a993ca579e
 - results/gauge/hungarian_grand_prix_posterior.npz: c84b80299c7db83c48fc3e9989d607ae52d25c3dc24193b43b72ceaf49cde901
 - configs/gauge_corners_2026.yaml: 319b57d1bbe15323399d73a50f8debf5ce874473363f548e057f43dc5bdaf0a2
+
+## 2026-12-22: ERS-Lens Gauge, secondary tests S1 and S2, registered before any broadcast reading
+
+The Gauge is frozen (tag gauge-g0-frozen) and no broadcast reading has been transcribed. G1 stays the only
+primary test and is not changed. Two secondary tests are added, computed by scripts/gauge_secondary.py from
+what `gauge.py score` writes (readings_scored.csv and g1.json), so they cannot change G1's result:
+
+- **S1, the bands mean something.** Over the clear readings, the Spearman correlation between the width of
+  the Gauge's 10-90% band at a reading and its error is positive, with a one-sided permutation p below
+  0.05 (widths shuffled, 10,000 permutations, seed 0).
+- **S2, the Gauge is right where physics says it can be.** A charge-neutral solver lap changes with charge
+  only where the battery reaches empty or full (first fits, 2026-12-21). So readings the broadcast shows at
+  or below 25% or at or above 75% have a smaller mean error than readings between, by a one-sided
+  permutation p below 0.05 (the near-an-end label shuffled, 10,000 permutations, seed 0). If either group is
+  empty, S2 is reported as not testable.
+
+Error is rank-based, as the broadcast shows percent and the Gauge megajoules: the absolute difference
+between a reading's percentile rank among the Gauge's medians and among the displayed values. Both
+tests are reported whatever G1 shows, and whatever they show.
+
+A note on a frozen file: scripts/gauge_readings.py still says the readings file stays ignored by git. Since
+2026-12-22 (.gitignore) data/gauge/ is tracked so the readings can be published; the file is not edited,
+because it is part of the freeze.

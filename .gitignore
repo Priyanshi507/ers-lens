@@ -1,4 +1,6 @@
-data/
+data/*
+# The Gauge's broadcast readings are published with the project
+!data/gauge/
 __pycache__/
 *.egg-info/
 .pytest_cache/

@@ -83,6 +83,19 @@ def locate_point(laps: list[tuple[np.ndarray, np.ndarray]], values: np.ndarray,
     return float(grid_m[i]), float(med[i])
 
 
+LAP_LENGTH_TOL = 0.02     # a race lap whose car data integrates further than this from the reference is not placed by it
+
+
+def length_ok(lap_length_m: float, reference_length_m: float) -> bool:
+    return abs(lap_length_m / reference_length_m - 1.0) <= LAP_LENGTH_TOL
+
+
+def seconds_into(ref_distance_m: np.ndarray, ref_time_s: np.ndarray, d_m: float, lap_s: float) -> float:
+    """When a lap of lap_s seconds passes distance d_m, taking the reference lap's share of its own time
+    there (amendment D1f: for a lap whose car data cannot place it)."""
+    return float(np.interp(d_m, ref_distance_m, ref_time_s)) / float(ref_time_s[-1]) * lap_s
+
+
 def point_features(distance_m: np.ndarray, speed_kmh: np.ndarray, points_m: np.ndarray) -> np.ndarray:
     """(levels, points, features) from solver laps: the speed at each timing point as the first feature;
     the second is NaN, so the fit leaves it out."""

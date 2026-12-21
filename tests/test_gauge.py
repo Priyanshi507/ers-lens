@@ -227,3 +227,13 @@ def test_point_features_read_the_solver_speed_at_each_point():
     F = g.point_features(d, v, np.array([100.0, 505.0]))
     assert F.shape == (2, 2, 2) and np.isnan(F[..., 1]).all()
     assert np.allclose(F[:, :, 0], [[10.0, 50.5], [20.0, 101.0]])
+
+
+def test_a_lap_is_placed_by_its_car_data_only_near_the_reference_length():
+    assert g.length_ok(5390.0, 5406.0) and not g.length_ok(4961.0, 4341.0)
+
+
+def test_seconds_into_scales_the_reference_lap_share():
+    d = np.array([0.0, 1000.0, 2000.0])
+    t = np.array([0.0, 20.0, 40.0])
+    assert g.seconds_into(d, t, 1000.0, 44.0) == 22.0

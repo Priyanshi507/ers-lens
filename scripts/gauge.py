@@ -168,6 +168,47 @@ def nearest_interval(iv: pd.DataFrame, t: pd.Timestamp) -> float | None:
     return float("inf") if pd.isna(v) else float(v)
 
 
+def at_distance(ref: pd.DataFrame, w: pd.Series, d_m: float) -> pd.Timestamp:
+    lap_s = (w["end"] - w["start"]).total_seconds()
+    return w["start"] + pd.to_timedelta(g.seconds_into(ref["distance_m"].to_numpy(), ref["time_s"].to_numpy(),
+                                                       d_m, lap_s), unit="s")
+
+
+def locate_points(key_q: int, ref_len: float) -> tuple[np.ndarray, list]:
+    """Where each official timing speed is taken (amendments D1e, D1f), from the qualifying session's valid
+    laps whose car data integrates to the reference length: qualifying laps are driven flat out, alone,
+    and are what the reference lap and the straights already come from."""
+    from erslens import openf1
+
+    q = pd.DataFrame(openf1.get("laps", ("session_key", key_q)))
+    valid = openf1.valid_laps(q, openf1.deleted_laps(openf1.get("race_control", ("session_key", key_q))))
+    valid = valid.drop_duplicates(["driver_number", "lap_number"]).set_index(["driver_number", "lap_number"])
+    have = {name: [] for name in TRAPS}
+    for d in openf1.drivers(key_q).itertuples():
+        tel = openf1.driver_race(key_q, d.name_acronym)
+        if tel.empty:
+            continue
+        for n, lap in tel.groupby("lap"):
+            k = (int(d.driver_number), int(n))
+            if k not in valid.index or not g.length_ok(float(lap["distance_m"].iloc[-1]), ref_len):
+                continue
+            for name in TRAPS:
+                x = valid.loc[k, name] if name in valid else np.nan
+                if pd.notna(x):
+                    have[name].append(((lap["distance_m"].to_numpy(), lap["speed_kmh"].to_numpy()), float(x)))
+    grid = np.arange(0.0, ref_len, TRAP_GRID_M)
+    points, located = np.full(len(TRAPS), np.nan), []
+    for j, name in enumerate(TRAPS):
+        if len(have[name]) < 20:
+            located.append((name, None, None, len(have[name])))
+            continue
+        d_m, resid = g.locate_point([lap for lap, _ in have[name]], np.array([x for _, x in have[name]]), grid)
+        located.append((name, d_m, resid, len(have[name])))
+        if resid <= TRAP_MAX_RESIDUAL_KMH:
+            points[j] = d_m
+    return points, located
+
+
 def features(event: str) -> None:
     from erslens import openf1
     from erslens import overtake as ot
@@ -208,11 +249,15 @@ def features(event: str) -> None:
             iv["interval"] = pd.to_numeric(iv["interval"], errors="coerce")
             iv = iv.sort_values("date").reset_index(drop=True)
         by_lap = {int(n): lap.reset_index(drop=True) for n, lap in tel.groupby("lap")}
+        placed = {n: g.length_ok(float(lap["distance_m"].iloc[-1]), ref_len) for n, lap in by_lap.items()}
         overtake = set()
         for n, lap in by_lap.items():
             if n not in win.index:
                 continue
-            t_det = ot.line_time(lap, win.loc[n, "start"], cfg["centreline_m"], cfg["detection_line_m"])
+            if placed[n]:
+                t_det = ot.line_time(lap, win.loc[n, "start"], cfg["centreline_m"], cfg["detection_line_m"])
+            else:
+                t_det = at_distance(ref, win.loc[n], cfg["detection_line_m"] * ref_len / cfg["centreline_m"])
             if not any(a <= t_det <= b for a, b in enabled):
                 continue
             gap = nearest_interval(iv, t_det)
@@ -226,8 +271,11 @@ def features(event: str) -> None:
                       else "wet" if n in wet else "Overtake" if n in overtake else "")
             status = {}
             if not reason:
-                clean.append((ci, number, n, w, lap, iv))
+                clean.append((ci, number, n, w, lap if placed[n] else None, iv))
                 for k, (a, b) in enumerate(windows):
+                    if not placed[n]:
+                        status[f"s{k}"] = "bad_distance"
+                        continue
                     t0 = w["start"] + pd.to_timedelta(float(np.interp(a, lap["distance_m"], lap["time_s"])), unit="s")
                     gap = nearest_interval(iv, t0)
                     if gap is None or gap < TOW_S:
@@ -240,19 +288,7 @@ def features(event: str) -> None:
                         Y[ci, n - 1, k] = got
             rows.append({"car": number, "driver": acronym, "lap": n, "excluded": reason, **status})
     value = laps.drop_duplicates(["driver_number", "lap_number"]).set_index(["driver_number", "lap_number"])
-    grid = np.arange(0.0, ref_len, TRAP_GRID_M)
-    points, located = np.full(len(TRAPS), np.nan), []
-    for j, name in enumerate(TRAPS):
-        have = [(lap, float(value.loc[(number, n), name])) for _, number, n, _, lap, _ in clean
-                if (number, n) in value.index and pd.notna(value.loc[(number, n), name])]
-        if len(have) < 20:
-            located.append((name, None, None, len(have)))
-            continue
-        d_m, resid = g.locate_point([(lap["distance_m"].to_numpy(), lap["speed_kmh"].to_numpy()) for lap, _ in have],
-                                    np.array([x for _, x in have]), grid)
-        located.append((name, d_m, resid, len(have)))
-        if resid <= TRAP_MAX_RESIDUAL_KMH:
-            points[j] = d_m
+    points, located = locate_points(key_q, ref_len)
     by_key = {(r["car"], r["lap"]): r for r in rows}
     for ci, number, n, w, lap, iv in clean:
         row = by_key[(number, n)]
@@ -265,7 +301,10 @@ def features(event: str) -> None:
             if pd.isna(x):
                 row[f"t_{name}"] = "no value"
                 continue
-            t0 = w["start"] + pd.to_timedelta(float(np.interp(points[j], lap["distance_m"], lap["time_s"])), unit="s")
+            if lap is not None:
+                t0 = w["start"] + pd.to_timedelta(float(np.interp(points[j], lap["distance_m"], lap["time_s"])), unit="s")
+            else:
+                t0 = at_distance(ref, w, points[j])
             gap = nearest_interval(iv, t0)
             if gap is None or gap < TOW_S:
                 row[f"t_{name}"] = "no interval" if gap is None else "tow"
@@ -286,11 +325,14 @@ def features(event: str) -> None:
             counts = report[f"s{k}"].value_counts()
             print(f"straight {k} ({windows[k][0]:.0f}-{windows[k][1]:.0f} m): "
                   + ", ".join(f"{s} {c}" for s, c in counts.items()))
+    print(f"laps whose car data integrates within {g.LAP_LENGTH_TOL:.0%} of the reference: "
+          f"{sum(r.get('s0') not in ('bad_distance',) for r in rows if not r['excluded'])} of "
+          f"{sum(1 for r in rows if not r['excluded'])} clean laps")
     for name, d_m, resid, n_have in located:
         where = "too few laps" if d_m is None else (f"at {d_m:.0f} m, median miss {resid:.1f} km/h, "
                                                      + ("used" if resid <= TRAP_MAX_RESIDUAL_KMH else "not used"))
         counts = report[f"t_{name}"].value_counts() if f"t_{name}" in report else pd.Series(dtype=int)
-        print(f"timing point {name} ({n_have} clean laps with a value): {where}; "
+        print(f"timing point {name} ({n_have} qualifying laps with a value): {where}; "
               + ", ".join(f"{s} {c}" for s, c in counts.items()))
     print(f"straight-laps with features: {int(np.isfinite(Y[:, :, :len(windows), 0]).sum())}, "
           f"timing-point readings: {int(np.isfinite(Y[:, :, len(windows):, 0]).sum())}")

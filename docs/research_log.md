@@ -4852,3 +4852,28 @@ What the wrong track touched, all left as recorded (no verdict is changed after 
 - the Gauge: Japan's corners, straights, timing-point scaling and solver levels must be rebuilt.
 To do, each reported as a correction beside the original: re-run Japan's rows of the hindcast and of
 the forecast on the rebuilt track; re-run A3's development run with the checked reference.
+
+## 2026-12-21: ERS-Lens Gauge, amendment D1f: a lap's car data places it only if its length is right; timing points located in qualifying, before any fit or reading
+
+What was seen (`gauge.py carcheck` and `trace`, patches 0149 and 0151): in Hungary the car speed channel
+repeats 78% of samples (about 50% in China and Japan), and six clean laps of one driver integrate to
+4,115 to 4,961 m against a reference of 4,341 m, with top speeds 271 to 323 km/h where the speed trap
+read 314 to 325 km/h. The channel holds values long enough that the summed distance and the peaks are
+wrong. Six China laps integrate to 5,373 to 5,417 m against 5,406 m. Every position on a Hungarian lap
+taken from its car data (a straight, the Detection Line, a timing point, a tow check) is therefore off by
+up to hundreds of metres, which is why D1e could not locate Hungary's timing points from race laps.
+
+The change, D1f (all races):
+- A race lap's car data places it only if it integrates to within 2% of the reference lap's length.
+  The 2% was set after seeing the lengths above; China's laps lie within 0.6%, Hungary's spread to 14%.
+  A lap that fails is still a lap: it keeps its exclusions and its timing-point readings, but gives no
+  straight features ("bad_distance").
+- For such a lap, the moment it passes a distance (the Detection Line for the Overtake rule, a timing
+  point for the tow rule) is its official lap start plus the reference lap's share of its own time at
+  that distance, times the lap's official duration (erslens.gauge.seconds_into). Placed laps keep D1a.
+- The timing points (D1e) are located from the qualifying session's valid laps whose car data passes the
+  same length check, for every race, instead of from race laps: qualifying laps are driven alone and flat
+  out, and the reference lap and the straights already come from them. The 3 km/h limit and the 20-lap
+  minimum stay. Under D1e, from race laps, China's points were at 1,335, 2,910 and 4,470 m and Japan's at
+  2,090, 4,635 and 5,060 m; the qualifying locations are reported beside them as a check.
+Nothing else in D1 to D1e, GA1 or GA2 changes.

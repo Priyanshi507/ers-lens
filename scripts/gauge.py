@@ -569,6 +569,28 @@ def reading_rows(event: str, df: pd.DataFrame) -> list[dict]:
     return rows
 
 
+def power(event: str) -> None:
+    """Amendment D1h: how well this race's fit could recover charge it did not see, with the race's own
+    solver features (fuel scale 1), fitted noise and pattern of readings. Uses no broadcast reading."""
+    lv = np.load(OUT / f"{slug(event)}_levels.npz")
+    ft = np.load(OUT / f"{slug(event)}_features.npz")
+    summary = json.loads((OUT / f"{slug(event)}_fit.json").read_text())
+    scale = float(lv["length_m"]) / float(ft["reference_length_m"])
+    windows = [(a * scale, b * scale) for a, b in ft["windows"]]
+    points = ft["points_m"] * scale if "points_m" in ft.files else np.array([])
+    F_mid, F_start, F_end = (np.concatenate([g.level_features(lv["distance_m"], lv[k], windows),
+                                             g.point_features(lv["distance_m"], lv[k], points)], axis=1)
+                             for k in ("speed_kmh", "speed_kmh_start", "speed_kmh_end"))
+    F = g.fuel_features(F_start, F_mid, F_end, ft["Y"].shape[1], float(lv["race_fuel_kg"]))
+    usable = ~np.isnan(F).any(axis=(0, 1))
+    F = np.where(usable[None, None], F, 0.0)
+    seen = np.isfinite(ft["Y"]) & usable[None, None]
+    res = g.recovery(F, np.array(summary["sigma_kmh"]), seen)
+    out = {"event": event, **{k: dict(zip(("mean", "min", "max"), v)) for k, v in res.items()}}
+    (OUT / f"{slug(event)}_power.json").write_text(json.dumps(out, indent=1))
+    print(json.dumps(out, indent=1))
+
+
 def score(readings: Path, n_perm: int = 10000) -> int:
     """G1 over every clear reading in the file, all its races pooled (G0 counts them together)."""
     import gauge_readings as gr
@@ -613,7 +635,7 @@ def score(readings: Path, n_perm: int = 10000) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["levels", "corners", "features", "frozen", "carcheck", "trace", "fit", "score"])
+    ap.add_argument("step", choices=["levels", "corners", "features", "frozen", "carcheck", "trace", "fit", "power", "score"])
     ap.add_argument("--event", default="China", choices=list(EVENTS))
     ap.add_argument("--readings", type=Path, default=ROOT / "data" / "gauge" / "readings_2026.csv")
     ap.add_argument("--fuel-scale", type=float, default=1.0,
@@ -623,7 +645,7 @@ def main() -> int:
         return score(args.readings)
     if args.step == "fit":
         return fit(args.event, args.fuel_scale)
-    {"levels": levels, "corners": corners, "features": features, "frozen": frozen, "carcheck": carcheck, "trace": trace}[args.step](args.event)
+    {"levels": levels, "corners": corners, "features": features, "frozen": frozen, "carcheck": carcheck, "trace": trace, "power": power}[args.step](args.event)
     return 0
 
 

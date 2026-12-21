@@ -243,3 +243,15 @@ def test_fuel_scale_multiplies_only_the_fuel_effect():
     F_mid = np.zeros((3, 2, 2))
     F = g.fuel_features(F_mid - 4.0, F_mid, F_mid + 4.0, n_laps=4, fuel_kg=70.0, scale=3.0)
     assert np.allclose(F[:, 0, 0, 0], [-12.0, -6.0, 0.0, 6.0])
+
+
+def test_recovery_is_high_when_features_respond_and_near_zero_when_flat():
+    F, _, truth, _ = planted(sensitivity=4.0, n_cars=3, n_laps=30)
+    n = 30
+    Fl = np.broadcast_to(F, (n, *F.shape)).copy()
+    seen = np.ones((3, n, *F.shape[1:]), bool)
+    sigma = np.full(F.shape[1:], 1.0)
+    good = g.recovery(Fl, sigma, seen, n_rep=2)
+    flat = g.recovery(np.zeros_like(Fl), sigma, seen, n_rep=2)
+    assert good["spearman"][0] > 0.6 and good["coverage_80"][0] > 0.6
+    assert abs(flat["spearman"][0]) < 0.3 and flat["width_80_mj"][0] > 2.0

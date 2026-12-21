@@ -253,6 +253,53 @@ def fit(Y: dict, F: np.ndarray, T: np.ndarray | None = None, n_iter: int = 500, 
     return Fit(offset, sigma, gam, xis, modes, total, it)
 
 
+def recovery(F: np.ndarray, sigma: np.ndarray, seen: np.ndarray, n_rep: int = 5, offset_sd: float = 5.0,
+             seed: int = 0) -> dict:
+    """How well the fit can recover charge it did not see (amendment D1h): cars get charge paths drawn
+    from the model's own transition matrix, readings F[lap, level] plus a car offset plus noise sigma
+    where the race had a reading (seen: cars, laps, straights, features), and the fit is scored against
+    the truth over every car-lap: Spearman between posterior median and true charge pooled over cars (as
+    G1 pools readings), the share of true levels inside the 10-90% band, and the band's median width.
+    An upper bound: real charge does not follow the model's transition matrix, and real noise is not
+    Gaussian."""
+    from scipy.stats import spearmanr
+
+    rng = np.random.default_rng(seed)
+    n_cars, n_laps = seen.shape[:2]
+    S = len(LEVELS_J)
+    T = transition_matrix(S)
+    out = {"spearman": [], "coverage_80": [], "width_80_mj": []}
+    for _ in range(n_rep):
+        Y, truth = {}, {}
+        for c in range(n_cars):
+            s = [int(rng.integers(S))]
+            for _ in range(n_laps - 1):
+                s.append(int(rng.choice(S, p=T[s[-1]])))
+            s = np.array(s)
+            off = rng.normal(0, offset_sd, size=F.shape[2:])
+            y = F[np.arange(n_laps), s] + off[None] + rng.normal(0, 1, size=seen.shape[1:]) * sigma[None]
+            Y[c], truth[c] = np.where(seen[c], y, np.nan), s
+        fit_ = fit(Y, F)
+        med, tru, inside, width = [], [], [], []
+        for c in Y:
+            if not np.isfinite(Y[c]).any():
+                continue
+            for lap in range(n_laps):
+                gam = fit_.gamma[c][lap]
+                q10, q50, q90 = (weighted_quantile(LEVELS_J, gam, q) for q in (0.1, 0.5, 0.9))
+                med.append(q50)
+                tru.append(LEVELS_J[truth[c][lap]])
+                inside.append(q10 <= LEVELS_J[truth[c][lap]] <= q90)
+                width.append(q90 - q10)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")   # a constant median, when nothing is learnt
+            rho = spearmanr(med, tru).statistic
+        out["spearman"].append(0.0 if not np.isfinite(rho) else float(rho))
+        out["coverage_80"].append(float(np.mean(inside)))
+        out["width_80_mj"].append(float(np.median(width)) / 1e6)
+    return {k: (float(np.mean(v)), float(np.min(v)), float(np.max(v))) for k, v in out.items()}
+
+
 def lap_position(lap: int, d_m: float, n_laps: int, d_slow_m: float, length_m: float) -> tuple[int, int, float]:
     """Which solver lap a reading falls in, as (from-lap index, to-lap index, fraction through it).
 

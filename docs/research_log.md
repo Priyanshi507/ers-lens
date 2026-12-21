@@ -4900,3 +4900,31 @@ its files under a _fuel3x name, and reports against the primary fit the median c
 median charge and the mean change in the first and last thirds of the race. The primary fit (scale 1,
 D1c) is the only one scored for G1; the scale-3 fit is reported beside it, so the reader sees how far the
 pilot's answer leans on the fuel correction. Nothing else in D1 to D1f, GA1 or GA2 changes.
+
+## 2026-12-21 (later): ERS-Lens Gauge, first fits, and amendment D1h: what the fit can recover, measured before any reading
+
+The fits ran for the three races (D1 to D1g, fuel scale 1 and 3). What they show, without any broadcast
+reading:
+- Each car fits about as well under several charge shifts: 6 to 9 distinct solutions for most cars in
+  China and Japan, 3 to 8 in Hungary. The mean largest posterior probability of a lap's level is 0.36
+  (China), 0.49 (Japan) and 0.30 (Hungary), against 0.11 for knowing nothing.
+- The solver laps explain why. Each lap is charge-neutral (optimal.py: the battery must end the lap at
+  least as charged as it started), so a lap's speeds depend on its charge only where the battery reaches
+  empty or full during it. Hungary's speed trap reads 316.4 km/h at every level from 0 to 3 MJ and its
+  second timing point the same at all nine; China's speed trap falls from 311.7 km/h at 0 MJ to 270.2
+  km/h at 4 MJ. The data can place a lap's charge where these bounds bite, and much less in between.
+- With the solver's fuel effect tripled (D1g), the median charge of a lap moves by a median of 1.0 MJ in
+  China (0.64 MJ higher on average in the first third of the race), 0.5 MJ in Japan and 0.0 in Hungary.
+  China's answer leans on the fuel correction.
+The model is not changed for this. Shrinking each car's offsets toward one value would narrow the
+posteriors, but by an assumption about cars that nothing here tests, and it is not adopted.
+
+The change, D1h: `gauge.py power` measures, for each race, how well the fit recovers charge it did not
+see. Cars get charge paths drawn from the model's own transition matrix, readings from the race's own
+solver features (fuel scale 1) with a car offset (sd 5 km/h) and the race's fitted noise, only where the
+race had a reading; the fit is scored against the truth over every car-lap: Spearman between posterior
+median and true charge, pooled over cars as G1 pools readings; the share of true levels inside the
+10-90% band; and that band's median width. Five replicates, seed 0. It is an upper bound (real charge
+does not follow the transition matrix and real noise is not Gaussian), and it is reported with the
+G1 result. If its Spearman is below G1's 0.5 bar, the pilot is underpowered and is reported as such,
+whatever the readings later show. Nothing else in D1 to D1g, GA1 or GA2 changes.

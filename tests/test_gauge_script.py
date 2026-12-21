@@ -91,3 +91,13 @@ def test_fit_and_score_run_end_to_end_on_made_up_files(tmp_path, monkeypatch):
     scored = pd.read_csv(tmp_path / "readings_scored.csv")
     assert (scored["gauge_q10_mj"] <= scored["gauge_mj"]).all() and (scored["gauge_mj"] <= scored["gauge_q90_mj"]).all()
     assert scored.loc[scored["driver"] == "VER", "gauge_mj"].iloc[0] == pytest.approx(2.0, abs=0.5)
+
+
+def test_unrecorded_names_files_whose_hash_is_not_in_the_log(tmp_path):
+    import hashlib
+
+    a, b = tmp_path / "a.npz", tmp_path / "b.npz"
+    a.write_bytes(b"one")
+    b.write_bytes(b"two")
+    log = "frozen: " + hashlib.sha256(b"one").hexdigest()
+    assert gs.unrecorded([a, b, tmp_path / "c.npz"], log) == ["b.npz", "c.npz"]

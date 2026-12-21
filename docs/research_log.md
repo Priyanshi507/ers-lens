@@ -4928,3 +4928,28 @@ median and true charge, pooled over cars as G1 pools readings; the share of true
 does not follow the transition matrix and real noise is not Gaussian), and it is reported with the
 G1 result. If its Spearman is below G1's 0.5 bar, the pilot is underpowered and is reported as such,
 whatever the readings later show. Nothing else in D1 to D1g, GA1 or GA2 changes.
+
+## 2026-12-21 (later): ERS-Lens Gauge, power results (D1h) and amendment GA3: the freeze pins the scored files
+
+D1h, five replicates per race, seed 0, the race's own solver features, fitted noise and pattern of
+readings; no broadcast reading used:
+
+| race | Spearman, mean (min to max) | 10-90% band covers the truth | band's median width |
+|---|---|---|---|
+| China | 0.87 (0.82 to 0.91) | 0.95 | 1.0 MJ |
+| Japan | 0.85 (0.83 to 0.86) | 0.96 | 1.0 MJ |
+| Hungarian Grand Prix | 0.78 (0.69 to 0.87) | 0.94 | 1.8 MJ |
+
+Every race is above G1's 0.5 bar, so a failed G1 would not be explained by too little data, as far as
+this upper bound goes. The bands hold the truth more often than 80% (0.94 to 0.96): they are wider than
+they need to be under the model's own assumptions, which errs on the honest side; the LOO coverage
+reported with G1 measures them against the readings. Hungary's bands are nearly twice as wide, as its
+timing points barely change with charge below 3 MJ.
+
+GA3: the score reads, for each race, the saved solver levels, features and posterior (reading_rows),
+and these depend on code outside the frozen files (openf1, overtake, pu_health, ingest, optimal, the
+track files) and on OpenF1's data. So the freeze pins the files themselves: `gauge.py record` appends a
+dated entry with the SHA-256 of the nine files and of the corner table, which is committed with them and
+tagged gauge-g0-frozen. The score refuses if any of the nine files' SHA-256 is not in this log, as well as
+on the earlier conditions (tag, unchanged Gauge code and corner table, readings file's SHA-256 logged).
+Later work on the other modules therefore cannot change the Gauge's answer. Nothing else changes.

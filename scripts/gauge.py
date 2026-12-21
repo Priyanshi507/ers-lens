@@ -512,14 +512,49 @@ def fit(event: str, fuel_scale: float = 1.0) -> None:
     print(json.dumps({k: v for k, v in summary.items() if k != "level_features_mid_fuel"}, indent=1))
 
 
+def frozen_inputs() -> list[Path]:
+    """The saved files the score reads (amendment GA3): each race's solver levels, features and posterior."""
+    return [OUT / f"{slug(e)}_{kind}.npz" for e in EVENTS for kind in ("levels", "features", "posterior")]
+
+
+def unrecorded(paths: list[Path], log_text: str) -> list[str]:
+    """Names of the files whose SHA-256 is missing from the research log, or that do not exist."""
+    return [p.name for p in paths if not p.exists() or hashlib.sha256(p.read_bytes()).hexdigest() not in log_text]
+
+
+def record(event: str | None = None) -> int:
+    """Amendment GA3: append to the research log a dated entry with the SHA-256 of every file the score
+    reads and of the corner table, to be committed and tagged as the freeze."""
+    missing = [p.name for p in frozen_inputs() + [CORNERS] if not p.exists()]
+    if missing:
+        print(f"refused: missing {', '.join(missing)}")
+        return 3
+    import datetime
+
+    lines = [f"- {p.relative_to(ROOT)}: {hashlib.sha256(p.read_bytes()).hexdigest()}"
+             for p in frozen_inputs() + [CORNERS]]
+    entry = (f"\n## {datetime.date.today().isoformat()}: ERS-Lens Gauge frozen (tag {FROZEN_TAG})\n\n"
+             "The files the G1 score reads, by SHA-256 (amendment GA3). The score refuses if any differs, if the\n"
+             "Gauge code or corner table differs from the tag, or if the readings file's SHA-256 is not in this log.\n"
+             "No broadcast reading had been transcribed when this entry was written.\n\n" + "\n".join(lines) + "\n")
+    with (ROOT / "docs" / "research_log.md").open("a") as f:
+        f.write(entry)
+    print(entry)
+    return 0
+
+
 def refused(readings: Path) -> str | None:
     git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)  # noqa: E731
     if git("rev-parse", "-q", "--verify", f"refs/tags/{FROZEN_TAG}").returncode != 0:
         return f"no tag {FROZEN_TAG}: freeze the code first"
     if git("diff", "--quiet", FROZEN_TAG, "--", *FROZEN_FILES).returncode != 0:
         return f"the Gauge code or corner table differs from {FROZEN_TAG}"
+    log_text = (ROOT / "docs" / "research_log.md").read_text()
+    changed = unrecorded(frozen_inputs(), log_text)
+    if changed:
+        return f"not the frozen files (SHA-256 not in docs/research_log.md): {', '.join(changed)}"
     sha = hashlib.sha256(readings.read_bytes()).hexdigest()
-    if sha not in (ROOT / "docs" / "research_log.md").read_text():
+    if sha not in log_text:
         return f"the readings file's SHA-256 {sha} is not in docs/research_log.md"
     return None
 
@@ -635,7 +670,7 @@ def score(readings: Path, n_perm: int = 10000) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["levels", "corners", "features", "frozen", "carcheck", "trace", "fit", "power", "score"])
+    ap.add_argument("step", choices=["levels", "corners", "features", "frozen", "carcheck", "trace", "fit", "power", "record", "score"])
     ap.add_argument("--event", default="China", choices=list(EVENTS))
     ap.add_argument("--readings", type=Path, default=ROOT / "data" / "gauge" / "readings_2026.csv")
     ap.add_argument("--fuel-scale", type=float, default=1.0,
@@ -643,6 +678,8 @@ def main() -> int:
     args = ap.parse_args()
     if args.step == "score":
         return score(args.readings)
+    if args.step == "record":
+        return record()
     if args.step == "fit":
         return fit(args.event, args.fuel_scale)
     {"levels": levels, "corners": corners, "features": features, "frozen": frozen, "carcheck": carcheck, "trace": trace, "power": power}[args.step](args.event)

@@ -1,0 +1,920 @@
+car,driver,lap,excluded,s0,s1,s2,s3,t_i1_speed,t_i2_speed,t_st_speed
+3,VER,1,lap 1,,,,,,,
+3,VER,2,Overtake,,,,,,,
+3,VER,3,Overtake,,,,,,,
+3,VER,4,Overtake,,,,,,,
+3,VER,5,Overtake,,,,,,,
+3,VER,6,Overtake,,,,,,,
+3,VER,7,Overtake,,,,,,,
+3,VER,8,Overtake,,,,,,,
+3,VER,9,pit,,,,,,,
+3,VER,10,pit,,,,,,,
+3,VER,11,SC/VSC/red,,,,,,,
+3,VER,12,SC/VSC/red,,,,,,,
+3,VER,13,SC/VSC/red,,,,,,,
+3,VER,14,Overtake,,,,,,,
+3,VER,15,Overtake,,,,,,,
+3,VER,16,Overtake,,,,,,,
+3,VER,17,Overtake,,,,,,,
+3,VER,18,Overtake,,,,,,,
+3,VER,19,Overtake,,,,,,,
+3,VER,20,Overtake,,,,,,,
+3,VER,21,Overtake,,,,,,,
+3,VER,22,Overtake,,,,,,,
+3,VER,23,,used,used,used,used,used,used,used
+3,VER,24,,used,used,telemetry_gap,telemetry_gap,used,used,used
+3,VER,25,,telemetry_gap,used,used,telemetry_gap,used,used,used
+3,VER,26,,used,stale_speed,used,telemetry_gap,no value,used,used
+3,VER,27,,used,telemetry_gap,telemetry_gap,telemetry_gap,used,used,used
+3,VER,28,,used,used,used,used,used,used,used
+3,VER,29,,telemetry_gap,used,used,used,no value,used,used
+3,VER,30,,used,used,used,used,used,used,used
+3,VER,31,,used,telemetry_gap,telemetry_gap,telemetry_gap,no value,used,used
+3,VER,32,,used,used,used,used,used,used,used
+3,VER,33,,used,used,used,used,no value,used,used
+3,VER,34,,used,used,used,used,no value,used,used
+3,VER,35,,used,used,telemetry_gap,used,no value,used,used
+3,VER,36,,used,used,used,used,used,used,used
+3,VER,37,,used,used,used,used,used,used,used
+3,VER,38,,used,used,used,used,used,used,used
+3,VER,39,,used,used,used,telemetry_gap,no value,used,used
+3,VER,40,,used,used,used,used,used,used,used
+3,VER,41,,telemetry_gap,used,telemetry_gap,telemetry_gap,used,used,used
+3,VER,42,,used,used,used,used,used,used,used
+3,VER,43,,used,stale_speed,used,used,used,used,used
+3,VER,44,,used,used,used,telemetry_gap,used,used,used
+3,VER,45,,used,used,used,used,used,used,used
+6,HAD,1,lap 1,,,,,,,
+6,HAD,2,pit,,,,,,,
+6,HAD,3,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+6,HAD,4,,telemetry_gap,used,used,used,used,used,used
+6,HAD,5,,used,telemetry_gap,telemetry_gap,stale_speed,used,used,used
+6,HAD,6,,used,used,telemetry_gap,used,used,used,used
+6,HAD,7,,used,used,used,used,used,used,used
+6,HAD,8,,used,used,used,telemetry_gap,used,used,used
+6,HAD,9,,used,used,used,used,used,used,used
+6,HAD,10,pit,,,,,,,
+6,HAD,11,pit,,,,,,,
+6,HAD,12,SC/VSC/red,,,,,,,
+6,HAD,13,SC/VSC/red,,,,,,,
+6,HAD,14,Overtake,,,,,,,
+6,HAD,15,Overtake,,,,,,,
+6,HAD,16,Overtake,,,,,,,
+6,HAD,17,Overtake,,,,,,,
+6,HAD,18,Overtake,,,,,,,
+6,HAD,19,Overtake,,,,,,,
+6,HAD,20,Overtake,,,,,,,
+6,HAD,21,Overtake,,,,,,,
+6,HAD,22,Overtake,,,,,,,
+6,HAD,23,Overtake,,,,,,,
+6,HAD,24,Overtake,,,,,,,
+6,HAD,25,Overtake,,,,,,,
+6,HAD,26,,used,used,used,used,used,used,used
+6,HAD,27,,used,used,used,telemetry_gap,used,used,used
+6,HAD,28,,telemetry_gap,used,telemetry_gap,stale_speed,used,used,used
+6,HAD,29,,used,used,used,frozen_record,used,used,used
+6,HAD,30,,telemetry_gap,used,used,telemetry_gap,used,used,used
+6,HAD,31,Overtake,,,,,,,
+6,HAD,32,Overtake,,,,,,,
+6,HAD,33,Overtake,,,,,,,
+6,HAD,34,Overtake,,,,,,,
+6,HAD,35,Overtake,,,,,,,
+6,HAD,36,Overtake,,,,,,,
+6,HAD,37,Overtake,,,,,,,
+6,HAD,38,Overtake,,,,,,,
+6,HAD,39,Overtake,,,,,,,
+6,HAD,40,Overtake,,,,,,,
+6,HAD,41,Overtake,,,,,,,
+6,HAD,42,Overtake,,,,,,,
+6,HAD,43,Overtake,,,,,,,
+6,HAD,44,Overtake,,,,,,,
+6,HAD,45,Overtake,,,,,,,
+6,HAD,46,Overtake,,,,,,,
+6,HAD,47,Overtake,,,,,,,
+6,HAD,48,,used,used,used,used,used,used,used
+6,HAD,49,,used,used,used,telemetry_gap,no value,used,used
+6,HAD,50,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+6,HAD,51,,used,used,used,telemetry_gap,used,used,used
+6,HAD,52,,telemetry_gap,used,used,telemetry_gap,used,used,used
+6,HAD,53,,used,used,used,used,used,used,used
+6,HAD,54,,telemetry_gap,used,used,used,used,used,used
+6,HAD,55,,used,used,used,used,used,used,used
+6,HAD,56,,telemetry_gap,used,used,telemetry_gap,used,used,used
+10,GAS,1,lap 1,,,,,,,
+10,GAS,2,Overtake,,,,,,,
+10,GAS,3,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+10,GAS,4,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+10,GAS,5,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+10,GAS,6,,bad_distance,bad_distance,bad_distance,bad_distance,no value,used,used
+10,GAS,7,,bad_distance,bad_distance,bad_distance,bad_distance,no value,used,used
+10,GAS,8,,bad_distance,bad_distance,bad_distance,bad_distance,no value,used,used
+10,GAS,9,,bad_distance,bad_distance,bad_distance,bad_distance,no value,used,used
+10,GAS,10,pit,,,,,,,
+10,GAS,11,pit,,,,,,,
+10,GAS,12,SC/VSC/red,,,,,,,
+10,GAS,13,SC/VSC/red,,,,,,,
+10,GAS,14,Overtake,,,,,,,
+10,GAS,15,Overtake,,,,,,,
+10,GAS,16,Overtake,,,,,,,
+10,GAS,17,Overtake,,,,,,,
+10,GAS,18,Overtake,,,,,,,
+10,GAS,19,Overtake,,,,,,,
+10,GAS,20,Overtake,,,,,,,
+10,GAS,21,Overtake,,,,,,,
+10,GAS,22,Overtake,,,,,,,
+10,GAS,23,Overtake,,,,,,,
+10,GAS,24,Overtake,,,,,,,
+10,GAS,25,Overtake,,,,,,,
+10,GAS,26,Overtake,,,,,,,
+10,GAS,27,Overtake,,,,,,,
+10,GAS,28,Overtake,,,,,,,
+10,GAS,29,Overtake,,,,,,,
+10,GAS,30,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+10,GAS,31,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+10,GAS,32,,stale_speed,stale_speed,used,stale_speed,no value,used,used
+10,GAS,33,,bad_distance,bad_distance,bad_distance,bad_distance,no value,used,used
+10,GAS,34,,stale_speed,stale_speed,telemetry_gap,stale_speed,no value,used,used
+10,GAS,35,,used,stale_speed,used,telemetry_gap,used,used,used
+10,GAS,36,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+10,GAS,37,,used,stale_speed,used,stale_speed,used,used,used
+10,GAS,38,,stale_speed,stale_speed,telemetry_gap,frozen_record,no value,used,used
+10,GAS,39,,used,stale_speed,telemetry_gap,telemetry_gap,used,used,used
+10,GAS,40,,bad_distance,bad_distance,bad_distance,bad_distance,no value,used,used
+10,GAS,41,,used,stale_speed,used,telemetry_gap,used,used,used
+10,GAS,42,,used,used,used,stale_speed,used,used,used
+10,GAS,43,,used,stale_speed,used,stale_speed,used,used,used
+10,GAS,44,,bad_distance,bad_distance,bad_distance,bad_distance,no value,used,used
+10,GAS,45,,stale_speed,telemetry_gap,tow,stale_speed,used,used,used
+10,GAS,46,,used,stale_speed,used,used,used,used,used
+10,GAS,47,,stale_speed,telemetry_gap,used,stale_speed,used,used,used
+10,GAS,48,,stale_speed,stale_speed,used,stale_speed,used,used,used
+10,GAS,49,,stale_speed,stale_speed,stale_speed,telemetry_gap,used,used,used
+10,GAS,50,,used,telemetry_gap,used,stale_speed,used,used,used
+10,GAS,51,,frozen_record,stale_speed,telemetry_gap,used,used,used,used
+10,GAS,52,,used,telemetry_gap,used,stale_speed,used,used,used
+10,GAS,53,,telemetry_gap,stale_speed,used,telemetry_gap,no value,used,used
+10,GAS,54,,used,stale_speed,used,stale_speed,used,used,used
+10,GAS,55,,used,stale_speed,telemetry_gap,frozen_record,used,used,used
+10,GAS,56,,stale_speed,stale_speed,used,telemetry_gap,used,used,used
+11,PER,1,lap 1,,,,,,,
+11,PER,2,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+11,PER,3,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+11,PER,4,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+11,PER,5,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+11,PER,6,,used,used,used,telemetry_gap,no value,used,used
+11,PER,7,,used,used,used,used,used,used,used
+11,PER,8,,used,used,stale_speed,used,used,used,used
+11,PER,9,,used,used,used,used,used,used,used
+11,PER,10,SC/VSC/red,,,,,,,
+11,PER,11,pit,,,,,,,
+11,PER,12,pit,,,,,,,
+11,PER,13,SC/VSC/red,,,,,,,
+11,PER,14,Overtake,,,,,,,
+11,PER,15,Overtake,,,,,,,
+11,PER,16,Overtake,,,,,,,
+11,PER,17,Overtake,,,,,,,
+11,PER,18,Overtake,,,,,,,
+11,PER,19,,used,used,used,telemetry_gap,used,used,used
+11,PER,20,,used,used,stale_speed,used,used,used,used
+11,PER,21,,used,used,used,used,used,used,used
+11,PER,22,,telemetry_gap,used,used,telemetry_gap,used,used,used
+11,PER,23,Overtake,,,,,,,
+11,PER,24,Overtake,,,,,,,
+11,PER,25,Overtake,,,,,,,
+11,PER,26,,used,used,stale_speed,used,used,used,used
+11,PER,27,,used,used,used,telemetry_gap,used,used,used
+11,PER,28,,used,used,used,telemetry_gap,used,used,used
+11,PER,29,,used,used,used,telemetry_gap,used,used,used
+11,PER,30,Overtake,,,,,,,
+11,PER,31,Overtake,,,,,,,
+11,PER,32,,used,telemetry_gap,used,used,used,used,used
+11,PER,33,,telemetry_gap,used,telemetry_gap,telemetry_gap,used,used,used
+11,PER,34,Overtake,,,,,,,
+11,PER,35,Overtake,,,,,,,
+11,PER,36,,used,used,used,used,no value,used,used
+11,PER,37,,used,used,stale_speed,used,used,used,used
+11,PER,38,,used,used,tow,used,used,used,used
+11,PER,39,,used,used,used,used,used,used,used
+11,PER,40,Overtake,,,,,,,
+11,PER,41,Overtake,,,,,,,
+11,PER,42,Overtake,,,,,,,
+11,PER,43,Overtake,,,,,,,
+11,PER,44,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+11,PER,45,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+11,PER,46,,used,telemetry_gap,telemetry_gap,telemetry_gap,used,used,used
+11,PER,47,,telemetry_gap,used,used,telemetry_gap,used,used,used
+11,PER,48,,used,used,used,telemetry_gap,used,used,used
+11,PER,49,,used,telemetry_gap,used,used,used,used,used
+11,PER,50,,used,used,telemetry_gap,used,used,used,used
+11,PER,51,,used,used,used,used,used,used,used
+11,PER,52,Overtake,,,,,,,
+11,PER,53,Overtake,,,,,,,
+11,PER,54,,used,used,used,telemetry_gap,used,used,used
+11,PER,55,,used,used,used,used,used,used,used
+12,ANT,1,lap 1,,,,,,,
+12,ANT,2,Overtake,,,,,,,
+12,ANT,3,Overtake,,,,,,,
+12,ANT,4,Overtake,,,,,,,
+12,ANT,5,Overtake,,,,,,,
+12,ANT,6,Overtake,,,,,,,
+12,ANT,7,Overtake,,,,,,,
+12,ANT,8,Overtake,,,,,,,
+12,ANT,9,Overtake,,,,,,,
+12,ANT,10,pit,,,,,,,
+12,ANT,11,pit,,,,,,,
+12,ANT,12,SC/VSC/red,,,,,,,
+12,ANT,13,SC/VSC/red,,,,,,,
+12,ANT,14,Overtake,,,,,,,
+12,ANT,15,Overtake,,,,,,,
+12,ANT,16,Overtake,,,,,,,
+12,ANT,17,Overtake,,,,,,,
+12,ANT,18,Overtake,,,,,,,
+12,ANT,19,Overtake,,,,,,,
+12,ANT,20,Overtake,,,,,,,
+12,ANT,21,Overtake,,,,,,,
+12,ANT,22,Overtake,,,,,,,
+12,ANT,23,Overtake,,,,,,,
+12,ANT,24,Overtake,,,,,,,
+12,ANT,25,Overtake,,,,,,,
+12,ANT,26,Overtake,,,,,,,
+12,ANT,27,Overtake,,,,,,,
+12,ANT,28,Overtake,,,,,,,
+12,ANT,29,Overtake,,,,,,,
+12,ANT,30,Overtake,,,,,,,
+12,ANT,31,Overtake,,,,,,,
+12,ANT,32,Overtake,,,,,,,
+12,ANT,33,Overtake,,,,,,,
+12,ANT,34,Overtake,,,,,,,
+12,ANT,35,Overtake,,,,,,,
+12,ANT,36,Overtake,,,,,,,
+12,ANT,37,Overtake,,,,,,,
+12,ANT,38,Overtake,,,,,,,
+12,ANT,39,Overtake,,,,,,,
+12,ANT,40,Overtake,,,,,,,
+12,ANT,41,Overtake,,,,,,,
+12,ANT,42,Overtake,,,,,,,
+12,ANT,43,Overtake,,,,,,,
+12,ANT,44,Overtake,,,,,,,
+12,ANT,45,Overtake,,,,,,,
+12,ANT,46,Overtake,,,,,,,
+12,ANT,47,Overtake,,,,,,,
+12,ANT,48,Overtake,,,,,,,
+12,ANT,49,Overtake,,,,,,,
+12,ANT,50,Overtake,,,,,,,
+12,ANT,51,Overtake,,,,,,,
+12,ANT,52,Overtake,,,,,,,
+12,ANT,53,Overtake,,,,,,,
+12,ANT,54,Overtake,,,,,,,
+12,ANT,55,Overtake,,,,,,,
+12,ANT,56,Overtake,,,,,,,
+14,ALO,1,lap 1,,,,,,,
+14,ALO,2,Overtake,,,,,,,
+14,ALO,3,Overtake,,,,,,,
+14,ALO,4,Overtake,,,,,,,
+14,ALO,5,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+14,ALO,6,Overtake,,,,,,,
+14,ALO,7,Overtake,,,,,,,
+14,ALO,8,Overtake,,,,,,,
+14,ALO,9,Overtake,,,,,,,
+14,ALO,10,SC/VSC/red,,,,,,,
+14,ALO,11,SC/VSC/red,,,,,,,
+14,ALO,12,SC/VSC/red,,,,,,,
+14,ALO,13,SC/VSC/red,,,,,,,
+14,ALO,14,Overtake,,,,,,,
+14,ALO,15,Overtake,,,,,,,
+14,ALO,16,Overtake,,,,,,,
+14,ALO,17,,telemetry_gap,stale_speed,used,telemetry_gap,used,used,used
+14,ALO,18,,bad_distance,bad_distance,bad_distance,bad_distance,tow,tow,used
+14,ALO,19,,used,stale_speed,used,stale_speed,used,used,used
+14,ALO,20,,used,used,used,stale_speed,used,used,used
+14,ALO,21,,used,used,used,stale_speed,no value,used,used
+14,ALO,22,,telemetry_gap,stale_speed,used,telemetry_gap,used,used,used
+14,ALO,23,,used,stale_speed,used,stale_speed,no value,used,used
+14,ALO,24,,used,used,telemetry_gap,telemetry_gap,used,used,used
+14,ALO,25,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+14,ALO,26,,used,telemetry_gap,used,stale_speed,used,used,used
+14,ALO,27,,used,used,used,telemetry_gap,used,used,used
+14,ALO,28,,stale_speed,used,used,telemetry_gap,no value,used,used
+14,ALO,29,,used,used,used,telemetry_gap,used,used,used
+14,ALO,30,,used,tow,tow,used,tow,used,used
+14,ALO,31,pit,,,,,,,
+14,ALO,32,pit,,,,,,,
+16,LEC,1,lap 1,,,,,,,
+16,LEC,2,Overtake,,,,,,,
+16,LEC,3,Overtake,,,,,,,
+16,LEC,4,Overtake,,,,,,,
+16,LEC,5,Overtake,,,,,,,
+16,LEC,6,Overtake,,,,,,,
+16,LEC,7,Overtake,,,,,,,
+16,LEC,8,Overtake,,,,,,,
+16,LEC,9,Overtake,,,,,,,
+16,LEC,10,pit,,,,,,,
+16,LEC,11,pit,,,,,,,
+16,LEC,12,SC/VSC/red,,,,,,,
+16,LEC,13,SC/VSC/red,,,,,,,
+16,LEC,14,Overtake,,,,,,,
+16,LEC,15,Overtake,,,,,,,
+16,LEC,16,Overtake,,,,,,,
+16,LEC,17,,used,used,used,used,used,used,used
+16,LEC,18,,used,stale_speed,used,used,used,used,used
+16,LEC,19,,used,used,used,used,used,used,used
+16,LEC,20,,used,used,used,used,used,used,used
+16,LEC,21,Overtake,,,,,,,
+16,LEC,22,Overtake,,,,,,,
+16,LEC,23,Overtake,,,,,,,
+16,LEC,24,Overtake,,,,,,,
+16,LEC,25,,telemetry_gap,used,telemetry_gap,used,used,used,used
+16,LEC,26,Overtake,,,,,,,
+16,LEC,27,Overtake,,,,,,,
+16,LEC,28,,used,used,used,used,used,used,used
+16,LEC,29,Overtake,,,,,,,
+16,LEC,30,Overtake,,,,,,,
+16,LEC,31,Overtake,,,,,,,
+16,LEC,32,Overtake,,,,,,,
+16,LEC,33,,used,used,used,used,used,used,used
+16,LEC,34,,telemetry_gap,used,used,telemetry_gap,used,used,used
+16,LEC,35,Overtake,,,,,,,
+16,LEC,36,Overtake,,,,,,,
+16,LEC,37,Overtake,,,,,,,
+16,LEC,38,Overtake,,,,,,,
+16,LEC,39,Overtake,,,,,,,
+16,LEC,40,Overtake,,,,,,,
+16,LEC,41,Overtake,,,,,,,
+16,LEC,42,Overtake,,,,,,,
+16,LEC,43,,used,used,stale_speed,used,used,used,used
+16,LEC,44,,used,used,used,telemetry_gap,used,used,used
+16,LEC,45,,used,telemetry_gap,used,used,used,used,used
+16,LEC,46,,used,used,used,used,used,used,used
+16,LEC,47,,used,used,telemetry_gap,used,used,used,used
+16,LEC,48,,frozen_record,used,telemetry_gap,telemetry_gap,used,used,used
+16,LEC,49,,used,used,used,stale_speed,used,used,used
+16,LEC,50,,telemetry_gap,telemetry_gap,used,telemetry_gap,no value,used,used
+16,LEC,51,,used,telemetry_gap,used,used,no value,used,used
+16,LEC,52,,used,telemetry_gap,used,stale_speed,used,used,used
+16,LEC,53,,used,used,used,stale_speed,used,used,used
+16,LEC,54,,used,used,used,stale_speed,no value,used,used
+16,LEC,55,,used,used,used,telemetry_gap,used,used,used
+16,LEC,56,,used,used,used,stale_speed,no value,used,used
+18,STR,1,lap 1,,,,,,,
+18,STR,2,Overtake,,,,,,,
+18,STR,3,Overtake,,,,,,,
+18,STR,4,,used,stale_speed,used,used,used,used,used
+18,STR,5,,used,used,telemetry_gap,used,no value,used,used
+18,STR,6,,stale_speed,stale_speed,stale_speed,telemetry_gap,no value,used,used
+18,STR,7,,used,stale_speed,used,telemetry_gap,no value,used,used
+18,STR,8,,stale_speed,stale_speed,used,used,used,used,used
+18,STR,9,Overtake,,,,,,,
+27,HUL,1,lap 1,,,,,,,
+27,HUL,2,Overtake,,,,,,,
+27,HUL,3,Overtake,,,,,,,
+27,HUL,4,,stale_speed,stale_speed,stale_speed,stale_speed,used,used,used
+27,HUL,5,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+27,HUL,6,Overtake,,,,,,,
+27,HUL,7,Overtake,,,,,,,
+27,HUL,8,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+27,HUL,9,Overtake,,,,,,,
+27,HUL,10,SC/VSC/red,,,,,,,
+27,HUL,11,SC/VSC/red,,,,,,,
+27,HUL,12,SC/VSC/red,,,,,,,
+27,HUL,13,SC/VSC/red,,,,,,,
+27,HUL,14,Overtake,,,,,,,
+27,HUL,15,Overtake,,,,,,,
+27,HUL,16,Overtake,,,,,,,
+27,HUL,17,Overtake,,,,,,,
+27,HUL,18,Overtake,,,,,,,
+27,HUL,19,Overtake,,,,,,,
+27,HUL,20,,telemetry_gap,tow,tow,tow,tow,tow,used
+27,HUL,21,Overtake,,,,,,,
+27,HUL,22,Overtake,,,,,,,
+27,HUL,23,Overtake,,,,,,,
+27,HUL,24,Overtake,,,,,,,
+27,HUL,25,,used,tow,tow,tow,tow,used,used
+27,HUL,26,,used,used,used,used,no value,used,used
+27,HUL,27,,used,used,used,telemetry_gap,used,used,used
+27,HUL,28,,used,used,telemetry_gap,used,used,used,used
+27,HUL,29,Overtake,,,,,,,
+27,HUL,30,Overtake,,,,,,,
+27,HUL,31,Overtake,,,,,,,
+27,HUL,32,Overtake,,,,,,,
+27,HUL,33,,used,telemetry_gap,used,telemetry_gap,used,used,used
+27,HUL,34,,used,used,used,used,used,used,used
+27,HUL,35,pit,,,,,,,
+27,HUL,36,pit,,,,,,,
+27,HUL,37,,used,used,used,used,used,used,used
+27,HUL,38,,used,tow,used,tow,tow,tow,tow
+27,HUL,39,,used,used,stale_speed,used,used,used,used
+27,HUL,40,,used,used,used,telemetry_gap,no value,used,used
+27,HUL,41,Overtake,,,,,,,
+27,HUL,42,Overtake,,,,,,,
+27,HUL,43,,used,tow,used,frozen_record,tow,used,used
+27,HUL,44,,telemetry_gap,used,used,telemetry_gap,used,used,used
+27,HUL,45,,used,stale_speed,used,used,used,used,used
+27,HUL,46,,used,used,used,telemetry_gap,no value,used,used
+27,HUL,47,,used,used,telemetry_gap,frozen_record,no value,used,used
+27,HUL,48,,used,used,used,stale_speed,used,used,used
+27,HUL,49,,used,stale_speed,telemetry_gap,telemetry_gap,used,used,used
+27,HUL,50,,used,used,used,telemetry_gap,no value,used,used
+27,HUL,51,,used,used,telemetry_gap,telemetry_gap,used,used,used
+27,HUL,52,,telemetry_gap,used,telemetry_gap,telemetry_gap,no value,used,used
+27,HUL,53,,used,telemetry_gap,used,telemetry_gap,used,used,used
+27,HUL,54,,used,used,used,telemetry_gap,no value,used,used
+27,HUL,55,,used,stale_speed,stale_speed,telemetry_gap,no value,used,used
+30,LAW,1,lap 1,,,,,,,
+30,LAW,2,Overtake,,,,,,,
+30,LAW,3,Overtake,,,,,,,
+30,LAW,4,Overtake,,,,,,,
+30,LAW,5,Overtake,,,,,,,
+30,LAW,6,Overtake,,,,,,,
+30,LAW,7,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+30,LAW,8,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+30,LAW,9,pit,,,,,,,
+30,LAW,10,pit,,,,,,,
+30,LAW,11,SC/VSC/red,,,,,,,
+30,LAW,12,SC/VSC/red,,,,,,,
+30,LAW,13,SC/VSC/red,,,,,,,
+30,LAW,14,Overtake,,,,,,,
+30,LAW,15,Overtake,,,,,,,
+30,LAW,16,Overtake,,,,,,,
+30,LAW,17,Overtake,,,,,,,
+30,LAW,18,Overtake,,,,,,,
+30,LAW,19,Overtake,,,,,,,
+30,LAW,20,Overtake,,,,,,,
+30,LAW,21,Overtake,,,,,,,
+30,LAW,22,,stale_speed,used,used,used,used,used,used
+30,LAW,23,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+30,LAW,24,Overtake,,,,,,,
+30,LAW,25,Overtake,,,,,,,
+30,LAW,26,,bad_distance,bad_distance,bad_distance,bad_distance,no value,used,used
+30,LAW,27,,used,used,stale_speed,telemetry_gap,used,used,used
+30,LAW,28,,used,used,telemetry_gap,stale_speed,used,used,used
+30,LAW,29,,used,used,stale_speed,used,used,used,used
+30,LAW,30,,used,used,used,telemetry_gap,used,used,used
+30,LAW,31,,used,telemetry_gap,used,used,used,used,used
+30,LAW,32,,used,stale_speed,used,frozen_record,no value,used,used
+30,LAW,33,Overtake,,,,,,,
+30,LAW,34,Overtake,,,,,,,
+30,LAW,35,Overtake,,,,,,,
+30,LAW,36,,used,used,used,used,used,used,used
+30,LAW,37,,used,used,used,telemetry_gap,used,used,used
+30,LAW,38,,used,used,used,used,used,used,used
+30,LAW,39,,used,telemetry_gap,used,telemetry_gap,used,used,used
+30,LAW,40,,telemetry_gap,used,used,used,used,used,used
+30,LAW,41,,used,used,used,telemetry_gap,used,used,used
+30,LAW,42,,used,used,used,used,used,used,used
+30,LAW,43,,telemetry_gap,used,used,frozen_record,used,used,used
+30,LAW,44,,used,used,telemetry_gap,telemetry_gap,used,used,used
+30,LAW,45,,used,telemetry_gap,used,used,used,used,used
+30,LAW,46,,used,used,used,used,used,used,used
+30,LAW,47,,used,used,used,telemetry_gap,used,used,used
+30,LAW,48,,used,used,used,stale_speed,used,used,used
+30,LAW,49,,used,used,used,telemetry_gap,used,used,used
+30,LAW,50,,used,used,telemetry_gap,telemetry_gap,used,used,used
+30,LAW,51,,used,used,used,telemetry_gap,no value,used,used
+30,LAW,52,,telemetry_gap,used,used,telemetry_gap,used,used,used
+30,LAW,53,,telemetry_gap,used,used,used,used,used,used
+30,LAW,54,,used,used,used,used,used,used,used
+30,LAW,55,,used,used,used,used,used,used,used
+30,LAW,56,,used,used,used,telemetry_gap,used,used,used
+31,OCO,1,lap 1,,,,,,,
+31,OCO,2,Overtake,,,,,,,
+31,OCO,3,Overtake,,,,,,,
+31,OCO,4,Overtake,,,,,,,
+31,OCO,5,Overtake,,,,,,,
+31,OCO,6,,used,used,used,telemetry_gap,used,used,used
+31,OCO,7,,used,used,used,stale_speed,used,used,used
+31,OCO,8,,telemetry_gap,used,used,used,no value,used,used
+31,OCO,9,,used,used,used,telemetry_gap,used,used,used
+31,OCO,10,SC/VSC/red,,,,,,,
+31,OCO,11,SC/VSC/red,,,,,,,
+31,OCO,12,SC/VSC/red,,,,,,,
+31,OCO,13,SC/VSC/red,,,,,,,
+31,OCO,14,Overtake,,,,,,,
+31,OCO,15,Overtake,,,,,,,
+31,OCO,16,Overtake,,,,,,,
+31,OCO,17,Overtake,,,,,,,
+31,OCO,18,Overtake,,,,,,,
+31,OCO,19,Overtake,,,,,,,
+31,OCO,20,Overtake,,,,,,,
+31,OCO,21,Overtake,,,,,,,
+31,OCO,22,Overtake,,,,,,,
+31,OCO,23,Overtake,,,,,,,
+31,OCO,24,Overtake,,,,,,,
+31,OCO,25,Overtake,,,,,,,
+31,OCO,26,Overtake,,,,,,,
+31,OCO,27,Overtake,,,,,,,
+31,OCO,28,Overtake,,,,,,,
+31,OCO,29,pit,,,,,,,
+31,OCO,30,pit,,,,,,,
+31,OCO,31,,telemetry_gap,tow,tow,used,tow,used,used
+31,OCO,32,,used,used,used,used,used,used,used
+31,OCO,33,,used,tow,telemetry_gap,telemetry_gap,used,used,used
+31,OCO,34,,used,tow,tow,tow,tow,tow,tow
+31,OCO,35,Overtake,,,,,,,
+31,OCO,36,Overtake,,,,,,,
+31,OCO,37,,used,used,used,used,used,used,used
+31,OCO,38,,used,used,used,used,no value,used,used
+31,OCO,39,,used,telemetry_gap,used,telemetry_gap,used,used,used
+31,OCO,40,,used,used,used,used,used,used,used
+31,OCO,41,,used,used,used,telemetry_gap,used,used,used
+31,OCO,42,,used,used,used,telemetry_gap,used,used,used
+31,OCO,43,Overtake,,,,,,,
+31,OCO,44,Overtake,,,,,,,
+31,OCO,45,,used,used,used,used,used,used,used
+31,OCO,46,pit,,,,,,,
+31,OCO,47,pit,,,,,,,
+31,OCO,48,,used,used,used,used,used,used,used
+31,OCO,49,,used,used,used,used,used,used,used
+31,OCO,50,,used,used,used,used,used,used,used
+31,OCO,51,,used,used,used,frozen_record,used,used,used
+31,OCO,52,,used,tow,tow,tow,tow,tow,tow
+31,OCO,53,,used,used,used,used,no value,used,used
+31,OCO,54,,used,used,used,telemetry_gap,used,used,used
+31,OCO,55,,used,telemetry_gap,used,stale_speed,used,used,used
+41,LIN,1,lap 1,,,,,,,
+41,LIN,2,Overtake,,,,,,,
+41,LIN,3,Overtake,,,,,,,
+41,LIN,4,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+41,LIN,5,,bad_distance,bad_distance,bad_distance,bad_distance,no value,used,used
+41,LIN,6,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+41,LIN,7,Overtake,,,,,,,
+41,LIN,8,Overtake,,,,,,,
+41,LIN,9,Overtake,,,,,,,
+41,LIN,10,SC/VSC/red,,,,,,,
+41,LIN,11,SC/VSC/red,,,,,,,
+41,LIN,12,SC/VSC/red,,,,,,,
+41,LIN,13,SC/VSC/red,,,,,,,
+41,LIN,14,Overtake,,,,,,,
+41,LIN,15,Overtake,,,,,,,
+41,LIN,16,Overtake,,,,,,,
+41,LIN,17,Overtake,,,,,,,
+41,LIN,18,Overtake,,,,,,,
+41,LIN,19,Overtake,,,,,,,
+41,LIN,20,Overtake,,,,,,,
+41,LIN,21,Overtake,,,,,,,
+41,LIN,22,Overtake,,,,,,,
+41,LIN,23,Overtake,,,,,,,
+41,LIN,24,Overtake,,,,,,,
+41,LIN,25,Overtake,,,,,,,
+41,LIN,26,Overtake,,,,,,,
+41,LIN,27,,bad_distance,bad_distance,bad_distance,bad_distance,no value,used,no interval
+41,LIN,28,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+41,LIN,29,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+41,LIN,30,,bad_distance,bad_distance,bad_distance,bad_distance,no value,used,used
+41,LIN,31,,stale_speed,used,used,stale_speed,used,used,used
+41,LIN,32,,used,used,telemetry_gap,used,no value,used,used
+41,LIN,33,,telemetry_gap,used,used,used,used,used,used
+41,LIN,34,,used,used,used,used,used,used,used
+41,LIN,35,,telemetry_gap,used,used,telemetry_gap,used,used,used
+41,LIN,36,,used,used,used,used,no value,used,used
+41,LIN,37,,used,stale_speed,used,used,used,used,used
+41,LIN,38,,bad_distance,bad_distance,bad_distance,bad_distance,no value,used,used
+41,LIN,39,,telemetry_gap,used,telemetry_gap,telemetry_gap,no value,used,used
+41,LIN,40,,bad_distance,bad_distance,bad_distance,bad_distance,no value,used,used
+41,LIN,41,Overtake,,,,,,,
+41,LIN,42,pit,,,,,,,
+41,LIN,43,pit,,,,,,,
+41,LIN,44,,used,stale_speed,telemetry_gap,telemetry_gap,used,used,used
+41,LIN,45,,used,used,used,used,used,used,used
+41,LIN,46,,telemetry_gap,used,used,used,no value,used,used
+41,LIN,47,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+41,LIN,48,,telemetry_gap,used,used,stale_speed,used,used,used
+41,LIN,49,,used,used,telemetry_gap,used,used,used,used
+41,LIN,50,,used,used,used,telemetry_gap,used,used,used
+41,LIN,51,,bad_distance,bad_distance,bad_distance,bad_distance,no value,used,used
+41,LIN,52,,bad_distance,bad_distance,bad_distance,bad_distance,no value,used,used
+41,LIN,53,,stale_speed,telemetry_gap,used,telemetry_gap,used,used,used
+41,LIN,54,,used,used,used,telemetry_gap,used,used,used
+41,LIN,55,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+43,COL,1,lap 1,,,,,,,
+43,COL,2,,stale_speed,used,stale_speed,telemetry_gap,used,used,used
+43,COL,3,,used,telemetry_gap,used,telemetry_gap,no value,used,used
+43,COL,4,,telemetry_gap,used,stale_speed,telemetry_gap,no value,used,used
+43,COL,5,,used,used,used,telemetry_gap,used,used,used
+43,COL,6,,used,used,used,telemetry_gap,used,used,used
+43,COL,7,,used,used,used,stale_speed,no value,used,used
+43,COL,8,,used,used,stale_speed,telemetry_gap,used,used,used
+43,COL,9,,used,used,stale_speed,telemetry_gap,no value,used,used
+43,COL,10,SC/VSC/red,,,,,,,
+43,COL,11,SC/VSC/red,,,,,,,
+43,COL,12,SC/VSC/red,,,,,,,
+43,COL,13,SC/VSC/red,,,,,,,
+43,COL,14,Overtake,,,,,,,
+43,COL,15,Overtake,,,,,,,
+43,COL,16,Overtake,,,,,,,
+43,COL,17,Overtake,,,,,,,
+43,COL,18,,stale_speed,used,used,telemetry_gap,used,used,used
+43,COL,19,,used,used,used,telemetry_gap,used,used,used
+43,COL,20,,used,used,telemetry_gap,telemetry_gap,used,used,used
+43,COL,21,Overtake,,,,,,,
+43,COL,22,Overtake,,,,,,,
+43,COL,23,Overtake,,,,,,,
+43,COL,24,Overtake,,,,,,,
+43,COL,25,,telemetry_gap,used,stale_speed,telemetry_gap,used,used,used
+43,COL,26,,used,stale_speed,used,used,no value,used,used
+43,COL,27,,used,used,used,telemetry_gap,used,used,used
+43,COL,28,Overtake,,,,,,,
+43,COL,29,Overtake,,,,,,,
+43,COL,30,,used,used,telemetry_gap,telemetry_gap,used,used,used
+43,COL,31,,used,used,used,telemetry_gap,used,used,used
+43,COL,32,pit,,,,,,,
+43,COL,33,pit,,,,,,,
+43,COL,34,,telemetry_gap,used,used,telemetry_gap,used,used,used
+43,COL,35,,used,used,used,used,no value,used,used
+43,COL,36,,used,telemetry_gap,used,used,no value,used,used
+43,COL,37,,used,used,used,used,used,used,used
+43,COL,38,,telemetry_gap,used,used,used,used,used,used
+43,COL,39,,telemetry_gap,used,used,telemetry_gap,used,used,used
+43,COL,40,,used,used,used,used,used,used,used
+43,COL,41,,stale_speed,used,used,tow,used,used,used
+43,COL,42,,used,used,used,telemetry_gap,used,used,used
+43,COL,43,,used,used,used,used,used,used,used
+43,COL,44,,used,used,telemetry_gap,used,used,used,used
+43,COL,45,,telemetry_gap,used,used,stale_speed,no value,used,used
+43,COL,46,,used,telemetry_gap,used,telemetry_gap,no value,used,used
+43,COL,47,,used,telemetry_gap,used,telemetry_gap,no value,used,used
+43,COL,48,,used,telemetry_gap,used,stale_speed,no value,used,used
+43,COL,49,,used,used,used,telemetry_gap,used,used,used
+43,COL,50,,used,used,used,telemetry_gap,used,used,used
+43,COL,51,,used,stale_speed,used,telemetry_gap,used,used,used
+43,COL,52,Overtake,,,,,,,
+43,COL,53,Overtake,,,,,,,
+43,COL,54,Overtake,,,,,,,
+43,COL,55,Overtake,,,,,,,
+44,HAM,1,lap 1,,,,,,,
+44,HAM,2,Overtake,,,,,,,
+44,HAM,3,Overtake,,,,,,,
+44,HAM,4,Overtake,,,,,,,
+44,HAM,5,Overtake,,,,,,,
+44,HAM,6,Overtake,,,,,,,
+44,HAM,7,Overtake,,,,,,,
+44,HAM,8,,used,used,used,used,used,used,used
+44,HAM,9,,used,used,used,used,used,used,used
+44,HAM,10,pit,,,,,,,
+44,HAM,11,pit,,,,,,,
+44,HAM,12,SC/VSC/red,,,,,,,
+44,HAM,13,SC/VSC/red,,,,,,,
+44,HAM,14,Overtake,,,,,,,
+44,HAM,15,Overtake,,,,,,,
+44,HAM,16,Overtake,,,,,,,
+44,HAM,17,Overtake,,,,,,,
+44,HAM,18,Overtake,,,,,,,
+44,HAM,19,Overtake,,,,,,,
+44,HAM,20,,used,used,used,used,used,used,used
+44,HAM,21,,used,telemetry_gap,used,used,used,used,used
+44,HAM,22,,used,used,telemetry_gap,used,used,used,used
+44,HAM,23,,used,telemetry_gap,used,used,used,used,used
+44,HAM,24,Overtake,,,,,,,
+44,HAM,25,Overtake,,,,,,,
+44,HAM,26,Overtake,,,,,,,
+44,HAM,27,Overtake,,,,,,,
+44,HAM,28,Overtake,,,,,,,
+44,HAM,29,Overtake,,,,,,,
+44,HAM,30,Overtake,,,,,,,
+44,HAM,31,Overtake,,,,,,,
+44,HAM,32,Overtake,,,,,,,
+44,HAM,33,Overtake,,,,,,,
+44,HAM,34,Overtake,,,,,,,
+44,HAM,35,Overtake,,,,,,,
+44,HAM,36,,used,used,used,telemetry_gap,used,used,used
+44,HAM,37,,used,used,used,stale_speed,used,used,used
+44,HAM,38,,used,used,used,used,no value,used,used
+44,HAM,39,Overtake,,,,,,,
+44,HAM,40,Overtake,,,,,,,
+44,HAM,41,,used,telemetry_gap,used,used,used,used,used
+44,HAM,42,,used,telemetry_gap,used,telemetry_gap,used,used,used
+44,HAM,43,,used,used,used,used,used,used,used
+44,HAM,44,,used,used,used,stale_speed,used,used,used
+44,HAM,45,,telemetry_gap,telemetry_gap,stale_speed,telemetry_gap,used,used,used
+44,HAM,46,,used,used,used,used,used,used,used
+44,HAM,47,,used,used,telemetry_gap,used,used,used,used
+44,HAM,48,,used,telemetry_gap,telemetry_gap,telemetry_gap,used,used,used
+44,HAM,49,,used,used,used,used,no value,used,used
+44,HAM,50,,telemetry_gap,used,used,used,used,used,used
+44,HAM,51,,used,telemetry_gap,used,telemetry_gap,used,used,used
+44,HAM,52,,used,telemetry_gap,used,stale_speed,used,used,used
+44,HAM,53,,telemetry_gap,telemetry_gap,telemetry_gap,used,used,used,used
+44,HAM,54,,used,used,used,used,used,used,used
+44,HAM,55,,used,used,used,telemetry_gap,used,used,used
+44,HAM,56,,used,telemetry_gap,used,used,used,used,used
+55,SAI,1,lap 1,,,,,,,
+55,SAI,2,Overtake,,,,,,,
+55,SAI,3,Overtake,,,,,,,
+55,SAI,4,Overtake,,,,,,,
+55,SAI,5,Overtake,,,,,,,
+55,SAI,6,Overtake,,,,,,,
+55,SAI,7,Overtake,,,,,,,
+55,SAI,8,Overtake,,,,,,,
+55,SAI,9,pit,,,,,,,
+55,SAI,10,pit,,,,,,,
+55,SAI,11,SC/VSC/red,,,,,,,
+55,SAI,12,SC/VSC/red,,,,,,,
+55,SAI,13,SC/VSC/red,,,,,,,
+55,SAI,14,Overtake,,,,,,,
+55,SAI,15,Overtake,,,,,,,
+55,SAI,16,Overtake,,,,,,,
+55,SAI,17,Overtake,,,,,,,
+55,SAI,18,Overtake,,,,,,,
+55,SAI,19,Overtake,,,,,,,
+55,SAI,20,Overtake,,,,,,,
+55,SAI,21,Overtake,,,,,,,
+55,SAI,22,Overtake,,,,,,,
+55,SAI,23,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+55,SAI,24,,used,used,used,telemetry_gap,used,used,used
+55,SAI,25,,used,used,telemetry_gap,telemetry_gap,used,used,used
+55,SAI,26,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+55,SAI,27,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+55,SAI,28,,telemetry_gap,used,telemetry_gap,used,used,used,used
+55,SAI,29,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+55,SAI,30,,used,used,used,used,used,used,used
+55,SAI,31,,telemetry_gap,used,used,used,used,used,used
+55,SAI,32,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+55,SAI,33,,bad_distance,bad_distance,bad_distance,bad_distance,no value,used,used
+55,SAI,34,,telemetry_gap,telemetry_gap,stale_speed,used,used,used,used
+55,SAI,35,,frozen_record,used,used,used,used,used,used
+55,SAI,36,,stale_speed,used,telemetry_gap,used,used,used,used
+55,SAI,37,,used,used,stale_speed,used,used,used,used
+55,SAI,38,,used,used,used,stale_speed,used,used,used
+55,SAI,39,,stale_speed,used,stale_speed,used,used,used,used
+55,SAI,40,,used,used,stale_speed,telemetry_gap,used,used,used
+55,SAI,41,,telemetry_gap,used,telemetry_gap,telemetry_gap,no value,used,used
+55,SAI,42,,used,used,stale_speed,used,no value,used,used
+55,SAI,43,,telemetry_gap,used,used,used,used,used,used
+55,SAI,44,,used,telemetry_gap,stale_speed,used,used,used,used
+55,SAI,45,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+55,SAI,46,,used,used,used,telemetry_gap,used,used,used
+55,SAI,47,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+55,SAI,48,,stale_speed,used,used,stale_speed,used,used,used
+55,SAI,49,,frozen_record,used,used,used,used,used,used
+55,SAI,50,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+55,SAI,51,,stale_speed,used,used,telemetry_gap,used,used,used
+55,SAI,52,,stale_speed,telemetry_gap,used,telemetry_gap,used,used,used
+55,SAI,53,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+55,SAI,54,,frozen_record,stale_speed,used,used,used,used,used
+55,SAI,55,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+63,RUS,1,lap 1,,,,,,,
+63,RUS,2,Overtake,,,,,,,
+63,RUS,3,Overtake,,,,,,,
+63,RUS,4,Overtake,,,,,,,
+63,RUS,5,Overtake,,,,,,,
+63,RUS,6,Overtake,,,,,,,
+63,RUS,7,,used,used,used,used,used,used,used
+63,RUS,8,,bad_distance,bad_distance,bad_distance,bad_distance,no value,used,used
+63,RUS,9,Overtake,,,,,,,
+63,RUS,10,pit,,,,,,,
+63,RUS,11,pit,,,,,,,
+63,RUS,12,SC/VSC/red,,,,,,,
+63,RUS,13,SC/VSC/red,,,,,,,
+63,RUS,14,Overtake,,,,,,,
+63,RUS,15,Overtake,,,,,,,
+63,RUS,16,Overtake,,,,,,,
+63,RUS,17,Overtake,,,,,,,
+63,RUS,18,Overtake,,,,,,,
+63,RUS,19,Overtake,,,,,,,
+63,RUS,20,Overtake,,,,,,,
+63,RUS,21,Overtake,,,,,,,
+63,RUS,22,Overtake,,,,,,,
+63,RUS,23,Overtake,,,,,,,
+63,RUS,24,Overtake,,,,,,,
+63,RUS,25,Overtake,,,,,,,
+63,RUS,26,Overtake,,,,,,,
+63,RUS,27,Overtake,,,,,,,
+63,RUS,28,Overtake,,,,,,,
+63,RUS,29,Overtake,,,,,,,
+63,RUS,30,,used,stale_speed,used,used,used,used,used
+63,RUS,31,,telemetry_gap,used,telemetry_gap,used,used,used,used
+63,RUS,32,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+63,RUS,33,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+63,RUS,34,,used,telemetry_gap,used,telemetry_gap,used,used,used
+63,RUS,35,,used,used,used,telemetry_gap,no value,used,used
+63,RUS,36,,used,used,used,stale_speed,no value,used,used
+63,RUS,37,,bad_distance,bad_distance,bad_distance,bad_distance,no value,used,used
+63,RUS,38,,used,telemetry_gap,used,telemetry_gap,no value,used,used
+63,RUS,39,,used,used,used,telemetry_gap,used,used,used
+63,RUS,40,,telemetry_gap,telemetry_gap,used,used,used,used,used
+63,RUS,41,,used,used,used,telemetry_gap,used,used,used
+63,RUS,42,,used,telemetry_gap,telemetry_gap,telemetry_gap,used,used,used
+63,RUS,43,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+63,RUS,44,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+63,RUS,45,,used,used,used,telemetry_gap,no value,used,used
+63,RUS,46,,frozen_record,used,stale_speed,used,used,used,used
+63,RUS,47,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+63,RUS,48,,bad_distance,bad_distance,bad_distance,bad_distance,no value,used,used
+63,RUS,49,,bad_distance,bad_distance,bad_distance,bad_distance,no value,used,used
+63,RUS,50,,used,used,used,telemetry_gap,no value,used,used
+63,RUS,51,,telemetry_gap,used,used,telemetry_gap,used,used,used
+63,RUS,52,,used,used,used,telemetry_gap,no value,used,used
+63,RUS,53,,used,used,used,telemetry_gap,used,used,used
+63,RUS,54,,used,used,telemetry_gap,telemetry_gap,used,used,used
+63,RUS,55,,frozen_record,used,used,used,used,used,used
+63,RUS,56,,used,used,used,used,no value,used,used
+77,BOT,1,lap 1,,,,,,,
+77,BOT,2,Overtake,,,,,,,
+77,BOT,3,Overtake,,,,,,,
+77,BOT,4,Overtake,,,,,,,
+77,BOT,5,Overtake,,,,,,,
+77,BOT,6,Overtake,,,,,,,
+77,BOT,7,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+77,BOT,8,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+77,BOT,9,,bad_distance,bad_distance,bad_distance,bad_distance,no value,used,used
+77,BOT,10,pit,,,,,,,
+77,BOT,11,pit,,,,,,,
+77,BOT,12,SC/VSC/red,,,,,,,
+77,BOT,13,SC/VSC/red,,,,,,,
+77,BOT,14,Overtake,,,,,,,
+77,BOT,15,Overtake,,,,,,,
+77,BOT,16,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+77,BOT,17,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+77,BOT,18,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+77,BOT,19,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+77,BOT,20,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+77,BOT,21,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+77,BOT,22,,bad_distance,bad_distance,bad_distance,bad_distance,no value,used,used
+77,BOT,23,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+77,BOT,24,,bad_distance,bad_distance,bad_distance,bad_distance,used,used,used
+77,BOT,25,,used,used,used,used,used,used,used
+77,BOT,26,,used,used,used,stale_speed,used,used,used
+77,BOT,27,,used,used,used,telemetry_gap,used,used,used
+77,BOT,28,,used,used,stale_speed,telemetry_gap,used,used,used
+77,BOT,29,,used,used,used,used,used,used,used
+77,BOT,30,,used,used,used,used,used,used,used
+77,BOT,31,,telemetry_gap,used,stale_speed,used,used,used,used
+77,BOT,32,,used,used,used,used,used,used,used
+77,BOT,33,Overtake,,,,,,,
+77,BOT,34,Overtake,,,,,,,
+77,BOT,35,,used,used,stale_speed,frozen_record,used,used,used
+77,BOT,36,Overtake,,,,,,,
+77,BOT,37,Overtake,,,,,,,
+77,BOT,38,Overtake,,,,,,,
+77,BOT,39,Overtake,,,,,,,
+77,BOT,40,,used,used,used,telemetry_gap,used,used,used
+77,BOT,41,,used,telemetry_gap,telemetry_gap,used,used,used,used
+77,BOT,42,,used,used,used,stale_speed,used,used,used
+77,BOT,43,Overtake,,,,,,,
+77,BOT,44,Overtake,,,,,,,
+77,BOT,45,,used,used,used,used,used,used,used
+77,BOT,46,,used,used,telemetry_gap,used,used,used,used
+77,BOT,47,,used,used,used,telemetry_gap,used,used,used
+77,BOT,48,,used,used,used,used,used,used,used
+77,BOT,49,,used,used,used,telemetry_gap,no value,used,used
+77,BOT,50,,used,used,telemetry_gap,used,no value,used,used
+77,BOT,51,,used,used,telemetry_gap,telemetry_gap,used,used,used
+77,BOT,52,,telemetry_gap,used,used,used,used,used,used
+77,BOT,53,,used,used,telemetry_gap,used,used,used,used
+77,BOT,54,,used,used,used,used,used,used,used
+77,BOT,55,,used,used,telemetry_gap,telemetry_gap,used,used,used
+87,BEA,1,lap 1,,,,,,,
+87,BEA,2,Overtake,,,,,,,
+87,BEA,3,Overtake,,,,,,,
+87,BEA,4,Overtake,,,,,,,
+87,BEA,5,Overtake,,,,,,,
+87,BEA,6,Overtake,,,,,,,
+87,BEA,7,Overtake,,,,,,,
+87,BEA,8,Overtake,,,,,,,
+87,BEA,9,Overtake,,,,,,,
+87,BEA,10,pit,,,,,,,
+87,BEA,11,pit,,,,,,,
+87,BEA,12,SC/VSC/red,,,,,,,
+87,BEA,13,SC/VSC/red,,,,,,,
+87,BEA,14,Overtake,,,,,,,
+87,BEA,15,Overtake,,,,,,,
+87,BEA,16,Overtake,,,,,,,
+87,BEA,17,Overtake,,,,,,,
+87,BEA,18,Overtake,,,,,,,
+87,BEA,19,Overtake,,,,,,,
+87,BEA,20,Overtake,,,,,,,
+87,BEA,21,Overtake,,,,,,,
+87,BEA,22,,used,stale_speed,telemetry_gap,frozen_record,used,used,used
+87,BEA,23,,used,used,used,telemetry_gap,used,used,used
+87,BEA,24,,used,stale_speed,used,frozen_record,used,used,used
+87,BEA,25,,telemetry_gap,telemetry_gap,used,frozen_record,used,used,used
+87,BEA,26,,used,used,used,telemetry_gap,used,used,used
+87,BEA,27,,used,telemetry_gap,telemetry_gap,used,used,used,used
+87,BEA,28,,telemetry_gap,used,used,stale_speed,used,used,used
+87,BEA,29,,used,used,used,used,no value,used,used
+87,BEA,30,,telemetry_gap,stale_speed,used,used,used,used,used
+87,BEA,31,,used,telemetry_gap,telemetry_gap,telemetry_gap,used,used,used
+87,BEA,32,,used,used,used,used,used,used,used
+87,BEA,33,,used,used,telemetry_gap,used,used,used,used
+87,BEA,34,,telemetry_gap,used,used,used,used,used,used
+87,BEA,35,,used,used,telemetry_gap,used,used,used,used
+87,BEA,36,,used,used,used,used,no value,used,used
+87,BEA,37,,used,used,used,used,used,used,used
+87,BEA,38,,used,used,used,used,used,used,used
+87,BEA,39,,used,used,used,telemetry_gap,used,used,used
+87,BEA,40,,used,used,used,stale_speed,used,used,used
+87,BEA,41,,telemetry_gap,used,telemetry_gap,telemetry_gap,used,used,used
+87,BEA,42,,telemetry_gap,stale_speed,used,used,used,used,used
+87,BEA,43,,used,used,telemetry_gap,stale_speed,used,used,used
+87,BEA,44,,used,used,used,telemetry_gap,used,used,used
+87,BEA,45,,telemetry_gap,used,used,used,used,used,used
+87,BEA,46,,used,used,used,telemetry_gap,used,used,used
+87,BEA,47,,used,used,used,used,used,used,used
+87,BEA,48,,used,used,used,used,used,used,used
+87,BEA,49,,used,used,used,telemetry_gap,used,used,used
+87,BEA,50,,used,telemetry_gap,used,used,used,used,used
+87,BEA,51,,used,used,telemetry_gap,used,used,used,used
+87,BEA,52,,used,telemetry_gap,used,telemetry_gap,used,used,used
+87,BEA,53,,used,telemetry_gap,telemetry_gap,used,used,used,used
+87,BEA,54,,used,used,used,used,used,used,used
+87,BEA,55,,used,used,telemetry_gap,used,no value,used,used
+87,BEA,56,,used,used,used,telemetry_gap,used,used,used

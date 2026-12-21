@@ -4953,3 +4953,20 @@ dated entry with the SHA-256 of the nine files and of the corner table, which is
 tagged gauge-g0-frozen. The score refuses if any of the nine files' SHA-256 is not in this log, as well as
 on the earlier conditions (tag, unchanged Gauge code and corner table, readings file's SHA-256 logged).
 Later work on the other modules therefore cannot change the Gauge's answer. Nothing else changes.
+
+## 2026-12-21: ERS-Lens Gauge frozen (tag gauge-g0-frozen)
+
+The files the G1 score reads, by SHA-256 (amendment GA3). The score refuses if any differs, if the
+Gauge code or corner table differs from the tag, or if the readings file's SHA-256 is not in this log.
+No broadcast reading had been transcribed when this entry was written.
+
+- results/gauge/china_levels.npz: b4bd699470f1839e285ac8dfe3da1ff84df013782cb92a2314d4f590fa3dafeb
+- results/gauge/china_features.npz: fb7d601ac0912ef9a829e45555fc2d6de21f0dd1bd29b599b77d38edcc420fb9
+- results/gauge/china_posterior.npz: 4f773895cf4eabf52d98c6b8e54e06aae5a155510528463ed4e994834139df28
+- results/gauge/japan_levels.npz: ba77573bd5d8907390fa6a1eb5eb2ef262b507cdada06ec0ba5ad15245794922
+- results/gauge/japan_features.npz: e7ea812c8718e6c7c8a5054c947896d521f9ab3d98bba28b72e83a61a9a91f77
+- results/gauge/japan_posterior.npz: 7efccc72ac9c91fb31033a9802883259c5f034123155005edff5da86adaffd7a
+- results/gauge/hungarian_grand_prix_levels.npz: dcd2f1afc3b4a45e72479d9ddf0cff04df9483b6d607d9e7add3aad535150abe
+- results/gauge/hungarian_grand_prix_features.npz: e6c2d79ec13d846e572563a45067ec3499c29892019b3727ef6302a993ca579e
+- results/gauge/hungarian_grand_prix_posterior.npz: c84b80299c7db83c48fc3e9989d607ae52d25c3dc24193b43b72ceaf49cde901
+- configs/gauge_corners_2026.yaml: 319b57d1bbe15323399d73a50f8debf5ce874473363f548e057f43dc5bdaf0a2

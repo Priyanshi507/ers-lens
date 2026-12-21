@@ -1,0 +1,62 @@
+China:
+  source: https://api.multiviewer.app/api/v1/circuits/49/2026
+  reference_length_m: 5406.0
+  corners:
+    T1: 606.9
+    T2: 779.9
+    T3: 956.1
+    T4: 1047.1
+    T5: 1375.4
+    T6: 1620.9
+    T7: 2080.7
+    T8: 2369.8
+    T9: 2536.8
+    T10: 2680.9
+    T11: 3139.9
+    T12: 3209.8
+    T13: 3405.4
+    T14: 4780.1
+    T15: 4867.5
+    T16: 5135.8
+Japan:
+  source: https://api.multiviewer.app/api/v1/circuits/46/2026
+  reference_length_m: 5784.5
+  corners:
+    T1: 696.6
+    T2: 830.1
+    T3: 1054.2
+    T4: 1185.6
+    T5: 1348.5
+    T6: 1511.0
+    T7: 1845.5
+    T8: 2237.8
+    T9: 2409.8
+    T10: 2732.6
+    T11: 2893.6
+    T12: 3171.3
+    T13: 3778.0
+    T14: 3932.4
+    T15: 4964.4
+    T16: 5376.1
+    T17: 5449.6
+    T18: 5602.9
+Hungarian Grand Prix:
+  source: https://api.multiviewer.app/api/v1/circuits/4/2026
+  reference_length_m: 4340.5
+  corners:
+    T1: 618.4
+    T1A: 816.3
+    T2: 1121.4
+    T3: 1312.8
+    T4: 1762.5
+    T5: 2018.0
+    T6: 2349.3
+    T7: 2389.6
+    T8: 2556.9
+    T9: 2688.8
+    T10: 2881.7
+    T11: 3096.5
+    T12: 3484.9
+    T12A: 3618.1
+    T13: 3753.2
+    T14: 4038.3

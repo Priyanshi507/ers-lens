@@ -379,6 +379,50 @@ def carcheck(event: str) -> None:
     print(out.round(3).to_string(index=False))
 
 
+def trace(event: str) -> None:
+    """Speed against lap distance for six clean laps of the driver with the most, every sample shown, with
+    the qualifying reference lap and each lap's official timing speeds. Diagnostic only."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    from erslens import openf1
+    from erslens.ingest import POS_UNIT_M
+
+    date = pd.Timestamp(EVENTS[event])
+    key, key_q = openf1.session_key(YEAR, date, "R"), openf1.session_key(YEAR, date, "Q")
+    ref, _ = openf1.reference_lap(key_q, POS_UNIT_M)
+    report = pd.read_csv(OUT / f"{slug(event)}_laps.csv")
+    clean = report[report["excluded"].isna()]
+    acronym = clean["driver"].value_counts().index[0]
+    picked = clean[clean["driver"] == acronym]["lap"].to_numpy()
+    picked = picked[np.linspace(0, len(picked) - 1, min(6, len(picked))).astype(int)]
+    tel = openf1.driver_race(key, acronym)
+    laps = openf1.race_laps(key)
+    number = int(report[report["driver"] == acronym]["car"].iloc[0])
+    mine = laps[laps["driver_number"] == number].set_index("lap_number")
+    fig, ax = plt.subplots(figsize=(10, 5.5))
+    ax.plot(ref["distance_m"], ref["speed_kmh"], color="0.6", lw=2, label="qualifying reference lap")
+    colors = plt.cm.viridis(np.linspace(0, 0.9, len(picked)))
+    for n, c in zip(picked, colors):
+        lap = tel[tel["lap"] == n]
+        ax.plot(lap["distance_m"], lap["speed_kmh"], ".-", ms=2.5, lw=0.6, color=c, label=f"lap {n}")
+        for name, mark in zip(TRAPS, ("v", "s", "^")):
+            x = mine[name].get(n, np.nan) if name in mine else np.nan
+            if pd.notna(x):
+                ax.plot(lap["distance_m"].iloc[-1] + 60, x, mark, color=c, ms=6, clip_on=False)
+        print(f"lap {n}: {len(lap)} samples, {lap['distance_m'].iloc[-1]:.0f} m, top {lap['speed_kmh'].max():.0f} km/h, "
+              + ", ".join(f"{name} {mine[name].get(n, np.nan)}" for name in TRAPS if name in mine))
+    ax.set_xlabel("lap distance (m)")
+    ax.set_ylabel("speed (km/h)")
+    ax.set_title(f"{event} race, {acronym}: car speed by lap distance; markers right of each lap are its "
+                 "timing speeds (v i1, s i2, ^ trap)", fontsize=9, loc="left")
+    ax.legend(fontsize=8, frameon=False, ncol=2)
+    out = OUT / f"{slug(event)}_trace.png"
+    fig.savefig(out, dpi=150, bbox_inches="tight")
+    print(f"saved {out.relative_to(ROOT)}")
+
+
 def fit(event: str) -> None:
     lv = np.load(OUT / f"{slug(event)}_levels.npz")
     ft = np.load(OUT / f"{slug(event)}_features.npz")
@@ -516,13 +560,13 @@ def score(readings: Path, n_perm: int = 10000) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["levels", "corners", "features", "frozen", "carcheck", "fit", "score"])
+    ap.add_argument("step", choices=["levels", "corners", "features", "frozen", "carcheck", "trace", "fit", "score"])
     ap.add_argument("--event", default="China", choices=list(EVENTS))
     ap.add_argument("--readings", type=Path, default=ROOT / "data" / "gauge" / "readings_2026.csv")
     args = ap.parse_args()
     if args.step == "score":
         return score(args.readings)
-    {"levels": levels, "corners": corners, "features": features, "frozen": frozen, "carcheck": carcheck, "fit": fit}[args.step](args.event)
+    {"levels": levels, "corners": corners, "features": features, "frozen": frozen, "carcheck": carcheck, "trace": trace, "fit": fit}[args.step](args.event)
     return 0
 
 

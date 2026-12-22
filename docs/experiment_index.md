@@ -71,6 +71,7 @@ Test suite: about 200 tests (12 minutes); every patch ran it first.
 | 12-22 | ERS-Lens Gauge: battery charge from speed, against broadcast battery graphics (G0) | gate not met: 44 readings from 3 drivers, 4 drivers needed; never scored against real charge | `scripts/gauge.py`, `results/gauge` |
 | 12-22 | Observability atlas 2026: where could charge show in the speed trace? | P1 not held (13 of 20, 16 needed); P2 held (15 of 20, 10 needed) | `scripts/atlas.py`, `results/atlas` |
 | 12-22 | Observability atlas 2027 | B1 held (20 and 15 of 20, 12 needed); B2 held (19 and 19 of 20, 18 needed) | `scripts/atlas_2027.py`, `results/atlas_2027` |
+| 12-23 | The FIA's power-reduction limit in the solver (PF1-PF5): does it explain the size error? | rule audited and solver built; predictions fixed, real circuits not yet run | `scripts/power_fall.py`, `results/power_fall` |
 | 12-23 | Blind battery test on a real electric race car (EV1-EV4) | method and marks fixed; no real data yet; on 300 simulated cars the median error is 3.3% | `scripts/blind_ev.py`, `results/blind_ev` |
 
 - 2026-11-21: paper draft 9 (new section 8, From Model to Tool: energy price, limit advisor with Figure 5, instant advisor, FIA calls; 48 judged, 26 held, 22 not; `scripts/paper_figures.py` adds `docs/paper_advisor.png`).
@@ -83,6 +84,7 @@ Test suite: about 200 tests (12 minutes); every patch ran it first.
 - Calibrated, the forecast says how sure it is: a probability of clipping (Brier 0.144, better than the hard
   rule's 0.1875) and a corrected size with an 80% range (13 of 16 inside), leave-one-race-out (log 2026-12-02).
 - The model orders circuits by harvesting difficulty as the FIA does (LA2, 0.86), though it overstates the size.
+- Under test: the solver ignored the FIA's limit on how fast power may be cut (C5.12.6-7); 101 of 119 full-throttle runs of the published laps break it (PF1-PF5, log 2026-12-23).
 - Untested: battery not full at the line, deployment held back by teams, slipstream.
 - Out of sample: 3 of 3 judged calls right (Mexico City no clip; Las Vegas and Abu Dhabi clip; O1 held at 2 of 2). Qatar was called automatically before its race (clip, 19.9 km/h) and closed unjudged: its reference lap split the main straight, so the call was made on the wrong stretch, where the lap checks kept 2 of 945 race laps. The job's first judgement on those 2 laps is voided into the record (log 2026-11-30).
 

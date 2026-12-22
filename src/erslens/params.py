@@ -43,6 +43,9 @@ class CarParams:
     harvest_taper: bool = False
     # Lift-and-coast commands in the DP's grid (research log, 2026-11-14); off reproduces earlier runs.
     lift_coast: bool = False
+    # How fast ERS-K electrical power may fall at full throttle, W per s (C5.12.6-C5.12.7: 50 or 100 kW/s
+    # by circuit). Infinite, as in every run before 2026-12-23, ignores the rule.
+    power_fall_w_per_s: float = float("inf")
 
     def with_(self, **changes) -> "CarParams":
         return replace(self, **changes)

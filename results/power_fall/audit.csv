@@ -1,0 +1,37 @@
+event,cap_kw,rate_kw_per_s,runs,illegal_runs,worst_excess_kw
+Australia,250,50,6,5,573.8
+Australia,350,50,6,5,640.3
+China,250,100,6,5,355.3
+China,350,100,6,6,361.9
+Japan,250,100,5,4,573.5
+Japan,350,100,5,4,663.9
+Miami,250,100,4,3,346.9
+Miami,350,100,4,3,194.6
+Canada,250,100,6,6,532.8
+Canada,350,100,6,6,592.8
+Monaco Grand Prix,250,100,4,0,0.0
+Monaco Grand Prix,350,100,4,0,0.0
+Barcelona Grand Prix,250,100,8,8,567.0
+Barcelona Grand Prix,350,100,8,7,641.1
+Austria,250,100,6,6,547.0
+Austria,350,100,6,6,632.2
+British Grand Prix,250,50,6,5,362.0
+British Grand Prix,350,50,7,5,361.9
+Belgium,250,50,8,4,214.8
+Belgium,350,50,8,4,214.7
+Hungarian Grand Prix,250,100,8,8,560.1
+Hungarian Grand Prix,350,100,8,8,641.9
+Dutch Grand Prix,250,100,6,6,571.7
+Dutch Grand Prix,350,100,6,6,661.9
+Italian Grand Prix,250,50,6,5,217.4
+Italian Grand Prix,350,50,6,5,220.3
+Spanish Grand Prix,250,100,9,9,360.9
+Spanish Grand Prix,350,100,9,9,360.9
+Azerbaijan Grand Prix,250,50,8,6,364.7
+Azerbaijan Grand Prix,350,50,8,6,364.6
+Bahrain Grand Prix,250,100,8,8,362.0
+Bahrain Grand Prix,350,100,8,8,362.0
+Singapore Grand Prix,250,100,7,7,362.0
+Singapore Grand Prix,350,100,7,7,362.0
+United States Grand Prix,250,100,7,6,347.2
+United States Grand Prix,350,100,7,6,342.7

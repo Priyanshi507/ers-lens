@@ -27,6 +27,7 @@ CARS = {"original": "configs/car_2026.yaml", "low": "configs/car_2026_q_low.yaml
 BOTH_RULES_W = (250e3, 350e3)
 SWEEP_W = (150e3, 200e3, 250e3, 300e3, 350e3, 450e3)
 ACTIVE_W = 1e3
+UNLIMITED_KW_PER_S = 1e9
 FIELDS = ["event", "car", "cap_kw", "lap_s", "dp_pred_s", "converged", "harvest_mj", "superclip_mj",
           "superclip_s", "superclip_m", "longest_superclip_s", "superclip_at_cap_share",
           "peak_superclip_kw", "clip_ratio", "optimality_gap_s", "seconds", "coast_mj", "coast_s", "price_s_per_mj"]
@@ -83,6 +84,11 @@ def main():
     ap.add_argument("--push-lap", action="store_true",
                     help="qualifying push lap: qualifying limit, full battery at the start, free at the end "
                          "(research log, 2026-11-16)")
+    ap.add_argument("--power-fall", choices=["fia", "unlimited"],
+                    help="fia: obey each circuit's limit on how fast electrical power may fall (configs/power_fall_2026.yaml; "
+                         "research log, 2026-12-23); unlimited: the same solver without the limit, as its control")
+    ap.add_argument("--grid", nargs=2, type=float, metavar=("DV", "LEVELS"),
+                    help="speed step in m/s and number of charge levels, in place of 0.125 and 321")
     ap.add_argument("--refine", action="store_true",
                     help="re-solve every solve that failed the convergence rule on the finer grids of "
                          "REFINE_LADDER, into refined.csv; runs.csv and the verdicts are not changed")
@@ -99,6 +105,15 @@ def main():
     events = ["demo"] if args.demo else args.events
     cars = {"original": CARS["original"]} if args.demo else {c: CARS[c] for c in args.cars}
     grid = {"dv": 0.5, "n_soc": 41} if args.quick else {}
+    if args.grid:
+        grid = {"dv": args.grid[0], "n_soc": int(args.grid[1])}
+    rates = {}
+    if args.power_fall:
+        import yaml
+
+        rates = {"demo": 100.0, **yaml.safe_load(Path("configs/power_fall_2026.yaml").read_text())["kw_per_s"]}
+        if args.power_fall == "unlimited":
+            rates = dict.fromkeys(rates, UNLIMITED_KW_PER_S)
     out_dir = Path(args.out)
     (out_dir / "profiles").mkdir(parents=True, exist_ok=True)
     path = out_dir / "runs.csv"
@@ -124,6 +139,8 @@ def main():
             car = car.with_(harvest_per_lap_j=args.recharge_mj * 1e6)
         if args.altitude:
             car = at_altitude(car, track)
+        if args.power_fall:
+            car = car.with_(power_fall_w_per_s=rates[e] * 1e3)
         t = time.perf_counter()
         sol = solve_refined(track, car, **grid_kw, **({"soc0_frac": 1.0, "terminal": False} if args.push_lap else {}))
         seconds = time.perf_counter() - t

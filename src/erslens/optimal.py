@@ -182,6 +182,14 @@ class _Compiled:
             self.backward = backward_cuda
 
 
+def compiled(track: Track, car: CarParams, grid: Grid, terminal: bool) -> _Compiled:
+    if np.isfinite(car.power_fall_w_per_s):
+        from .power_fall import CompiledLegal
+
+        return CompiledLegal(track, car, grid, terminal)
+    return _Compiled(track, car, grid, terminal)
+
+
 def _attempt(c: _Compiled, car: CarParams, track: Track, soc0: float, price: float):
     values, v_end = c.backward(soc0, price)
     cmd, start_cost = c.forward(values, v_end, soc0, price)
@@ -228,7 +236,7 @@ def solve(track: Track, car: CarParams, grid: Grid | None = None, soc0_fracs=(0.
     car = dp_car(car)
     track = start_at_slowest_point(track, car)
     grid = grid or default_grid(car)
-    c = _Compiled(track, car, grid, terminal)
+    c = compiled(track, car, grid, terminal)
     budget = car.harvest_per_lap_j
 
     best = None
@@ -265,7 +273,7 @@ def solve_refined(track: Track, car: CarParams, dv: float = 0.125, n_soc: int = 
     coarse = solve(track, car, soc0_fracs=(soc0_frac,), max_bisect=10, terminal=terminal)
     rc = dp_car(car)
     tr = start_at_slowest_point(track, rc)
-    c = _Compiled(tr, rc, grid_with(rc, dv, n_soc), terminal)
+    c = compiled(tr, rc, grid_with(rc, dv, n_soc), terminal)
     budget = rc.harvest_per_lap_j
     attempt = _Bounded(lambda price: _attempt(c, rc, tr, soc0_frac * rc.es_capacity_j, price), budget)
     price = coarse.harvest_price_s_per_j

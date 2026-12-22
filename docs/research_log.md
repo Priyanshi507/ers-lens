@@ -5390,3 +5390,52 @@ tests/test_readme_findings.py now rebuilds these sentences from the result files
 Not recomputed today: finding 7's rows on elevation, harvest power and the parametric fits, and finding 8's car calibration.
 Not covered by a test: finding 8's S1-S7 table (read against its verdict files by hand
 today, no difference found) and the GPU timings (same).
+
+## 2026-12-23 (night): The model's optimal laps break an FIA rule; the rule added to the solver, PF1-PF5 fixed before any run
+
+Why the model's speed loss is too large has been open since 2026-11-14. Comparing its laps with real race laps on the measured
+straight (exploratory, saved profiles, no new solve): the model's car reaches a higher top speed (median 15 km/h over the 11
+races where real cars clip) and then switches in one 5 m step from full deployment to full harvesting. At Barcelona real cars
+reach the braking point still at their top speed (median loss 1 km/h); the model loses 24 km/h.
+
+A real car may not switch like that. Section C Issue 21 (19 October 2026), read again today in the FIA's PDF:
+- C5.12.4: at the start of a power-limited period, power demand may be cut by at most 150 kW, and that cut is held for 1 s.
+- C5.12.5: demand may not rise again within the period, except with Boost.
+- C5.12.6: while the ERS-K gives more than 100 kW DC, demand may fall by at most 50 kW in any 1 s where the power-limited
+  distance exceeds 3500 m, 100 kW elsewhere.
+- C5.12.7: ERS-K power may not fall faster than that, except where that rate would already take it below 100 kW, below
+  210 km/h, off power, in a gearshift, or to meet the taper of C5.2.8.
+This rule was read on 2026-11-03 and its rates noted for every race, and on 2026-11-21 as "not modelled" at Las Vegas. It was never
+put into the dynamic programme, and the README spoke of "the model's 50 kW/s ramp", which only the parametric fit and a stress test
+have. That sentence was wrong for the Strategy Lab.
+
+Audit of the published laps (scripts/power_fall.py audit; results/power_fall/audit.csv; original car, results/fia_fix_calendar_c):
+of the full-throttle runs of 1.5 s or more, 101 of 119 cut power faster than C5.12.6-7 allows under the 350 kW limit (101 of 118 under
+250 kW), at 17 of 18 circuits; only Monaco has none. The 150 kW first cut is granted. Under other readings (mechanical instead of
+electrical power, no speed exemption, a larger first cut, a 50 kW tolerance, a point-by-point test) the count was 98 to 106, always
+17 circuits. Every result from these solves (findings 8 to 14, the energy price, the limit advisor, the 2027 forecast) is therefore
+the optimum of a car freer than the rules allow. What that changes is not known yet and is what the runs below measure.
+
+A second difference, found on the way and not changed tonight: the 350 kW of C5.2.7 and the taper of C5.2.8 are electrical DC power. The model
+applies them at the wheels, so it deploys up to 368 kW DC (5% too much) and harvests at most 315 kW DC (10% too little). It is left for a
+separate, later test so that one thing changes at a time.
+
+The solver (src/erslens/power_fall.py) gains the previous point's electrical power as a third state. It uses the most lenient
+reading: power is free at the start of each full-throttle run and may rise again. So it measures the least the rule can do. Checked on
+the synthetic demo circuit only, no real circuit solved: with the limit set out of reach it gives the old solver's lap (72.047 s, same
+grid); at 100 and 50 kW/s the laps are 72.108 and 72.212 s, and no run breaks the rule against 6 of 6 before. On the run's own grid
+(0.25 m/s, 161 levels) the 100 kW/s lap is 72.089 s, 0.018 s from its replay, with a proven gap of 0.004 s.
+
+Run: 18 circuits, original car, both caps, race limits, with the rule (results/power_fall/on) and with the same solver and grid (0.25 m/s,
+161 charge levels) without it (results/power_fall/off). Japan on its rebuilt track. Judged once by scripts/power_fall.py judge. Before the
+run, on the recorded laps with Japan rebuilt: median size ratio 1.90 over the 11 races where real cars clip, mean size error 11.1 km/h
+over 16 races, 13 of 16 calls right.
+- PF1: all 36 laps with the rule converge (0.05 s) and none breaks it. If this fails the rest is not judged.
+- PF2: the median ratio of model to real speed loss, over the races where half or more of real laps clip, is below 1.5.
+- PF3: the mean size error over the 16 races falls by a quarter or more.
+- PF4: the clip-or-not call is right at 14 or more of 16.
+- PF5: finding 9 survives: C1 (more super-clipping energy under 350 kW at 15 or more of 18) and C3 (never slower by more than 0.02 s).
+Not certain, and said now: after the ramp a car may still go to full harvesting, only later, so the loss at the end of the straight could
+stay as large. Reported beside the verdicts, not tested: the ranking (Spearman), lap times and energy moved. The recorded verdicts
+of Y1, Y2, C1-C3 stay as recorded; the 2027 forecast stays frozen. If PF2 or PF3 fails, the rule is still kept for later solves, because
+it is the rule.

@@ -631,6 +631,7 @@ scripts/
     lift_real.py            finding 13: real lift-and-coast against the model
     quali_test.py           finding 8: a qualifying push lap against real qualifying laps
     atlas.py, atlas_report.py, atlas_bound.py    finding 14: the 2026 observability map
+    power_fall.py           the FIA's limit on cutting power: audit of the published laps, and its test (PF1-PF5)
     atlas_2027.py, atlas_2027_report.py          finding 14: the same map under the 2027 rules
     check_tracks.py         every saved track against the FIA's circuit length
     export_rules.py         the site's rule checker (site/rules.html) from committed results
@@ -690,6 +691,14 @@ set `ERSLENS_SOURCE=openf1`. On six races both sources hold, the two agree on ev
 
 ## Limitations
 
+- **The solver's laps break one FIA rule, found 2026-12-23.** At full throttle a car may cut electrical power by only 50 or
+  100 kW per second, by circuit, until it is below 100 kW (C5.12.6-C5.12.7). The solver switches from full deployment to
+  full harvesting at once. In the published laps of finding 9, 101 of 119 full-throttle runs, at 17 of 18 circuits, break
+  the rule (`python scripts/power_fall.py audit`). The solves behind findings 8 to 14 all ignore it, so they describe a freer
+  car than the rules allow, and it may be part of why the model's speed loss is too large. The rule is now in the solver
+  (`src/erslens/power_fall.py`); its effect on real circuits is predicted in the research log and not yet run.
+- The 350 kW limits are electrical power in the rules (C5.2.7, C5.2.8); the solver applies them at the wheels, so it deploys
+  up to 5% too much and harvests up to 10% too little. Not yet corrected.
 - Japan's track, found 2026-12-20: the qualifying lap it was built from is 7% short in the public data. Every model
   result at Japan solved before that date (in findings 8, 9, 12 and 13, and in the energy price and limit advisor) used
   it. All of them were re-run on the rebuilt track on 2026-12-22 and judged beside the records. One verdict would change:
@@ -722,10 +731,7 @@ set `ERSLENS_SOURCE=openf1`. On six races both sources hold, the two agree on ev
 - The MGU-K taper formula (1800 − 5v kW below 340 km/h, 6900 − 20v kW from 340 to 345 km/h)
   is article C5.2.8 of the FIA 2026 F1 Regulations, Section C, Issue 21 (19 October 2026), as in
   the [2024 Issue 6](https://www.fia.com/sites/default/files/fia_2026_formula_1_technical_regulations_pu_-_issue_6_-_2024-03-29.pdf).
-  The model's 50 kW/s ramp is the rule only at some races: C5.12.6 limits the reduction to 50 kW
-  per second where the FIA's power-limited distance exceeds 3500 m and 100 kW elsewhere (each
-  race's document states which). The data reject a ramp as a description of clipping either
-  way, and the power-drop estimator depends on neither.
+  The power-drop estimator (finding 2) does not depend on it.
 - Results cover full-throttle straights only; one straight per circuit. A straight that
   crosses the start/finish line is measured whole only with `--rebase` (finding 3); one that
   ends in a fast corner cannot be measured.

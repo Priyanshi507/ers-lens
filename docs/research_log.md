@@ -5364,3 +5364,29 @@ The README said of finding 14 that a battery half full and one three-quarters fu
 overstatement: the atlas compares neighbouring levels, and the band blind at 12 of 20 circuits is 2.5 against 3 MJ, not
 2 against 3 MJ. Compared directly, with the same mark (2 km/h over 5% of the lap), 2 and 3 MJ look the same at 5 of 20
 circuits: Austria, Barcelona, Italy, Monaco and Spain. The sentence is corrected. No result, prediction or verdict changes.
+
+## 2026-12-23 (later): Audit of the public text against the result files; eight statements corrected
+
+After the correction above, findings 3 to 6 and 8 to 13, the forecasts, the calibration scores and the team comparison in the
+README were recomputed from the committed result files with new code. No result, prediction or verdict changes. Corrected:
+
+1. Finding 3 and its rows in finding 7: the permutation tests are one-sided and the text did not say so. One-sided p = 0.51
+   (seven races) and 0.12 (season); two-sided they are 0.94 and 0.27. The season test has 14 races, without Australia, and
+   gives 0.06 with FastF1's Australia added. The conclusion, no significant difference, is the same either way.
+2. Finding 3: Spearman between straight length and clip share over 14 races is 0.83, not 0.84.
+3. Finding 4: the difference between Gasly and Colapinto in China did not "disappear" after cleaning. One of Gasly's laps passes
+   the checks, against 19 of Colapinto's, so they cannot be compared at that race.
+4. Finding 6: Canada's lower quartile of time lost is 0.16 s, not 0.17 s (rounded twice).
+5. Finding 8: Qatar was closed because its reference lap split the main straight, so its call was made on the wrong stretch
+   (entry of 2026-11-30). The README gave only the 2 clean laps. Abu Dhabi, judged on 2026-12-06, was missing and is added.
+6. Finding 9: the largest proven gap is 0.01255 s, so "within 0.0125 s" becomes "within 0.013 s".
+7. Finding 13: the range of 3-23% by race is over the 16 races with at least 20 clean laps. Britain, with 18, is at 39%.
+8. Dataset card and forecast page: forecasts.csv has 4 rows, not 3; Mexico City was called after its race but before its data
+   was opened, so the calls were not all "made before races were run"; not every threshold was written down in advance,
+   and two early hypotheses were stated before their tests but logged only afterwards (finding 7), which the README's opening
+   also overstated; and Qatar's verdict was withdrawn, so "nothing published is ever edited" was too strong.
+
+tests/test_readme_findings.py now rebuilds these sentences from the result files and fails if the README differs by a digit.
+Not recomputed today: finding 7's rows on elevation, harvest power and the parametric fits, and finding 8's car calibration.
+Not covered by a test: finding 8's S1-S7 table (read against its verdict files by hand
+today, no difference found) and the GPU timings (same).

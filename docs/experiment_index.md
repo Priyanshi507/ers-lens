@@ -84,7 +84,7 @@ Test suite: about 200 tests (12 minutes); every patch ran it first.
   rule's 0.1875) and a corrected size with an 80% range (13 of 16 inside), leave-one-race-out (log 2026-12-02).
 - The model orders circuits by harvesting difficulty as the FIA does (LA2, 0.86), though it overstates the size.
 - Untested: battery not full at the line, deployment held back by teams, slipstream.
-- Out of sample: 2 of 2 judged (Mexico City no clip, Las Vegas clip; O1 holds). Qatar was called automatically before its race (clip, 19.9 km/h) but could not be measured: the lap checks kept 2 of 945 race laps, below the 20-lap floor. The job's first judgement on those 2 laps is voided into the record (log 2026-11-30).
+- Out of sample: 3 of 3 judged calls right (Mexico City no clip; Las Vegas and Abu Dhabi clip; O1 held at 2 of 2). Qatar was called automatically before its race (clip, 19.9 km/h) and closed unjudged: its reference lap split the main straight, so the call was made on the wrong stretch, where the lap checks kept 2 of 945 race laps. The job's first judgement on those 2 laps is voided into the record (log 2026-11-30).
 
 ## 4. Errors found and how each was handled
 

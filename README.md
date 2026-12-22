@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/1398479036.svg)](https://doi.org/10.5281/zenodo.24238737)
 
-**Live site: [priyanshi507.github.io/ers-lens](https://priyanshi507.github.io/ers-lens/)**, how much lap time each 2026 F1 car lost to clipping, race by race and lap by lap. **[Rule checker](https://priyanshi507.github.io/ers-lens/rules.html)**: pick any two energy rules (2026 race or qualifying lap under either super-clipping limit, lift-and-coast, the 2027 rules) and see what changes at each circuit, beside what real cars did. **[Race forecasts](https://priyanshi507.github.io/ers-lens/forecasts.html)**: every race called before it is run and judged after it, read live from `predictions/`. **Open dataset**: [Kaggle](https://www.kaggle.com/datasets/zenithbyte/f1-2026-battery-clipping) and [`results/dataset`](results/dataset) (16 races, 8,018 clean laps with team and power unit, FIA limits, model calls and forecasts; CC BY-NC-SA 4.0; `python scripts/export_dataset.py`).
+**Live site: [priyanshi507.github.io/ers-lens](https://priyanshi507.github.io/ers-lens/)**, how much lap time each 2026 F1 car lost to clipping, race by race and lap by lap. **[Rule checker](https://priyanshi507.github.io/ers-lens/rules.html)**: pick any two energy rules (2026 race or qualifying lap under either super-clipping limit, lift-and-coast, the 2027 rules) and see what changes at each circuit, beside what real cars did. **[Race forecasts](https://priyanshi507.github.io/ers-lens/forecasts.html)**: each race's call, the time it was made and the verdict, read live from `predictions/`. **Open dataset**: [Kaggle](https://www.kaggle.com/datasets/zenithbyte/f1-2026-battery-clipping) and [`results/dataset`](results/dataset) (16 races, 8,018 clean laps with team and power unit, FIA limits, model calls and forecasts; CC BY-NC-SA 4.0; `python scripts/export_dataset.py`).
 
 **What public telemetry can and cannot reveal about 2026 Formula 1 energy management.**
 
@@ -31,7 +31,7 @@ every solve carries a proven optimality gap, the change moves harvesting from li
 super-clipping at 17 of 17 circuits that use it (finding 13). Real 2026 race laps, measured the same
 way, barely lift and coast at all (9.3% of laps, for about a second): on long straights they lose
 speed at full throttle instead, which is what super-clipping looks like from outside, though public
-data cannot separate it from deployment fading. Every prediction was written before its test; those that failed are reported with
+data cannot separate it from deployment fading. Every prediction was stated before its test; those that failed are reported with
 those that held, and a forecast for 2027 is dated before any 2027 race (finding 12).
 
 ## Key findings
@@ -92,7 +92,7 @@ Reproduce: `python scripts/energy_validate.py` (checked against this text by
 
 Measured on each circuit's longest interior straight. Normalised by straight length, cars
 spent 34.7% of the straight losing speed at full throttle before the FIA's Miami changes and
-34.1% after (exact permutation test with races as the unit, p = 0.51).
+34.1% after (exact permutation test with races as the unit, one-sided p = 0.51).
 
 ![Clipping before and after the Miami rule changes](docs/multi_race_R.png)
 
@@ -114,10 +114,11 @@ held at 2 of 8 measurable races.
 | Singapore | 590 m | 271 | 0% | 0.0 s |
 
 Britain (18), the Netherlands (4) and Hungary (0 clean laps) had too few laps to measure.
-The before/after comparison with all races (E2) is still not significant (p = 0.12), but it
-is no longer informative: every race with almost no clipping comes after Miami, so circuit
+The before/after comparison over the 14 measurable races (E2) is still not significant (one-sided
+p = 0.12; 0.06 with Australia, which OpenF1 does not hold in full, added from FastF1), but it is no
+longer informative: every race with almost no clipping comes after Miami, so circuit
 and rule period cannot be separated. Clipping rises with the length
-of the measured straight (Spearman 0.84 over 14 races).
+of the measured straight (Spearman 0.83 over 14 races).
 
 **Whole straights: part of that failure was the measurement.** The method skipped any straight
 crossing the start/finish line, because lap distance resets there. Re-cutting every lap at the
@@ -140,8 +141,9 @@ long, and genuinely rare where none is.
 
 Physical plausibility checks (sample gaps, frozen or stale speed, braking into the corner,
 flat-out run length) kept **2,924 of 6,400** candidate race laps. Without them, Shanghai
-data suggested Gasly clipped on 24% of laps against 94% for teammate Colapinto in the same
-car; after cleaning, the difference disappeared. It came from corrupted telemetry.
+data suggested Gasly clipped on 24% of 45 laps against 94% of 48 for teammate Colapinto in the
+same car. The checks reject all but one of Gasly's laps and keep 19 of Colapinto's, so that
+difference rested on laps that fail them, and the two cannot be compared at that race.
 
 ### 5. Neural networks trained in simulation can be confidently wrong
 
@@ -188,7 +190,7 @@ difference.
 | Australia | 0.13 s | 0.08–0.21 s |
 | China | 0.33 s | 0.20–0.46 s |
 | Miami | 0.28 s | 0.18–0.50 s |
-| Canada | 0.25 s | 0.17–0.34 s |
+| Canada | 0.25 s | 0.16–0.34 s |
 
 Accuracy is about ±0.06 s per lap, measured on simulated laps that deliberately break the
 method's assumptions (constant pre-clip power, gradual clipping, uphill road); the method
@@ -213,7 +215,7 @@ All were stated before their tests; ten were also recorded in the research log b
 
 | Hypothesis | Result |
 | --- | --- |
-| Clipping share falls after the Miami changes | Not supported (34.7% vs 34.1%, p = 0.51) |
+| Clipping share falls after the Miami changes | Not supported (34.7% vs 34.1%, one-sided p = 0.51) |
 | Harvest power after clipping rises after Miami | Not supported |
 | Elevation correction moves Austria and Spa towards flat circuits | Not supported |
 | Deployment before clipping rose after Miami (held-out test: every later race ≥ 0.45) | Not confirmed (Italy 0.40) |
@@ -223,7 +225,7 @@ All were stated before their tests; ten were also recorded in the research log b
 | Time lost tracks the electric power drop (Spearman ≥ 0.4) | Not held (0.30); the check ignored clipping duration, against which Spearman is 0.54–0.88 |
 | Parameter ambiguity in time lost is under 10% | Not held (about 17%) |
 | E1: at least 80% of clean laps clip at every new race (11 races, out of sample) | Not held (2 of 8 measurable races) |
-| E2: still no before/after Miami difference with all races | Held (p = 0.12), but confounded by circuit |
+| E2: still no before/after Miami difference with all races | Held (one-sided p = 0.12), but confounded by circuit |
 | E3: median time lost 0.05–0.50 s at every new reported circuit | Not held (1 of 7) |
 
 ### 8. Strategy Lab: the lap-time-optimal strategy clips
@@ -290,8 +292,11 @@ City the model, solved from the qualifying track before the race data was opened
 (0.86 km/h); real cars clipped on 18% of 625 clean laps, median 1.0 km/h. At Las Vegas, predicted
 before the race, it said clip (24.1 km/h); real cars clipped on 90% of 194 clean laps, median
 12.0 km/h. O1 needed 2 of 3 races and holds at 2 of 2; the size is again about twice too large.
-Qatar was called automatically before its race (clip, 19.9 km/h) but could not be measured: the lap
-checks kept 2 of its 945 race laps, below the 20-lap floor used for every race.
+Qatar was called automatically before its race (clip, 19.9 km/h) and is not judged: its reference lap
+split the main straight at the line, so the call was made on the wrong stretch, where the lap checks
+kept 2 of 945 race laps (since fixed; research log 2026-11-30). Abu Dhabi, the first race called with a
+probability, was called to clip (92%, drop 12 km/h, 80% range 2.0-24.4) and did: 88% of 690 clean laps,
+median 7.0 km/h. That makes 3 of 3 judged calls right, too few to say how good the calls are.
 
 Is the size error a race effect? The model's track and car are a qualifying lap's, but its lap must
 end at the charge it started with, as in a race. A qualifying push lap solved as driven (qualifying
@@ -337,7 +342,7 @@ FIA's per-race Power Unit Information document
 ([`configs/rules_2026_races.yaml`](configs/rules_2026_races.yaml)).
 
 These results are the certified re-run (results/fia_fix_calendar_c and results/fia_fix_c,
-2026-11-14): every solve is proven within 0.0125 s of the best lap on the model. Against the
+2026-11-14): every solve is proven within 0.013 s of the best lap on the model. Against the
 previous run only F4 changed (held to not held). The harvest correction (2026-11-13): the model had applied the MGU-K's
 speed taper, which the rules apply only to propulsion (C5.2.8), to harvesting as well; it now
 limits harvesting by the absolute 350 kW (C5.2.7). Against the tapered runs it changed no verdict,
@@ -469,7 +474,7 @@ it (`results/forecast_2027_lc.csv`).
 
 Real cars barely do it. Measured over the whole lap in real race telemetry (throttle below 20% with
 no brake, into a braking zone, 60 m or more), a clean race lap lift-and-coasts on 9.3% of laps
-over 17 races (3-23% by race), for about a second when it does. On long straights real cars slow
+over 17 races (3-23% at the 16 with at least 20 clean laps), for about a second when it does. On long straights real cars slow
 at full throttle instead (finding 3), which is what super-clipping looks like from outside; public
 data cannot tell it from deployment fading. The model's coasting therefore does not match real cars (RL1, RL2 and RL4 not held;
 `scripts/lift_real.py`), and coasts shorter than about 0.7 s cannot be seen at the telemetry's ~4 Hz.

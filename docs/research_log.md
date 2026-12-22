@@ -5172,3 +5172,14 @@ Speed or rpm changes were counted in 10 s bins for all 22 cars of the 2026 Hunga
   so the first draft of the OpenF1 report was wrong to say that rpm kept changing. Laps 1 to 5 are sound.
 
 Not checked yet: that OpenF1's own rows stall at the same moment.
+
+## 2026-12-22 (later): Both data faults confirmed, and the Japan pole lap explained
+
+- **Hungary, OpenF1's own rows** (session 11342, downloaded fresh; drivers 1, 12, 16, 44 and 63): 3.4 to 3.7
+  speed or rpm changes a second from 13:10 to 13:12 UTC, 1.1 to 1.3 from 13:12 to 13:14. The stall at 13:12:00
+  is in both public copies.
+- **Japan qualifying, car 12, lap 11** (pole, 88.778 s): OpenF1's speeds integrate to 5,388 m; the next seven
+  drivers' fastest laps give 5,749 to 5,786 m. In the FastF1-derived copy (5,390 m) speed is 189 km/h and rpm
+  11,535 on every sample from 62.97 s to the end of the lap (06:50:04 to 06:50:29 UTC), throttle reads 104,
+  which is not a percentage, and the position channel still moves 1.76 km. So the last 26 s of the lap were never
+  measured. This is why the track built from it was 7% short (2026-12-20). The rebuilt track does not use it.

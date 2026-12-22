@@ -109,3 +109,10 @@ def test_readme_totals_and_price_come_from_the_rebuilt_runs(tmp_path):
     price = pd.read_csv(root / "energy_price_85/runs.csv").set_index("event").price_s_per_mj[jr.REDONE]
     assert f"about {price:.2f} s a lap at Japan" in readme
     assert jr.check_rest(jr.NEW / "rest")["passed"]
+
+
+def test_conformal_intervals_on_the_rebuilt_track():
+    import conformal
+
+    pred = pd.read_csv(jr.NEW / "rest/surrogate/conformal_predictions.csv")
+    assert len(pred) == 180 and conformal.verdicts(pred) == {"CP1": (0.906, True), "CP2": (4.22, True)}

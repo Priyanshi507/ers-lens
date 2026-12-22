@@ -5311,3 +5311,13 @@ Two notes. The networks were rerun with the versions in requirements-lock.txt; t
 predictions to the last digit. With a newer JAX (0.12.1) the same data give 0.72 for ML3 instead of 0.66, so ML3's size
 depends on numerical detail and should be quoted loosely; its verdict does not. And Y1 stays the only verdict that the
 corrected track would change. CP1 and CP2 (conformal intervals) take longer to compute and follow in their own entry.
+
+## 2026-12-23: Honest error bars with Japan on the rebuilt track: CP1 and CP2 still hold
+
+The last item of the plan of 2026-12-22. `conformal.nested`, unchanged, was run on the limit advisor's solves with only
+Japan replaced, with the versions in requirements-lock.txt; the held-out circuits were split over two processes, which
+changes no fit (the means equal the ML run's to the last digit).
+- CP1 held: the 90% intervals cover 90.6% of held-out rows (91.7% recorded; bar 80-97%).
+- CP2 held: median half-width 4.22 s (4.24 recorded; bar 5.0).
+Uneven by circuit as before: Belgium 4 of 9 limits covered, Miami 5 of 9.
+Every Japan result named in the plan has now been repeated. Y1 is the only verdict the corrected track would change.

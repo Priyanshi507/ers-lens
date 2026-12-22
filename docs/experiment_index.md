@@ -65,7 +65,8 @@ Test suite: about 200 tests (12 minutes); every patch ran it first.
 | 12-15 | Power-unit health monitor, second design (A2) | V1 passed; C1 failed (1 of 4 incident windows ready, 3 needed); detector not run, no PH verdict | log 2026-12-15 |
 | 12-16 | Power-unit health monitor, third design (A3), to be judged on 2027 races | development run 1: no alarm level meets the false-alarm target; a tyre bug fixed; corrected run still to do | `scripts/pu_health_a3_explore.py`, log 2026-12-16 |
 | 12-16 | Blind 2027 test of public energy estimators | registered, not yet run | log 2026-12-16 |
-| 12-20 | Track check against the FIA's circuit lengths | 19 tracks at 0.980-1.015 of the official length; Japan 0.927, rebuilt; re-run planned 12-22 | `scripts/check_tracks.py`, `scripts/japan_rebuilt.py` |
+| 12-20 | Track check against the FIA's circuit lengths | 19 tracks at 0.980-1.015 of the official length; Japan 0.927, rebuilt | `scripts/check_tracks.py` |
+| 12-22 | Japan re-run on the rebuilt track: hindcast and 2027 forecast | China check exact; Japan's model drop 28.7 to 42.1 km/h (real 46.0); Y1 0.58 to 0.66, recorded verdict unchanged; Y2, C1-C3 and the forecast unchanged; other Japan runs planned | `scripts/japan_rebuilt.py`, `results/japan_rebuilt` |
 | 12-22 | ERS-Lens Gauge: battery charge from speed, against broadcast battery graphics (G0) | gate not met: 44 readings from 3 drivers, 4 drivers needed; never scored against real charge | `scripts/gauge.py`, `results/gauge` |
 | 12-22 | Observability atlas 2026: where could charge show in the speed trace? | P1 not held (13 of 20, 16 needed); P2 held (15 of 20, 10 needed) | `scripts/atlas.py`, `results/atlas` |
 | 12-22 | Observability atlas 2027 | B1 held (20 and 15 of 20, 12 needed); B2 held (19 and 19 of 20, 18 needed) | `scripts/atlas_2027.py`, `results/atlas_2027` |

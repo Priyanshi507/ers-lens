@@ -1,5 +1,6 @@
 import shutil
 import sys
+from pathlib import Path
 
 import pandas as pd
 import pytest
@@ -20,6 +21,20 @@ def recorded(tmp_path):
         runs = pd.read_csv(old / "runs.csv")
         runs[runs.event.isin([jr.CHECK, jr.REDONE])].to_csv(tmp_path / name / "runs.csv", index=False)
     return tmp_path
+
+
+@pytest.fixture
+def recorded_rest(recorded):
+    folders = {**jr.REST, "forecast_lc": "forecast_2027_lc_a"}
+    for name, old in folders.items():
+        old = Path("results") / old
+        (recorded / "rest" / name / "profiles").mkdir(parents=True)
+        for e in (jr.CHECK, jr.REDONE):
+            for p in (old / "profiles").glob(f"{e}_*.npz"):
+                shutil.copy(p, recorded / "rest" / name / "profiles")
+        runs = pd.read_csv(old / "runs.csv")
+        runs[runs.event.isin([jr.CHECK, jr.REDONE])].to_csv(recorded / "rest" / name / "runs.csv", index=False)
+    return recorded
 
 
 def test_recorded_solves_pass_the_check_and_change_nothing(recorded):
@@ -50,3 +65,33 @@ def test_only_japan_is_replaced(recorded):
     out = jr.compare(recorded)["hindcast"]
     assert out["rebuilt"]["japan_model_drop_kmh"] != out["recorded"]["japan_model_drop_kmh"]
     assert out["rebuilt"]["japan_real_drop_kmh"] == out["recorded"]["japan_real_drop_kmh"]
+
+
+def test_the_tree_of_recorded_solves_gives_the_papers_numbers(recorded_rest, tmp_path):
+    from paper_numbers import numbers
+
+    assert jr.check_rest(recorded_rest / "rest")["passed"]
+    root = jr.tree(tmp_path / "tree", recorded_rest)
+    new, old = numbers(root), numbers()
+    assert new.keys() == old.keys()
+    for k in old:
+        assert new[k] == pytest.approx(old[k]), k
+
+
+def test_the_tree_covers_every_folder_with_japan_that_the_paper_uses(recorded_rest, tmp_path):
+    root = jr.tree(tmp_path / "tree", recorded_rest)
+    for name in jr.REST.values():
+        runs = pd.read_csv(root / name / "runs.csv")
+        assert len(runs) == len(pd.read_csv(Path("results") / name / "runs.csv")), name
+        assert (runs.event == jr.REDONE).any(), name
+
+
+def test_committed_result_matches_the_readme():
+    import json
+
+    s = json.loads(Path("results/japan_rebuilt/summary.json").read_text())
+    readme = " ".join(Path("README.md").read_text().split())
+    h = s["hindcast"]["rebuilt"]
+    assert s["check"]["passed"] and s["forecast"]["rebuilt"]["japan"]["direction"] == "less"
+    assert f"{h['japan_model_drop_kmh']:.1f} km/h against {h['japan_real_drop_kmh']:.1f} in real laps" in readme
+    assert f"the ranking {h['Y1_spearman']:.2f}" in readme and h["Y2_agree"] == 13

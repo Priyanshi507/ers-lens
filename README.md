@@ -279,8 +279,9 @@ cars do (Spearman 0.58, Y1 not held). Its size matches real cars at China, Japan
 the United States (0.6-1.4 times) and is 1.9-7 times too large at Canada, Azerbaijan, Belgium,
 Italy, Austria and the Netherlands (`scripts/hindcast_2026.py`). A first version of this comparison
 measured the model to the end of the straight, braking included, and reported Spearman 0.79 and 11 of
-16; the correction is in the research log (2026-11-14). Japan was solved on a track later found 7% short (see
-Limitations). The 13 of 16 does not hinge on the two
+16; the correction is in the research log (2026-11-14). Japan was solved on a track later found 7% short;
+on the rebuilt one the model loses 42.1 km/h against 46.0 in real laps (it was 28.7), which would make the ranking 0.66;
+the recorded verdict stands (see Limitations). The 13 of 16 does not hinge on the two
 cut-offs: re-judged at 20 pairs of threshold (2-5 km/h) and race cut (0.3-0.7 of laps), the call
 gets 10 to 15 right and beats the majority call at every pair (`scripts/robustness.py`). So the model is used for the direction in
 which a rule moves super-clipping, not for how much a real car clips or how circuits rank.
@@ -430,7 +431,8 @@ model.
 Where the answer is the same under all eight solves, the forecast is **less** full-throttle speed
 loss on the longest straight in 2027 than in 2026 at 14 circuits: Australia, China, Japan, Miami,
 Canada, Barcelona, Spain, Hungary, Britain, Belgium, the Netherlands, Italy, Azerbaijan and the
-United States. Japan was solved on a track later found 7% short (see Limitations). No direction is forecast at Austria, Bahrain, Singapore and Monaco, and no circuit is
+United States. Japan was solved on a track later found 7% short; solved again on the rebuilt one it is still
+"less" under all eight. No direction is forecast at Austria, Bahrain, Singapore and Monaco, and no circuit is
 forecast to lose more. The ranking of circuits is not forecast: the rule written with the hindcast
 allows directions only once Y1 fails. A first version of this forecast measured speed loss with
 braking included (6 less, 1 more); the correction was made before the forecast was frozen. It is to
@@ -684,8 +686,11 @@ set `ERSLENS_SOURCE=openf1`. On six races both sources hold, the two agree on ev
 
 - Japan's track, found 2026-12-20: the qualifying lap it was built from is 7% short in the public data. Every model
   result at Japan solved before that date (in findings 8, 9, 12 and 13, and in the energy price and limit advisor) used
-  it, and stands as recorded until a re-run is reported beside it. The other 19 tracks checked lie within 2% of the
-  FIA's length. Finding 14 uses the rebuilt track (research log, 2026-12-20 and 2026-12-22).
+  it. The comparison with real races (finding 8), the 250 against 350 kW solves (finding 9) and the forecast (finding 12)
+  were re-run on the rebuilt track on 2026-12-22: Y2 (13 of 16), C1-C3 and all 14 forecast directions are unchanged; the ranking (Y1) rises from 0.58 to 0.66, over its 0.6 mark, but its 95% interval
+  is 0.19 to 0.91 and it falls to 0.59 without one of four races, so Y1 stays recorded as not held and the model is
+  still not used to rank circuits. The other Japan runs are to be repeated the same way. The other 19 tracks checked
+  lie within 2% of the FIA's length. Finding 14 uses the rebuilt track (research log, 2026-12-20 and 2026-12-22).
 - Finding 14 is a map for one model car on optimal laps at half fuel. Real cars differ and real drivers do not drive
   optimal laps, so it shows where charge could be seen, not that anyone can read a rival's battery. Its 2027 part
   assumes the shape of power curves the FIA has not published.

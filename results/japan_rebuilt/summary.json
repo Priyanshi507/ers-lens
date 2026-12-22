@@ -1,0 +1,83 @@
+{
+ "check": {
+  "max_lap_difference_s": 0.0,
+  "max_drop_difference_kmh": 0.0,
+  "passed": true
+ },
+ "hindcast": {
+  "recorded": {
+   "japan_model_drop_kmh": 28.68,
+   "japan_real_drop_kmh": 46.0,
+   "Y1_spearman": 0.579,
+   "Y1_held": false,
+   "Y2_agree": 13,
+   "races": 16,
+   "Y2_held": true
+  },
+  "rebuilt": {
+   "japan_model_drop_kmh": 42.11,
+   "japan_real_drop_kmh": 46.0,
+   "Y1_spearman": 0.659,
+   "Y1_held": true,
+   "Y2_agree": 13,
+   "races": 16,
+   "Y2_held": true
+  }
+ },
+ "forecast": {
+  "recorded": {
+   "japan": {
+    "drop_2026_kmh": 28.68,
+    "drop_2027_median_kmh": 18.21,
+    "change_min_kmh": -21.4,
+    "change_max_kmh": -8.66,
+    "all_converged": "True",
+    "direction": "less"
+   },
+   "less": [
+    "Australia",
+    "Azerbaijan Grand Prix",
+    "Barcelona Grand Prix",
+    "Belgium",
+    "British Grand Prix",
+    "Canada",
+    "China",
+    "Dutch Grand Prix",
+    "Hungarian Grand Prix",
+    "Italian Grand Prix",
+    "Japan",
+    "Miami",
+    "Spanish Grand Prix",
+    "United States Grand Prix"
+   ],
+   "more": []
+  },
+  "rebuilt": {
+   "japan": {
+    "drop_2026_kmh": 42.11,
+    "drop_2027_median_kmh": 35.24,
+    "change_min_kmh": -27.04,
+    "change_max_kmh": -5.56,
+    "all_converged": "True",
+    "direction": "less"
+   },
+   "less": [
+    "Australia",
+    "Azerbaijan Grand Prix",
+    "Barcelona Grand Prix",
+    "Belgium",
+    "British Grand Prix",
+    "Canada",
+    "China",
+    "Dutch Grand Prix",
+    "Hungarian Grand Prix",
+    "Italian Grand Prix",
+    "Japan",
+    "Miami",
+    "Spanish Grand Prix",
+    "United States Grand Prix"
+   ],
+   "more": []
+  }
+ }
+}

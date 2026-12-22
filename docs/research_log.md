@@ -5236,3 +5236,41 @@ No outcome is predicted: the direction the error pushed Japan's numbers is not k
 
 The README now says in Limitations and beside findings 8 and 12 that Japan's model results used the short track; until
 today only this log did.
+
+## 2026-12-22 (later): Japan on the rebuilt track, result, and the plan for its remaining runs
+
+**Result.** Kaggle run at e78fe3b, twenty solves, all converged (largest gap 0.004 s). The check passed exactly: China's
+ten solves repeat the recorded lap times and speed drops with no difference. Beside the records:
+
+| | Recorded, short track | Rebuilt track |
+|---|---|---|
+| Japan, model speed drop (real laps: 46.0 km/h) | 28.7 km/h | 42.1 km/h |
+| Y1, ranking of 16 races (0.6 needed) | 0.58 (95% 0.10 to 0.86) | 0.66 (95% 0.19 to 0.91) |
+| Y2, races where model and real laps agree | 13 of 16 | 13 of 16 |
+| C1, more super-clipping energy under 350 kW | 15 of 18 | 15 of 18 (Japan 3.85 to 4.06 MJ) |
+| C2, more of it below 200 km/h | 13 of 18 | 13 of 18 |
+| C3, no circuit slower | 18 of 18 | 18 of 18 (Japan 0.11 s faster; 0.18 recorded) |
+| 2027 forecast at Japan | less (-21.4 to -8.7 km/h) | less (-27.0 to -5.6 km/h) |
+
+As the plan said, no verdict of record changes and results/forecast_2027.csv is untouched. Y1 with the corrected row
+would have passed. That is reported, not claimed: leaving out Japan, Monaco, Hungary or Singapore puts it at 0.59, and
+the interval is wide. The rule that no ranking of circuits is forecast stays.
+
+One recorded statement is wrong on the rebuilt track. The energy price entry of 2026-11-21 says the recharge limit
+does not bind at Japan, so more allowance is worth nothing there. The race solve at 350 kW is that study's 8.5 MJ solve;
+on the rebuilt track the car recovers 8.49 MJ and the price is 0.20 s/MJ, not 0. EP2's medians do not move (0.06 and
+0.24) and EP3 goes from -0.41 to -0.36, both still not held. EP1 needs the 8.0 MJ solve.
+
+Not updated here: results/calibrated/hindcast.csv, which the race-week job fits on, still holds Japan's old row. With
+the new one the leave-one-race-out scores are Brier 0.145 (0.144), error 7.4 km/h (7.7) and 13 of 16 inside the range
+(13), so PF1, PF2, PS1 and PS2 would hold. Whether the 2027 job uses the corrected row is to be settled by a dated
+amendment to the 2027 season protocol before the first 2027 session.
+
+**Plan, written before any of these solves.** Every other Japan solve behind a reported number is repeated on the rebuilt
+track with its original command (`scripts/kaggle_japan_rest.md`): lift-and-coast (LC1-LC4), air density (D1-D4), the two
+calibrated cars (S1-S4), the qualifying push lap and its control (QL1-QL4), the energy price at 8.5 and 8.0 MJ
+(EP1-EP3), the limit advisor at nine limits (LA1-LA3, and the networks trained on it, ML1-ML4, CP1, CP2), and the 2027
+forecast with lift-and-coast. Check first: China's lift-and-coast and push-lap solves must repeat the record within
+0.01 s and 0.5 km/h. `scripts/japan_rebuilt.py --tree` then builds a copy of the results folders with only Japan
+replaced, and the original verdict scripts are run on it unchanged. The outcome is reported beside the recorded one for
+every prediction named here, whether it moves or not; no verdict of record changes. No outcome is predicted.

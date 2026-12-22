@@ -5213,3 +5213,26 @@ event limits are not public; the two curves are the ends of an assumed family, a
 recharge limit. The atlas will be solved again when they are published, and these verdicts stand.
 
 The Hungary fault was reported by Priyanshi Sharma as OpenF1 issue #548 on 2026-12-22.
+
+## 2026-12-22 (later): Japan's hindcast and forecast rows on the rebuilt track, plan written before any solve
+
+This closes the first "to do" of the 2026-12-20 entry on Japan's short track, before the branch goes to `main`.
+What is run, with the code and grid of the certified re-run (2026-11-13) and only the track file changed:
+- `fia_fix.py --cars original --caps 250 350 --events Japan` (the hindcast's two rows);
+- `forecast_2027.py --events Japan` (four curves, two super-clipping limits).
+
+Check first: the same two scripts, on the machine that solves Japan, must repeat China's ten recorded solves
+(results/fia_fix_calendar_c and results/forecast_2027_a, unchanged track): lap times within 0.01 s and speed drops
+within 0.5 km/h. If not, Japan's numbers are not read. `scripts/japan_rebuilt.py` applies the check and makes the
+comparison; fed the recorded solves, it returns the published figures (Spearman 0.58, 13 of 16, 14 "less").
+
+Machine: Kaggle T4 x2, as the originals (`scripts/kaggle_japan_rebuilt.md`). One China solve was tried first on a
+2-core CPU and stopped unfinished after nine minutes. No Japan solve on the rebuilt track was run with these settings.
+
+How it is reported: Y1 (Spearman 0.6 or more), Y2 (80% of races or more) and the forecast rule are recomputed with
+Japan's new rows and the other circuits' recorded ones, and shown beside the originals. The verdicts of record and
+the frozen forecast file (results/forecast_2027.csv, SHA-256 73961e97...310f) are not changed, whatever comes out.
+No outcome is predicted: the direction the error pushed Japan's numbers is not known.
+
+The README now says in Limitations and beside findings 8 and 12 that Japan's model results used the short track; until
+today only this log did.

@@ -60,6 +60,15 @@ Test suite: about 200 tests (12 minutes); every patch ran it first.
 | 12-02 | Do cars faster in a straight line clip more? (qualifying speed trap vs race clipping) | SP1 not held (Spearman -0.41, p = 0.90); SP2 not held (-0.06 over 171 race-team pairs); speed does not explain team differences | `scripts/speed_traps.py`, `scripts/speed_vs_clipping.py`, `results/speed` |
 | 12-03 | Does a team's clipping carry over from race to race? (forecast from earlier races only) | TP1 held (error 6% below the field); TP2 not held as registered (undefined at Singapore, where no one clipped); without that race 0.26, 95% 0.10 to 0.43, decided after the run | `scripts/team_persistence.py`, `results/team_persistence` |
 | 12-02 | Do verdicts hinge on the 3 km/h and one-half cut-offs? (20 pairs) | R1 held (call beats majority in 20 of 20); R2 held (live verdicts unchanged in all); 10 to 15 of 16 right across the grid | `scripts/robustness.py`, `results/robustness` |
+| 12-08 | Overtake audit: how much straight-line speed did Overtake mode give, race by race? (OA1-OA6) | V1 failed twice (0.208 s, then 0.116 s; 0.10 s needed), so the registration ended with no OA verdict | `configs/overtake_2026.yaml`, log 2026-12-08 |
+| 12-12 | Power-unit health monitor, pilot | V1 passed; PH1 failed (0 of 4 reported faults flagged); PH2 and PH3 passed only because the detector never alarmed | `scripts/pu_health_diagnose.py`, log 2026-12-12 |
+| 12-15 | Power-unit health monitor, second design (A2) | V1 passed; C1 failed (1 of 4 incident windows ready, 3 needed); detector not run, no PH verdict | log 2026-12-15 |
+| 12-16 | Power-unit health monitor, third design (A3), to be judged on 2027 races | development run 1: no alarm level meets the false-alarm target; a tyre bug fixed; corrected run still to do | `scripts/pu_health_a3_explore.py`, log 2026-12-16 |
+| 12-16 | Blind 2027 test of public energy estimators | registered, not yet run | log 2026-12-16 |
+| 12-20 | Track check against the FIA's circuit lengths | 19 tracks at 0.980-1.015 of the official length; Japan 0.927, rebuilt; re-run planned 12-22 | `scripts/check_tracks.py`, `scripts/japan_rebuilt.py` |
+| 12-22 | ERS-Lens Gauge: battery charge from speed, against broadcast battery graphics (G0) | gate not met: 44 readings from 3 drivers, 4 drivers needed; never scored against real charge | `scripts/gauge.py`, `results/gauge` |
+| 12-22 | Observability atlas 2026: where could charge show in the speed trace? | P1 not held (13 of 20, 16 needed); P2 held (15 of 20, 10 needed) | `scripts/atlas.py`, `results/atlas` |
+| 12-22 | Observability atlas 2027 | B1 held (20 and 15 of 20, 12 needed); B2 held (19 and 19 of 20, 18 needed) | `scripts/atlas_2027.py`, `results/atlas_2027` |
 
 - 2026-11-21: paper draft 9 (new section 8, From Model to Tool: energy price, limit advisor with Figure 5, instant advisor, FIA calls; 48 judged, 26 held, 22 not; `scripts/paper_figures.py` adds `docs/paper_advisor.png`).
 - 2026-11-18: paper draft 8 (answer first, plain-language section, figures 1 and 5 from committed results via `scripts/paper_figures.py`, tests D and S in Appendix Table A1, 201 tests).

@@ -16,6 +16,13 @@ and measures it across the 2026 season.
 > Status: active research. Every hypothesis is recorded in
 > [`docs/research_log.md`](docs/research_log.md), including the ones that failed.
 
+**Newest: where a battery could show (December 2026).** Suppose a rival's car were known exactly. The solver maps where,
+on 20 circuits, its battery charge could still be seen in the speed trace. A nearly empty battery shows at every
+circuit; half full and three-quarters full often look the same; and under the 2027 rules the hidden range is
+predicted to grow at most circuits (finding 14).
+
+![Hidden battery range by circuit, 2026 against 2027](docs/atlas_2027.png)
+
 **In short.** Battery state cannot be read from public telemetry (finding 1), but the speed a car
 loses at full throttle can, and in 2026 races it is lost mostly on long straights (finding 3). From
 Miami the FIA raised the super-clipping limit from 250 to 350 kW, a change argued for as a way to
@@ -272,7 +279,8 @@ cars do (Spearman 0.58, Y1 not held). Its size matches real cars at China, Japan
 the United States (0.6-1.4 times) and is 1.9-7 times too large at Canada, Azerbaijan, Belgium,
 Italy, Austria and the Netherlands (`scripts/hindcast_2026.py`). A first version of this comparison
 measured the model to the end of the straight, braking included, and reported Spearman 0.79 and 11 of
-16; the correction is in the research log (2026-11-14). The 13 of 16 does not hinge on the two
+16; the correction is in the research log (2026-11-14). Japan was solved on a track later found 7% short (see
+Limitations). The 13 of 16 does not hinge on the two
 cut-offs: re-judged at 20 pairs of threshold (2-5 km/h) and race cut (0.3-0.7 of laps), the call
 gets 10 to 15 right and beats the majority call at every pair (`scripts/robustness.py`). So the model is used for the direction in
 which a rule moves super-clipping, not for how much a real car clips or how circuits rank.
@@ -422,7 +430,7 @@ model.
 Where the answer is the same under all eight solves, the forecast is **less** full-throttle speed
 loss on the longest straight in 2027 than in 2026 at 14 circuits: Australia, China, Japan, Miami,
 Canada, Barcelona, Spain, Hungary, Britain, Belgium, the Netherlands, Italy, Azerbaijan and the
-United States. No direction is forecast at Austria, Bahrain, Singapore and Monaco, and no circuit is
+United States. Japan was solved on a track later found 7% short (see Limitations). No direction is forecast at Austria, Bahrain, Singapore and Monaco, and no circuit is
 forecast to lose more. The ranking of circuits is not forecast: the rule written with the hindcast
 allows directions only once Y1 fails. A first version of this forecast measured speed loss with
 braking included (6 less, 1 more); the correction was made before the forecast was frozen. It is to
@@ -495,7 +503,7 @@ public, so each prediction had to hold at both ends of an assumed family:
 | B1: the blind range is wider than in 2026, at 12 or more of 20 circuits | 20 | 15 | **Held** |
 | B2: every step below 1.5 MJ is still visible, at 18 or more circuits | 19 | 19 | **Held** |
 
-![Hidden battery range by circuit, 2026 against 2027](docs/atlas_2027.png)
+The figure at the top of this page shows each circuit.
 
 In 70 of the 360 pairs the two optimal laps were identical, and in none of those did the battery reach empty or full.
 Of the 290 pairs that differ, 259 did reach a limit. So the battery's limits explain most of what shows, not all of it.
@@ -614,6 +622,9 @@ scripts/
     forecast_2027.py        finding 12: 2027 solves and the forecast rule
     lift_real.py            finding 13: real lift-and-coast against the model
     quali_test.py           finding 8: a qualifying push lap against real qualifying laps
+    atlas.py, atlas_report.py, atlas_bound.py    finding 14: the 2026 observability map
+    atlas_2027.py, atlas_2027_report.py          finding 14: the same map under the 2027 rules
+    check_tracks.py         every saved track against the FIA's circuit length
     export_rules.py         the site's rule checker (site/rules.html) from committed results
     race_plan.py            finding 10: lap tables (GPU) and race plans
     sectors_run.py          finding 11: the 250 kW sectors against none and everywhere (P1-P3)
@@ -623,7 +634,7 @@ scripts/
     export_site.py, export_strategy.py, export_fia.py, export_tracks.py   data for the site and for GPU runs
     kaggle_*.md             step-by-step runs on Kaggle's free T4
     (others)                diagnostics and checks referenced from the research log
-tests/                      about 200 automated tests (physics invariants, estimators, optimizers, verdict logic)
+tests/                      over 400 automated tests (physics invariants, estimators, optimizers, verdict logic)
 site/                       the Explorer, Strategy Lab and FIA-fix pages (GitHub Pages)
 docs/research_log.md        dated log of every decision, prediction and result
 results/                    per-lap and per-race outputs
@@ -671,6 +682,13 @@ set `ERSLENS_SOURCE=openf1`. On six races both sources hold, the two agree on ev
 
 ## Limitations
 
+- Japan's track, found 2026-12-20: the qualifying lap it was built from is 7% short in the public data. Every model
+  result at Japan solved before that date (in findings 8, 9, 12 and 13, and in the energy price and limit advisor) used
+  it, and stands as recorded until a re-run is reported beside it. The other 19 tracks checked lie within 2% of the
+  FIA's length. Finding 14 uses the rebuilt track (research log, 2026-12-20 and 2026-12-22).
+- Finding 14 is a map for one model car on optimal laps at half fuel. Real cars differ and real drivers do not drive
+  optimal laps, so it shows where charge could be seen, not that anyone can read a rival's battery. Its 2027 part
+  assumes the shape of power curves the FIA has not published.
 - Harvest limit correction, 2026-11-04: the model applied the MGU-K speed taper to harvesting as
   well as deployment, but the FIA's taper (C5.2.8) limits only power used to propel the car;
   harvesting is limited by the absolute 350 kW (C5.2.7). Fixed, and findings 8, 9 and 11 are

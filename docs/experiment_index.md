@@ -71,6 +71,7 @@ Test suite: about 200 tests (12 minutes); every patch ran it first.
 | 12-22 | ERS-Lens Gauge: battery charge from speed, against broadcast battery graphics (G0) | gate not met: 44 readings from 3 drivers, 4 drivers needed; never scored against real charge | `scripts/gauge.py`, `results/gauge` |
 | 12-22 | Observability atlas 2026: where could charge show in the speed trace? | P1 not held (13 of 20, 16 needed); P2 held (15 of 20, 10 needed) | `scripts/atlas.py`, `results/atlas` |
 | 12-22 | Observability atlas 2027 | B1 held (20 and 15 of 20, 12 needed); B2 held (19 and 19 of 20, 18 needed) | `scripts/atlas_2027.py`, `results/atlas_2027` |
+| 12-23 | Blind battery test on a real electric race car (EV1-EV4) | method and marks fixed; no real data yet; on 300 simulated cars the median error is 3.3% | `scripts/blind_ev.py`, `results/blind_ev` |
 
 - 2026-11-21: paper draft 9 (new section 8, From Model to Tool: energy price, limit advisor with Figure 5, instant advisor, FIA calls; 48 judged, 26 held, 22 not; `scripts/paper_figures.py` adds `docs/paper_advisor.png`).
 - 2026-11-18: paper draft 8 (answer first, plain-language section, figures 1 and 5 from committed results via `scripts/paper_figures.py`, tests D and S in Appendix Table A1, 201 tests).

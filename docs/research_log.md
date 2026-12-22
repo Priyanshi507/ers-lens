@@ -5321,3 +5321,39 @@ changes no fit (the means equal the ML run's to the last digit).
 - CP2 held: median half-width 4.22 s (4.24 recorded; bar 5.0).
 Uneven by circuit as before: Belgium 4 of 9 limits covered, Miami 5 of 9.
 Every Japan result named in the plan has now been repeated. Y1 is the only verdict the corrected track would change.
+
+## 2026-12-23: Blind battery test on a real electric race car (EV), method and marks fixed before any real data
+
+Why. No result of this project has been checked against a measured battery, because Formula 1 publishes none (Gauge,
+G0 not met, 2026-12-22). An electric race car logs both its speed and its battery. This entry fixes how a lap from such
+a car would be tested, before any team has been asked or any data seen.
+
+What it can show. That battery energy can be read from speed when the car is known. It is the step that the known-car
+results (finding 14) rest on. It says nothing about a rival whose mass, drag and engine power are unknown (finding 1).
+
+Method (src/erslens/evblind.py). Speed gives the force at the wheels: acceleration, drag, rolling resistance, slope and,
+where position is known, extra drag in corners. The team gives four numbers: mass, drag area, peak drive power, peak
+regeneration power. Everything else (efficiencies, braking share sent to the motors, air density, auxiliaries, errors
+in the stated mass and drag) is drawn 2,000 times from the ranges in PRIORS. The estimate is the median, with an 80%
+interval, of net energy at the battery terminals per lap. A second estimate uses the same speed reduced to what F1's
+public feed carries, about 3.7 values a second in whole km/h.
+
+Order of work. (1) Speed, position and the four numbers are received. (2) `scripts/blind_ev.py seal` writes the
+estimate and its SHA-256, which goes to the team before the measurement is opened; a sealed file is never overwritten.
+(3) `score` compares it with the measured energy, once. The team's data stays out of the repository, and nothing about
+it is published without the team's agreement; if they do not agree, this log says only that a test took place.
+
+Marks, over all laps received:
+- EV1: median error of net energy per lap at most 10%.
+- EV2: measured energy inside the 80% interval on at least 60% of laps (on every lap if fewer than five).
+- EV3: EV1's mark again, from the speed at F1's public quality.
+- EV4, only with eight laps or more: Spearman between estimated and measured energy at least 0.7.
+
+Checked on 300 simulated electric cars on this project's tracks (scripts/blind_ev_check.py, results/blind_ev), with wind,
+load-dependent efficiency, cornering drag and wrong stated values that the method does not know of. Net energy: median
+error 3.3%, nine cars in ten within 7.5%, 78% inside the 80% interval, and a small bias (-2.9%). At F1's public quality:
+4.1%, 8.6%, 69% and -4.1%. The marks are looser than this because a real car will differ from a simulated one in ways
+not thought of. One measure tried in the first simulated run, the energy curve along the lap against a straight line,
+was dropped because it said little.
+
+A change to the method or the marks after this entry is a dated amendment made before the measured energy is seen.

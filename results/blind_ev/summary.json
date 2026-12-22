@@ -1,0 +1,29 @@
+{
+ "cars": 300,
+ "net": {
+  "median_abs_error": 0.0325,
+  "p90_abs_error": 0.0747,
+  "bias": -0.0287,
+  "inside_80": 0.777,
+  "half_width": 0.065
+ },
+ "drawn": {
+  "median_abs_error": 0.0246,
+  "p90_abs_error": 0.0526,
+  "bias": -0.0205,
+  "inside_80": 0.813,
+  "half_width": 0.053
+ },
+ "public": {
+  "median_abs_error": 0.0406,
+  "p90_abs_error": 0.0858,
+  "bias": -0.0405,
+  "inside_80": 0.69,
+  "half_width": 0.065
+ },
+ "curve_rms_share_of_net": 0.0213,
+ "net_kwh_range": [
+  2.69,
+  10.95
+ ]
+}

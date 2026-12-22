@@ -1,0 +1,16 @@
+{
+ "t280": {
+  "solved": 20,
+  "B1_blind_wider": 20,
+  "blind_narrower": 0,
+  "B2_low_visible": 19
+ },
+ "none": {
+  "solved": 20,
+  "B1_blind_wider": 15,
+  "blind_narrower": 1,
+  "B2_low_visible": 19
+ },
+ "B1_held": true,
+ "B2_held": true
+}

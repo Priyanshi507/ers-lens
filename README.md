@@ -485,8 +485,24 @@ half full and three-quarters full often look the same.
 With real lap-to-lap scatter added to these laps (15,835 pairs of consecutive 2026 race laps), a single lap
 places the charge to within a median 0.29 MJ, if the car were known perfectly and driven optimally. Neither
 holds for a real rival, so this is what the speed trace could give, not what an estimator achieves.
-Reproduce: `python scripts/atlas.py table`, `python scripts/atlas_report.py` and
-`python scripts/atlas_bound.py --laps <clone of TracingInsights/2026>`; solves in `scripts/kaggle_atlas.md`
+
+**Under the 2027 rules a rival's battery should be harder to read.** The same map was solved with the 2027 limits
+(300 kW deployment, 5% more fuel flow, a 4.5 MJ window), before the season. The FIA's 2027 power curves are not
+public, so each prediction had to hold at both ends of an assumed family:
+
+| Prediction | Steepest taper | No taper | Result |
+| --- | --- | --- | --- |
+| B1: the blind range is wider than in 2026, at 12 or more of 20 circuits | 20 | 15 | **Held** |
+| B2: every step below 1.5 MJ is still visible, at 18 or more circuits | 19 | 19 | **Held** |
+
+![Hidden battery range by circuit, 2026 against 2027](docs/atlas_2027.png)
+
+In 70 of the 360 pairs the two optimal laps were identical, and in none of those did the battery reach empty or full.
+Of the 290 pairs that differ, 259 did reach a limit. So the battery's limits explain most of what shows, not all of it.
+
+Reproduce: `python scripts/atlas.py table`, `python scripts/atlas_report.py`, `python scripts/atlas_2027.py table`,
+`python scripts/atlas_2027_report.py` and `python scripts/atlas_bound.py --laps <clone of TracingInsights/2026>`;
+solves in `scripts/kaggle_atlas.md` and `scripts/kaggle_atlas_2027.md`
 
 ### Performance: the solver on a free GPU
 

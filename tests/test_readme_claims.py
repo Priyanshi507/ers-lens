@@ -102,3 +102,16 @@ def test_atlas_claims():
     assert f"{report['blind_pairs_same_lap']} of the {report['blind_pairs']} blind pairs" in text
     assert f"{bound.lap_pairs.sum():,} pairs" in text
     assert f"median {bound.field_mj.median():.2f} MJ" in text
+
+
+def test_atlas_2027_claims():
+    import json
+
+    text = README[README.index("### 14."):README.index("### Performance")]
+    v = json.loads(Path("results/atlas_2027/summary.json").read_text())
+    r = json.loads(Path("results/atlas_2027/report.json").read_text())
+    assert v["B1_held"] and v["B2_held"]
+    assert f"circuits | {v['t280']['B1_blind_wider']} | {v['none']['B1_blind_wider']} | **Held**" in text
+    assert f"circuits | {v['t280']['B2_low_visible']} | {v['none']['B2_low_visible']} | **Held**" in text
+    assert f"In {r['same_lap_pairs']} of the 360 pairs" in text and r["of_them_reaching_empty_or_full"] == 0
+    assert f"Of the {r['different_lap_pairs']} pairs that differ, {r['of_those_reaching_empty_or_full']} did" in text

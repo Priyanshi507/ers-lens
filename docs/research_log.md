@@ -5183,3 +5183,33 @@ Not checked yet: that OpenF1's own rows stall at the same moment.
   11,535 on every sample from 62.97 s to the end of the lap (06:50:04 to 06:50:29 UTC), throttle reads 104,
   which is not a percentage, and the position channel still moves 1.76 km. So the last 26 s of the lap were never
   measured. This is why the track built from it was 7% short (2026-12-20). The rebuilt track does not use it.
+
+## 2026-12-22 (later): 2027 observability atlas, result: B1 and B2 held
+
+The 400 solves ran on Kaggle at 77a9d87 and are all "ok" (largest optimality gap 0.024 s). Before judging, each
+file was checked against the printed lap times, its track and its own speeds (lap time within 0.05 s).
+`atlas_2027.py table`, unchanged since registration, was run once.
+
+| Prediction | Needed, at both curves | Taper from 280 km/h | No taper | Verdict |
+|---|---|---|---|---|
+| B1, the blind width is larger in 2027 | 12 of 20 | 20 | 15 | **held** |
+| B2, all pairs below 1.5 MJ are visible | 18 of 20 | 19 | 19 | **held** |
+
+With no taper one circuit gets narrower (Japan) and four do not change. The B2 exception is Monaco at both ends.
+At 1 and 4 km/h instead of 2 the B1 counts are the same and B2 is 20 and 19.
+
+Described afterwards, not predicted:
+- Summed over the 20 circuits the blind width grows from 15.5 MJ to 23.5 (no taper) and 33.5 MJ (taper).
+- The larger window is not the whole reason: as a share of the window (4 MJ, then 4.5) the blind part still grows
+  at 15 and 20 circuits.
+- The charge traces were saved this time. In 70 pairs the two optimal laps are the same lap, and in none of them
+  does the battery come within 5 kJ of empty or full. This fits the reason given, but not checked, for the 2026
+  atlas: where neither limit is reached, the starting charge need not leave a trace on the optimal lap.
+- The reverse does not hold every time. Of the 290 pairs that differ, 259 reach a limit in at least one lap and 31 in
+  neither. Some of those 31 differ by under 1 km/h, others by up to 14 km/h; the cause was not looked into.
+
+Limits. The same as for the 2026 atlas (one model car, optimal laps, half fuel). The FIA's 2027 deployment curves and
+event limits are not public; the two curves are the ends of an assumed family, and each circuit keeps its 2026
+recharge limit. The atlas will be solved again when they are published, and these verdicts stand.
+
+The Hungary fault was reported by Priyanshi Sharma as OpenF1 issue #548 on 2026-12-22.

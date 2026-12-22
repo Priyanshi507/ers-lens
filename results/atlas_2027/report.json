@@ -1,0 +1,59 @@
+{
+ "same_lap_pairs": 70,
+ "of_them_reaching_empty_or_full": 0,
+ "different_lap_pairs": 290,
+ "of_those_reaching_empty_or_full": 259,
+ "blind_mj_sum_2026": 15.5,
+ "none": {
+  "blind_mj_sum": 23.5,
+  "circuits_with_larger_blind_share_of_window": 15,
+  "blind_circuits_per_pair": [
+   0,
+   0,
+   1,
+   4,
+   8,
+   14,
+   12,
+   5,
+   3
+  ],
+  "low_not_visible": [
+   "Monaco Grand Prix"
+  ],
+  "at_1kmh": {
+   "B1": 15,
+   "B2": 20
+  },
+  "at_4kmh": {
+   "B1": 15,
+   "B2": 19
+  }
+ },
+ "t280": {
+  "blind_mj_sum": 33.5,
+  "circuits_with_larger_blind_share_of_window": 20,
+  "blind_circuits_per_pair": [
+   0,
+   0,
+   1,
+   5,
+   14,
+   19,
+   15,
+   9,
+   4
+  ],
+  "low_not_visible": [
+   "Monaco Grand Prix"
+  ],
+  "at_1kmh": {
+   "B1": 20,
+   "B2": 20
+  },
+  "at_4kmh": {
+   "B1": 20,
+   "B2": 19
+  }
+ }
+}

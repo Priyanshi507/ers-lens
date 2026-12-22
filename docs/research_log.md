@@ -5026,3 +5026,35 @@ What stands without the readings is the power check (D1h, 2026-12-21): on simula
 cars' charge with Spearman 0.78-0.87 and covers 94-96% of true values with its 80% bands. That is a test
 of the method on its own model, not on a real car. Any further attempt to check the Gauge against real
 charge is a new registration, made before its data is looked at.
+
+## 2026-12-22 (later): Observability atlas, registered before any atlas solve
+
+Why. The Gauge fits (2026-12-21) found that a charge-neutral lap-time-optimal lap changes with its
+starting charge only where the battery reaches empty or full, so speed data can tell some charge levels
+apart and not others. Two other public projects that tried to read 2026 battery use from speed reported
+nulls. The atlas asks, for every 2026 circuit and from the solver alone, where public speed data could show
+charge at all. It needs no real data and no broadcast readings.
+
+What is computed (scripts/atlas.py). For each circuit, the nine charge-neutral optimal laps at 0, 0.5,
+... 4 MJ, with the 2026 race rules of that event (configs/rules_2026_races.yaml), the Gauge's car file
+(configs/car_2026_q_low.yaml) and half race fuel, exactly as `gauge.py levels` computes its middle load;
+China, Japan and Hungary reuse the Gauge's saved solves. For each of the eight pairs of neighbouring
+levels, the share of the lap (by distance) where the two laps' speeds differ by at least 2 km/h (OpenF1
+speed is whole km/h). A pair is visible where that share is at least 5%. Reported for every circuit: the
+eight shares, the number of visible pairs, the same count at 1 and 4 km/h, and the spread of the nine
+lap times.
+
+Circuits: the 20 whose saved track lies within check_tracks.py's bounds of the FIA centreline length.
+Bahrain (held at Sepang) and the Netherlands have no centreline length on file and are left out.
+
+Predictions, judged once on the 20 circuits:
+- **P1, charge shows at the ends.** The mean share of the two end pairs (0-0.5 and 3.5-4 MJ) exceeds the
+  mean share of the four middle pairs (1-3 MJ) at at least 16 of the 20 circuits.
+- **P2, a blind middle.** At least 10 of the 20 circuits have at least one middle pair (1-3 MJ) that is
+  not visible.
+A circuit whose solves are missing or not all "ok" (strategy.solution_ok) counts against both. Both are
+also reported on the 17 circuits not yet solved, because the Gauge's three races were seen while fitting.
+
+Reported, not judged: how the number of visible pairs varies with circuit length and with the race
+recharge limit per kilometre. Nothing in atlas.py is changed after the first atlas solve; a change is a
+dated amendment here, with the reason.

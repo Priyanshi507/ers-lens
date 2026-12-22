@@ -5159,3 +5159,16 @@ place its charge within a few tenths of a MJ at most circuits. The Gauge, which 
 offset from the same laps and reads fewer speeds, gives 80% bands 1.0 to 1.8 MJ wide (2026-12-21). The two
 measures are not the same, but the gap suggests that knowing the car, more than the speed trace, limits an
 outside reading, except in the blind band. That is a reading of the numbers, not a tested claim.
+
+## 2026-12-22 (later): Hungary's race data fails at one moment, for every car
+
+Follow-up to the broken-data note above, on the same FastF1-derived copy (TracingInsights/2026, c630979e).
+Speed or rpm changes were counted in 10 s bins for all 22 cars of the 2026 Hungarian GP race.
+- Until 13:12:00 UTC on 26 July (lap 6) the median car shows about 7 to 8 changes a second in this merged copy.
+  In the 10 s from 13:12:00 it drops to 3.3, then stays between 2.0 and 2.9 to the end of the window (13:15).
+- Consecutive samples repeat the speed 5-6% of the time in laps 1 to 5, 15% in lap 6 and 76-81% in every later
+  lap checked (7, 8, 30, 60, 68-70). The longest time speed is held rises from about 0.6 s to 3.5-4.7 s.
+- One moment for every car points to the feed, not to any car. The rpm channel stalls with it (71-75% repeats),
+  so the first draft of the OpenF1 report was wrong to say that rpm kept changing. Laps 1 to 5 are sound.
+
+Not checked yet: that OpenF1's own rows stall at the same moment.

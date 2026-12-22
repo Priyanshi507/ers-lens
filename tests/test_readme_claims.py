@@ -83,3 +83,22 @@ def test_qualifying_claims():
     assert len(t) == 11 and [v[k][0] for k in ("QL1", "QL2", "QL3", "QL4")] == [False, False, False, True]
     assert v["QL1"][1].startswith("Spearman 0.45") and v["QL2"][1].startswith("median ratio 1.94")
     assert v["QL3"][1] == "push 0.45 against control 0.60" and v["QL4"][1] == "sign right at 6 of 7 races"
+
+
+def test_atlas_claims():
+    import json
+
+    import pandas as pd
+
+    text = README[README.index("### 14."):README.index("### Performance")]
+    summary = json.loads(Path("results/atlas/summary.json").read_text())
+    report = json.loads(Path("results/atlas/report.json").read_text())
+    bound = pd.read_csv("results/atlas/bound.csv")
+    assert f"**Not held** ({summary['P1_ends_above_middle']})" in text and not summary["P1_held"]
+    assert f"**Held** ({summary['P2_middle_pair_invisible']})" in text and summary["P2_held"]
+    blind = list(report["blind_circuits_per_pair"].values())
+    assert blind[:3] == [0, 0, 0]
+    assert f"{blind[5]} of 20 circuits\nblind" in text or f"{blind[5]} of 20 circuits blind" in text
+    assert f"{report['blind_pairs_same_lap']} of the {report['blind_pairs']} blind pairs" in text
+    assert f"{bound.lap_pairs.sum():,} pairs" in text
+    assert f"median {bound.field_mj.median():.2f} MJ" in text

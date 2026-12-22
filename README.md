@@ -50,6 +50,9 @@ telemetry, battery energy used on one straight spans:
 Reproduce: `python scripts/identifiability_demo.py` (rows 2 and 3: `--max-ice-change 0.05
 --max-cda-change 0.10` and `0.02 0.05`; checked against this table by `tests/test_readme_claims.py`)
 
+This is for an unknown car. Finding 14 asks the opposite question: with the car known, where on the calendar
+would its battery charge show in the speed trace at all?
+
 ### 2. The drop in electric power during clipping *can* be measured
 
 On a clipping lap the car passes each speed twice at full throttle: accelerating before the
@@ -460,6 +463,30 @@ over 17 races (3-23% by race), for about a second when it does. On long straight
 at full throttle instead (finding 3), which is what super-clipping looks like from outside; public
 data cannot tell it from deployment fading. The model's coasting therefore does not match real cars (RL1, RL2 and RL4 not held;
 `scripts/lift_real.py`), and coasts shorter than about 0.7 s cannot be seen at the telemetry's ~4 Hz.
+
+### 14. Where a battery could show: an observability map of 20 circuits
+
+Give the solver one car and nine starting charges (0 to 4 MJ), and ask where the fastest charge-neutral laps
+differ. A pair of neighbouring charges counts as visible where their speeds differ by at least 2 km/h over at
+least 5% of the lap. Two predictions were written before any of the 153 new solves (research log, 2026-12-22):
+
+| Prediction | Result |
+| --- | --- |
+| P1: charge shows more near empty and full than in the middle, at 16 or more of 20 circuits | **Not held** (13) |
+| P2: at least one middle step (1-3 MJ) is not visible, at 10 or more circuits | **Held** (15) |
+
+![Share of the lap where neighbouring battery levels differ, by circuit](docs/atlas.png)
+
+Seen afterwards, not predicted: below 1.5 MJ every step is visible at every circuit, and the blind band sits
+high, with 12 of 20 circuits blind between 2.5 and 3 MJ. In 13 of the 31 blind pairs the two laps are the same
+lap, so on them no method that uses speed alone could tell the charges apart. A nearly empty battery shows;
+half full and three-quarters full often look the same.
+
+With real lap-to-lap scatter added to these laps (15,835 pairs of consecutive 2026 race laps), a single lap
+places the charge to within a median 0.29 MJ, if the car were known perfectly and driven optimally. Neither
+holds for a real rival, so this is what the speed trace could give, not what an estimator achieves.
+Reproduce: `python scripts/atlas.py table`, `python scripts/atlas_report.py` and
+`python scripts/atlas_bound.py --laps <clone of TracingInsights/2026>`; solves in `scripts/kaggle_atlas.md`
 
 ### Performance: the solver on a free GPU
 

@@ -18,7 +18,7 @@ and measures it across the 2026 season.
 
 **Newest: where a battery could show (December 2026).** Suppose a rival's car were known exactly. The solver maps where,
 on 20 circuits, its battery charge could still be seen in the speed trace. A nearly empty battery shows at every
-circuit; half full and three-quarters full often look the same; and under the 2027 rules the hidden range is
+circuit; at 12 of the 20, 2.5 MJ and 3 MJ look nearly the same; and under the 2027 rules the hidden range is
 predicted to grow at most circuits (finding 14).
 
 ![Hidden battery range by circuit, 2026 against 2027](docs/atlas_2027.png)
@@ -490,7 +490,8 @@ least 5% of the lap. Two predictions were written before any of the 153 new solv
 Seen afterwards, not predicted: below 1.5 MJ every step is visible at every circuit, and the blind band sits
 high, with 12 of 20 circuits blind between 2.5 and 3 MJ. In 13 of the 31 blind pairs the two laps are the same
 lap, so on them no method that uses speed alone could tell the charges apart. A nearly empty battery shows;
-half full and three-quarters full often look the same.
+2.5 MJ and 3 MJ look nearly the same at most circuits. (Corrected 23 December 2026: this said that half full
+and three-quarters full often look the same. Measured directly, 2 MJ and 3 MJ do so at 5 of 20 circuits.)
 
 With real lap-to-lap scatter added to these laps (15,835 pairs of consecutive 2026 race laps), a single lap
 places the charge to within a median 0.29 MJ, if the car were known perfectly and driven optimally. Neither

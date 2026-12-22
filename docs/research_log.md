@@ -5357,3 +5357,10 @@ not thought of. One measure tried in the first simulated run, the energy curve a
 was dropped because it said little.
 
 A change to the method or the marks after this entry is a dated amendment made before the measured energy is seen.
+
+## 2026-12-23 - Correction: which battery levels look the same
+
+The README said of finding 14 that a battery half full and one three-quarters full often look the same. That was an
+overstatement: the atlas compares neighbouring levels, and the band blind at 12 of 20 circuits is 2.5 against 3 MJ, not
+2 against 3 MJ. Compared directly, with the same mark (2 km/h over 5% of the lap), 2 and 3 MJ look the same at 5 of 20
+circuits: Austria, Barcelona, Italy, Monaco and Spain. The sentence is corrected. No result, prediction or verdict changes.

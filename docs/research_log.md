@@ -4993,3 +4993,36 @@ tests are reported whatever G1 shows, and whatever they show.
 A note on a frozen file: scripts/gauge_readings.py still says the readings file stays ignored by git. Since
 2026-12-22 (.gitignore) data/gauge/ is tracked so the readings can be published; the file is not edited,
 because it is part of the freeze.
+
+## 2026-12-22 (later): ERS-Lens Gauge, G0 not met: the pilot stops
+
+The readings were transcribed after the freeze (tag gauge-g0-frozen), from Formula 1's own free videos as
+amendment GA1 requires, in the G0 order China, Japan, Hungary (amendment GA2). What the race videos show:
+
+- **China.** The race highlights (youtube.com/watch?v=t8HpVlineX4) show each car's battery percent in two
+  battles: lap 15, Colapinto and Hamilton, 7 readings each (3:11-3:17); lap 27, Leclerc and Hamilton, 15
+  readings each (4:26-4:53). A second pass every 3 s over the whole video found no other battery graphic.
+- **Japan.** The race highlights (oAtYfF0_4-I), checked every 3 s, show battles with the two drivers' names
+  only. Japan's Radio Rewind (sampled every 17 s: onboards with a name plate only) and Jolyon Palmer's
+  analysis on formula1.com (steering, rpm, speed, throttle and brake traces) show no battery value either.
+- **Hungary.** The race highlights (_JeaXt_3Mhc), checked every 3 s from 1:00 to the podium and every 6 s
+  before, show battles with names and the current gap, no battery value.
+- Also checked, none with a battery value: China's Top 10 Onboards, a China race clip on formula1.com (no
+  broadcast graphics) and a Formula 1 feature on Kimi Antonelli. Australia, dropped by GA2, was checked for
+  the presence of a battery graphic only, at a size where no number can be read: none in its race
+  highlights.
+
+Gate G0 asks for at least 15 clear readings from at least 4 drivers. Count: 44 clear readings, 0 partial,
+from 3 drivers (COL, HAM, LEC), all in China. **G0 is not met.** As the 2026-12-20 entry says, the pilot
+stops, and the Gauge is reported as not checkable against broadcast readings from Formula 1's free videos.
+`gauge.py score` has not been run, and no reading has been compared with the Gauge or with B1 or B2.
+
+The transcript as taken (44 rows; the 14 lap-15 rows have no location yet, as no corner label was on
+screen) has SHA-256 598b60a5a615b80a20155b5b7319a14a61512e860f55990d0ca4984400ba2d71. It stays out of the
+repository, kept by Priyanshi Sharma, so that it can still serve a later registration blind; only this
+SHA-256 and the counts are recorded here.
+
+What stands without the readings is the power check (D1h, 2026-12-21): on simulated races the Gauge ranks
+cars' charge with Spearman 0.78-0.87 and covers 94-96% of true values with its 80% bands. That is a test
+of the method on its own model, not on a real car. Any further attempt to check the Gauge against real
+charge is a new registration, made before its data is looked at.

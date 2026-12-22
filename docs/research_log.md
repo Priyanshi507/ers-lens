@@ -5094,3 +5094,43 @@ Three visible pairs (Italy 1.5-2 and 3-3.5 MJ, Las Vegas 2-2.5) join laps whose 
 optimality gaps, so the solver may have returned two answers to one problem there; counting them as no
 difference gives P1 14 and P2 15, the same verdicts. Numbers: results/atlas/atlas.csv, summary.json and
 report.json (scripts/atlas_report.py, written after the verdicts).
+
+## 2026-12-22 (later): Two follow-ups to the atlas, designs fixed before their numbers
+
+**1. How well could charge be read from one lap? (scripts/atlas_bound.py; descriptive, nothing judged.)**
+Written after the atlas result and before any lap of the data below was opened. For each atlas circuit, with
+the nine charge levels equally likely and the answer scored by root-mean-square error (always answering 2 MJ
+gives 1.29 MJ):
+- *Floor*: no noise and the car known perfectly. The error left comes only from different charges that give
+  the same optimal lap (speeds within 0.01 km/h everywhere), so on these laps no speed-only method can do
+  better. Also given with laps within 1 km/h everywhere taken as the same, near the whole-km/h resolution of
+  the public feed.
+- *Field*: the error of one good method when real lap-to-lap scatter is added to the optimal laps. Scatter is
+  the speed difference of consecutive clean laps over the square root of 2, on a 50 m grid, from the 2026 race
+  laps of github.com/TracingInsights/2026 (Apache-2.0, commit c630979e). Clean: green flag, slick tyres, same
+  stint, no pit stop, not lap 1, lap time within 2% of the stint's median. The method is the posterior mean
+  under a Gaussian model of that scatter (Ledoit-Wolf covariance, one temperature), fitted on half of the
+  drivers and tested on the other half, both ways. A circuit with fewer than 200 lap pairs is left out.
+The field error is one method's, not a bound. It is optimistic because the car is known perfectly, and
+pessimistic because real scatter includes real changes in battery use. Cramer-Rao bounds were not used: where
+two charges give the same lap they are infinite and say nothing about the size of the error.
+
+**2. Observability atlas under the 2027 rules (scripts/atlas_2027.py; registered, judged once).**
+From 2027 the MGU-K drives with at most 300 kW without Overtake (350 in 2026), the fuel flow rises 5%,
+harvesting may reach 375 kW and the charge window grows from 4 to 4.5 MJ (sources in configs/car_2027.yaml,
+checked on 2026-12-03). The atlas is solved again with those limits on the same car file, tracks, half race fuel, 0.5 MJ
+steps and visibility rule (2 km/h over 5% of the lap), so that only the rules differ. Each circuit keeps its
+2026 race recharge limit, as the 2027 forecast does. The speed-dependent deployment curves (FIA-F1-DOC-111)
+are not public, so all circuits are solved for both ends of the forecast's family: a taper from 280 km/h and
+no taper. Super-clipping is limited at 375 kW only; the 2027 event limits are not known. The 2026 atlas is
+known; no 2027 atlas lap has been solved for these circuits.
+
+Blind width is 0.5 MJ times the number of pairs that are not visible. Predictions, on the 20 atlas circuits:
+- **B1, harder to read.** The blind width is larger in 2027 than in 2026 at at least 12 circuits, for both
+  curves. Why: less electric power against a stronger engine and a larger window should leave more laps that
+  reach neither empty nor full.
+- **B2, a low battery still shows.** All three pairs below 1.5 MJ are visible at at least 18 circuits, for
+  both curves.
+A circuit whose solves are missing or not all "ok" counts against both. Circuits that get narrower are
+reported too. When the FIA publishes the curves or the event limits, the atlas is solved again with them as a
+dated addition; these verdicts stand.

@@ -5118,8 +5118,8 @@ two charges give the same lap they are infinite and say nothing about the size o
 **2. Observability atlas under the 2027 rules (scripts/atlas_2027.py; registered, judged once).**
 From 2027 the MGU-K drives with at most 300 kW without Overtake (350 in 2026), the fuel flow rises 5%,
 harvesting may reach 375 kW and the charge window grows from 4 to 4.5 MJ (sources in configs/car_2027.yaml,
-checked on 2026-12-03). The atlas is solved again with those limits on the same car file, tracks, half race fuel, 0.5 MJ
-steps and visibility rule (2 km/h over 5% of the lap), so that only the rules differ. Each circuit keeps its
+checked on 2026-12-03). The atlas is solved again with those limits on the same car file, tracks, half race fuel,
+0.5 MJ steps and visibility rule (2 km/h over 5% of the lap), so that only the rules differ. Each circuit keeps its
 2026 race recharge limit, as the 2027 forecast does. The speed-dependent deployment curves (FIA-F1-DOC-111)
 are not public, so all circuits are solved for both ends of the forecast's family: a taper from 280 km/h and
 no taper. Super-clipping is limited at 375 kW only; the 2027 event limits are not known. The 2026 atlas is
@@ -5134,3 +5134,28 @@ Blind width is 0.5 MJ times the number of pairs that are not visible. Prediction
 A circuit whose solves are missing or not all "ok" counts against both. Circuits that get narrower are
 reported too. When the FIA publishes the curves or the event limits, the atlas is solved again with them as a
 dated addition; these verdicts stand.
+
+## 2026-12-22 (later): Best one-lap charge error, result (descriptive)
+
+`atlas_bound.py` was run as fixed above, on 15,835 lap pairs from 18 to 22 drivers per race. All 20 circuits
+had at least 200 pairs. Always answering 2 MJ gives 1.29 MJ.
+- *Floor*: above zero at 10 of 20 circuits (0.12 or 0.24 MJ), even with a perfectly known car and no noise.
+  With whole-km/h speeds, above zero at 13.
+- *Field*, one lap with real scatter added: median 0.29 MJ over the circuits, from 0.06 (Belgium) and 0.07
+  (Azerbaijan) to 0.38 at Monaco, Austria and Madrid, before the three races below. The error is larger from
+  2 MJ up than at 1.5 MJ and below at 17 of 20 circuits (median 0.37 against 0.12 MJ).
+- *Broken speed data*. The scatter is 5 to 10 km/h at 17 circuits, but China had 22, Japan 17 and Hungary 58. A screen
+  was therefore added after the first run (lap pairs more than 15 km/h apart on average are dropped); the
+  registered columns did not change. It drops 36% of the pairs in China, 23% in Japan and 93% in Hungary, and
+  at most 10% elsewhere. Screened, the field error is 0.20 MJ in China and 0.13 in Japan; Hungary has too few
+  pairs left. Over the 19 other circuits the screened median is 0.20 MJ.
+- Hungary's fault is in both sources: 79% of consecutive samples repeat the speed in this FastF1-derived copy,
+  against 78% in OpenF1 (2026-12-20), and only 28% of its laps integrate to within 2% of the median length. A
+  fault in Formula 1's own feed is the likely reading, not one in OpenF1.
+
+What it means. The levels are 0.5 MJ apart, so these errors say how often neighbouring levels are confused, not
+a precision within a step. If the car were known perfectly and driven optimally, one lap would be enough to
+place its charge within a few tenths of a MJ at most circuits. The Gauge, which has to learn each car's own
+offset from the same laps and reads fewer speeds, gives 80% bands 1.0 to 1.8 MJ wide (2026-12-21). The two
+measures are not the same, but the gap suggests that knowing the car, more than the speed trace, limits an
+outside reading, except in the blind band. That is a reading of the numbers, not a tested claim.

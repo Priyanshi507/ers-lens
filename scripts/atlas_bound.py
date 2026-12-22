@@ -28,6 +28,7 @@ ROUNDING_KMH = 1.0
 STEP_M = 50.0
 NEAR_MEDIAN = 0.02
 MIN_PAIRS = 200
+BROKEN_KMH = 15.0   # added after the first run: a lap pair this far apart on average is broken speed data
 TEMPERATURES = (1.0, 1.5, 2.0, 3.0, 5.0, 8.0, 12.0, 20.0)
 FOLDER = {"Australia": "Australian", "Austria": "Austrian", "Belgium": "Belgian", "Canada": "Canadian",
           "China": "Chinese", "Japan": "Japanese", "Miami": "Miami"}
@@ -137,6 +138,11 @@ def circuit(event: str, laps_dir: Path) -> dict:
                field_mj=round(float(np.sqrt(err.mean())), 3),
                field_low_mj=round(float(np.sqrt(err[:, LEVELS_MJ <= 1.5].mean())), 3),
                field_high_mj=round(float(np.sqrt(err[:, LEVELS_MJ >= 2.0].mean())), 3))
+    rms = np.sqrt(np.mean(noise ** 2, axis=1))
+    kept = rms <= BROKEN_KMH
+    row.update(median_pair_kmh=round(float(np.median(rms)), 2), broken_share=round(float(1 - kept.mean()), 3))
+    if kept.sum() >= MIN_PAIRS:
+        row["field_screened_mj"] = round(float(np.sqrt(field_errors(noise[kept], who[kept], laps).mean())), 3)
     row.update({f"field_{m:g}": round(float(e), 3) for m, e in zip(LEVELS_MJ, by_level)})
     return row
 

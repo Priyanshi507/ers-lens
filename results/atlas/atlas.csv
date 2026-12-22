@@ -1,0 +1,21 @@
+circuit,source,solved,pair0_share,pair1_share,pair2_share,pair3_share,pair4_share,pair5_share,pair6_share,pair7_share,visible_pairs,ends_share,middle_share,ends_above_middle,middle_pair_invisible,visible_pairs_1kmh,visible_pairs_4kmh,lap_spread_s
+Abu Dhabi Grand Prix,results/atlas/abu_dhabi_grand_prix_levels.npz,True,0.2667,0.3394,0.3069,0.0,0.2667,0.3815,0.4054,0.3222,7,0.29445506692160606,0.23876673040152968,True,True,7,6,0.906
+Australia,results/atlas/australia_levels.npz,True,0.2351,0.3064,0.2678,0.2909,0.1638,0.0,0.0,0.2871,6,0.26107899807321777,0.180635838150289,True,True,6,6,1.134
+Austria,results/atlas/austria_levels.npz,True,0.1583,0.17,0.2142,0.0,0.0,0.0,0.3714,0.2258,5,0.19208381839348065,0.053550640279394594,True,True,5,5,1.007
+Azerbaijan Grand Prix,results/atlas/azerbaijan_grand_prix_levels.npz,True,0.2964,0.3233,0.2704,0.3123,0.1982,0.1587,0.1713,0.1847,8,0.24055415617128462,0.23488664987405541,True,False,8,7,0.778
+Barcelona Grand Prix,results/atlas/barcelona_grand_prix_levels.npz,True,0.0973,0.1795,0.2314,0.2486,0.0011,0.0,0.2097,0.2595,6,0.1783783783783785,0.1202702702702704,True,True,7,6,0.882
+Belgium,results/atlas/belgium_levels.npz,True,0.3787,0.4183,0.3701,0.4435,0.3398,0.0871,0.2232,0.2592,8,0.3189344852411804,0.3101151907847367,True,False,8,7,1.13
+British Grand Prix,results/atlas/british_grand_prix_levels.npz,True,0.1332,0.2045,0.323,0.3247,0.3196,0.0266,0.0593,0.2139,7,0.17353951890034353,0.2484965635738827,False,True,7,6,1.564
+Canada,results/atlas/canada_levels.npz,True,0.1916,0.2427,0.3972,0.36,0.2927,0.0,0.0,0.1649,6,0.17828106852497091,0.2624854819976772,False,True,6,6,1.485
+China,results/gauge/china_levels.npz,True,0.2938,0.2854,0.3994,0.0426,0.1733,0.3772,0.3828,0.355,7,0.3243744207599626,0.24814643188137137,True,True,8,7,0.761
+Hungarian Grand Prix,results/gauge/hungarian_grand_prix_levels.npz,True,0.1532,0.1717,0.2005,0.1382,0.0,0.1313,0.1624,0.1613,7,0.157258064516129,0.11751152073732715,True,True,7,7,0.735
+Italian Grand Prix,results/atlas/italian_grand_prix_levels.npz,True,0.4174,0.546,0.4838,0.385,0.0,0.0,0.2666,0.4583,6,0.4378194207836459,0.2172061328790461,True,True,6,6,1.274
+Japan,results/gauge/japan_levels.npz,True,0.1514,0.3218,0.3512,0.4005,0.3945,0.3711,0.2941,0.0467,7,0.09904844290657436,0.3793252595155707,False,False,8,7,1.822
+Las Vegas Grand Prix,results/atlas/las_vegas_grand_prix_levels.npz,True,0.4379,0.3653,0.4456,0.4554,0.3174,0.0,0.1429,0.1534,7,0.2956574675324668,0.3045860389610381,False,True,7,7,0.98
+Mexico City Grand Prix,results/atlas/mexico_city_grand_prix_levels.npz,True,0.265,0.2379,0.2155,0.1885,0.1614,0.1095,0.1119,0.1378,8,0.20141342756183758,0.16872791519434643,True,False,8,7,1.697
+Miami,results/atlas/miami_levels.npz,True,0.1237,0.1856,0.2109,0.2212,0.1265,0.2896,0.3046,0.2727,8,0.19821930646672922,0.21204311152764768,False,False,8,8,1.084
+Monaco Grand Prix,results/atlas/monaco_grand_prix_levels.npz,True,0.098,0.0766,0.072,0.0681,0.0,0.0,0.0421,0.049,4,0.07350689127105668,0.03503062787136295,True,True,6,3,0.523
+Qatar Grand Prix,results/atlas/qatar_grand_prix_levels.npz,True,0.1755,0.2953,0.2618,0.2711,0.0836,0.0,0.0455,0.2247,6,0.20009285051067793,0.15413184772516256,True,True,7,5,0.92
+Singapore Grand Prix,results/atlas/singapore_grand_prix_levels.npz,True,0.1928,0.2626,0.1897,0.1436,0.1846,0.0,0.0,0.0051,5,0.09897435897435891,0.12948717948717942,False,True,6,4,0.864
+Spanish Grand Prix,results/atlas/spanish_grand_prix_levels.npz,True,0.227,0.2092,0.2205,0.1567,0.0,0.0,0.0497,0.0854,5,0.15619136960600366,0.09427767354596615,True,True,6,4,0.497
+United States Grand Prix,results/atlas/united_states_grand_prix_levels.npz,True,0.3095,0.3269,0.3242,0.3058,0.2296,0.0,0.0,0.0689,6,0.18916437098255282,0.21487603305785125,False,True,6,6,1.442

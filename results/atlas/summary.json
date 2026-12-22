@@ -1,0 +1,10 @@
+{
+ "circuits": 20,
+ "with_results": 20,
+ "solved": 20,
+ "P1_ends_above_middle": 13,
+ "P1_held": false,
+ "P2_middle_pair_invisible": 15,
+ "P2_held": true,
+ "missing": []
+}

@@ -1,0 +1,49 @@
+{
+ "new_circuits": {
+  "n": 17,
+  "P1_count": 11,
+  "P2_count": 13
+ },
+ "sensitivity": {
+  "1kmh": {
+   "P1_count": 14,
+   "P2_count": 14
+  },
+  "4kmh": {
+   "P1_count": 15,
+   "P2_count": 18
+  }
+ },
+ "blind_circuits_per_pair": {
+  "0–0.5": 0,
+  "0.5–1": 0,
+  "1–1.5": 0,
+  "1.5–2": 3,
+  "2–2.5": 6,
+  "2.5–3": 12,
+  "3–3.5": 7,
+  "3.5–4": 3
+ },
+ "blind_pairs": 31,
+ "blind_pairs_same_lap": 13,
+ "visible_pairs_within_solver_gap": [
+  [
+   "Italian Grand Prix",
+   "1.5–2"
+  ],
+  [
+   "Italian Grand Prix",
+   "3–3.5"
+  ],
+  [
+   "Las Vegas Grand Prix",
+   "2–2.5"
+  ]
+ ],
+ "without_those_pairs": {
+  "P1_count": 14,
+  "P2_count": 15
+ },
+ "visible_pairs_vs_length_spearman": 0.461,
+ "visible_pairs_vs_recharge_per_km_spearman": -0.346
+}

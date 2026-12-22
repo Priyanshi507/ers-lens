@@ -5058,3 +5058,39 @@ also reported on the 17 circuits not yet solved, because the Gauge's three races
 Reported, not judged: how the number of visible pairs varies with circuit length and with the race
 recharge limit per kilometre. Nothing in atlas.py is changed after the first atlas solve; a change is a
 dated amendment here, with the reason.
+
+## 2026-12-22 (later): Observability atlas result: P1 missed, P2 held
+
+The 153 solves for the 17 new circuits ran on Kaggle at ca373e5 and are all "ok" (largest optimality gap
+0.017 s). Before judging, each file was checked against the printed lap times and its saved track, and its
+speeds integrate to its lap time within 0.05 s. `atlas.py table`, unchanged since registration, was run once.
+
+| Prediction | Needed | 20 circuits | 17 new circuits | Verdict |
+|---|---|---|---|---|
+| P1, the end pairs differ more than the middle pairs | 16 of 20 | 13 | 11 of 17 | **missed** |
+| P2, at least one middle pair (1-3 MJ) not visible | 10 of 20 | 15 | 13 of 17 | **held** |
+
+At 1 and 4 km/h instead of 2, P1 counts 14 and 15 (still missed) and P2 14 and 18 (still held).
+
+What the map shows (docs/atlas.png; described after the verdicts, not predicted):
+- Below 1.5 MJ every pair is visible at every circuit (60 of 60). The 31 pairs that are not visible all lie
+  above 1.5 MJ: 3 circuits at 1.5-2 MJ, 6 at 2-2.5, 12 at 2.5-3, 7 at 3-3.5 and 3 at 3.5-4.
+- In 13 of those 31 the two optimal laps are the same lap (speeds within 0.01 km/h everywhere), as expected
+  where neither charge reaches empty or full. The atlas solves did not save the charge trace, so that
+  reason is not checked here.
+- P1 failed because the blind band is not in the middle. It sits high, mostly 2-3.5 MJ, and moves with the
+  circuit. The charge level here is the one at the slowest corner, where each solver lap starts; P1 did
+  not allow for that choice of reference point.
+- Belgium, Azerbaijan, Mexico City and Miami have no blind pair. Monaco has the fewest visible pairs (4 of
+  8), then Austria, Singapore and Madrid (5).
+- Visible pairs against circuit length: Spearman 0.46; against the race recharge limit per kilometre: -0.35
+  (20 circuits, no test registered).
+
+Limits. These are the solver's fastest laps with one car model at half fuel; a real driver need not drive
+them, so "visible" means a difference exists in the model, not that an estimator could use it. The 13
+same-lap pairs are the strongest statement: on these optimal laps no speed-only method can separate those two
+levels. The other 18 blind pairs do differ, but over less than 5% of the lap.
+Three visible pairs (Italy 1.5-2 and 3-3.5 MJ, Las Vegas 2-2.5) join laps whose times agree within their
+optimality gaps, so the solver may have returned two answers to one problem there; counting them as no
+difference gives P1 14 and P2 15, the same verdicts. Numbers: results/atlas/atlas.csv, summary.json and
+report.json (scripts/atlas_report.py, written after the verdicts).

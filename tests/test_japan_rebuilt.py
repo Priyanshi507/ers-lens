@@ -95,3 +95,17 @@ def test_committed_result_matches_the_readme():
     assert s["check"]["passed"] and s["forecast"]["rebuilt"]["japan"]["direction"] == "less"
     assert f"{h['japan_model_drop_kmh']:.1f} km/h against {h['japan_real_drop_kmh']:.1f} in real laps" in readme
     assert f"the ranking {h['Y1_spearman']:.2f}" in readme and h["Y2_agree"] == 13
+
+
+def test_readme_totals_and_price_come_from_the_rebuilt_runs(tmp_path):
+    from paper_numbers import numbers
+
+    root = jr.tree(tmp_path / "tree")
+    n = numbers(root)
+    readme = " ".join(Path("README.md").read_text().split())
+    assert "%.1f to %.1f MJ of lift-and-coast" % n["coast_mj"] in readme
+    assert "%.1f to %.1f MJ of super-clipping" % n["superclip_mj"] in readme
+    assert (n["LC2"]["k"], n["LC2"]["n"]) == (17, 17)
+    price = pd.read_csv(root / "energy_price_85/runs.csv").set_index("event").price_s_per_mj[jr.REDONE]
+    assert f"about {price:.2f} s a lap at Japan" in readme
+    assert jr.check_rest(jr.NEW / "rest")["passed"]

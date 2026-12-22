@@ -686,10 +686,11 @@ set `ERSLENS_SOURCE=openf1`. On six races both sources hold, the two agree on ev
 
 - Japan's track, found 2026-12-20: the qualifying lap it was built from is 7% short in the public data. Every model
   result at Japan solved before that date (in findings 8, 9, 12 and 13, and in the energy price and limit advisor) used
-  it. The comparison with real races (finding 8), the 250 against 350 kW solves (finding 9) and the forecast (finding 12)
-  were re-run on the rebuilt track on 2026-12-22: Y2 (13 of 16), C1-C3 and all 14 forecast directions are unchanged; the ranking (Y1) rises from 0.58 to 0.66, over its 0.6 mark, but its 95% interval
-  is 0.19 to 0.91 and it falls to 0.59 without one of four races, so Y1 stays recorded as not held and the model is
-  still not used to rank circuits. The other Japan runs are to be repeated the same way. The other 19 tracks checked
+  it. All of them were re-run on the rebuilt track on 2026-12-22 and judged beside the records. One verdict would change:
+  the ranking of circuits (Y1) rises from 0.58 to 0.66, over its 0.6 mark. Its 95% interval is 0.19 to 0.91 and it falls
+  to 0.59 without one of four races, so Y1 stays recorded as not held and the model is still not used to rank circuits.
+  One statement was wrong: a megajoule more of allowance is worth about 0.20 s a lap at Japan, not nothing. The totals of
+  finding 13 become 14.4 to 9.8 MJ of lift-and-coast and 30.6 to 40.7 MJ of super-clipping. The other 19 tracks checked
   lie within 2% of the FIA's length. Finding 14 uses the rebuilt track (research log, 2026-12-20 and 2026-12-22).
 - Finding 14 is a map for one model car on optimal laps at half fuel. Real cars differ and real drivers do not drive
   optimal laps, so it shows where charge could be seen, not that anyone can read a rival's battery. Its 2027 part

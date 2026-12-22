@@ -5274,3 +5274,40 @@ forecast with lift-and-coast. Check first: China's lift-and-coast and push-lap s
 0.01 s and 0.5 km/h. `scripts/japan_rebuilt.py --tree` then builds a copy of the results folders with only Japan
 replaced, and the original verdict scripts are run on it unchanged. The outcome is reported beside the recorded one for
 every prediction named here, whether it moves or not; no verdict of record changes. No outcome is predicted.
+
+## 2026-12-22 (night): Japan's remaining runs on the rebuilt track, result: no further verdict changes
+
+Kaggle, solver code identical to 5a7d0e7 (the session still held the clone at e78fe3b; the two differ only in the README,
+the log, japan_rebuilt.py, its test and the guide). 35 solves, all converged, largest gap 0.0042 s. The check passed
+exactly: China's four lift-and-coast and push-lap solves repeat the record with no difference. The original verdict
+scripts were then run unchanged on the folders with only Japan replaced (`japan_rebuilt.py --tree`).
+
+| Study | Recorded | Japan on the rebuilt track |
+|---|---|---|
+| LC1, lift-and-coast used at 250 kW | 17 of 18 | 17 of 18 |
+| LC2, less of it at 350 kW | 17 of 17, 12-49%, median 31% | the same |
+| LC3, more super-clipping at 350 kW | 17 of 18 | 17 of 18 |
+| Totals, lift-and-coast / super-clipping | 14.5 to 9.8 / 31.9 to 42.2 MJ | 14.4 to 9.8 / 30.6 to 40.7 MJ |
+| LC4, (a) size ratio below 1.5, (b) ranking 0.6 | 1.64 and 0.59, not held | 1.64 and 0.64, not held on (a) |
+| D2, ranking moves less than 0.05 with air density | 0.579 to 0.596, held | 0.659 to 0.633, held |
+| D3, Y2 with air density | 13 of 16 | 13 of 16 |
+| S1, S2, size ratio of the two calibrated cars | 3.30, 2.97, not held | the same |
+| S3, their ranking | 0.66, 0.76, held | 0.74, 0.78, held |
+| S4, their Y2 | 11, 12 of 16, not held | the same |
+| QL1-QL4 | 0.45; 1.94; 0.45 against 0.60; 6 of 7 | the same (Japan is not among the 11 races) |
+| EP1 | 18 of 18, held | 18 of 18, held |
+| EP2, EP3 | 0.060 against 0.242; -0.41; not held | 0.060 against 0.242; -0.36; not held |
+| LA1, LA2, LA3 | 20 of 20; 0.86; 6 of 17 | the same (LA2 and LA3 leave Japan out) |
+| RL1, RL2, RL4 | not held | not held |
+| 2027 forecast with lift-and-coast | 14 less, 4 none | the same at every circuit |
+| ML1, ML4, error of network, linear, baseline | 2.15, 2.70, 4.94 s, held | 2.13, 2.76, 4.88 s, held |
+| ML2, coverage of the network's own 90% intervals | 62%, not held | 67%, not held |
+| ML3, ranking of network-advised limits | 0.66, held | 0.84, held |
+
+D1 and D4 do not involve Japan. At Japan itself: the energy price is 0.200 s/MJ at 8.5 MJ and 0.264 at 8.0 (0 and 0.05
+recorded), and the advised qualifying limit is 5.5 MJ.
+
+Two notes. The networks were rerun with the versions in requirements-lock.txt; there the recorded data give the recorded
+predictions to the last digit. With a newer JAX (0.12.1) the same data give 0.72 for ML3 instead of 0.66, so ML3's size
+depends on numerical detail and should be quoted loosely; its verdict does not. And Y1 stays the only verdict that the
+corrected track would change. CP1 and CP2 (conformal intervals) take longer to compute and follow in their own entry.

@@ -1,0 +1,2 @@
+event,car,cap_kw,lap_s,dp_pred_s,converged,harvest_mj,superclip_mj,superclip_s,superclip_m,longest_superclip_s,superclip_at_cap_share,peak_superclip_kw,clip_ratio,optimality_gap_s,seconds,coast_mj,coast_s,price_s_per_mj
+Japan,original,350.0,84.85322356986946,84.86055100767221,True,5.996612989879051,1.6435230804457284,5.808689329687573,375.0,0.8855751512399801,0.6271371870956922,350.0,0.0,0.00027271821799956797,65.8,0.0,0.0,0.149022102355957

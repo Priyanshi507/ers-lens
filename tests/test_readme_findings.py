@@ -239,3 +239,28 @@ def test_site_text_matches_the_results():
 @pytest.mark.parametrize("name", ["fia", "rules", "strategy", "forecasts"])
 def test_solver_pages_name_the_missing_rule(name):
     assert "C5.12.6 and C5.12.7" in page(name)
+
+
+def test_power_cut_result_matches_its_files():
+    s = json.loads((R / "power_fall/summary.json").read_text())
+    t = pd.read_csv(R / "power_fall/drops.csv")
+    clip = t[t.clip_share >= 0.5]
+    for col, key in (("before_kmh", "size_ratio_before"), ("model_drop_kmh", "size_ratio_after")):
+        assert (clip[col] / clip.observed_drop_kmh).median() == pytest.approx(s[key], abs=1e-3)  # drops.csv is rounded
+    said(f"over the {len(clip)} races where real cars clip, the median ratio of model to real loss went from "
+         f"{s['size_ratio_before']:.2f} to {s['size_ratio_after']:.2f}")
+    assert s["calls_right_before"] == s["calls_right_after"]
+    said(f"the calls stayed at {s['calls_right_after']} of {s['races']}")
+    said(f"{s['solves'] - s['converged']} of the {s['solves']} laps missed the convergence check (PF1)")
+    runs = [pd.read_csv(R / f"power_fall/{x}/runs.csv").set_index(["event", "cap_kw"]).lap_s for x in ("on", "off")]
+    said(f"It costs {(runs[0] - runs[1]).mean():.2f} s a lap on average")
+
+
+def test_published_atlas_marks_quoted_in_the_registration():
+    t = pd.read_csv(R / "atlas/atlas.csv")
+    shares = t[[f"pair{i}_share" for i in range(8)]] >= 0.05
+    log = Path("docs/research_log.md").read_text()
+    assert f"circuits ({shares.iloc[:, :3].all(axis=1).sum()} in the published map)" in log
+    assert f"look the same at 10 or more circuits ({(~shares.pair5_share).sum()})" in log
+    assert f"({(~shares.iloc[:, 2:6]).any(axis=1).sum()}; this was P2)" in log
+    assert f"hidden range in MJ ({(~shares).sum().sum() / 2:g} over {len(t)} circuits" in log

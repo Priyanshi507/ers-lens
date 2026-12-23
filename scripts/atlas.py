@@ -8,10 +8,13 @@ research log (2026-12-22, observability atlas) before any atlas solve was run.
 
     python scripts/atlas.py levels "Monaco Grand Prix" ...   # nine solves per circuit (GPU on Kaggle)
     python scripts/atlas.py table                            # atlas.csv, summary.json, verdicts
+    python scripts/atlas.py --legal levels                   # the same map from a solver that also obeys C5.12.6-7
+    python scripts/atlas.py --legal table                    # and C5.2.7-8 as written: AT1-AT4 (log, 2026-12-23)
 """
 import argparse
 import json
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -25,6 +28,8 @@ from erslens import gauge as g  # noqa: E402
 
 OUT = ROOT / "results" / "atlas"
 GAUGE = ROOT / "results" / "gauge"
+LEGAL_OUT = ROOT / "results" / "atlas_legal"
+BELOW_1P5, PAIR_2P5_3 = (0, 1, 2), 5
 TRACKS = ROOT / "results" / "tracks"
 CAR = ROOT / "configs" / "car_2026_q_low.yaml"
 # Circuits whose saved track is within check_tracks.py's bounds of the FIA centreline length (2026-12-20).
@@ -41,6 +46,48 @@ ENDS, MIDDLE = (0, 7), (2, 3, 4, 5)   # pairs: 0 is 0-0.5 MJ, 7 is 3.5-4 MJ; mid
 
 def slug(event: str) -> str:
     return event.lower().replace(" ", "_")
+
+
+def legal(car, event: str):
+    from erslens.params import electrical_limits
+
+    rate = yaml.safe_load((ROOT / "configs" / "power_fall_2026.yaml").read_text())["kw_per_s"][event]
+    return electrical_limits(car).with_(power_fall_w_per_s=rate * 1e3)
+
+
+def legal_levels(event: str) -> None:
+    """The nine levels again with C5.12.6-7 obeyed and C5.2.7-8 as electrical power, each lap on two grids."""
+    from erslens.ingest import load_track
+    from erslens.optimal import dp_car
+    from erslens.params import load_car_params
+    from erslens.physics import braking_envelope
+    from erslens.power_fall import solve_two_grids, two_grids_ok
+    from erslens.strategy import race_rules
+
+    path = LEGAL_OUT / f"{slug(event)}_levels.npz"
+    if path.exists():
+        print(f"{event}: uses {path.relative_to(ROOT).as_posix()}")
+        return
+    car = legal(race_rules(load_car_params(CAR), event), event)
+    assert car.es_capacity_j == g.LEVELS_J[-1], "levels assume the 4 MJ window"
+    track = load_track(TRACKS / f"{event}.npz")
+    k = int(np.argmin(braking_envelope(track, dp_car(car))))
+    lost = np.full(len(track.distance_m), np.nan)
+    speed, half_speed, lap_s, half_lap_s, ok, price = [], [], [], [], [], 0.0
+    for lv in g.LEVELS_J:
+        t = time.time()
+        sol, half = solve_two_grids(track, car, lv, price)
+        ok.append(two_grids_ok(sol, half))
+        speed.append(lost if sol is None else np.roll(sol.out["v"] * 3.6, k))
+        half_speed.append(lost if sol is None else np.roll(half.out["v"] * 3.6, k))
+        lap_s.append(np.nan if sol is None else sol.lap_time_sim_s)
+        half_lap_s.append(np.nan if sol is None else half.lap_time_sim_s)
+        price = price if sol is None else sol.harvest_price_s_per_j
+        print(f"{event}: {lv / 1e6:g} MJ lap {lap_s[-1]:.3f} s, coarser grid {half_lap_s[-1]:.3f} s, "
+              f"{'ok' if ok[-1] else 'NOT ok'}, {time.time() - t:.0f} s", flush=True)
+    LEGAL_OUT.mkdir(parents=True, exist_ok=True)
+    np.savez(path, distance_m=track.distance_m, length_m=float(track.length_m), speed_kmh=np.array(speed),
+             half_speed_kmh=np.array(half_speed), lap_s=np.array(lap_s), half_lap_s=np.array(half_lap_s), ok=np.array(ok))
 
 
 def levels(event: str) -> None:
@@ -74,13 +121,14 @@ def levels(event: str) -> None:
              lap_s=np.array(lap_s), gap_s=np.array(gap_s), ok=np.array(ok))
 
 
-def load_levels(event: str) -> dict | None:
+def load_levels(event: str, obey: bool = False) -> dict | None:
     """The atlas's own solves, else the Gauge's middle fuel load (the same computation) for its three races."""
-    for path in (OUT / f"{slug(event)}_levels.npz", GAUGE / f"{slug(event)}_levels.npz"):
+    for path in (LEGAL_OUT if obey else OUT, *(() if obey else (GAUGE,))):
+        path = path / f"{slug(event)}_levels.npz"
         if path.exists():
             z = np.load(path)
             return {"distance_m": z["distance_m"], "speed_kmh": z["speed_kmh"], "lap_s": z["lap_s"],
-                    "ok": z["ok"], "source": path.relative_to(ROOT).as_posix()}
+                    "ok": z["ok"], **({k: z[k] for k in ("half_speed_kmh", "half_lap_s")} if obey else {}), "source": path.relative_to(ROOT).as_posix()}
     return None
 
 
@@ -128,19 +176,39 @@ def verdicts(rows: list[dict], n: int = len(CIRCUITS)) -> dict:
             "P2_middle_pair_invisible": p2, "P2_held": p2 >= 10}
 
 
-def table() -> int:
+def legal_verdicts(rows: list[dict], n: int = len(CIRCUITS)) -> dict:
+    """AT1-AT4 as registered; a circuit missing or not solved counts against every one."""
+    solved = [r for r in rows if r["solved"]]
+    low = sum(all(r[f"pair{i}_share"] >= MIN_SHARE for i in BELOW_1P5) for r in solved)
+    high = sum(r[f"pair{PAIR_2P5_3}_share"] < MIN_SHARE for r in solved)
+    middle = sum(r["middle_pair_invisible"] for r in solved)
+    blind = sum(8 - r["visible_pairs"] for r in solved) / 2
+    return {"circuits": n, "with_results": len(rows), "solved": len(solved), "hidden_mj": blind,
+            "largest_grid_difference_s": max((r.get("largest_grid_difference_s", 0.0) for r in rows), default=0.0),
+            "pairs_same_on_coarser_grid": sum(r.get("same_on_coarser_grid", 0) for r in rows),
+            "AT1_below_1p5_visible": low, "AT2_blind_2p5_to_3": high, "AT3_middle_pair_invisible": middle,
+            "AT1_held": low >= 18, "AT2_held": high >= 10, "AT3_held": middle >= 10, "AT4_held": len(solved) >= 19}
+
+
+def table(obey: bool = False) -> int:
+    out = LEGAL_OUT if obey else OUT
     rows, missing = [], []
     for event in CIRCUITS:
-        lv = load_levels(event)
+        lv = load_levels(event, obey)
         if lv is None:
             missing.append(event)
             continue
         rows.append(circuit_row(event, lv))
-    OUT.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame(rows).to_csv(OUT / "atlas.csv", index=False)
-    summary = verdicts(rows)
+        if obey:
+            half = pair_shares(lv["distance_m"], lv["half_speed_kmh"], DELTA_KMH) >= MIN_SHARE
+            full = np.array([rows[-1][f"pair{i}_share"] for i in range(8)]) >= MIN_SHARE
+            rows[-1]["same_on_coarser_grid"] = int((half == full).sum())
+            rows[-1]["largest_grid_difference_s"] = round(float(np.max(np.abs(lv["lap_s"] - lv["half_lap_s"]))), 4)
+    out.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(rows).to_csv(out / "atlas.csv", index=False)
+    summary = legal_verdicts(rows) if obey else verdicts(rows)
     summary["missing"] = missing
-    (OUT / "summary.json").write_text(json.dumps(summary, indent=1))
+    (out / "summary.json").write_text(json.dumps(summary, indent=1))
     print(json.dumps(summary, indent=1))
     return 0
 
@@ -149,6 +217,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("command", choices=["levels", "table"])
     ap.add_argument("events", nargs="*")
+    ap.add_argument("--legal", action="store_true", help="obey C5.12.6-7 and take C5.2.7-8 as electrical power")
     args = ap.parse_args()
     if args.command == "levels":
         known = set(yaml.safe_load((ROOT / "configs" / "rules_2026_races.yaml").read_text())["events"])
@@ -156,9 +225,9 @@ def main() -> int:
             if event not in known:
                 print(f"{event}: no race rules on file")
                 return 2
-            levels(event)
+            legal_levels(event) if args.legal else levels(event)
         return 0
-    return table()
+    return table(args.legal)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 # How fast the ERS-K's electrical power may fall at full throttle, kW in any 1 s: 50 where the FIA puts the
 # circuit's power-limited distance above 3500 m, 100 elsewhere (Section C Issue 21, C5.12.6). Each rate is printed
-# in that event's FIA document "Power Unit Information"; read for the research log on 2026-11-03.
+# in that event's FIA document "Power Unit Information"; read for the research log on 2026-11-03;
+# the last four on their race weekends (sources [9]-[11] in rules_2026_races.yaml).
 kw_per_s:
   Australia: 50
   China: 100
@@ -20,3 +21,7 @@ kw_per_s:
   Bahrain Grand Prix: 100
   Singapore Grand Prix: 100
   United States Grand Prix: 100
+  Mexico City Grand Prix: 100
+  Las Vegas Grand Prix: 50
+  Qatar Grand Prix: 100
+  Abu Dhabi Grand Prix: 100

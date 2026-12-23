@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ERS-Lens: rule checker for F1 energy rules</title>
-<meta name="description" content="Compare any two Formula 1 energy rules circuit by circuit: 2026 race and qualifying laps under the 250 and 350 kW super-clipping limits, lift-and-coast, and the 2027 rules, each a proven lap-time optimum, beside what real cars did.">
+<meta name="description" content="Compare any two Formula 1 energy rules circuit by circuit: 2026 race and qualifying laps under the 250 and 350 kW super-clipping limits, lift-and-coast, and the 2027 rules, each a lap-time optimum, beside what real cars did.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -46,8 +46,8 @@
 
   <section class="panel limits">
     <h2>How far to trust this</h2>
-    <p><strong>Known gap, found 23 December 2026:</strong> every lap here was solved without one FIA rule, the limit on how fast electrical power may be cut at full throttle (C5.12.6 and C5.12.7). So these are the best laps of a car freer than the rules allow. Its effect is being measured with predictions fixed first (<a href="https://github.com/Priyanshi507/ers-lens/blob/main/docs/research_log.md">research log</a>, 2026-12-23).</p>
-    <p>Every lap here is a lap-time optimum of a simplified car, proven within 0.01 s of the best lap on the model. Tested against real 2026 laps, the model gets directions right and sizes wrong: it clips where real cars clip at 13 of 16 races, and where real qualifying and race laps differ it moves the same way at 6 of 7, but its speed loss is about twice the real one and it does not rank circuits as real cars do. Read the change between two rules, not the size under one. The 2027 speed curve is not published, so four possible curves are offered.</p>
+    <p><strong>Known gap, found 23 December 2026:</strong> every lap here was solved without one FIA rule, the limit on how fast electrical power may be cut at full throttle (C5.12.6 and C5.12.7). So these are the best laps of a car freer than the rules allow. Solved again with that rule, 18 circuits lose 0.11 s a lap on average, and the model still overstates how much speed cars lose (<a href="https://github.com/Priyanshi507/ers-lens/blob/main/docs/research_log.md">research log</a>, 2026-12-23).</p>
+    <p>Every lap here is a lap-time optimum of a simplified car, proven within 0.01 s of the best lap on the solver's own grid; the grid itself can cost a few hundredths of a second more. Tested against real 2026 laps, the model gets directions right and sizes wrong: it clips where real cars clip at 13 of 16 races, and where real qualifying and race laps differ it moves the same way at 6 of 7, but its speed loss is about twice the real one and it does not rank circuits as real cars do. Read the change between two rules, not the size under one. The 2027 speed curve is not published, so four possible curves are offered.</p>
     <p><a href="https://github.com/Priyanshi507/ers-lens/blob/main/docs/research_log.md">Every prediction, check and failure is in the research log</a></p>
   </section>
 </main>

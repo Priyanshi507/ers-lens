@@ -29,7 +29,7 @@ def simulate(track: Track, car: CarParams, policy: EnergyPolicy, n_laps: int = 1
             v_eff = max(v, V_MIN)
             resist = resistive_force(v_eff, mass, cda, car)
             cap_k = mguk_power_cap(v_eff, car)
-            cap_h = cap_k if car.harvest_taper else car.mguk_power_w
+            cap_h = cap_k if car.harvest_taper else car.harvest_cap_w
             budget = max(0.0, car.harvest_per_lap_j - harvested)
             space = car.es_capacity_j - soc
 

@@ -34,10 +34,16 @@ def rates() -> dict:
     return yaml.safe_load((ROOT / "configs/power_fall_2026.yaml").read_text())["kw_per_s"]
 
 
+def circuits() -> list:
+    """The 18 circuits of finding 9, which PF1-PF5 are about."""
+    solved = set(pd.read_csv(PUBLISHED / "runs.csv").event)
+    return [e for e in rates() if e in solved]
+
+
 def audit(folder: Path) -> pd.DataFrame:
     car = load_car_params(ROOT / "configs/car_2026.yaml")
     rows = []
-    for event, rate in rates().items():
+    for event, rate in ((e, rates()[e]) for e in circuits()):
         for cap in (int(c / 1e3) for c in BOTH_RULES_W):
             z = np.load(folder / "profiles" / f"{event}_original_{cap}.npz")
             track = Track(event, z["distance_m"], z["v_limit"], np.zeros(len(z["v"]), bool))
@@ -83,7 +89,7 @@ def judge(old: Path, new: Path, observed: Path) -> dict:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("step", choices=["audit", "solve", "judge"])
-    ap.add_argument("--events", nargs="+", default=list(rates()), help="solve only these circuits")
+    ap.add_argument("--events", nargs="+", default=circuits(), help="solve only these circuits")
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     if args.step == "audit":

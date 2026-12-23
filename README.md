@@ -26,10 +26,9 @@ predicted to grow at most circuits (finding 14).
 **In short.** Battery state cannot be read from public telemetry (finding 1), but the speed a car
 loses at full throttle can, and in 2026 races it is lost mostly on long straights (finding 3). From
 Miami the FIA raised the super-clipping limit from 250 to 350 kW, a change argued for as a way to
-replace lift-and-coast. Solving each circuit under both rules with a lap-time-optimal solver whose
-every solve carries a proven optimality gap, the change moves harvesting from lift-and-coast into
-super-clipping at 17 of 17 circuits that use it (finding 13). Real 2026 race laps, measured the same
-way, barely lift and coast at all (9.3% of laps, for about a second): on long straights they lose
+replace lift-and-coast. Solving each circuit under both rules with a lap-time-optimal solver, the change
+moves harvesting from lift-and-coast into super-clipping at 17 of 17 circuits that use it (finding 13).
+Real 2026 race laps, measured the same way, barely lift and coast at all (9.3% of laps, for about a second): on long straights they lose
 speed at full throttle instead, which is what super-clipping looks like from outside, though public
 data cannot separate it from deployment fading. Every prediction was stated before its test; those that failed are reported with
 those that held, and a forecast for 2027 is dated before any 2027 race (finding 12).
@@ -255,7 +254,7 @@ the same for all three.
 
 These are the certified results (2026-11-14; results/strategy_*_c): ten bisection steps, and 535
 of 538 DP solves across findings 8, 9 and 11 are proven within 0.01 s of the best lap on the
-model. Against the previous runs three verdicts here changed (S2 and S1 with per-race limits for
+model's own grid (the grid itself can cost more; see Limitations). Against the previous runs three verdicts here changed (S2 and S1 with per-race limits for
 the low-drag end, S3 with per-race limits for the high-drag end), and each change is a switch
 between two strategies whose lap times differ by less than 0.01 s, one clipping at the speed peak
 and one not. The proven gap bounds lap time, not the strategy: where the optimum is this flat,
@@ -342,7 +341,7 @@ FIA's per-race Power Unit Information document
 ([`configs/rules_2026_races.yaml`](configs/rules_2026_races.yaml)).
 
 These results are the certified re-run (results/fia_fix_calendar_c and results/fia_fix_c,
-2026-11-14): every solve is proven within 0.013 s of the best lap on the model. Against the
+2026-11-14): every solve is proven within 0.013 s of the best lap on the model's own grid (see Limitations). Against the
 previous run only F4 changed (held to not held). The harvest correction (2026-11-13): the model had applied the MGU-K's
 speed taper, which the rules apply only to propulsion (C5.2.8), to harvesting as well; it now
 limits harvesting by the absolute 350 kW (C5.2.7). Against the tapered runs it changed no verdict,
@@ -496,7 +495,8 @@ Seen afterwards, not predicted: below 1.5 MJ every step is visible at every circ
 high, with 12 of 20 circuits blind between 2.5 and 3 MJ. In 13 of the 31 blind pairs the two laps are the same
 lap, so on them no method that uses speed alone could tell the charges apart. A nearly empty battery shows;
 2.5 MJ and 3 MJ look nearly the same at most circuits. (Corrected 23 December 2026: this said that half full
-and three-quarters full often look the same. Measured directly, 2 MJ and 3 MJ do so at 5 of 20 circuits.)
+and three-quarters full often look the same. Measured directly, 2 MJ and 3 MJ do so at 5 of 20 circuits.) This map comes from the solver that ignored the FIA's power-cut rule. It is
+being solved again under the rules as written, and what rests on it will be withdrawn if it fails (see Limitations).
 
 With real lap-to-lap scatter added to these laps (15,835 pairs of consecutive 2026 race laps), a single lap
 places the charge to within a median 0.29 MJ, if the car were known perfectly and driven optimally. Neither
@@ -695,10 +695,14 @@ set `ERSLENS_SOURCE=openf1`. On six races both sources hold, the two agree on ev
   100 kW per second, by circuit, until it is below 100 kW (C5.12.6-C5.12.7). The solver switches from full deployment to
   full harvesting at once. In the published laps of finding 9, 101 of 119 full-throttle runs, at 17 of 18 circuits, break
   the rule (`python scripts/power_fall.py audit`). The solves behind findings 8 to 14 all ignore it, so they describe a freer
-  car than the rules allow, and it may be part of why the model's speed loss is too large. The rule is now in the solver
-  (`src/erslens/power_fall.py`); its effect on real circuits is predicted in the research log and not yet run.
+  car than the rules allow. The rule is now in the solver (`src/erslens/power_fall.py`), and 18 circuits were solved with and
+  without it. It does not explain why the model's speed loss is too large: over the 11 races where real cars clip, the median
+  ratio of model to real loss went from 1.99 to 2.65 (PF2, under 1.5 predicted), and the calls stayed at 13 of 16. By the
+  written rule these predictions are not judged, because 4 of the 36 laps missed the convergence check (PF1). It costs 0.11 s
+  a lap on average (research log, 2026-12-23).
 - The 350 kW limits are electrical power in the rules (C5.2.7, C5.2.8); the solver applies them at the wheels, so it deploys
-  up to 5% too much and harvests up to 10% too little. Not yet corrected.
+  up to 5% too much and harvests up to 10% too little. Corrected in the new solver; the published results are not yet re-solved.
+  Finding 14 is the first to be solved again, with predictions AT1-AT4 fixed beforehand (research log, 2026-12-23).
 - Japan's track, found 2026-12-20: the qualifying lap it was built from is 7% short in the public data. Every model
   result at Japan solved before that date (in findings 8, 9, 12 and 13, and in the energy price and limit advisor) used
   it. All of them were re-run on the rebuilt track on 2026-12-22 and judged beside the records. One verdict would change:
@@ -722,6 +726,12 @@ set `ERSLENS_SOURCE=openf1`. On six races both sources hold, the two agree on ev
   differ in whether they clip or where they harvest, and four verdicts switched that way between
   runs (research log, 2026-11-14). Grid and modelling error are covered only by the replay check
   (0.05 s) and the comparison with real laps (hindcast, finding 8).
+- **The gap was stated too strongly, found 2026-12-23.** This README said solves were proven close to the best lap "on the
+  model". The proof holds on the solver's grid only. A penalty at the finish line, blurred by that grid, makes the lap carry
+  0.05-0.08 MJ of spare charge to the line. With a gentler penalty the same solver, on the same grid, finds laps 0.011-0.031 s faster
+  on the three circuits tried, with the speed loss 0.4-1.4 km/h smaller. Findings that rest on lap-time
+  differences of a few hundredths of a second should be read with that in mind (C3 of finding 9, for one). The published
+  numbers are unchanged; the new solver uses the gentler penalty.
 - Solver correction, 2026-11-03: where braking alone could recover more than the per-lap recharge
   limit, the DP could return a lap that ended below its starting charge (the price on harvest
   could not reach braking harvest). Fixed: braking harvest now follows the DP's command, the price
@@ -766,8 +776,8 @@ collocation, CasADi and IPOPT), and [Nguyen and Pulsipher (2026)](https://arxiv.
 use a minimum-lap-time problem at Suzuka under the 2026 rules as a test case for generalized
 disjunctive programming, where their best solves stop at 2.2-3.7% optimality gaps on their model.
 ERS-Lens is the empirical, observation-side complement: what an outsider can verify from public
-data, with race recharge limits from the FIA's per-race documents, a proven optimality gap for
-every solve on its own model, and predictions checked against real 2026 laps.
+data, with race recharge limits from the FIA's per-race documents, an optimality gap for
+every solve on its own grid, and predictions checked against real 2026 laps.
 
 ## Licence
 

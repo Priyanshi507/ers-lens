@@ -105,7 +105,7 @@ def constants(p: dict, car, ds: float, mass: float) -> np.ndarray:
                      car.superclip_max_w, car.es_capacity_j, max(0.0, car.harvest_per_lap_j), V_MIN, G,
                      car.mguk_power_w, car.taper_a1_w, car.taper_b1_w_per_kmh, car.taper_knee_kmh,
                      car.taper_a2_w, car.taper_b2_w_per_kmh, float(car.regen_by_command),
-                     -1.0 if car.harvest_taper else car.mguk_power_w], dtype=np.float64)
+                     -1.0 if car.harvest_taper else car.harvest_cap_w], dtype=np.float64)
 
 
 def reference_step(value_next, v_grid, s_grid, cmd, target, straight, price, k, deploy_cap=np.inf):

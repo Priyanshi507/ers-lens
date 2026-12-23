@@ -46,9 +46,26 @@ class CarParams:
     # How fast ERS-K electrical power may fall at full throttle, W per s (C5.12.6-C5.12.7: 50 or 100 kW/s
     # by circuit). Infinite, as in every run before 2026-12-23, ignores the rule.
     power_fall_w_per_s: float = float("inf")
+    # Most the MGU-K may harvest at the wheels; None uses mguk_power_w, as in every run before 2026-12-23.
+    harvest_max_w: float | None = None
+
+    @property
+    def harvest_cap_w(self) -> float:
+        return self.mguk_power_w if self.harvest_max_w is None else self.harvest_max_w
 
     def with_(self, **changes) -> "CarParams":
         return replace(self, **changes)
+
+
+def electrical_limits(car: CarParams) -> CarParams:
+    """The same car with the FIA's power limits taken as electrical (DC) power, as C5.2.7 and C5.2.8 state them.
+
+    The model works in power at the wheels, so deployment limits shrink by the deployment efficiency and
+    harvesting limits grow by the harvesting efficiency."""
+    d, h = car.eta_deploy, car.eta_harvest
+    return car.with_(mguk_power_w=car.mguk_power_w * d, taper_a1_w=car.taper_a1_w * d, taper_b1_w_per_kmh=car.taper_b1_w_per_kmh * d,
+                     taper_a2_w=car.taper_a2_w * d, taper_b2_w_per_kmh=car.taper_b2_w_per_kmh * d, deploy_max_w=car.deploy_max_w * d,
+                     harvest_max_w=car.harvest_cap_w / h, superclip_max_w=car.superclip_max_w / h)
 
 
 def load_car_params(path: str | Path) -> CarParams:

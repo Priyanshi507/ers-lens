@@ -9,8 +9,10 @@ import pytest
 
 sys.path.insert(0, "scripts")
 from erslens.optimal import Grid, compiled, default_grid, dp_car, solve, start_at_slowest_point
-from erslens.params import load_car_params
+from erslens.params import electrical_limits, load_car_params
 from erslens.power_fall import FREE_W, CompiledLegal, _interp3, illegal_falls
+from erslens.physics import mguk_cap_kmh
+from erslens.strategy import END_SHORT_J
 from erslens.track import Track, demo_circuit
 
 needs_compiler = pytest.mark.skipif(not any(map(shutil.which, ("c++", "g++", "clang++"))), reason="no C++ compiler")
@@ -34,21 +36,35 @@ def test_kernel_matches_the_simulator_step():
     shape = (len(c.grid.v_ms), len(c.grid.soc_j), len(c.w))
     price = 2e-7
     table = np.add.outer(np.add.outer(np.linspace(30, 0, shape[0]), np.cos(np.linspace(0, 7, shape[1]))), np.sin(c.w / 9e4))
-    values = np.empty((1, *shape), dtype=np.float32)
     env, straight, cap = c.env, c.straight, c.cap
+    c.rows = np.array([shape[0]])
     for point in rng.choice(len(env), 6, replace=False):
         c.env, c.straight, c.cap = env[[point]], straight[[point]], cap[[point]]
+        values = [None]
         c._cpu(values, table, price)
         for iv, i_s, il in zip(*(rng.integers(0, n, 40) for n in shape)):
             _, v, s, e, dt, held, short = (np.asarray(a) for a in c.outcomes(
                 c.grid.v_ms[iv], c.grid.soc_j[i_s], c.w[il], c.grid.cmd_w, env[point], straight[point], cap[point]))
             want = (dt + price * e + 1e-5 * short + _interp3(table, c.grid, c.w, v, s, held)).min()
             # other levels' ramp commands are also open to this state in the kernel, so it can only do as well or better
-            assert values[0, iv, i_s, il] <= want + 1e-4
+            assert values[0][iv, i_s, il] <= want + 1e-4
 
 
 @needs_compiler
-def test_an_unreachable_limit_reproduces_the_solver_without_the_rule():
+def test_rows_above_the_corner_limit_are_never_needed():
+    car = dp_car(CAR.with_(power_fall_w_per_s=100e3))
+    c = CompiledLegal(start_at_slowest_point(demo_circuit(), car), car, small_grid(car), True)
+    short = c.forward(*c.backward(2e6, 0.0), 2e6, 0.0)
+    c.rows = np.full(len(c.env), len(c.grid.v_ms))
+    full = c.forward(*c.backward(2e6, 0.0), 2e6, 0.0)
+    assert np.array_equal(short[0], full[0]) and short[1] == full[1]
+
+
+@needs_compiler
+def test_an_unreachable_limit_reproduces_the_solver_without_the_rule(monkeypatch):
+    import erslens.power_fall as pf
+
+    monkeypatch.setattr(pf, "FINISH_S_PER_J", 1e-3)
     free, off = solved(1e12), solved(float("inf"))
     assert free.lap_time_dp_s == pytest.approx(off.lap_time_dp_s, abs=1e-6)
     assert free.lap_time_sim_s == pytest.approx(off.lap_time_sim_s, abs=0.02)
@@ -60,6 +76,84 @@ def test_the_rule_is_obeyed_and_never_helps():
     assert illegal_falls(off.track, CAR, off.out, 50e3)["illegal_runs"] > 0
     assert illegal_falls(slow.track, CAR, slow.out, 50e3)["illegal_runs"] == 0
     assert slow.lap_time_dp_s > off.lap_time_dp_s
+
+
+def test_the_limits_are_electrical_power_as_written():
+    """C5.2.7: 350 kW either way; C5.2.8: 1800 - 5v kW below 340 km/h and 6900 - 20v above."""
+    car = electrical_limits(CAR)
+    for kmh, kw in ((200, 350), (290, 350), (310, 250), (340, 100), (344, 20)):
+        assert float(mguk_cap_kmh(kmh, car)) / car.eta_deploy == pytest.approx(kw * 1e3)
+    assert car.harvest_cap_w * car.eta_harvest == pytest.approx(350e3)
+    assert car.superclip_max_w * car.eta_harvest == pytest.approx(350e3)
+    cmd = default_grid(car).cmd_w
+    assert cmd[-1] == car.mguk_power_w and cmd[0] == -car.harvest_cap_w
+    assert np.array_equal(default_grid(CAR).cmd_w[4:], np.arange(0.0, 350e3 + 1, 25e3))
+
+
+@needs_compiler
+def test_a_lap_does_not_carry_spare_charge_to_the_line():
+    s = solved(100e3)
+    assert -END_SHORT_J <= s.soc_end_j - s.soc0_j < 0.1e6
+
+
+def test_find_price_meets_the_budget_or_stays_free():
+    from types import SimpleNamespace as N
+
+    from erslens.power_fall import find_price
+
+    seen = []
+
+    def attempt(price):
+        seen.append(price)
+        return N(lap_time_sim_s=80 + price * 1e6, price=price), 9e6 * np.exp(-price / 1e-6)
+
+    assert find_price(attempt, 1e7).price == 0.0 and seen == [0.0]
+    for start in (0.0, 1e-7, 5e-6):
+        sol = find_price(attempt, 7e6, start)
+        assert 0.997 * 7e6 <= 9e6 * np.exp(-sol.price / 1e-6) <= 7e6
+    assert find_price(attempt, 1e7, 1e-6).price == 0.0
+    assert find_price(lambda p: (N(lap_time_sim_s=80.0), 9e6), 7e6) is None
+
+
+@needs_compiler
+def test_two_grids_give_one_lap():
+    from erslens.power_fall import solve_two_grids, two_grids_ok
+
+    car = electrical_limits(CAR).with_(power_fall_w_per_s=100e3, harvest_per_lap_j=1e8)
+    sol, half = solve_two_grids(demo_circuit(), car, 2e6, dv=1.0, n_soc=161)
+    assert two_grids_ok(sol, half) and sol.harvested_j <= car.harvest_per_lap_j
+    half.lap_time_sim_s += 0.1
+    assert not two_grids_ok(sol, half)
+
+
+@needs_compiler
+def test_legal_atlas_from_solve_to_table(tmp_path, monkeypatch):
+    import atlas
+    import erslens.ingest as ingest
+    import erslens.power_fall as pf
+
+    real = pf.solve_two_grids
+    monkeypatch.setattr(pf, "solve_two_grids", lambda t, c, lv, p: real(t, c.with_(harvest_per_lap_j=1e8), lv, p, dv=2.0, n_soc=41))
+    monkeypatch.setattr(ingest, "load_track", lambda path: demo_circuit())
+    monkeypatch.setattr(atlas, "LEGAL_OUT", tmp_path)
+    atlas.legal_levels("Monaco Grand Prix")
+    lv = np.load(tmp_path / "monaco_grand_prix_levels.npz")
+    assert lv["speed_kmh"].shape == lv["half_speed_kmh"].shape == (9, len(demo_circuit().distance_m))
+    assert np.isfinite(lv["lap_s"]).all()
+    monkeypatch.setattr(atlas, "load_levels", lambda e, obey: {**lv, "source": "test"} if e == "Monaco Grand Prix" else None)
+    assert atlas.table(True) == 0
+    s = json.loads((tmp_path / "summary.json").read_text())
+    assert s["with_results"] == 1 and len(s["missing"]) == 19 and not s["AT4_held"]
+
+
+def test_legal_atlas_marks():
+    import atlas
+
+    row = {"solved": True, "visible_pairs": 6, "middle_pair_invisible": True, **{f"pair{i}_share": 0.5 for i in range(8)}, "pair5_share": 0.0}
+    s = atlas.legal_verdicts([row] * 19 + [{**row, "solved": False}])
+    assert (s["AT1_below_1p5_visible"], s["AT2_blind_2p5_to_3"], s["AT3_middle_pair_invisible"], s["solved"]) == (19, 19, 19, 19)
+    assert all(s[f"AT{i}_held"] for i in range(1, 5))
+    assert not atlas.legal_verdicts([{**row, "pair1_share": 0.0}] * 20)["AT1_held"]
 
 
 def test_rule_off_uses_the_old_solver():
@@ -103,7 +197,7 @@ def test_published_laps_break_the_rule_and_the_readme_says_so():
 def test_judge_scores_the_written_marks(tmp_path, monkeypatch):
     import power_fall
 
-    events = list(power_fall.rates())
+    events = power_fall.circuits()
     rows = [{"event": e, "cap_kw": c, "lap_s": 80.0, "superclip_mj": c / 100, "converged": True} for e in events for c in (250, 350)]
     (tmp_path / "on").mkdir()
     pd.DataFrame(rows).to_csv(tmp_path / "on/runs.csv", index=False)

@@ -43,7 +43,9 @@ class Grid:
 
 def default_grid(car: CarParams, n_soc: int = 81) -> Grid:
     deploy = np.arange(0.0, car.mguk_power_w + 1.0, 25e3)
-    harvest = np.array([75e3, 150e3, 250e3, car.mguk_power_w])
+    if deploy[-1] < car.mguk_power_w - 1.0:
+        deploy = np.append(deploy, car.mguk_power_w)
+    harvest = np.array([75e3, 150e3, 250e3, car.harvest_cap_w])
     coast = COAST_BASE - harvest if car.lift_coast else np.array([])
     return Grid(np.arange(V_MIN, 101.0, 1.0), np.linspace(0.0, car.es_capacity_j, n_soc),
                 np.concatenate([coast[::-1], -harvest[::-1], deploy]))

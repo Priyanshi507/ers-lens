@@ -5450,3 +5450,61 @@ elevation test, whose inputs before the correction are not in the repository.
 
 The site's four solver pages now say that their laps were solved without C5.12.6-C5.12.7, and the forecast page no longer calls the
 solved lap "legal".
+
+## 2026-12-23 (evening): PF1 fails, and the power-cut rule does not explain the size error
+
+The 72 laps were run on the MacBook at commit 803139e and judged once by `scripts/power_fall.py judge`
+(results/power_fall), Japan on its rebuilt track. The solver changes below came after it, so the run is reproduced from that commit.
+- **PF1: not held.** No lap breaks the rule (0 illegal runs), but 32 of 36 converge. The four misses (prediction minus replay, bar 0.05 s):
+  Australia 0.059 s (250 kW) and 0.072 s (350), Barcelona 0.0522 s (250), Japan 0.0503 s (250). As registered, PF2 to PF5 are therefore not judged.
+- What the script printed for them, reported and not judged: median size ratio 1.99 without the rule and 2.65 with it (bar 1.5); mean
+  size error 11.5 and 12.8 km/h; calls 13 and 13 of 16; Spearman 0.66 and 0.68; C1 17 of 18, C3 18 of 18.
+- Could the four misses hide a success? No. Of the four laps only Japan's enters PF2 to PF4. For any speed loss from 0 to 80 km/h there,
+  the ratio stays at 2.65, the size error at 12.67 or more against a bar of 8.64, and the calls at 13 or fewer.
+
+So the rule does not explain why the model loses too much speed. It costs 0.11 s a lap on average (0 to 0.30 s). The speed loss grew by more
+than 1 km/h at seven races (Canada by 11.5) and shrank at three (Austria by 7.1). The entry before the run named the likely reason: the car still
+harvests fully after the ramp, only later. The rule stays in the solver, as promised, because it is the rule.
+
+**A second fault, found while asking why four laps missed.** `optimal.py` charges 1 ms for every joule short at the finish line. Blurred by the charge
+grid, that makes the best plan carry spare charge to the line, and a lap with spare charge is slower than it needs to be. The published solver
+has the same penalty. Re-solved on its own full grid (0.125 m/s, 321 levels, 250 kW, no harvest price), with 1e-3 and then 1e-6 s per joule:
+
+| Circuit | Lap, as published | Lap, gentler penalty | Spare charge | Speed loss |
+| --- | --- | --- | --- | --- |
+| Barcelona | 72.328 s | 72.311 s | 0.083 to 0.028 MJ | 24.8 to 23.4 km/h |
+| Austria | 65.124 s | 65.093 s | 0.053 to 0.014 MJ | 29.6 to 29.1 km/h |
+| Netherlands | 68.742 s | 68.731 s | 0.072 to 0.024 MJ | 29.1 to 28.7 km/h |
+
+The README and the site said that solves are proven within about 0.01 s of the best lap "on the model". These laps disprove that. The bound holds on the
+solver's own grid, which is what the log said on 2026-11-14 and what the public text now says. Size of the fault on these three: 0.011 to 0.031 s and
+0.4 to 1.4 km/h, so it does not explain the size error either. Not checked: the other circuits, laps with a harvest price, and the
+verdicts that rest on differences of a few hundredths of a second. No published number is changed today.
+
+## 2026-12-23 (evening): Finding 14 solved again under the rules as written, AT1-AT4 fixed before the run
+
+Finding 14, where a battery charge could show in the speed trace, came from the solver that ignored C5.12.6-7. It is the finding most
+likely to be used by others, so it is solved again first. Changes, all together, because the question is now what survives and not which change does what:
+1. The power-cut rule, 50 or 100 kW/s by circuit. All 20 rates are read from the FIA's documents (configs/power_fall_2026.yaml).
+2. The limits of C5.2.7 and C5.2.8 as electrical power (`params.electrical_limits`): at most 350 kW DC each way, taper included.
+   At the wheels that is 332.5 kW of deployment instead of 350, and 388.9 kW of harvesting instead of 350.
+3. The finish penalty at 1e-6 s per joule, power levels every 12.5 kW instead of 25, and 350 kW itself among the commands.
+4. Convergence judged by the lap and not by the prediction. The predicted time gathers a little grid blur at every step: on Barcelona it stays
+   about 0.05 s above the replay while the replay itself moves by 5 to 12 ms from 161 to 321 charge levels. So each lap is solved on 161 and
+   on 321 levels (speed step 0.5 m/s). A lap is solved if the two lap times agree within 0.05 s, the bar
+   every earlier solve had against its replay, no full-throttle run breaks the rule, and it ends at most 5 kJ below its
+   starting charge. A circuit counts as solved if all nine of its laps do.
+Everything else is as registered on 2026-12-22: the car, half fuel, race limits, the nine charges, 2 km/h over 5% of the lap.
+
+Seen before this was written, and only this: Barcelona, used to build the solver, at 2, 2.5 and 3 MJ without a harvest price. The step 2 to 2.5 MJ shows
+(10% of the lap) and 2.5 to 3 MJ does not (0.2%); on the coarser grid 9% and 0.2%.
+Barcelona was also solved once with its 7 MJ qualifying limit, to test the price search; there 2.5 and 3 MJ gave the same lap. No other
+circuit was solved with these changes; the 18 of PF1-PF5 were solved with the rule alone, from 2 MJ only.
+
+- AT1: every step below 1.5 MJ is visible at 18 or more of the 20 circuits (20 in the published map).
+- AT2: 2.5 and 3 MJ look the same at 10 or more circuits (12).
+- AT3: at least one step between 1 and 3 MJ is not visible at 10 or more circuits (15; this was P2).
+- AT4: 19 or more circuits are solved.
+A circuit missing or not solved counts against all four. Judged once, by `scripts/atlas.py --legal table`. If AT1 or AT2 fails, the README's sentence
+that rests on it is withdrawn, whatever the reason. Reported beside the verdicts: the hidden range in MJ (15.5 over 20 circuits in the published
+map), and how many of the 160 steps get the same answer on the coarser grid, and the largest lap-time difference between the grids. The published map stays recorded as it was; the 2027 map is not run again here.

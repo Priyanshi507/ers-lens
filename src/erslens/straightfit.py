@@ -147,7 +147,7 @@ def fit_straight(v_obs: np.ndarray, mask: np.ndarray, grade: np.ndarray, mass: f
     g = np.zeros(n); g[:n_run] = grade[i0:i1 + 1]
     w = np.zeros(n); w[:n_run] = 1.0
     run_len = (n_run - 1) * DS
-    car_vec = tuple(float(x) for x in car.__dict__.values())
+    car_vec = tuple(None if x is None else float(x) for x in car.__dict__.values())
     dhs, mses, s_cs = _fit_core(jnp.asarray(v), jnp.asarray(w), jnp.asarray(g), float(run_len),
                                 float(mass), float(ice_w), float(cda), car_vec, ramp=ramp)
     mses, s_cs = np.asarray(mses), np.asarray(s_cs)

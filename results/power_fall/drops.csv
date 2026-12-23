@@ -1,0 +1,17 @@
+event,cap_kw,model_drop_kmh,observed_drop_kmh,clip_share,before_kmh
+China,250,15.603,15.0,0.94,16.741
+Japan,250,43.999,46.0,0.957,42.551
+Miami,350,15.557,15.0,0.956,16.248
+Canada,350,43.288,16.0,0.981,31.765
+Monaco Grand Prix,350,0.0,0.0,0.04,0.0
+Barcelona Grand Prix,350,28.418,1.0,0.391,26.197
+Austria,350,21.709,5.0,0.829,28.836
+Belgium,350,31.857,12.0,0.961,32.74
+Hungarian Grand Prix,350,5.719,0.0,0.014,6.505
+Dutch Grand Prix,350,35.537,4.0,0.672,29.337
+Italian Grand Prix,350,40.076,8.0,0.721,36.089
+Spanish Grand Prix,350,9.643,12.0,0.92,10.491
+Azerbaijan Grand Prix,350,39.977,13.0,0.972,33.186
+Bahrain Grand Prix,350,5.966,2.0,0.395,7.197
+Singapore Grand Prix,350,2.078,0.0,0.0,1.832
+United States Grand Prix,350,13.588,8.0,0.921,11.617

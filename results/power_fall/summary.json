@@ -1,0 +1,22 @@
+{
+  "solves": 36,
+  "converged": 32,
+  "illegal_runs": 0,
+  "races": 16,
+  "clipping_races": 11,
+  "size_ratio_before": 1.985342588448983,
+  "size_ratio_after": 2.654791432450883,
+  "size_error_before_kmh": 11.51554806670612,
+  "size_error_after_kmh": 12.79558689016535,
+  "calls_right_before": 13,
+  "calls_right_after": 13,
+  "spearman_before": 0.6563280745071344,
+  "spearman_after": 0.6755448874994603,
+  "C1": 17,
+  "C3": 18,
+  "PF1_held": false,
+  "PF2_held": false,
+  "PF3_held": false,
+  "PF4_held": false,
+  "PF5_held": true
+}

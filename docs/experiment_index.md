@@ -72,7 +72,7 @@ Test suite: about 200 tests (12 minutes); every patch ran it first.
 | 12-22 | Observability atlas 2026: where could charge show in the speed trace? | P1 not held (13 of 20, 16 needed); P2 held (15 of 20, 10 needed) | `scripts/atlas.py`, `results/atlas` |
 | 12-22 | Observability atlas 2027 | B1 held (20 and 15 of 20, 12 needed); B2 held (19 and 19 of 20, 18 needed) | `scripts/atlas_2027.py`, `results/atlas_2027` |
 | 12-23 | The FIA's power-reduction limit in the solver (PF1-PF5): does it explain the size error? | PF1 not held (32 of 36 laps converged, none illegal), so PF2-PF5 are not judged; as printed: size ratio 1.99 to 2.65, calls 13 to 13, C1 17 and C3 18 of 18. The rule does not explain the size error | `scripts/power_fall.py`, `results/power_fall` |
-| 12-23 | Finding 14 solved again with the FIA's power-cut rule and electrical limits (AT1-AT4) | predictions fixed; only Barcelona seen, in development | `scripts/atlas.py --legal`, `results/atlas_legal` |
+| 12-23 | Finding 14 solved again with the FIA's power-cut rule and electrical limits (AT1-AT4) | none held: AT1 13, AT2 7, AT3 8, AT4 13 circuits (18, 10, 10, 19 needed). 21 of 180 laps failed the solver's own checks. AT2 is 8 with every circuit counted, so finding 14's main statements are withdrawn | `scripts/atlas.py --legal`, `results/atlas_legal` |
 | 12-23 | Blind battery test on a real electric race car (EV1-EV4) | method and marks fixed; no real data yet; on 300 simulated cars the median error is 3.3% | `scripts/blind_ev.py`, `results/blind_ev` |
 
 - 2026-11-21: paper draft 9 (new section 8, From Model to Tool: energy price, limit advisor with Figure 5, instant advisor, FIA calls; 48 judged, 26 held, 22 not; `scripts/paper_figures.py` adds `docs/paper_advisor.png`).

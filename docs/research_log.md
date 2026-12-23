@@ -5508,3 +5508,35 @@ circuit was solved with these changes; the 18 of PF1-PF5 were solved with the ru
 A circuit missing or not solved counts against all four. Judged once, by `scripts/atlas.py --legal table`. If AT1 or AT2 fails, the README's sentence
 that rests on it is withdrawn, whatever the reason. Reported beside the verdicts: the hidden range in MJ (15.5 over 20 circuits in the published
 map), and how many of the 160 steps get the same answer on the coarser grid, and the largest lap-time difference between the grids. The published map stays recorded as it was; the 2027 map is not run again here.
+
+## 2026-12-24: AT1-AT4 not held; finding 14's main statements withdrawn
+
+The 180 laps were run on the MacBook at commit cc3323c and judged once by `scripts/atlas.py --legal table` (results/atlas_legal).
+
+| Mark | Needed | Result | All 20 circuits, not judged | Published map |
+| --- | --- | --- | --- | --- |
+| AT1: every step below 1.5 MJ visible | 18 | 13, not held | 20 | 20 |
+| AT2: 2.5 and 3 MJ look the same | 10 | 7, not held | 8 | 12 |
+| AT3: a step between 1 and 3 MJ not visible | 10 | 8, not held | 11 | 15 |
+| AT4: circuits solved | 19 | 13, not held | | 20 |
+
+Hidden steps: 19 of 160 over all 20 circuits (9.5 MJ), 31 in the published map (15.5 MJ). 16 steps changed their answer, 14 of them from hidden to visible.
+158 of 160 steps get the same answer on the coarser grid. The largest lap-time difference between the grids is 0.086 s (Silverstone, 0 MJ).
+
+As registered, the README's sentences that rest on AT1 and AT2 are withdrawn. AT2 does not depend on the failed laps: with every circuit counted it is 8 of 20.
+AT1 fails only because circuits failed the solver's checks, but the rule was "whatever the reason", so it goes too.
+
+**Why 21 laps failed, and it is the solver.** Seven circuits: China 7 laps, Belgium 5, Silverstone 4, Las Vegas 2, Abu Dhabi, Australia and Azerbaijan 1 each.
+- Silverstone's four, from 0 to 1.5 MJ, differ between the grids by 0.053 to 0.086 s.
+- The other 17 agree within 0.05 s, so they fail on charge or on the rule. Two were solved again: Australia at 4 MJ ends 15 kJ short and China at 2.5 MJ 54 kJ
+  short, both without an illegal run. The finish penalty chosen yesterday (1e-6 s per joule) is too gentle there. It was tried on Barcelona, Austria and the
+  Netherlands, none of which had a harvest price, and not on harder laps. That was too little testing before a registration.
+
+**A third fault of the same kind.** The penalty that enforces the power-cut rule (1e-5 s per watt) is also blurred by the grid. Silverstone at 0.5 MJ, no harvest price,
+end charge within 2 kJ, 321 charge levels: 88.452 s with 1e-5, and 88.374 s with 1e-6, still with no illegal run. The two speed traces differ by 2 km/h or more over 28% of the lap. On
+641 levels the gentler one gives 88.369 s and the same trace to within 2 km/h. So laps that passed the checks yesterday can still be wrong, above all where the rule is
+50 kW/s, and the all-circuit counts above are information and not a new finding. The PF1-PF5 run used the same penalty; its size ratios carry the same doubt.
+
+What happens next, in this order: the solver is corrected (end charge met by a searched price instead of a penalty with a kink, a gentler rule penalty raised only
+if a lap is illegal, and two grids compared by speed trace as well as lap time); it must pass on the laps that failed here, at Silverstone first; only then is a new
+map registered. No number from it will be quoted before that.

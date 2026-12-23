@@ -16,12 +16,11 @@ and measures it across the 2026 season.
 > Status: active research. Every hypothesis is recorded in
 > [`docs/research_log.md`](docs/research_log.md), including the ones that failed.
 
-**Newest: where a battery could show (December 2026).** Suppose a rival's car were known exactly. The solver maps where,
-on 20 circuits, its battery charge could still be seen in the speed trace. A nearly empty battery shows at every
-circuit; at 12 of the 20, 2.5 MJ and 3 MJ look nearly the same; and under the 2027 rules the hidden range is
-predicted to grow at most circuits (finding 14).
-
-![Hidden battery range by circuit, 2026 against 2027](docs/atlas_2027.png)
+**Newest: a map under correction (December 2026).** Suppose a rival's car were known exactly: where, on 20 circuits, could its
+battery charge still be seen in the speed trace? The first map came from a solver that ignored one FIA rule. Solved again
+under the rules as written, it did not hold: none of four predictions passed, and 7 of 20 circuits failed the solver's own
+accuracy checks. Two statements that stood here are withdrawn, that 2.5 MJ and 3 MJ look nearly the same at 12 of the 20 circuits and
+that a nearly empty battery shows at every one. No map stands until the solver passes its checks (finding 14).
 
 **In short.** Battery state cannot be read from public telemetry (finding 1), but the speed a car
 loses at full throttle can, and in 2026 races it is lost mostly on long straights (finding 3). From
@@ -480,7 +479,22 @@ data cannot tell it from deployment fading. The model's coasting therefore does 
 
 ### 14. Where a battery could show: an observability map of 20 circuits
 
-Give the solver one car and nine starting charges (0 to 4 MJ), and ask where the fastest charge-neutral laps
+**Under correction since 24 December 2026.** The first map, below, comes from the solver that ignored the FIA's power-cut
+rule. Solved again under the rules as written, with four predictions fixed first (AT1-AT4), none held:
+
+| Prediction | Needed | Circuits that passed the solver's checks | All 20, for information |
+| --- | --- | --- | --- |
+| AT1: every step below 1.5 MJ is visible | 18 | 13, **not held** | 20 |
+| AT2: 2.5 and 3 MJ look the same | 10 | 7, **not held** | 8 |
+| AT3: a step between 1 and 3 MJ is not visible | 10 | 8, **not held** | 11 |
+| AT4: the circuit is solved | 19 | 13, **not held** | |
+
+The new solver is part of the problem: at 7 circuits some laps ended with less charge than they began with, or differed between two
+grids. But AT2 fails even if every circuit is counted. So the statements that 2.5 and 3 MJ look the same at most circuits, and that
+every step below 1.5 MJ is visible at every circuit, are withdrawn. The rest of this finding, the 2027 comparison included, is kept as the
+record of the first solver and should not be quoted until the map is solved again.
+
+**The first map.** Give the solver one car and nine starting charges (0 to 4 MJ), and ask where the fastest charge-neutral laps
 differ. A pair of neighbouring charges counts as visible where their speeds differ by at least 2 km/h over at
 least 5% of the lap. Two predictions were written before any of the 153 new solves (research log, 2026-12-22):
 
@@ -491,18 +505,16 @@ least 5% of the lap. Two predictions were written before any of the 153 new solv
 
 ![Share of the lap where neighbouring battery levels differ, by circuit](docs/atlas.png)
 
-Seen afterwards, not predicted: below 1.5 MJ every step is visible at every circuit, and the blind band sits
-high, with 12 of 20 circuits blind between 2.5 and 3 MJ. In 13 of the 31 blind pairs the two laps are the same
-lap, so on them no method that uses speed alone could tell the charges apart. A nearly empty battery shows;
-2.5 MJ and 3 MJ look nearly the same at most circuits. (Corrected 23 December 2026: this said that half full
-and three-quarters full often look the same. Measured directly, 2 MJ and 3 MJ do so at 5 of 20 circuits.) This map comes from the solver that ignored the FIA's power-cut rule. It is
-being solved again under the rules as written, and what rests on it will be withdrawn if it fails (see Limitations).
+Seen afterwards, not predicted, and now withdrawn: below 1.5 MJ every step is visible at every circuit, and the blind band sits
+high, with 12 of 20 circuits blind between 2.5 and 3 MJ. On this map, in 13 of the 31 blind pairs the two laps are the same
+lap. (Corrected 23 December 2026: this said that half full
+and three-quarters full often look the same. Measured directly, 2 MJ and 3 MJ do so at 5 of 20 circuits.)
 
 With real lap-to-lap scatter added to these laps (15,835 pairs of consecutive 2026 race laps), a single lap
 places the charge to within a median 0.29 MJ, if the car were known perfectly and driven optimally. Neither
 holds for a real rival, so this is what the speed trace could give, not what an estimator achieves.
 
-**Under the 2027 rules a rival's battery should be harder to read.** The same map was solved with the 2027 limits
+**The 2027 comparison, same first solver.** The same map was solved with the 2027 limits
 (300 kW deployment, 5% more fuel flow, a 4.5 MJ window), before the season. The FIA's 2027 power curves are not
 public, so each prediction had to hold at both ends of an assumed family:
 
@@ -511,7 +523,7 @@ public, so each prediction had to hold at both ends of an assumed family:
 | B1: the blind range is wider than in 2026, at 12 or more of 20 circuits | 20 | 15 | **Held** |
 | B2: every step below 1.5 MJ is still visible, at 18 or more circuits | 19 | 19 | **Held** |
 
-The figure at the top of this page shows each circuit.
+![Hidden battery range by circuit, 2026 against 2027](docs/atlas_2027.png)
 
 In 70 of the 360 pairs the two optimal laps were identical, and in none of those did the battery reach empty or full.
 Of the 290 pairs that differ, 259 did reach a limit. So the battery's limits explain most of what shows, not all of it.
@@ -699,10 +711,12 @@ set `ERSLENS_SOURCE=openf1`. On six races both sources hold, the two agree on ev
   without it. It does not explain why the model's speed loss is too large: over the 11 races where real cars clip, the median
   ratio of model to real loss went from 1.99 to 2.65 (PF2, under 1.5 predicted), and the calls stayed at 13 of 16. By the
   written rule these predictions are not judged, because 4 of the 36 laps missed the convergence check (PF1). It costs 0.11 s
-  a lap on average (research log, 2026-12-23).
+  a lap on average (research log, 2026-12-23). These figures may move: the penalty that enforces the rule was found to distort
+  a lap at Silverstone, 0.078 s slower than another legal lap (research log, 2026-12-24).
 - The 350 kW limits are electrical power in the rules (C5.2.7, C5.2.8); the solver applies them at the wheels, so it deploys
   up to 5% too much and harvests up to 10% too little. Corrected in the new solver; the published results are not yet re-solved.
-  Finding 14 is the first to be solved again, with predictions AT1-AT4 fixed beforehand (research log, 2026-12-23).
+  Finding 14 was the first to be solved again. Its predictions AT1-AT4 did not hold and its main statements are withdrawn
+  (research log, 2026-12-24).
 - Japan's track, found 2026-12-20: the qualifying lap it was built from is 7% short in the public data. Every model
   result at Japan solved before that date (in findings 8, 9, 12 and 13, and in the energy price and limit advisor) used
   it. All of them were re-run on the rebuilt track on 2026-12-22 and judged beside the records. One verdict would change:

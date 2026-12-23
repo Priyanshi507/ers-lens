@@ -264,3 +264,21 @@ def test_published_atlas_marks_quoted_in_the_registration():
     assert f"look the same at 10 or more circuits ({(~shares.pair5_share).sum()})" in log
     assert f"({(~shares.iloc[:, 2:6]).any(axis=1).sum()}; this was P2)" in log
     assert f"hidden range in MJ ({(~shares).sum().sum() / 2:g} over {len(t)} circuits" in log
+
+
+def test_second_atlas_result_matches_its_files():
+    s = json.loads((R / "atlas_legal/summary.json").read_text())
+    t = pd.read_csv(R / "atlas_legal/atlas.csv")
+    shares = t[[f"pair{i}_share" for i in range(8)]] >= 0.05
+    all20 = (shares.iloc[:, :3].all(axis=1).sum(), (~shares.pair5_share).sum(), (~shares.iloc[:, 2:6]).any(axis=1).sum())
+    marks = ("AT1_below_1p5_visible", "AT2_blind_2p5_to_3", "AT3_middle_pair_invisible")
+    for need, key, total in zip((18, 10, 10), marks, all20):
+        assert not s[key[:3] + "_held"]
+        said(f"| {need} | {s[key]}, **not held** | {total} |")
+    assert not s["AT4_held"]
+    said(f"| 19 | {s['solved']}, **not held** | |")
+    said(f"{20 - s['solved']} of 20 circuits failed the solver's own accuracy checks")
+    log = Path("docs/research_log.md").read_text()
+    failed = sum(int((~np.load(f)["ok"]).sum()) for f in sorted((R / "atlas_legal").glob("*_levels.npz")))
+    assert f"Why {failed} laps failed" in log and f"Hidden steps: {(~shares).sum().sum()} of 160" in log
+    assert f"{s['pairs_same_on_coarser_grid']} of 160 steps get the same answer" in log

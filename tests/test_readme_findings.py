@@ -194,3 +194,48 @@ def test_dataset_card_row_counts(name):
     n = len(pd.read_csv(R / f"dataset/{name}.csv"))
     row = next(x for x in Path("docs/dataset_card.md").read_text().splitlines() if x.startswith(f"| `{name}.csv` |"))
     assert row.endswith(f"| {n:,} |")
+
+
+def test_finding_7_rows_from_the_straight_fits():
+    v2, v1 = pd.read_csv(R / "straightfit_v2/fits_per_race.csv"), pd.read_csv(R / "straightfit/fits_per_race.csv")
+    said(f"Not supported ({(v2.rmse_kmh_ramp < v2.rmse_kmh_step).sum()} of {len(v2)})")
+    held_out = pd.read_csv(R / "straightfit_holdout/fits_per_race.csv").iloc[0]
+    said(f"every later race ≥ 0.45) | Not confirmed (Italy {held_out.deploy_frac:.2f})")
+    by = v1.groupby("period").harvest_kw.median()
+    assert by["after"] < by["before"]
+    a, b = pd.read_csv(R / "straightfit/fits_per_lap.csv"), pd.read_csv(R / "straightfit_v2/fits_per_lap.csv")
+    rho = lambda t, fit: spearmanr(t[fit], t.swing_independent_kw, nan_policy="omit")[0]
+    said(f"Not supported ({rho(a, 'swing_fit_kw'):.2f} → {rho(b, 'swing_fit_kw_step'):.2f})")
+
+
+def test_finding_7_ambiguity_after_the_fixes():
+    t = pd.read_csv(R / "laptime/laptime_per_lap.csv")
+    t = t[t.measurable.astype(bool) & (t.t_loss_s > 0.05)]
+    assert ((t.t_high_s - t.t_low_s) / t.t_loss_s).median() == pytest.approx(0.17, abs=0.01)
+
+
+def test_finding_8_calibration_uncertainty():
+    t = pd.read_csv(R / "calibration_q/fine.csv")
+    errors = []
+    for held in t.event.unique():
+        rest = t[t.event != held].groupby(["cda", "ice_w"]).run_sq_err.sum().idxmin()
+        errors.append(t[(t.event == held) & (t.cda == rest[0]) & (t.ice_w == rest[1])].lap_err_s.iloc[0])
+    assert len(errors) == 4 and min(map(abs, errors)) > 0.5
+    said(f"about ±{max(map(abs, errors)):.1f} s per lap")
+
+
+def page(name: str) -> str:
+    return " ".join(Path(f"site/{name}.html").read_text().split())
+
+
+def test_site_text_matches_the_results():
+    h = pd.read_csv(R / "calibrated/hindcast.csv")
+    slope, start = np.polyfit(h.model_drop_kmh, h.observed_drop_kmh, 1)
+    assert f"about {start:.1f} km/h plus {slope:.2f} times the model's" in page("forecasts")
+    right = f"{((h.model_drop_kmh >= 3) == (h['clip_share'] >= 0.5)).sum()} of {len(h)} races"
+    assert right in page("rules") and right in page("fia")
+
+
+@pytest.mark.parametrize("name", ["fia", "rules", "strategy", "forecasts"])
+def test_solver_pages_name_the_missing_rule(name):
+    assert "C5.12.6 and C5.12.7" in page(name)

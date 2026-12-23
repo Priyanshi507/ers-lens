@@ -34,7 +34,7 @@
   <section class="panel">
     <h2>How each race is called</h2>
     <ol class="steps">
-      <li><strong>After qualifying</strong>, the circuit is built from that session's fastest lap and solved for the fastest legal use of the battery, under that race's energy limit from the FIA's own document.</li>
+      <li><strong>After qualifying</strong>, the circuit is built from that session's fastest lap and solved for the fastest use of the battery, under that race's energy limit from the FIA's own document.</li>
       <li><strong>The call</strong> is "clip" if the solved car loses 3 km/h or more at full throttle on the longest straight.</li>
       <li><strong>The chance and the size</strong> come from a calibration fitted on the races measured so far: a probability of clipping, and the expected speed drop with a range that should hold the real value four times in five.</li>
       <li><strong>After the race</strong>, real cars are measured from public timing data. A race counts as clipped if half or more of the clean laps clip. Fewer than 20 clean laps, or wet qualifying, means no verdict.</li>
@@ -44,6 +44,7 @@
 
   <section class="panel limits">
     <h2>What this can't tell you</h2>
+    <p><strong>Known gap, found 23 December 2026:</strong> every lap here was solved without one FIA rule, the limit on how fast electrical power may be cut at full throttle (C5.12.6 and C5.12.7). The forecasts so far were made that way. Its effect is being measured with predictions fixed first (<a href="https://github.com/Priyanshi507/ers-lens/blob/main/docs/research_log.md">research log</a>, 2026-12-23).</p>
     <p>The model gets the direction right more reliably than the size: over the 16 races of the 2026 hindcast, the real drop was about 2.5 km/h plus 0.38 times the model's, so the expected drop is corrected that way and its range is wide. It models one car, not each team's, and it does not model slipstream.</p>
   </section>
 </main>

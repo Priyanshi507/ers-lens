@@ -5439,3 +5439,14 @@ Not certain, and said now: after the ramp a car may still go to full harvesting,
 stay as large. Reported beside the verdicts, not tested: the ranking (Spearman), lap times and energy moved. The recorded verdicts
 of Y1, Y2, C1-C3 stay as recorded; the 2027 forecast stays frozen. If PF2 or PF3 fails, the rule is still kept for later solves, because
 it is the rule.
+
+## 2026-12-23 (day): The rest of the public text checked
+
+While the PF1-PF5 run goes on, what yesterday's audit left out was recomputed from the result files: finding 7's rows on harvest power, the held-out
+Italy test, the ramp and the taper; finding 8's car calibration; the fixed numbers in the text of the site's pages. All agree with their files except
+one: finding 7 gave the ambiguity in time lost as about 17%, the value after the fixes; the first run, which decided the
+verdict, gave 15.7%. Both are now stated. Taken from this log and not recomputed: the Spearman range of 0.54-0.88 against clipping duration and the
+elevation test, whose inputs before the correction are not in the repository.
+
+The site's four solver pages now say that their laps were solved without C5.12.6-C5.12.7, and the forecast page no longer calls the
+solved lap "legal".

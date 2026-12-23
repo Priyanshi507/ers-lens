@@ -223,7 +223,7 @@ All were stated before their tests; ten were also recorded in the research log b
 | Regulation taper formula improves agreement between estimators | Not supported (0.55 → 0.54) |
 | Median time lost per lap at every measurable circuit is 0.05–0.50 s | Not held on first run (Austria, Spa failed); after fixes, met at the four reported circuits |
 | Time lost tracks the electric power drop (Spearman ≥ 0.4) | Not held (0.30); the check ignored clipping duration, against which Spearman is 0.54–0.88 |
-| Parameter ambiguity in time lost is under 10% | Not held (about 17%) |
+| Parameter ambiguity in time lost is under 10% | Not held (15.7% on the first run, about 17% after the fixes) |
 | E1: at least 80% of clean laps clip at every new race (11 races, out of sample) | Not held (2 of 8 measurable races) |
 | E2: still no before/after Miami difference with all races | Held (one-sided p = 0.12), but confounded by circuit |
 | E3: median time lost 0.05–0.50 s at every new reported circuit | Not held (1 of 7) |

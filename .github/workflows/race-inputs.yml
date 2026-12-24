@@ -1,6 +1,6 @@
 name: race-inputs
 
-# Solves three laps per circuit: qualifying corners, race corners, race corners and race push. A branch race-explore-*
+# Solves four laps per circuit: see scripts/race_inputs.py. A branch race-explore-*
 # solves the four circuits looked at while the test was designed; a branch race-test-* solves the circuits it is judged on.
 on:
   push:
@@ -45,7 +45,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements-lock.txt
           pip install -e . --no-deps
-      - name: Solve three laps
+      - name: Solve four laps
         env:
           EVENT: ${{ matrix.event }}
         run: python scripts/race_inputs.py solve "$EVENT"

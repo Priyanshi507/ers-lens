@@ -1,12 +1,13 @@
 """Is the model's speed loss too large because its corners are a qualifying lap's? Entry of 2026-12-25 in the research log.
 
 Every solve so far took its corner speeds from the fastest qualifying lap and was compared with race laps. Here the
-two inputs that differ in a race are measured from clean race laps and nothing is fitted to the speed loss:
+inputs that differ in a race are measured from clean race laps and nothing is fitted to the speed loss:
   corners  race over qualifying speed, median over the corners of a circuit (braking scales with its square)
   push     the most force real cars put down between 180 and 220 km/h, one number from the four exploration circuits
+The last arm also lets the engine charge the battery while the car slows for a corner, as Formula 1's rule guide says they do.
 
     python scripts/race_inputs.py measure --data ../2026     # clone of github.com/TracingInsights/2026, see COMMIT
-    python scripts/race_inputs.py solve "Italian Grand Prix"  # three laps -> results/race_inputs/
+    python scripts/race_inputs.py solve "Italian Grand Prix"  # four laps -> results/race_inputs/
     python scripts/race_inputs.py judge                       # RP1-RP5 -> results/race_inputs/summary.json
 """
 import argparse
@@ -48,7 +49,7 @@ LAPS_PER_DRIVER = 3
 CORNER_M = 200.0
 SAME_LENGTH, SAME_SHAPE, MIN_LAPS = 0.03, 0.55, 5   # a race lap must be the circuit's length and follow its speed profile
 PUSH_KMH = (180, 220)
-ARMS = ("qualifying", "corners", "race")
+ARMS = ("qualifying", "corners", "push", "race")
 CLIP_KMH, REAL_CLIP = 3.0, 0.5
 
 
@@ -136,7 +137,8 @@ def setup(event: str, arm: str):
     ratio = 1.0 if arm == "qualifying" else x["circuits"][event]["corner_ratio"]
     base = load_car_params(CAR)
     base = base.with_(superclip_max_w=250e3 if event in BEFORE_MIAMI else 350e3, brake_g_low=base.brake_g_low * ratio**2,
-                      brake_g_high=base.brake_g_high * ratio**2, traction_max_n=x["push_n"] if arm == "race" else base.traction_max_n)
+                      brake_g_high=base.brake_g_high * ratio**2, traction_max_n=x["push_n"] if arm in ("push", "race") else base.traction_max_n,
+                      engine_charges_in_corners=arm == "race")
     track = load_track(TRACKS / f"{event}.npz")
     return replace(track, v_limit_ms=track.v_limit_ms * ratio), legal(race_rules(base, event), event)
 

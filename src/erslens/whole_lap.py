@@ -32,10 +32,11 @@ def start_from(track: Track, car: CarParams, out: dict, soc0_j: float) -> np.nda
     deploy, harvest, dt = out["deploy"] / M, out["harvest"] / M, np.asarray(out["dt"])
     force = mass * (v[1:] ** 2 - v[:-1] ** 2) / (2 * track.ds) + 0.5 * car.rho * cda * v[:-1] ** 2 + car.crr * mass * G
     braking = force < 0
-    h = np.where(braking, 0.0, harvest)
+    braked = np.where(braking, np.minimum(harvest, -force * v[:-1] / M), 0.0)
+    h = harvest - braked
     soc = soc0_j / M + np.r_[0.0, np.cumsum((car.eta_harvest * harvest - deploy / car.eta_deploy) * dt)]
-    engine = np.where(braking, 0.0, np.clip(force * v[:-1] / M - deploy + h, 0.0, car.ice_power_w / M))
-    return np.concatenate([v, soc, deploy, h, harvest - h, np.where(braking, -force / F, 0.0), engine, np.clip(h - superclip, 0.0, 1.0)])
+    engine = np.where(braking, h, np.clip(force * v[:-1] / M - deploy + h, 0.0, car.ice_power_w / M))
+    return np.concatenate([v, soc, deploy, h, braked, np.where(braking, -force / F, 0.0), engine, np.clip(h - superclip, 0.0, 1.0)])
 
 
 def improve(track: Track, car: CarParams, out: dict, soc0_j: float, slack=(1e-4, 1e-5, 1e-6)) -> dict:
@@ -61,7 +62,7 @@ def improve(track: Track, car: CarParams, out: dict, soc0_j: float, slack=(1e-4,
         h - engine,
         d - (car.taper_a1_w - car.taper_b1_w_per_kmh * kmh) / M,
         d - (car.taper_a2_w - car.taper_b2_w_per_kmh * kmh) / M - ca.if_else(kmh < car.taper_knee_kmh, 10.0, 0.0),
-        (h + d + engine) * brake - eps,                          # never the engine or motor against the brakes
+        (d if car.engine_charges_in_corners else h + d + engine) * brake - eps,   # never the engine or motor against the brakes
         h * d - eps,
         (target - there) * (brake + ice - engine) - 10 * eps,    # full throttle unless at the corner limit
         h - superclip - over,

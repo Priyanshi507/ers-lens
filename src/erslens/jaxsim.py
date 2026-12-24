@@ -90,8 +90,9 @@ def _step(p: dict, car: CarParams, ds: float, mass, carry, x, hard_soc: bool = T
     deploy = jnp.where(accel, deploy, 0.0)
     ice_h = jnp.where(accel, jnp.minimum(ice_h, car.superclip_max_w),
                       jnp.where(partial, jnp.minimum(ice_h, jnp.maximum(0.0, p["ice_power_w"] - p_need)), 0.0))
+    corner_ice = p["ice_power_w"] if car.engine_charges_in_corners else 0.0
     brake_h = jnp.where(braking,
-                        jnp.minimum(jnp.minimum(-p_need, cap_h),
+                        jnp.minimum(jnp.minimum(corner_ice - p_need, cap_h),
                                     jnp.minimum(budget, space) / (eh * dt_guess)),
                         0.0)
     if car.regen_by_command:

@@ -494,6 +494,19 @@ grids. But AT2 fails even if every circuit is counted. So the statements that 2.
 every step below 1.5 MJ is visible at every circuit, are withdrawn. The rest of this finding, the 2027 comparison included, is kept as the
 record of the first solver and should not be quoted until the map is solved again.
 
+**Second attempt under the rules, 25 December 2026: none of its predictions held either.** With the solver corrected, four new predictions were fixed first (BM1-BM4):
+
+| Prediction | Needed | Result |
+| --- | --- | --- |
+| BM1: every step below 1.5 MJ is visible | 18 circuits | 13, **not held** |
+| BM2: 2.5 and 3 MJ can be told apart | 11 circuits | 5, **not held** |
+| BM3: the same answer as in the attempt above | 150 of 160 steps | 100, **not held** |
+| BM4: the circuit is solved, all nine laps | 19 circuits | 13, **not held** |
+
+At seven circuits the solver's search found no lap for one or two of the nine charges, and such a circuit counts as missed. At the 13 solved circuits every
+step below 1.5 MJ is visible, and 2.5 and 3 MJ look the same at 8; that is information, not a pass. The seven circuits are being solved again with a search that
+restarts. The four verdicts stay as they are.
+
 **The first map.** Give the solver one car and nine starting charges (0 to 4 MJ), and ask where the fastest charge-neutral laps
 differ. A pair of neighbouring charges counts as visible where their speeds differ by at least 2 km/h over at
 least 5% of the lap. Two predictions were written before any of the 153 new solves (research log, 2026-12-22):

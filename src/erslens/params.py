@@ -48,6 +48,9 @@ class CarParams:
     power_fall_w_per_s: float = float("inf")
     # Most the MGU-K may harvest at the wheels; None uses mguk_power_w, as in every run before 2026-12-23.
     harvest_max_w: float | None = None
+    # The engine may drive the MGU-K while the car slows at the corner limit, as Formula 1's own guide to the 2026 cars
+    # describes (harvesting on part throttle). False, as in every run before 2026-12-25, leaves only braking power there.
+    engine_charges_in_corners: bool = False
 
     @property
     def harvest_cap_w(self) -> float:

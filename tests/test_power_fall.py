@@ -29,8 +29,9 @@ def solved(rate):
 
 
 @needs_compiler
-def test_kernel_matches_the_simulator_step():
-    car = dp_car(CAR.with_(power_fall_w_per_s=100e3))
+@pytest.mark.parametrize("corners", [False, True])
+def test_kernel_matches_the_simulator_step(corners):
+    car = dp_car(CAR.with_(power_fall_w_per_s=100e3, engine_charges_in_corners=corners))
     c = CompiledLegal(start_at_slowest_point(demo_circuit(), car), car, small_grid(car), True)
     rng = np.random.default_rng(0)
     shape = (len(c.grid.v_ms), len(c.grid.soc_j), len(c.w))

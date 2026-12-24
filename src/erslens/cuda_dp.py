@@ -33,6 +33,7 @@ extern "C" __global__ void dp_step(
     const double mguk = k[16], a1 = k[17], b1 = k[18], knee = k[19], a2 = k[20], b2 = k[21];
     const bool regen_by_command = k[22] != 0.0;
     const double cap_h_abs = k[23];   // harvest limit: the absolute MGU-K power, or < 0 for the old taper
+    const double ice_corner = k[24];  // engine power that may charge the battery while slowing at the corner limit
 
     const double v = v_grid[iv], soc = s_grid[is];
     const double v_eff = fmax(v, vmin);
@@ -76,7 +77,7 @@ extern "C" __global__ void dp_step(
         const double v_next = accel ? v_acc : (lifting ? v_coast : target);
         if (!accel) deploy = 0.0;
         ice_h = accel ? fmin(ice_h, superclip) : (partial ? fmin(ice_h, fmax(0.0, ice - p_need)) : 0.0);
-        double brake_h = braking ? fmin(fmin(-p_need, cap_h), room) : 0.0;
+        double brake_h = braking ? fmin(fmin(ice_corner - p_need, cap_h), room) : 0.0;
         if (regen_by_command) brake_h = fmin(brake_h, fmax(-c, 0.0));
         const double dt = 2.0 * ds / (v + v_next);
         const double e_in = eh * (ice_h + brake_h + lift_h) * dt;
@@ -105,7 +106,8 @@ def constants(p: dict, car, ds: float, mass: float) -> np.ndarray:
                      car.superclip_max_w, car.es_capacity_j, max(0.0, car.harvest_per_lap_j), V_MIN, G,
                      car.mguk_power_w, car.taper_a1_w, car.taper_b1_w_per_kmh, car.taper_knee_kmh,
                      car.taper_a2_w, car.taper_b2_w_per_kmh, float(car.regen_by_command),
-                     -1.0 if car.harvest_taper else car.harvest_cap_w], dtype=np.float64)
+                     -1.0 if car.harvest_taper else car.harvest_cap_w,
+                     f(p["ice_power_w"]) if car.engine_charges_in_corners else 0.0], dtype=np.float64)
 
 
 def reference_step(value_next, v_grid, s_grid, cmd, target, straight, price, k, deploy_cap=np.inf):
@@ -157,7 +159,7 @@ def reference_step(value_next, v_grid, s_grid, cmd, target, straight, price, k, 
         deploy = np.where(accel, deploy, 0.0)
         ice_h = np.where(accel, np.minimum(ice_h, superclip),
                          np.where(partial, np.minimum(ice_h, np.maximum(0.0, ice - p_need)), 0.0))
-        brake_h = np.where(braking, np.minimum(np.minimum(-p_need, cap_h), room), 0.0)
+        brake_h = np.where(braking, np.minimum(np.minimum(k[24] - p_need, cap_h), room), 0.0)
         if regen_by_command:
             brake_h = np.minimum(brake_h, max(-c, 0.0))
         dt = 2.0 * ds / (v + v_next)

@@ -167,23 +167,26 @@ def table() -> pd.DataFrame:
         for arm in ARMS:
             path = OUT / f"{slug(event)}_{arm}.npz"
             row[f"{arm}_ok"] = path.exists() and bool(np.load(path)["ok"])
-            row[f"{arm}_kmh"] = drop_from_profile(path, setup(event, arm)[1]) if path.exists() else np.nan
+            row[f"{arm}_kmh"] = drop_from_profile(path, setup(event, arm)[1]) if row[f"{arm}_ok"] else np.nan
         rows.append(row)
     return pd.DataFrame(rows)
 
 
 def verdicts(t: pd.DataFrame) -> dict:
-    """RP1-RP5 as registered, on the tested races only."""
+    """RP1-RP5 as registered, on the tested races only. A failed lap is a wrong call and is left out of the sizes."""
     t = t[t.tested]
     clips = t.clip_share >= REAL_CLIP
-    s = {"races": len(t), "clipping_races": int(clips.sum()), "laps_ok": int(sum(t[f"{a}_ok"].sum() for a in ARMS)), "laps": len(t) * len(ARMS)}
+    s = {"races": len(t), "clipping_races": int(clips.sum()), "laps_ok": {a: int(t[f"{a}_ok"].sum()) for a in ARMS}}
     for a in ARMS:
         d = t[f"{a}_kmh"]
         s |= {f"{a}_size_ratio": float((d / t.real_kmh)[clips].median()), f"{a}_error_kmh": float((d - t.real_kmh).abs().mean()),
-              f"{a}_calls": int(((d >= CLIP_KMH) == clips).sum()), f"{a}_spearman": float(spearmanr(d, t.real_kmh)[0])}
-    s["RP1_held"] = s["laps_ok"] == s["laps"]
+              f"{a}_calls": int((d.notna() & ((d >= CLIP_KMH) == clips)).sum()),
+              f"{a}_spearman": float(spearmanr(d, t.real_kmh, nan_policy="omit")[0])}
+    both = t[t.race_ok & t.qualifying_ok]
+    s["both_error_kmh"] = {a: float((both[f"{a}_kmh"] - both.real_kmh).abs().mean()) for a in ("qualifying", "race")}
+    s["RP1_held"] = s["laps_ok"]["race"] >= 13
     s["RP2_held"] = 0.67 <= s["race_size_ratio"] <= 1.5
-    s["RP3_held"] = s["race_error_kmh"] <= 0.6 * s["qualifying_error_kmh"]
+    s["RP3_held"] = s["both_error_kmh"]["race"] <= 0.6 * s["both_error_kmh"]["qualifying"]
     s["RP4_held"] = s["race_calls"] >= 12 and s["race_calls"] >= s["qualifying_calls"]
     s["RP5_held"] = s["race_spearman"] >= 0.6
     return s

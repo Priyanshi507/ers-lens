@@ -5634,3 +5634,40 @@ no lap at all, and a circuit with one lap missing counts as missed. At the 13 so
 It is a fault of the search and not of the circuits. The map starts each lap's search from the neighbouring charge's prices. Las Vegas at 2 MJ, which failed here, passed when it was solved on its own from the
 standard prices (entry of 2026-12-24). The 71 trial solves before the run all started that way, so they did not test what the map does. `solve_restarting` now tries five starting prices before it gives up, and the seven
 circuits are solved again with it (branch restart-1, results/atlas_restarted). **BM1 to BM4 stay not held whatever comes back**; the second set only completes the map, and no new prediction is attached to it.
+
+## 2026-12-25 (night): why the model loses too much speed: it drove qualifying corners and was compared with race laps. RP1 to RP5 fixed before the run
+
+The model's speed loss on the straight has been about twice too large since 2026-11-14, and no test has explained it. Four causes were ruled out first, exploratory, on Barcelona, Austria and the Netherlands:
+more battery loss, more drag and a weaker engine each make the loss larger, and holding top speed to the braking point costs the model 0.09 to 0.27 s a lap, so it is not that the lap time does not care.
+
+**What was found by looking at real race laps** (FastF1-derived copies, github.com/TracingInsights/2026 at c630979, up to 24 clean laps of eight drivers per race):
+- *Corners.* The track files take their corner speeds from the fastest qualifying lap. Real race laps take the same corners at 0.86 to 0.99 of that. A slower corner needs more braking, which charges the battery for nothing, and leaves
+  a longer straight to spend it on. That the track is a qualifying lap's was written here on 2026-11-16 as one of two mismatches, but the test then changed the battery and the comparison, never the corners.
+- *Push out of corners.* Between 180 and 220 km/h real cars at full throttle put down at most about 10.4 kN (90th percentile). The model allowed 14 kN.
+- *Charging in corners.* Formula 1's own guide to the 2026 rules lists part throttle among the ways to harvest, beside braking, lifting off and super-clipping. The model could charge with the engine at a
+  constant-speed corner but not while slowing for one. That is now an option (`engine_charges_in_corners`, off by default, so every earlier result is unchanged).
+
+None of the three numbers was chosen by looking at the speed loss. Each circuit gets one corner ratio, the median over its corners, with braking scaled by its square; the push is one number for all circuits, from the four explored ones.
+Everything is in configs/race_inputs_2026.json, written by `scripts/race_inputs.py measure`. Hungary is left out: its race telemetry stalls (entry of 2026-12-22) and none of its 24 laps follows the circuit. The filter that decides
+this (within 3% of the length, correlation 0.55 with the track's speed profile) was first tighter (1%, 0.75) and also threw out Monza, whose laps integrate 2% short; it was loosened before any solve with these inputs on a tested race.
+
+The four explored circuits, main solver with the FIA's power-cut rule, speed loss in km/h:
+
+| Circuit | Real | Qualifying corners | Race corners | + push | + charging in corners |
+| --- | --- | --- | --- | --- | --- |
+| Barcelona | 1 | 27.1 | 9.0 | 6.7 | 2.9 |
+| Austria | 5 | 27.7 | 11.7 | 14.0 | 2.1 |
+| Netherlands | 4 | no lap found | 21.3 | 8.5 | 8.5 |
+| China | 15 | 16.4 | 10.7 | 6.9 | 6.2 |
+
+These four shaped the test and are not evidence for it. China gets worse, so the new model may lose too little speed where real cars lose much.
+
+**The test.** The 14 other races with usable data: Japan, Miami, Canada, Monaco, Belgium, Italy, Spain, Azerbaijan, Bahrain, Singapore, the United States, Mexico City, Las Vegas, Abu Dhabi. Their real speed losses are published here
+and known; what is not known is any lap of the model with these inputs on them. Ten of the 14 clip in half or more of real laps. Four laps each, half-full battery, 250 kW before Miami and 350 kW after. The last column's model is judged ("race"):
+- RP1: its lap passes the solver's checks at 13 or more of the 14 races.
+- RP2: the median ratio of model to real speed loss, over the clipping races, is between 0.67 and 1.5.
+- RP3: its mean size error is at most 0.6 of the error with qualifying corners, over the races where both laps pass.
+- RP4: the clip-or-not call (3 km/h) is right at 12 or more of 14, and at no fewer than with qualifying corners.
+- RP5: Spearman between model and real loss is 0.6 or more.
+A failed lap counts as a wrong call and is left out of the sizes. The other two columns are reported and not judged. RP3 is the one I expect to hold; RP2 and RP4 can fail from losing too little speed, as Austria (2.1, a wrong call) and China show.
+Judged once by `scripts/race_inputs.py judge` on the laps that GitHub's runners solve from the branch race-test-1. If RP2 to RP4 hold, race inputs replace qualifying corners in every later race comparison; if not, that is written in the README as plainly.

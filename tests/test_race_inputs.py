@@ -50,5 +50,7 @@ def test_marks():
     assert all(s[f"RP{i}_held"] for i in range(1, 6))
     assert not ri.verdicts(t.assign(race_kmh=real * 1.6))["RP2_held"]
     assert not ri.verdicts(t.assign(race_kmh=real * 0.5))["RP2_held"]
-    assert not ri.verdicts(t.assign(corners_ok=np.arange(n) > 0))["RP1_held"]
+    lost = lambda k: t.assign(race_ok=np.arange(n) >= k, race_kmh=np.where(np.arange(n) >= k, real * 1.2, np.nan))
+    assert ri.verdicts(lost(1))["RP1_held"] and ri.verdicts(lost(1))["race_calls"] == n - 1
+    assert not ri.verdicts(lost(2))["RP1_held"] and not ri.verdicts(lost(3))["RP4_held"]
     assert ri.verdicts(pd.concat([t, t.head(2).assign(tested=False, race_kmh=500.0)]))["races"] == n

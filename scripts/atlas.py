@@ -32,6 +32,7 @@ OUT = ROOT / "results" / "atlas"
 GAUGE = ROOT / "results" / "gauge"
 LEGAL_OUT = ROOT / "results" / "atlas_legal"
 BALANCED_OUT = ROOT / "results" / "atlas_balanced"
+RESTARTED_OUT = ROOT / "results" / "atlas_restarted"   # the circuits of BALANCED_OUT with a failed lap, solved with restarts
 BELOW_1P5, PAIR_2P5_3 = (0, 1, 2), 5
 TRACKS = ROOT / "results" / "tracks"
 CAR = ROOT / "configs" / "car_2026_q_low.yaml"
@@ -58,16 +59,16 @@ def legal(car, event: str):
     return electrical_limits(car).with_(power_fall_w_per_s=rate * 1e3)
 
 
-def legal_levels(event: str) -> None:
+def legal_levels(event: str, restarts: bool = False) -> None:
     """The nine levels again with C5.12.6-7 obeyed and C5.2.7-8 as electrical power, each lap on two or three grids."""
     from erslens.ingest import load_track
     from erslens.optimal import dp_car
     from erslens.params import load_car_params
     from erslens.physics import braking_envelope
-    from erslens.power_fall import lap_ok, solve_converged
+    from erslens.power_fall import lap_ok, solve_converged, solve_restarting
     from erslens.strategy import race_rules
 
-    path = BALANCED_OUT / f"{slug(event)}_levels.npz"
+    path = (RESTARTED_OUT if restarts else BALANCED_OUT) / f"{slug(event)}_levels.npz"
     if path.exists():
         print(f"{event}: uses {path.relative_to(ROOT).as_posix()}")
         return
@@ -80,6 +81,8 @@ def legal_levels(event: str) -> None:
     for lv in g.LEVELS_J:
         t = time.time()
         sol, half = solve_converged(track, car, lv, *last)
+        if restarts and not lap_ok(sol, half):
+            sol, half = solve_restarting(track, car, lv)
         ok.append(lap_ok(sol, half))
         speed.append(lost if sol is None else np.roll(sol.out["v"] * 3.6, k))
         half_speed.append(lost if sol is None else np.roll(half.out["v"] * 3.6, k))
@@ -89,7 +92,7 @@ def legal_levels(event: str) -> None:
         prices.append(last)
         print(f"{event}: {lv / 1e6:g} MJ lap {lap_s[-1]:.3f} s, coarser grid {half_lap_s[-1]:.3f} s, "
               f"{'ok' if ok[-1] else 'NOT ok'}, {time.time() - t:.0f} s", flush=True)
-    BALANCED_OUT.mkdir(parents=True, exist_ok=True)
+    path.parent.mkdir(parents=True, exist_ok=True)
     np.savez(path, distance_m=track.distance_m, length_m=float(track.length_m), speed_kmh=np.array(speed),
              half_speed_kmh=np.array(half_speed), lap_s=np.array(lap_s), half_lap_s=np.array(half_lap_s), ok=np.array(ok),
              harvest_and_end_price_s_per_j=np.array(prices))
@@ -242,6 +245,7 @@ def main() -> int:
     which = ap.add_mutually_exclusive_group()
     which.add_argument("--legal", action="store_true", help="first run under the rules as written (table only)")
     which.add_argument("--balanced", action="store_true", help="the same rules, each lap ending with its starting charge")
+    which.add_argument("--restarted", action="store_true", help="as --balanced, and a failed lap is tried again from other prices")
     args = ap.parse_args()
     if args.command == "levels" and args.legal:
         print("solved once, at commit cc3323c; use --balanced")
@@ -252,7 +256,7 @@ def main() -> int:
             if event not in known:
                 print(f"{event}: no race rules on file")
                 return 2
-            legal_levels(event) if args.balanced else levels(event)
+            legal_levels(event, args.restarted) if args.balanced or args.restarted else levels(event)
         return 0
     return table(LEGAL_OUT if args.legal else BALANCED_OUT if args.balanced else None)
 

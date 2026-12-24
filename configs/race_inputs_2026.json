@@ -1,0 +1,186 @@
+{
+ "source": "github.com/TracingInsights/2026 at c630979",
+ "push_n": 10400.0,
+ "circuits": {
+  "Barcelona Grand Prix": {
+   "race_laps": 24,
+   "of": 24,
+   "corners": 8,
+   "corner_ratio": 0.873,
+   "quartiles": [
+    0.861,
+    0.885
+   ]
+  },
+  "Austria": {
+   "race_laps": 24,
+   "of": 24,
+   "corners": 6,
+   "corner_ratio": 0.861,
+   "quartiles": [
+    0.854,
+    0.895
+   ]
+  },
+  "Dutch Grand Prix": {
+   "race_laps": 18,
+   "of": 18,
+   "corners": 7,
+   "corner_ratio": 0.905,
+   "quartiles": [
+    0.868,
+    0.919
+   ]
+  },
+  "China": {
+   "race_laps": 17,
+   "of": 18,
+   "corners": 6,
+   "corner_ratio": 0.954,
+   "quartiles": [
+    0.945,
+    0.96
+   ]
+  },
+  "Japan": {
+   "race_laps": 23,
+   "of": 24,
+   "corners": 6,
+   "corner_ratio": 0.922,
+   "quartiles": [
+    0.886,
+    0.95
+   ]
+  },
+  "Miami": {
+   "race_laps": 23,
+   "of": 23,
+   "corners": 5,
+   "corner_ratio": 0.922,
+   "quartiles": [
+    0.898,
+    0.973
+   ]
+  },
+  "Canada": {
+   "race_laps": 24,
+   "of": 24,
+   "corners": 6,
+   "corner_ratio": 0.969,
+   "quartiles": [
+    0.942,
+    0.998
+   ]
+  },
+  "Monaco Grand Prix": {
+   "race_laps": 21,
+   "of": 21,
+   "corners": 5,
+   "corner_ratio": 0.943,
+   "quartiles": [
+    0.938,
+    0.959
+   ]
+  },
+  "Belgium": {
+   "race_laps": 21,
+   "of": 21,
+   "corners": 6,
+   "corner_ratio": 0.905,
+   "quartiles": [
+    0.869,
+    0.936
+   ]
+  },
+  "Italian Grand Prix": {
+   "race_laps": 18,
+   "of": 18,
+   "corners": 6,
+   "corner_ratio": 0.91,
+   "quartiles": [
+    0.887,
+    0.933
+   ]
+  },
+  "Spanish Grand Prix": {
+   "race_laps": 19,
+   "of": 19,
+   "corners": 9,
+   "corner_ratio": 0.925,
+   "quartiles": [
+    0.902,
+    0.938
+   ]
+  },
+  "Azerbaijan Grand Prix": {
+   "race_laps": 24,
+   "of": 24,
+   "corners": 9,
+   "corner_ratio": 0.946,
+   "quartiles": [
+    0.935,
+    0.97
+   ]
+  },
+  "Bahrain Grand Prix": {
+   "race_laps": 24,
+   "of": 24,
+   "corners": 8,
+   "corner_ratio": 0.923,
+   "quartiles": [
+    0.907,
+    0.961
+   ]
+  },
+  "Singapore Grand Prix": {
+   "race_laps": 24,
+   "of": 24,
+   "corners": 8,
+   "corner_ratio": 0.945,
+   "quartiles": [
+    0.909,
+    0.958
+   ]
+  },
+  "United States Grand Prix": {
+   "race_laps": 24,
+   "of": 24,
+   "corners": 8,
+   "corner_ratio": 0.935,
+   "quartiles": [
+    0.918,
+    0.944
+   ]
+  },
+  "Mexico City Grand Prix": {
+   "race_laps": 24,
+   "of": 24,
+   "corners": 5,
+   "corner_ratio": 0.963,
+   "quartiles": [
+    0.9,
+    0.978
+   ]
+  },
+  "Las Vegas Grand Prix": {
+   "race_laps": 23,
+   "of": 24,
+   "corners": 5,
+   "corner_ratio": 0.987,
+   "quartiles": [
+    0.966,
+    0.997
+   ]
+  },
+  "Abu Dhabi Grand Prix": {
+   "race_laps": 24,
+   "of": 24,
+   "corners": 6,
+   "corner_ratio": 0.911,
+   "quartiles": [
+    0.888,
+    0.921
+   ]
+  }
+ }
+}

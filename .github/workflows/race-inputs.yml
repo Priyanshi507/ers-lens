@@ -1,0 +1,75 @@
+name: race-inputs
+
+# Solves three laps per circuit: qualifying corners, race corners, race corners and race push. A branch race-explore-*
+# solves the four circuits looked at while the test was designed; a branch race-test-* solves the circuits it is judged on.
+on:
+  push:
+    branches: ["race-explore-*", "race-test-*"]
+
+permissions:
+  contents: write
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      events: ${{ steps.pick.outputs.events }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: pick
+        run: |
+          case "$GITHUB_REF_NAME" in race-explore-*) name=EXPLORED;; *) name=TESTED;; esac
+          python3 - "$name" >> "$GITHUB_OUTPUT" <<'PY'
+          import ast, json, sys
+          for node in ast.parse(open("scripts/race_inputs.py").read()).body:
+              if isinstance(node, ast.Assign) and node.targets[0].id == sys.argv[1]:
+                  print("events=" + json.dumps(ast.literal_eval(node.value)))
+          PY
+
+  solve:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        event: ${{ fromJson(needs.list.outputs.events) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-lock.txt
+          pip install -e . --no-deps
+      - name: Solve three laps
+        env:
+          EVENT: ${{ matrix.event }}
+        run: python scripts/race_inputs.py solve "$EVENT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.event }}
+          path: results/race_inputs/*.npz
+          if-no-files-found: error
+
+  keep:
+    needs: solve
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          path: results/race_inputs
+          merge-multiple: true
+      - name: Keep the files on a results branch
+        run: |
+          git config user.name "erslens-race-inputs"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "results-${GITHUB_REF_NAME}"
+          git add -f results/race_inputs
+          git commit -m "Race-input laps solved on GitHub runners from ${GITHUB_REF_NAME}"
+          git push origin "results-${GITHUB_REF_NAME}"

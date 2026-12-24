@@ -5616,3 +5616,21 @@ lap to within about a tenth. What it does not: it is one road car, one driver an
 Seen afterwards, not predicted. All three estimates are low, by 6.8% in total, so there is a bias and not only scatter. During the lap the estimate falls behind in the middle and recovers most of it by
 the end, which is what leaving out the slope would do at a circuit that climbs and descends; this is not tested. The car's own charge reading falls 15.5 points over the three laps. For a usable pack of about 75 kWh that is
 about 11.6 kWh, against 10.2 kWh from the integral of its power reading, so the measured value has an uncertainty of its own, of the size of our error, and if the charge reading is the right one our error is larger.
+
+## 2026-12-25: the battery map again: BM1 to BM4 all not held
+
+Run 51639563674 on GitHub's runners, from the branch map-2026-1 (predictions fixed there before the run); files and verdict on the branch results-map-2026-1, copied unchanged to results/atlas_balanced.
+
+| Prediction | Needed | Got | |
+| --- | --- | --- | --- |
+| BM1: every step below 1.5 MJ is visible | 18 circuits | 13 | **not held** |
+| BM2: 2.5 and 3 MJ can be told apart | 11 circuits | 5 | **not held** |
+| BM3: same answer as in the first run under the rules | 150 of 160 steps | 100 | **not held** |
+| BM4: the circuit is solved, all nine laps | 19 circuits | 13 | **not held** |
+
+One cause runs through all four. In 9 of the 180 laps, at seven circuits (Australia and Britain 1.5 MJ, Japan 2.5, Las Vegas 2 and 3.5, Mexico City 0.5 and 2.5, Miami 0.5, Qatar 3.5), the search for the two prices found
+no lap at all, and a circuit with one lap missing counts as missed. At the 13 solved circuits every step below 1.5 MJ is visible, and 2.5 and 3 MJ look the same at 8. That is information and not a pass: the marks were set for 20 circuits.
+
+It is a fault of the search and not of the circuits. The map starts each lap's search from the neighbouring charge's prices. Las Vegas at 2 MJ, which failed here, passed when it was solved on its own from the
+standard prices (entry of 2026-12-24). The 71 trial solves before the run all started that way, so they did not test what the map does. `solve_restarting` now tries five starting prices before it gives up, and the seven
+circuits are solved again with it (branch restart-1, results/atlas_restarted). **BM1 to BM4 stay not held whatever comes back**; the second set only completes the map, and no new prediction is attached to it.

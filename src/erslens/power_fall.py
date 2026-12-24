@@ -398,6 +398,21 @@ def solve_converged(track: Track, car: CarParams, soc0_j: float, price: float = 
     return sol, coarser
 
 
+STARTS = ((0.0, 5e-7), (0.0, 0.0), (2e-7, 1e-6), (4e-7, 5e-7), (0.0, 2e-6))   # harvest and end price, s/J
+
+
+def solve_restarting(track: Track, car: CarParams, soc0_j: float, starts: tuple = STARTS):
+    """solve_converged from one pair of starting prices after another, until a lap passes: the search can miss a lap that is there."""
+    found = None, None
+    for start in starts:
+        sol, coarser = solve_converged(track, car, soc0_j, *start)
+        if sol is not None:
+            found = sol, coarser
+        if lap_ok(sol, coarser):
+            break
+    return found
+
+
 def lap_ok(sol, coarser) -> bool:
     """Same lap on two grids, no charge borrowed, no illegal fall in power."""
     return (grids_agree(sol, coarser) and balanced(sol)

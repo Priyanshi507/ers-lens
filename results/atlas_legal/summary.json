@@ -1,0 +1,16 @@
+{
+ "circuits": 20,
+ "with_results": 20,
+ "solved": 13,
+ "hidden_mj": 8.0,
+ "largest_grid_difference_s": 0.0855,
+ "pairs_same_on_coarser_grid": 158,
+ "AT1_below_1p5_visible": 13,
+ "AT2_blind_2p5_to_3": 7,
+ "AT3_middle_pair_invisible": 8,
+ "AT1_held": false,
+ "AT2_held": false,
+ "AT3_held": false,
+ "AT4_held": false,
+ "missing": []
+}

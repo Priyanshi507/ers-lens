@@ -1,0 +1,21 @@
+circuit,source,solved,pair0_share,pair1_share,pair2_share,pair3_share,pair4_share,pair5_share,pair6_share,pair7_share,visible_pairs,ends_share,middle_share,ends_above_middle,middle_pair_invisible,visible_pairs_1kmh,visible_pairs_4kmh,lap_spread_s,same_on_coarser_grid,largest_grid_difference_s
+Abu Dhabi Grand Prix,results/atlas_legal/abu_dhabi_grand_prix_levels.npz,False,0.1501,0.3451,0.2677,0.218,0.0268,0.3442,0.3805,0.261,7,0.2055449330783939,0.21414913957934995,False,False,8,7,1.007,8,0.0212
+Australia,results/atlas_legal/australia_levels.npz,False,0.1339,0.2216,0.3266,0.2803,0.1435,0.0,0.1252,0.2909,7,0.21242774566473988,0.18762042389210018,False,False,7,5,1.266,8,0.0339
+Austria,results/atlas_legal/austria_levels.npz,True,0.1385,0.1444,0.2154,0.1409,0.0,0.0,0.2817,0.2247,6,0.18160651920838186,0.08905704307334109,True,True,6,6,1.082,8,0.0354
+Azerbaijan Grand Prix,results/atlas_legal/azerbaijan_grand_prix_levels.npz,False,0.2712,0.3048,0.3157,0.2771,0.1385,0.0747,0.0982,0.1134,8,0.19227539882451722,0.20151133501259447,False,False,8,7,0.93,8,0.0365
+Barcelona Grand Prix,results/atlas_legal/barcelona_grand_prix_levels.npz,True,0.1449,0.2227,0.2584,0.1957,0.0995,0.0022,0.1643,0.2119,7,0.1783783783783784,0.13891891891891892,True,True,7,6,0.922,8,0.0277
+Belgium,results/atlas_legal/belgium_levels.npz,False,0.2923,0.4305,0.4471,0.4456,0.2073,0.0979,0.221,0.3578,8,0.3250539956803456,0.2994960403167747,False,False,8,7,1.32,8,0.0182
+British Grand Prix,results/atlas_legal/british_grand_prix_levels.npz,False,0.1632,0.2998,0.4098,0.2603,0.3058,0.3041,0.2534,0.2818,8,0.22250859106529217,0.32001718213058433,False,False,8,8,1.709,8,0.0855
+Canada,results/atlas_legal/canada_levels.npz,True,0.2358,0.2381,0.3229,0.3856,0.3264,0.1394,0.0,0.1417,7,0.18873403019744484,0.29355400696864115,False,False,7,5,1.645,8,0.0381
+China,results/atlas_legal/china_levels.npz,False,0.3133,0.3309,0.2975,0.1381,0.038,0.3272,0.3438,0.3299,7,0.3215940685820205,0.2001853568118629,False,False,8,7,0.884,7,0.0275
+Hungarian Grand Prix,results/atlas_legal/hungarian_grand_prix_levels.npz,True,0.1694,0.1705,0.1671,0.1498,0.0161,0.1048,0.1636,0.1659,7,0.1676267281105991,0.10944700460829493,True,True,7,6,0.802,8,0.0237
+Italian Grand Prix,results/atlas_legal/italian_grand_prix_levels.npz,True,0.4216,0.4557,0.4727,0.3518,0.1278,0.0043,0.2862,0.3739,7,0.3977853492333902,0.23913969335604773,True,True,8,6,1.405,8,0.0291
+Japan,results/atlas_legal/japan_levels.npz,True,0.1393,0.2344,0.3789,0.3642,0.3849,0.3897,0.2924,0.0718,8,0.1055363321799308,0.3794333910034602,False,False,8,7,1.843,8,0.0342
+Las Vegas Grand Prix,results/atlas_legal/las_vegas_grand_prix_levels.npz,False,0.4261,0.4416,0.3653,0.2516,0.2865,0.3239,0.181,0.1266,8,0.2763798701298702,0.3068181818181819,False,False,8,7,1.329,8,0.0488
+Mexico City Grand Prix,results/atlas_legal/mexico_city_grand_prix_levels.npz,True,0.2568,0.2839,0.2544,0.2014,0.159,0.1048,0.1119,0.086,8,0.17137809187279152,0.1799175500588928,False,False,8,6,1.686,8,0.0215
+Miami,results/atlas_legal/miami_levels.npz,True,0.2427,0.1462,0.2081,0.2015,0.1087,0.2568,0.2849,0.2858,8,0.2642924086223056,0.19376757263355204,True,False,8,7,1.143,8,0.0207
+Monaco Grand Prix,results/atlas_legal/monaco_grand_prix_levels.npz,True,0.147,0.1424,0.1179,0.0551,0.0184,0.0,0.0781,0.0842,6,0.11562021439509955,0.047856049004594184,True,True,7,3,0.569,7,0.0292
+Qatar Grand Prix,results/atlas_legal/qatar_grand_prix_levels.npz,True,0.1393,0.2461,0.2897,0.1764,0.1244,0.0,0.0195,0.1616,6,0.15041782729805014,0.1476323119777159,True,True,8,5,1.074,8,0.0316
+Singapore Grand Prix,results/atlas_legal/singapore_grand_prix_levels.npz,True,0.1579,0.2318,0.199,0.1456,0.1374,0.0595,0.0,0.0,6,0.07897435897435896,0.1353846153846154,False,False,6,4,0.933,8,0.0356
+Spanish Grand Prix,results/atlas_legal/spanish_grand_prix_levels.npz,True,0.228,0.2036,0.1726,0.0826,0.0131,0.0,0.075,0.0732,6,0.150562851782364,0.06707317073170732,True,True,7,3,0.586,8,0.0334
+United States Grand Prix,results/atlas_legal/united_states_grand_prix_levels.npz,True,0.2351,0.2553,0.3012,0.3278,0.1938,0.0,0.0,0.0615,6,0.14830119375573922,0.2056932966023875,False,True,6,5,1.495,8,0.0273

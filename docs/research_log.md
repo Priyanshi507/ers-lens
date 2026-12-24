@@ -5540,3 +5540,39 @@ end charge within 2 kJ, 321 charge levels: 88.452 s with 1e-5, and 88.374 s with
 What happens next, in this order: the solver is corrected (end charge met by a searched price instead of a penalty with a kink, a gentler rule penalty raised only
 if a lap is illegal, and two grids compared by speed trace as well as lap time); it must pass on the laps that failed here, at Silverstone first; only then is a new
 map registered. No number from it will be quoted before that.
+
+## 2026-12-24 (evening): the solver corrected and checked, and the battery map registered again (BM1-BM4)
+
+**What changed in the solver** (`power_fall.solve_converged`), all three after the faults recorded this morning:
+1. The end charge has a price that is searched until the lap ends within 5 kJ of its starting charge. There is no penalty with a kink any more. Energy
+   left over is accepted only where its price is zero.
+2. The price of breaking the power-cut rule starts at 1e-6 s per watt instead of 1e-5 and doubles only if a lap breaks the rule.
+3. A lap counts only if two grids give the same one: lap times within 0.05 s, and at most 1% of the lap 2 km/h or more apart. The grids have 161, 321 and, when the first
+   two disagree, 641 levels of charge.
+
+**How it was tested, before this registration.** 71 solves of 69 different laps on public GitHub runners (workflow solver-check, branch solver-fix), printing only the checks and lap times and never
+which battery steps are visible. The first set held all 21 laps that failed yesterday and 24 others, over all 20 circuits: 44 of 45 passed. The one that did not (Silverstone, 1.5 MJ) found no lap, because the
+search went back and forth over a jump between two strategies. Its steps now shrink, and it passes; so do all 26 laps of a second set, that one included.
+
+**An independent check.** `whole_lap.py` solves a lap in a different way: one nonlinear program for the whole lap, with no grid. It uses the same car, and its laps replay in the
+simulator to the same time. It is a local method, so it can show that a lap is not the best and never that it is. It covers the older solver of findings 8 to 13, without the power-cut rule. On
+three published laps (250 kW, 2 MJ):
+
+| Circuit | Published lap | Independent lap, replayed |
+| --- | --- | --- |
+| Barcelona | 72.328 s | 72.350 s |
+| Austria | 65.124 s | 65.167 s |
+| Netherlands | 68.742 s | 68.708 s |
+
+At the Netherlands it beats the published lap by 0.034 s, confirmed by the simulator. So the published laps can be that far from the best on the model, not 0.01 s. At the other two the published lap is the
+better one.
+
+**The map again.** Same car, half fuel, race limits, nine charges, and the same definition of visible (2 km/h over 5% of the lap). Same FIA limits as in the first run under the rules as written.
+
+What is already known: yesterday's run (results/atlas_legal), whose counts over all 20 circuits were 20, 8 and 11. So these are not blind predictions. They ask whether that picture survives a solver that passes its checks.
+- BM1: every step below 1.5 MJ is visible at 18 or more of the 20 circuits.
+- BM2: 2.5 and 3 MJ can be told apart at 11 or more circuits. This is the opposite of the sentence withdrawn this morning.
+- BM3: at least 150 of the 160 steps get the same answer, visible or not, as in yesterday's run.
+- BM4: 19 or more circuits are solved, all nine laps each.
+A circuit missing or not solved counts against all four. Judged once, by `scripts/atlas.py --balanced table`, on GitHub's runners: the workflow battery-map starts from the tag map-2026-1 on the commit that holds this entry, and
+keeps its files on the branch results-map-2026-1. Whatever it gives becomes the map of record for the rules as written, and the README will say so in the same words for a pass or a fail. The 2027 comparison is solved again only after this.

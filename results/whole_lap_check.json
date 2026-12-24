@@ -1,0 +1,62 @@
+[
+ {
+  "event": "Barcelona Grand Prix",
+  "finish_penalty": 0.001,
+  "main_s": 72.3279,
+  "main_spare_kj": 83.2,
+  "whole_lap_s": 72.3504,
+  "converged": true,
+  "replayed_s": 72.3504,
+  "replayed_spare_kj": 12.7
+ },
+ {
+  "event": "Barcelona Grand Prix",
+  "finish_penalty": 1e-06,
+  "main_s": 72.3109,
+  "main_spare_kj": 27.8,
+  "whole_lap_s": 72.3487,
+  "converged": true,
+  "replayed_s": 72.3487,
+  "replayed_spare_kj": 6.2
+ },
+ {
+  "event": "Austria",
+  "finish_penalty": 0.001,
+  "main_s": 65.1239,
+  "main_spare_kj": 52.6,
+  "whole_lap_s": 65.1673,
+  "converged": true,
+  "replayed_s": 65.1673,
+  "replayed_spare_kj": 68.7
+ },
+ {
+  "event": "Austria",
+  "finish_penalty": 1e-06,
+  "main_s": 65.0927,
+  "main_spare_kj": 13.9,
+  "whole_lap_s": 65.1673,
+  "converged": true,
+  "replayed_s": 65.1673,
+  "replayed_spare_kj": 68.7
+ },
+ {
+  "event": "Dutch Grand Prix",
+  "finish_penalty": 0.001,
+  "main_s": 68.742,
+  "main_spare_kj": 72.2,
+  "whole_lap_s": 68.7078,
+  "converged": true,
+  "replayed_s": 68.7078,
+  "replayed_spare_kj": 55.7
+ },
+ {
+  "event": "Dutch Grand Prix",
+  "finish_penalty": 1e-06,
+  "main_s": 68.7307,
+  "main_spare_kj": 24.1,
+  "whole_lap_s": 68.7078,
+  "converged": true,
+  "replayed_s": 68.7078,
+  "replayed_spare_kj": 55.7
+ }
+]

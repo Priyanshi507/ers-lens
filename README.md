@@ -20,7 +20,8 @@ and measures it across the 2026 season.
 battery charge still be seen in the speed trace? The first map came from a solver that ignored one FIA rule. Solved again
 under the rules as written, it did not hold: none of four predictions passed, and 7 of 20 circuits failed the solver's own
 accuracy checks. Two statements that stood here are withdrawn, that 2.5 MJ and 3 MJ look nearly the same at 12 of the 20 circuits and
-that a nearly empty battery shows at every one. No map stands until the solver passes its checks (finding 14).
+that a nearly empty battery shows at every one. The solver has since been corrected and passes its
+checks on 69 hard laps; the map is being solved a third time, with its predictions public first (finding 14).
 
 **In short.** Battery state cannot be read from public telemetry (finding 1), but the speed a car
 loses at full throttle can, and in 2026 races it is lost mostly on long straights (finding 3). From
@@ -744,7 +745,8 @@ set `ERSLENS_SOURCE=openf1`. On six races both sources hold, the two agree on ev
   model". The proof holds on the solver's grid only. A penalty at the finish line, blurred by that grid, makes the lap carry
   0.05-0.08 MJ of spare charge to the line. With a gentler penalty the same solver, on the same grid, finds laps 0.011-0.031 s faster
   on the three circuits tried, with the speed loss 0.4-1.4 km/h smaller. Findings that rest on lap-time
-  differences of a few hundredths of a second should be read with that in mind (C3 of finding 9, for one). The published
+  differences of a few hundredths of a second should be read with that in mind (C3 of finding 9, for one). An independent
+  method without a grid (`src/erslens/whole_lap.py`) finds a lap 0.034 s faster than the published one at the Netherlands. The published
   numbers are unchanged; the new solver uses the gentler penalty.
 - Solver correction, 2026-11-03: where braking alone could recover more than the per-lap recharge
   limit, the DP could return a lap that ended below its starting charge (the price on harvest

@@ -1,0 +1,55 @@
+name: solver-check
+
+# Solves the hard laps of the battery map, one job per circuit, and prints only the solver's own checks.
+on:
+  push:
+    branches: ["solver-*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: solver-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  laps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {event: "British Grand Prix", levels: "1.5"}
+          - {event: "British Grand Prix", levels: "2"}
+          - {event: "British Grand Prix", levels: "2.5 3"}
+          - {event: "British Grand Prix", levels: "3.5 4"}
+          - {event: "Italian Grand Prix", levels: "2 2.5"}
+          - {event: "Las Vegas Grand Prix", levels: "2 3"}
+          - {event: "Miami", levels: "2 4"}
+          - {event: "United States Grand Prix", levels: "2 4"}
+          - {event: "Japan", levels: "2 4"}
+          - {event: "Azerbaijan Grand Prix", levels: "2 4"}
+          - {event: "Abu Dhabi Grand Prix", levels: "1 2.5"}
+          - {event: "Singapore Grand Prix", levels: "1 4"}
+          - {event: "Qatar Grand Prix", levels: "2.5 4"}
+          - {event: "Canada", levels: "2 2.5"}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-lock.txt
+          pip install -e . --no-deps
+      - name: Solve
+        env:
+          EVENT: ${{ matrix.event }}
+          LEVELS: ${{ matrix.levels }}
+        run: |
+          laps=(); for l in $LEVELS; do laps+=("$EVENT|$l"); done
+          python scripts/check_solver.py "${laps[@]}"

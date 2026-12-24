@@ -96,34 +96,37 @@ def test_a_lap_does_not_carry_spare_charge_to_the_line():
     assert -END_SHORT_J <= s.soc_end_j - s.soc0_j < 0.1e6
 
 
-def test_find_price_meets_the_budget_or_stays_free():
+def test_search_meets_the_budget_and_the_starting_charge():
     from types import SimpleNamespace as N
 
-    from erslens.power_fall import find_price
+    from erslens.power_fall import balance_and_budget
 
-    seen = []
+    tried = []
 
-    def attempt(price):
-        seen.append(price)
-        return N(lap_time_sim_s=80 + price * 1e6, price=price), 9e6 * np.exp(-price / 1e-6)
+    def attempt(price, end):
+        tried.append(price)
+        left = 3e11 * (end - 6e-7) + 2e11 * (price - 2e-7)
+        return N(lap_time_sim_s=80 + price * 1e5, soc0_j=2e6, soc_end_j=2e6 + left, price=price), 9e6 * np.exp(-price / 1e-6)
 
-    assert find_price(attempt, 1e7).price == 0.0 and seen == [0.0]
-    for start in (0.0, 1e-7, 5e-6):
-        sol = find_price(attempt, 7e6, start)
-        assert 0.997 * 7e6 <= 9e6 * np.exp(-sol.price / 1e-6) <= 7e6
-    assert find_price(attempt, 1e7, 1e-6).price == 0.0
-    assert find_price(lambda p: (N(lap_time_sim_s=80.0), 9e6), 7e6) is None
+    free = balance_and_budget(attempt, 1e7, 0.0, 5e-7)
+    assert free.price == 0.0 and abs(free.soc_end_j - 2e6) <= END_SHORT_J and set(tried) == {0.0}
+    for start in (0.0, 1e-7, 6e-7):
+        sol = balance_and_budget(attempt, 8e6, start, 5e-7)
+        assert abs(sol.soc_end_j - 2e6) <= END_SHORT_J and 0.996 * 8e6 <= 9e6 * np.exp(-sol.price / 1e-6) <= 8e6
+    assert balance_and_budget(lambda p, e: (N(lap_time_sim_s=80.0, soc0_j=2e6, soc_end_j=2e6), 9e6), 8e6, 0.0, 5e-7) is None
+    assert balance_and_budget(lambda p, e: (N(lap_time_sim_s=80.0, soc0_j=2e6, soc_end_j=1.9e6), 7e6), 8e6, 0.0, 5e-7) is None
 
 
 @needs_compiler
-def test_two_grids_give_one_lap():
-    from erslens.power_fall import solve_two_grids, two_grids_ok
+def test_a_lap_is_kept_only_when_two_grids_repeat_it():
+    from erslens.power_fall import grids_agree, lap_ok, solve_converged
 
     car = electrical_limits(CAR).with_(power_fall_w_per_s=100e3, harvest_per_lap_j=1e8)
-    sol, half = solve_two_grids(demo_circuit(), car, 2e6, dv=1.0, n_soc=161)
-    assert two_grids_ok(sol, half) and sol.harvested_j <= car.harvest_per_lap_j
-    half.lap_time_sim_s += 0.1
-    assert not two_grids_ok(sol, half)
+    sol, coarser = solve_converged(demo_circuit(), car, 2e6, dv=1.0, grids=(81, 161, 321))
+    assert lap_ok(sol, coarser) and abs(sol.soc_end_j - 2e6) <= END_SHORT_J
+    coarser.out["v"] = coarser.out["v"] + (np.arange(len(coarser.out["v"])) < 20) * 3 / 3.6
+    assert not grids_agree(sol, coarser)
+    assert not lap_ok(None, None)
 
 
 @needs_compiler
@@ -132,18 +135,18 @@ def test_legal_atlas_from_solve_to_table(tmp_path, monkeypatch):
     import erslens.ingest as ingest
     import erslens.power_fall as pf
 
-    real = pf.solve_two_grids
-    monkeypatch.setattr(pf, "solve_two_grids", lambda t, c, lv, p: real(t, c.with_(harvest_per_lap_j=1e8), lv, p, dv=2.0, n_soc=41))
+    real = pf.solve_converged
+    monkeypatch.setattr(pf, "solve_converged", lambda t, c, lv, p, e: real(t, c.with_(harvest_per_lap_j=1e8), lv, p, e, dv=2.0, grids=(21, 41)))
     monkeypatch.setattr(ingest, "load_track", lambda path: demo_circuit())
-    monkeypatch.setattr(atlas, "LEGAL_OUT", tmp_path)
+    monkeypatch.setattr(atlas, "BALANCED_OUT", tmp_path)
     atlas.legal_levels("Monaco Grand Prix")
     lv = np.load(tmp_path / "monaco_grand_prix_levels.npz")
     assert lv["speed_kmh"].shape == lv["half_speed_kmh"].shape == (9, len(demo_circuit().distance_m))
     assert np.isfinite(lv["lap_s"]).all()
-    monkeypatch.setattr(atlas, "load_levels", lambda e, obey: {**lv, "source": "test"} if e == "Monaco Grand Prix" else None)
-    assert atlas.table(True) == 0
+    monkeypatch.setattr(atlas, "load_levels", lambda e, out: {**lv, "source": "test"} if e == "Monaco Grand Prix" else None)
+    assert atlas.table(tmp_path) == 0
     s = json.loads((tmp_path / "summary.json").read_text())
-    assert s["with_results"] == 1 and len(s["missing"]) == 19 and not s["AT4_held"]
+    assert s["with_results"] == 1 and len(s["missing"]) == 19 and not s["BM4_held"]
 
 
 def test_legal_atlas_marks():
@@ -208,3 +211,20 @@ def test_judge_scores_the_written_marks(tmp_path, monkeypatch):
     assert (round(s["size_ratio_before"], 6), round(s["size_ratio_after"], 6)) == (2.0, 1.2)
     assert all(s[f"PF{i}_held"] for i in range(1, 6))
     json.dumps(s)
+
+
+def test_balanced_marks():
+    import pandas as pd
+
+    import atlas
+
+    pairs = {f"pair{i}_share": 0.5 for i in range(8)}
+    row = {"solved": True, "visible_pairs": 8, "middle_pair_invisible": False, **pairs}
+    rows = [{**row, "circuit": str(i)} for i in range(20)]
+    first = pd.DataFrame(rows)
+    s = atlas.balanced_verdicts(rows, first)
+    assert all(s[f"BM{i}_held"] for i in range(1, 5)) and s["BM3_same_as_first_run"] == 160
+    unsolved = atlas.balanced_verdicts([{**r, "solved": i > 1} for i, r in enumerate(rows)], first)
+    assert not unsolved["BM4_held"] and unsolved["BM3_same_as_first_run"] == 144 and not unsolved["BM3_held"]
+    blind = [{**r, "pair5_share": 0.0 if i < 10 else 0.5} for i, r in enumerate(rows)]
+    assert not atlas.balanced_verdicts(blind, first)["BM2_held"]

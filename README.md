@@ -27,7 +27,7 @@ the change in electric power is left. On simulated cars with known answers the e
 
 **3. A physics model can call a race before it starts, but not yet the size.** The question is whether most cars will lose speed at full throttle on the longest
 straight. At Las Vegas and Abu Dhabi the call was public before the race; at Mexico City it was fixed before the race data was opened. It is right at 3 of 3 judged races,
-too few to prove anything (Qatar was called on the wrong stretch of track and closed). On 16 earlier races it is right at 13, where always saying yes gets 11. It gets the size wrong, often by a factor of two or more.
+too few to prove anything (Qatar's call, on the wrong stretch of track, was closed). On 16 earlier races it is right at 13, where always saying yes gets 11. It gets the size wrong, often by a factor of two or more.
 Corner speeds measured in races bring the typical size close, but Japan is missed badly and two of five marks failed, so they are not used.
 The whole 2027 season is forecast under a protocol fixed in advance.
 ([finding 8](docs/findings.md#8-strategy-lab-the-lap-time-optimal-strategy-clips), [live predictions](docs/findings.md#live-race-week-predictions))
@@ -45,8 +45,8 @@ It is one road car, and it works because the car is known: result 1 is about car
 ## In progress
 
 **Where could a battery show?** If a rival's car were known exactly, where on each circuit would its charge be visible? Not settled. The first map broke
-one FIA rule; the next two failed their predictions, the last because the solver found no lap in 9 of 180 cases. After a retry 17 of 20 circuits are solved,
-and at all 17 every half-megajoule step below 1.5 MJ shows; that is seen, not predicted
+one FIA rule; the next two failed their predictions, the last because the solver found no lap in 9 of 180 cases. After a retry, 17 of 20 are solved,
+and at all 17 every half-megajoule step below 1.5 MJ shows (seen, not predicted)
 ([finding 14](docs/findings.md#14-where-a-battery-could-show-an-observability-map-of-20-circuits)).
 
 ## Why you can check it

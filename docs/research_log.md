@@ -5577,3 +5577,21 @@ What is already known: yesterday's run (results/atlas_legal), whose counts over 
 A circuit missing or not solved counts against all four. Judged once, by `scripts/atlas.py --balanced table`, on GitHub's runners: the workflow battery-map starts from the branch map-2026-1 at the commit that holds this entry, and
 keeps its files on the branch results-map-2026-1. Whatever it gives becomes the map of record for the rules as written, and the README will say so in the same words for a pass or a fail. The 2027 comparison is solved again only after this.
 (Changed before the run: the entry first said a tag. The run starts from a branch instead; nothing else changed.)
+
+## 2026-12-24 (night): the blind battery test applied to a public recording, sealed before the battery column is opened
+
+A real electric car on a real circuit, with its battery power recorded, turned out to be public: a Tesla Model 3 Performance in Track Mode, driven at Laguna Seca on
+9 October 2020 and published by Adrian Cockcroft (github.com/adrianco/r-tesla-telemetry, commit 12a1e47, Apache 2.0, file SHA-256 dcb1cb96...413482). The method and the marks EV1 to EV3 were
+fixed in the entry of 2026-12-23, before any real data. This entry adds only what that test asks the owner of the car for, and the seal. It is a road car on a track and not a Formula 1 car: it tests the step from
+speed to battery energy for a known car, on real tyres, wind, slope and efficiency.
+
+**How it was kept blind.** A script split the file into speed, position, pedals and time, and a second file with the power and charge columns (SHA-256 of the second file 6b77c803...f4008d4), which was not opened or
+printed. Laps used: 2, 3 and 4, the three complete ones. Lap 0 and 1 are the way to the start, lap 5 stops halfway. Fewer than five laps, so EV2 needs every lap inside the interval and EV4 does not apply.
+
+**The four numbers**, from public sources and not from the owner: mass 1,928 kg (evspecifications.com, taken to include the driver), drag area 0.51 m2 (Cd 0.23 on an estimated 2.2 m2), peak drive power 380 kW at the
+battery (348 kW at the motors), peak regeneration 100 kW at the wheels (owners report at most 85 kW at the battery). The owner's tyres, passengers and Track Mode settings are not known. Slope is not in the file, and is left out because a
+lap ends where it began.
+
+**Measured energy**, defined now: the time integral of the column Power Level (kW) over each lap, with the sign that makes full throttle positive.
+
+The sealed estimate is results/blind_ev_tesla/sealed.json, SHA-256 4ba457c40eeea1798ebcd85801b5b383768a775cf52d29cd7a375723a3ebc947. It will be scored once with `scripts/blind_ev.py score`, and the result recorded here whatever it is.

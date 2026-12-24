@@ -1,0 +1,61 @@
+name: solver-check
+
+# Solves the hard laps of the battery map, one job per circuit, and prints only the solver's own checks.
+on:
+  push:
+    branches: [solver-fix]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: solver-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  laps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {event: "Abu Dhabi Grand Prix", levels: "4 1"}
+          - {event: "Australia", levels: "4 0 1"}
+          - {event: "Austria", levels: "1"}
+          - {event: "Azerbaijan Grand Prix", levels: "3.5 0 1"}
+          - {event: "Barcelona Grand Prix", levels: "1"}
+          - {event: "Belgium", levels: "2 2.5 3 3.5 4 0"}
+          - {event: "British Grand Prix", levels: "0 0.5 1 1.5"}
+          - {event: "Canada", levels: "1"}
+          - {event: "China", levels: "1 1.5 2 2.5 3 3.5 4"}
+          - {event: "Hungarian Grand Prix", levels: "1"}
+          - {event: "Italian Grand Prix", levels: "0 1 3.5"}
+          - {event: "Japan", levels: "0.5"}
+          - {event: "Las Vegas Grand Prix", levels: "3.5 4 0 1"}
+          - {event: "Mexico City Grand Prix", levels: "1"}
+          - {event: "Miami", levels: "1"}
+          - {event: "Monaco Grand Prix", levels: "0.5"}
+          - {event: "Qatar Grand Prix", levels: "0"}
+          - {event: "Singapore Grand Prix", levels: "3"}
+          - {event: "Spanish Grand Prix", levels: "2"}
+          - {event: "United States Grand Prix", levels: "1"}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-lock.txt
+          pip install -e . --no-deps
+      - name: Solve
+        env:
+          EVENT: ${{ matrix.event }}
+          LEVELS: ${{ matrix.levels }}
+        run: |
+          laps=(); for l in $LEVELS; do laps+=("$EVENT|$l"); done
+          python scripts/check_solver.py "${laps[@]}"

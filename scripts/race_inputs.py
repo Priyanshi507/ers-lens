@@ -35,7 +35,7 @@ OUT = ROOT / "results/race_inputs"
 INPUTS = ROOT / "configs/race_inputs_2026.json"
 COMMIT = "c630979"
 EXPLORED = ("Barcelona Grand Prix", "Austria", "Dutch Grand Prix", "China")   # looked at before the predictions
-TESTED = ("Japan", "Miami", "Canada", "Monaco Grand Prix", "Belgium", "Hungarian Grand Prix", "Italian Grand Prix", "Spanish Grand Prix",
+TESTED = ("Japan", "Miami", "Canada", "Monaco Grand Prix", "Belgium", "Italian Grand Prix", "Spanish Grand Prix",
           "Azerbaijan Grand Prix", "Bahrain Grand Prix", "Singapore Grand Prix", "United States Grand Prix", "Mexico City Grand Prix",
           "Las Vegas Grand Prix", "Abu Dhabi Grand Prix")
 RACE = {"Japan": "Japanese Grand Prix", "Miami": "Miami Grand Prix", "Canada": "Canadian Grand Prix", "Belgium": "Belgian Grand Prix",

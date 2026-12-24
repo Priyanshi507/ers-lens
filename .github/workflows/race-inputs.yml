@@ -22,7 +22,7 @@ jobs:
           python3 - "$name" >> "$GITHUB_OUTPUT" <<'PY'
           import ast, json, sys
           for node in ast.parse(open("scripts/race_inputs.py").read()).body:
-              if isinstance(node, ast.Assign) and node.targets[0].id == sys.argv[1]:
+              if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == sys.argv[1]:
                   print("events=" + json.dumps(ast.literal_eval(node.value)))
           PY
 

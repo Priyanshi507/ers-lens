@@ -5671,3 +5671,9 @@ and known; what is not known is any lap of the model with these inputs on them. 
 - RP5: Spearman between model and real loss is 0.6 or more.
 A failed lap counts as a wrong call and is left out of the sizes. The other two columns are reported and not judged. RP3 is the one I expect to hold; RP2 and RP4 can fail from losing too little speed, as Austria (2.1, a wrong call) and China show.
 Judged once by `scripts/race_inputs.py judge` on the laps that GitHub's runners solve from the branch race-test-1. If RP2 to RP4 hold, race inputs replace qualifying corners in every later race comparison; if not, that is written in the README as plainly.
+
+## 2026-12-25 (night): the seven circuits solved again: 17 of 20
+
+Run 51653665364 (branch restart-1), files in results/atlas_restarted, counted by `scripts/atlas.py --restarted table`. Of the nine laps the search had missed, restarts found five (Australia 1.5 MJ, Britain 1.5, Las Vegas 2 and 3.5,
+Qatar 3.5) and not four (Japan 2.5, Mexico City 0.5 and 2.5, Miami 0.5). So starting prices were only part of the fault. At the 17 solved circuits every step below 1.5 MJ is visible, and 2.5 and 3 MJ
+can be told apart at 7 and look the same at 10. This describes the map; no prediction was attached, and BM1 to BM4 stay not held.

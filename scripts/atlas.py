@@ -238,6 +238,20 @@ def table(legal_out: Path | None = None) -> int:
     return 0
 
 
+def completed_map() -> dict:
+    """The second run with its seven unsolved circuits replaced by the restarted ones: information, no verdict."""
+    rows = []
+    for event in CIRCUITS:
+        again = (RESTARTED_OUT / f"{slug(event)}_levels.npz").exists()
+        rows.append(circuit_row(event, load_levels(event, RESTARTED_OUT if again else BALANCED_OUT)))
+    pd.DataFrame(rows).to_csv(RESTARTED_OUT / "atlas.csv", index=False)
+    solved = [r for r in rows if r["solved"]]
+    seen = [[r[f"pair{i}_share"] >= MIN_SHARE for i in range(8)] for r in solved]
+    return {"solved": len(solved), "not_solved": [r["circuit"] for r in rows if not r["solved"]],
+            "below_1p5_visible": sum(all(s[i] for i in BELOW_1P5) for s in seen),
+            "2p5_and_3_told_apart": sum(s[PAIR_2P5_3] for s in seen), "visible_per_pair": [sum(c) for c in zip(*seen)]}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("command", choices=["levels", "table"])
@@ -257,6 +271,11 @@ def main() -> int:
                 print(f"{event}: no race rules on file")
                 return 2
             legal_levels(event, args.restarted) if args.balanced or args.restarted else levels(event)
+        return 0
+    if args.restarted:
+        s = completed_map()
+        (RESTARTED_OUT / "summary.json").write_text(json.dumps(s, indent=1) + "\n")
+        print(json.dumps(s, indent=1))
         return 0
     return table(LEGAL_OUT if args.legal else BALANCED_OUT if args.balanced else None)
 

@@ -504,8 +504,9 @@ record of the first solver and should not be quoted until the map is solved agai
 | BM4: the circuit is solved, all nine laps | 19 circuits | 13, **not held** |
 
 At seven circuits the solver's search found no lap for one or two of the nine charges, and such a circuit counts as missed. At the 13 solved circuits every
-step below 1.5 MJ is visible, and 2.5 and 3 MJ look the same at 8; that is information, not a pass. The seven circuits are being solved again with a search that
-restarts. The four verdicts stay as they are.
+step below 1.5 MJ is visible, and 2.5 and 3 MJ look the same at 8; that is information, not a pass. The seven circuits were then solved again
+with a search that restarts from other prices. The map now stands so: 17 of 20 circuits are solved (Japan, Mexico City and Miami still miss a lap), every step below 1.5 MJ is
+visible at all 17, and 2.5 and 3 MJ look the same at 10. No prediction was attached to this, so it is a description, and the four verdicts stay as they are.
 
 **The first map.** Give the solver one car and nine starting charges (0 to 4 MJ), and ask where the fastest charge-neutral laps
 differ. A pair of neighbouring charges counts as visible where their speeds differ by at least 2 km/h over at

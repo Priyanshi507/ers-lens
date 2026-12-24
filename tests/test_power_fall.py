@@ -214,6 +214,17 @@ def test_judge_scores_the_written_marks(tmp_path, monkeypatch):
     json.dumps(s)
 
 
+def test_completed_map_matches_its_text():
+    import atlas
+
+    s = json.loads((atlas.RESTARTED_OUT / "summary.json").read_text())
+    assert s == json.loads(json.dumps(atlas.completed_map()))
+    text = " ".join(Path("docs/findings.md").read_text().split())
+    assert f"{s['solved']} of 20 circuits are solved" in text
+    assert f"visible at all {s['below_1p5_visible']}" in text and s["below_1p5_visible"] == s["solved"]
+    assert f"look the same at {s['solved'] - s['2p5_and_3_told_apart']}" in text
+
+
 def test_balanced_marks():
     import pandas as pd
 

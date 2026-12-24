@@ -42,8 +42,9 @@ It is one road car, and it works because the car is known: result 1 is about car
 
 ## In progress
 
-**Where could a battery show?** If a rival's car were known exactly, where on each circuit would its charge be visible? Not settled yet. The first map
-broke one FIA rule. The next two obeyed it and failed the predictions made for them, the last because the solver found no lap in 9 of 180 cases. Those are being solved again
+**Where could a battery show?** If a rival's car were known exactly, where on each circuit would its charge be visible? Not settled. The first map broke
+one FIA rule. The next two obeyed it and failed the predictions made for them, the last because the solver found no lap in 9 of 180 cases. With those tried
+again, 17 of 20 circuits are solved, and at all 17 every half-megajoule step below 1.5 MJ shows; that is seen, not predicted
 ([finding 14](docs/findings.md#14-where-a-battery-could-show-an-observability-map-of-20-circuits)).
 
 ## Why you can check it

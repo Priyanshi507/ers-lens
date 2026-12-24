@@ -1,4 +1,5 @@
 """The short README: its numbers against the result files, its links against the repository."""
+import json
 import re
 from pathlib import Path
 
@@ -36,3 +37,14 @@ def test_numbers():
     drops = pd.read_csv("results/power_fall/drops.csv")
     clips = drops.clip_share >= 0.5
     assert f"saying yes gets {int(clips.sum())}" in TEXT and f"On {len(drops)} earlier races" in TEXT
+
+
+def test_blind_battery_numbers():
+    score = json.loads(Path("results/blind_ev_tesla/score.json").read_text())
+    sealed = json.loads(Path("results/blind_ev_tesla/sealed.json").read_text())["laps"]
+    measured = pd.read_csv("results/blind_ev_tesla/measured.csv").set_index("lap").net_kwh
+    assert f"Median error {score['EV1_median_error']:.1%}" in TEXT and f"{score['EV3_median_error_public']:.1%} when the speed" in TEXT
+    assert score["EV1"] and score["EV3"] and not score["EV2"]
+    for lap, m in measured.items():
+        lo, mid, hi = sealed[str(lap)]["net_kwh"]
+        assert f"| {lap} | {mid:.2f} kWh ({lo:.2f} to {hi:.2f}) | {m:.2f} kWh | {mid / m - 1:.1%} |" in FINDINGS

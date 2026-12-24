@@ -1,0 +1,9 @@
+{
+ "laps": 3,
+ "EV1_median_error": 0.0667,
+ "EV2_inside_80": 0.667,
+ "EV3_median_error_public": 0.0677,
+ "EV1": true,
+ "EV2": false,
+ "EV3": true
+}

@@ -30,7 +30,19 @@ straight. At Las Vegas and Abu Dhabi the call was public before the race; at Mex
 too few to prove anything (a fourth, Qatar, was called on the wrong stretch of track and closed). On 16 earlier races it is right at 13, where always saying yes gets 11. It gets the size wrong, often by a factor of two or more. The whole 2027 season is forecast under a protocol fixed in advance.
 ([finding 8](docs/findings.md#8-strategy-lab-the-lap-time-optimal-strategy-clips), [live predictions](docs/findings.md#live-race-week-predictions))
 
-**In progress: where could a battery show?** If a rival's car were known exactly, where on each circuit would its charge be visible? The first map broke one FIA rule and
+## Tested against a real battery
+
+Formula 1 publishes no battery data, so the method was tried blind on a car that does: a public recording of a Tesla Model 3 at Laguna Seca. The energy per lap was estimated from
+speed and four published numbers about the car, sealed in a public commit, and only then compared with the battery's own reading.
+
+![Battery energy during three laps: estimate from speed against the car's own measurement](docs/blind_battery_test.png)
+
+Median error 6.7%, against a mark of 10% fixed in advance, and 6.8% when the speed is cut down to what F1's public feed carries. One of the three laps fell outside its 80% range, so that mark failed.
+It is one road car, and it works because the car is known: result 1 is about cars that are not. ([finding 15](docs/findings.md#15-a-blind-test-against-a-real-battery))
+
+## In progress
+
+**Where could a battery show?** If a rival's car were known exactly, where on each circuit would its charge be visible? The first map broke one FIA rule and
 its main claims were withdrawn on 24 December 2026. A corrected solver is solving it again, with the predictions public first
 ([finding 14](docs/findings.md#14-where-a-battery-could-show-an-observability-map-of-20-circuits)).
 
@@ -74,8 +86,8 @@ flowchart LR
 
 ## What it does not do
 
-It does not estimate any real car's state of charge, and result 1 is the reason. It has never been compared with measured battery data from a car: if you have some, from
-any hybrid or electric race car, please [open an issue](https://github.com/Priyanshi507/ers-lens/issues). The model drives one simplified car per lap, with no traffic, tyres or Overtake mode.
+It does not estimate any real car's state of charge, and result 1 is the reason. Nothing here has been compared with a Formula 1 battery, because no such data is public. If you have
+speed and battery data from any electric or hybrid race car, please [open an issue](https://github.com/Priyanshi507/ers-lens/issues): the same blind test takes one command. The model drives one simplified car per lap, with no traffic, tyres or Overtake mode.
 
 ## Related work, licence, contact
 

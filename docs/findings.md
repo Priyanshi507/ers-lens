@@ -532,6 +532,31 @@ Reproduce: `python scripts/atlas.py table`, `python scripts/atlas_report.py`, `p
 `python scripts/atlas_2027_report.py` and `python scripts/atlas_bound.py --laps <clone of TracingInsights/2026>`;
 solves in `scripts/kaggle_atlas.md` and `scripts/kaggle_atlas_2027.md`
 
+### 15. A blind test against a real battery
+
+Formula 1 publishes no battery data, so no result above can be checked against a real one. A public recording can: a Tesla Model 3 Performance at Laguna Seca, with speed and battery power side by side
+([Adrian Cockcroft, Apache 2.0](https://github.com/adrianco/r-tesla-telemetry)). The method and pass marks were fixed on 23 December 2026, before any real data. The estimate, from speed, position and four published
+numbers about the car, was sealed and pushed on 24 December before the battery column was opened.
+
+| Lap | Sealed estimate, 80% interval | Measured | Error |
+| --- | --- | --- | --- |
+| 2 | 2.77 kWh (2.52 to 3.04) | 2.81 kWh | -1.2% |
+| 3 | 3.52 kWh (3.23 to 3.82) | 3.95 kWh | -10.9% |
+| 4 | 3.19 kWh (2.90 to 3.50) | 3.42 kWh | -6.7% |
+
+| Mark | Result |
+| --- | --- |
+| EV1: median error at most 10% | **Held**, 6.7% |
+| EV2: every lap inside its 80% interval | **Not held**, 2 of 3 |
+| EV3: EV1 again at the quality of Formula 1's public feed | **Held**, 6.8% |
+
+![Battery energy during three laps: estimate from speed against the car's own measurement](blind_battery_test.png)
+
+It is one road car and three laps. It supports one step only: when the car is known, speed gives the net battery energy of a lap to within about a tenth. When the car is not known, finding 1 stands. All three estimates
+are low, and the car's own charge reading suggests its power reading may be low too (research log, 2026-12-24).
+
+Reproduce: `python scripts/blind_ev_public.py <recording>`; the same test for any other electric car is `scripts/blind_ev.py`
+
 ### Performance: the solver on a free GPU
 
 Every speed-up below gives the same lap times as before (bit-for-bit for the last two rows),

@@ -5595,3 +5595,24 @@ lap ends where it began.
 **Measured energy**, defined now: the time integral of the column Power Level (kW) over each lap, with the sign that makes full throttle positive.
 
 The sealed estimate is results/blind_ev_tesla/sealed.json, SHA-256 4ba457c40eeea1798ebcd85801b5b383768a775cf52d29cd7a375723a3ebc947. It will be scored once with `scripts/blind_ev.py score`, and the result recorded here whatever it is.
+
+## 2026-12-24 (night): the blind battery test, scored once: EV1 and EV3 held, EV2 not held
+
+Scored after commit 9ea40c9, which holds the sealed estimate, was public. `scripts/blind_ev_public.py` repeats it.
+
+| Lap | Sealed estimate, 80% interval | Measured | Error |
+| --- | --- | --- | --- |
+| 2 | 2.77 kWh (2.52 to 3.04) | 2.81 kWh | -1.2% |
+| 3 | 3.52 kWh (3.23 to 3.82) | 3.95 kWh | -10.9% |
+| 4 | 3.19 kWh (2.90 to 3.50) | 3.42 kWh | -6.7% |
+
+- EV1 (median error at most 10%): 6.7%, **held**.
+- EV2 (every lap inside its interval): 2 of 3, **not held**.
+- EV3 (EV1's mark at the quality of Formula 1's public feed): 6.8%, **held**.
+
+This is the first result of the project compared with a measured battery. What it supports: for a car whose mass, drag and power limits are known, speed alone gives the net battery energy of a
+lap to within about a tenth. What it does not: it is one road car, one driver and three laps, it says nothing about a car whose numbers are unknown (finding 1), and nothing about Formula 1.
+
+Seen afterwards, not predicted. All three estimates are low, by 6.8% in total, so there is a bias and not only scatter. During the lap the estimate falls behind in the middle and recovers most of it by
+the end, which is what leaving out the slope would do at a circuit that climbs and descends; this is not tested. The car's own charge reading falls 15.5 points over the three laps. For a usable pack of about 75 kWh that is
+about 11.6 kWh, against 10.2 kWh from the integral of its power reading, so the measured value has an uncertainty of its own, of the size of our error, and if the charge reading is the right one our error is larger.

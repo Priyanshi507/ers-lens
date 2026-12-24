@@ -1,0 +1,26 @@
+{
+ "circuits": 20,
+ "with_results": 20,
+ "solved": 13,
+ "hidden_mj": 9.0,
+ "largest_grid_difference_s": 0.0445,
+ "pairs_same_on_coarser_grid": 157,
+ "circuits_visible_per_pair": [
+  18,
+  18,
+  18,
+  16,
+  12,
+  8,
+  15,
+  16
+ ],
+ "BM1_below_1p5_visible": 13,
+ "BM2_blind_2p5_to_3": 8,
+ "BM3_same_as_first_run": 100,
+ "BM1_held": false,
+ "BM2_held": false,
+ "BM3_held": false,
+ "BM4_held": false,
+ "missing": []
+}

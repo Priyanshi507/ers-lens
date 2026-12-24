@@ -328,7 +328,8 @@ def balance_and_budget(attempt, budget: float, price: float, end_price: float, n
             continue
         if best is None or (not fits(sol, harvest), sol.lap_time_sim_s) < (not fits(*best), best[0].lap_time_sim_s):
             best = sol, harvest
-        if fits(sol, harvest) and (price == 0.0 or harvest >= (1.0 - near) * budget or n >= tries // 2):
+        late = n >= tries // 2
+        if fits(sol, harvest) and (price == 0.0 or harvest >= (1.0 - (0.02 if late else near)) * budget):
             break
         if before is not None:
             dp, dl = price - before[0], end_price - before[1]
@@ -339,7 +340,8 @@ def balance_and_budget(attempt, budget: float, price: float, end_price: float, n
         before = price, end_price, harvest, left
         if harvest > budget or (price > 0.0 and harvest < (1.0 - near) * budget):
             step = ((1.0 - near / 2) * budget - harvest) / slope
-            price = max(0.0, price + float(np.clip(step, -STEP_S_PER_J, STEP_S_PER_J)))
+            # near a jump between two strategies the full step goes back and forth over it, so later steps shrink
+            price = max(0.0, price + 0.5 ** (n // 6) * float(np.clip(step, -STEP_S_PER_J, STEP_S_PER_J)))
         if not balanced(sol):
             step = max(2 * STEP_S_PER_J, 0.5 * end_price)
             end_price = max(0.0, end_price + float(np.clip(-left / gain, -step, step)))

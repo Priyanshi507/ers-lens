@@ -15,14 +15,14 @@ class CarParams:
     rho: float = 1.20
     ice_power_w: float = 400e3
     mguk_power_w: float = 350e3
-    # Reported regulation formula (VERIFY against FIA text): available MGU-K power is
+    # C5.2.8 i of the FIA 2026 regulations, Section C Issue 21: available MGU-K power is
     # a1 - b1*v below the knee speed and a2 - b2*v above it, capped at mguk_power_w.
     taper_a1_w: float = 1.8e6
     taper_b1_w_per_kmh: float = 5e3
     taper_knee_kmh: float = 340.0
     taper_a2_w: float = 6.9e6
     taper_b2_w_per_kmh: float = 2e4
-    # Reported FIA limit on how fast deployed power may be reduced (VERIFY).
+    # Ramp of the straight-line fits only (straightfit.py). The FIA's limit itself is power_fall_w_per_s below.
     mguk_ramp_w_per_s: float = 5e4
     es_capacity_j: float = 4.0e6
     harvest_per_lap_j: float = 8.5e6

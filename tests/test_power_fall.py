@@ -193,7 +193,7 @@ def test_published_laps_break_the_rule_and_the_readme_says_so():
     saved = pd.read_csv("results/power_fall/audit.csv")
     assert (t.illegal_runs.to_numpy() == saved.illegal_runs.to_numpy()).all()
     r = t[t.cap_kw == 350]
-    text = " ".join(Path("README.md").read_text().split())
+    text = " ".join(Path("docs/findings.md").read_text().split())
     assert f"{r.illegal_runs.sum()} of {r.runs.sum()} full-throttle runs, at {(r.illegal_runs > 0).sum()} of {len(r)} circuits" in text
 
 

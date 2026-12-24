@@ -11,7 +11,7 @@ import pytest
 from scipy.stats import spearmanr
 
 sys.path.insert(0, "scripts")
-README = " ".join(Path("README.md").read_text().split())
+README = " ".join(Path("docs/findings.md").read_text().split())
 R = Path("results")
 SHORT = {"Australian Grand Prix": "Australia", "Chinese Grand Prix": "China", "Japanese Grand Prix": "Japan",
          "Miami Grand Prix": "Miami", "Canadian Grand Prix": "Canada", "Austrian Grand Prix": "Austria",

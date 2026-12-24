@@ -1,7 +1,7 @@
 # Contributing to ERS-Lens
 
-Thanks for your interest! ERS-Lens estimates the hidden battery (ERS) state of
-2026 Formula 1 cars from public telemetry. Contributions of all sizes are welcome.
+Thanks for your interest! ERS-Lens studies what public data can and
+cannot reveal about how 2026 Formula 1 cars use their batteries. Contributions of all sizes are welcome.
 
 ## Getting set up
 
@@ -20,8 +20,8 @@ Tests never touch the network, so they run anywhere.
 
 - **Run the analysis on another 2026 race** and open an issue with the summary
   table. Different circuits stress energy management differently.
-- **Check the physics.** Values marked `VERIFY` in `configs/car_2026.yaml` need to
-  be checked against the FIA 2026 technical regulations. Cite the article number.
+- **Check the physics.** Car and rule values are in `configs/`, each with its source. If you find one that differs
+  from the FIA text, open an issue and cite the article number.
 - **Report odd telemetry.** If a driver's data breaks the scripts, open an issue
   with the year, event and driver code.
 

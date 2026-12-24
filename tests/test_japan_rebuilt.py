@@ -90,7 +90,7 @@ def test_committed_result_matches_the_readme():
     import json
 
     s = json.loads(Path("results/japan_rebuilt/summary.json").read_text())
-    readme = " ".join(Path("README.md").read_text().split())
+    readme = " ".join(Path("docs/findings.md").read_text().split())
     h = s["hindcast"]["rebuilt"]
     assert s["check"]["passed"] and s["forecast"]["rebuilt"]["japan"]["direction"] == "less"
     assert f"{h['japan_model_drop_kmh']:.1f} km/h against {h['japan_real_drop_kmh']:.1f} in real laps" in readme
@@ -102,7 +102,7 @@ def test_readme_totals_and_price_come_from_the_rebuilt_runs(tmp_path):
 
     root = jr.tree(tmp_path / "tree")
     n = numbers(root)
-    readme = " ".join(Path("README.md").read_text().split())
+    readme = " ".join(Path("docs/findings.md").read_text().split())
     assert "%.1f to %.1f MJ of lift-and-coast" % n["coast_mj"] in readme
     assert "%.1f to %.1f MJ of super-clipping" % n["superclip_mj"] in readme
     assert (n["LC2"]["k"], n["LC2"]["n"]) == (17, 17)

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-README = Path("README.md").read_text()
+README = Path("docs/findings.md").read_text()
 ENV = {"PYTHONPATH": "src:scripts"}
 
 

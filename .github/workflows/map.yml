@@ -1,10 +1,10 @@
 name: battery-map
 
-# Solves the battery map on public runners, one job per circuit. It starts only from a tag map-*, so the tagged
-# commit, with its predictions, is the proof of what was fixed before the run.
+# Solves the battery map on public runners, one job per circuit. It starts only when a branch map-* is
+# pushed, so that branch's commit, with its predictions, is the proof of what was fixed before the run.
 on:
   push:
-    tags: ["map-*"]
+    branches: ["map-*"]
 
 permissions:
   contents: write

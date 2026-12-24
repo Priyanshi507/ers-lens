@@ -5574,5 +5574,6 @@ What is already known: yesterday's run (results/atlas_legal), whose counts over 
 - BM2: 2.5 and 3 MJ can be told apart at 11 or more circuits. This is the opposite of the sentence withdrawn this morning.
 - BM3: at least 150 of the 160 steps get the same answer, visible or not, as in yesterday's run.
 - BM4: 19 or more circuits are solved, all nine laps each.
-A circuit missing or not solved counts against all four. Judged once, by `scripts/atlas.py --balanced table`, on GitHub's runners: the workflow battery-map starts from the tag map-2026-1 on the commit that holds this entry, and
+A circuit missing or not solved counts against all four. Judged once, by `scripts/atlas.py --balanced table`, on GitHub's runners: the workflow battery-map starts from the branch map-2026-1 at the commit that holds this entry, and
 keeps its files on the branch results-map-2026-1. Whatever it gives becomes the map of record for the rules as written, and the README will say so in the same words for a pass or a fail. The 2027 comparison is solved again only after this.
+(Changed before the run: the entry first said a tag. The run starts from a branch instead; nothing else changed.)

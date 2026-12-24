@@ -1,0 +1,19 @@
+event,tested,clip_share,real_kmh,qualifying_ok,qualifying_kmh,corners_ok,corners_kmh,push_ok,push_kmh,race_ok,race_kmh
+Barcelona Grand Prix,False,0.39,1.0,True,27.12,True,8.96,True,6.66,True,2.9
+Austria,False,0.83,5.0,True,27.72,True,11.68,True,14.05,True,2.1
+Dutch Grand Prix,False,0.67,4.0,False,,True,21.25,True,8.54,True,8.54
+China,False,0.94,15.0,True,16.37,True,10.74,True,6.86,True,6.21
+Japan,True,0.96,46.0,True,41.18,True,35.43,True,32.67,True,6.73
+Miami,True,0.96,15.0,True,10.81,True,5.0,True,0.89,True,1.53
+Canada,True,0.98,16.0,True,31.47,True,28.3,True,26.19,True,12.74
+Monaco Grand Prix,True,0.04,0.0,True,0.0,True,0.0,True,0.0,True,0.0
+Belgium,True,0.96,12.0,True,28.41,True,18.62,True,14.1,True,10.07
+Italian Grand Prix,True,0.72,8.0,True,34.72,True,29.83,True,30.28,True,12.12
+Spanish Grand Prix,True,0.92,12.0,True,7.56,True,5.24,True,3.04,True,3.04
+Azerbaijan Grand Prix,True,0.97,13.0,True,34.72,True,27.14,True,21.74,True,16.57
+Bahrain Grand Prix,True,0.4,2.0,True,5.06,True,3.81,True,3.72,True,3.72
+Singapore Grand Prix,True,0.0,0.0,True,1.65,True,1.56,True,1.11,True,1.1
+United States Grand Prix,True,0.92,8.0,True,9.19,True,7.84,True,5.13,True,5.13
+Mexico City Grand Prix,True,0.18,1.0,True,1.2,True,1.2,True,0.0,True,0.0
+Las Vegas Grand Prix,True,0.9,12.0,True,26.13,True,27.37,True,31.08,True,14.65
+Abu Dhabi Grand Prix,True,0.88,7.0,True,19.32,True,13.48,True,10.08,True,5.88

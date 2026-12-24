@@ -312,6 +312,21 @@ Reproduce: `scripts/kaggle_rerun_certified.md` (free Kaggle T4 x2), or `python s
 results/tracks --car configs/car_2026_q_low.yaml --out results/strategy_q_low_c`, then `--rules` and
 `--refine`, then `python scripts/strategy_evaluate.py --runs results/strategy_q_low_c/runs.csv`
 
+**Corners at race speed, 25 December 2026: closer, and not adopted.** The model's corner speeds come from a qualifying lap, and real race laps take the same corners
+at 0.86 to 0.99 of them. Three inputs were changed, none fitted to the speed loss: corner speeds and the push out of corners, both measured from race laps, and the
+engine may charge the battery while the car slows for a corner, as Formula 1's rule guide describes. Five marks were fixed before 14 races were solved:
+
+| Prediction | Needed | Result |
+| --- | --- | --- |
+| RP1: laps passing the solver's checks | 13 of 14 | 14, held |
+| RP2: median model / real loss where cars clip | 0.67-1.5 | 0.82, held (2.07 with qualifying corners) |
+| RP3: mean size error against qualifying corners | at most 0.6 | 0.67, **not held** |
+| RP4: clip or not called right | 12, and no fewer than before (13) | 12, **not held** |
+| RP5: Spearman with the real losses | 0.6 | 0.62, held |
+
+RP2 to RP4 all had to hold for the new inputs to be used, so the results above keep the old ones. Six circuits that were 12-27 km/h too large come within 4.1 km/h, but Japan, the
+season's heaviest clipping, falls to 6.7 against a real 46 km/h. How much real cars charge in corners is the open question.
+
 ### 9. The FIA's Miami fix, solved on the same circuits
 
 From Miami the FIA raised the power a car may harvest while flat out (super-clipping) from

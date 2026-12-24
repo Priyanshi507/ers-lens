@@ -109,7 +109,9 @@ saved solves.
 ## 7. What did not work, said plainly
 
 - Circuit ranking of race speed loss: 0.58, under the 0.6 bar (Y1).
-- Size of the speed loss: about 2 times too large, cause still unknown after four tests.
+- Size of the speed loss: about 2 times too large. Race corner speeds, a measured push limit and charging in
+  corners (25 Dec) bring the median ratio to 0.82 on 14 untouched races, but two of five marks failed (RP3,
+  RP4) and Japan comes out at 6.7 against a real 46 km/h, so they are not adopted.
 - The strategy and whole-race tests in October and November mostly failed (W1-W3, E1, E3).
 - The first hindcast measure included braking and had to be corrected (Y1 went from 0.79 to 0.58).
 - Two modelling errors and one rules error were found and fixed, each in its own log entry.
@@ -135,7 +137,7 @@ saved solves.
 
 - *Your model gets the size wrong. Why trust it?* I use it only for directions and orderings, and
   test both: directions held (C1, LC2, QL4); ordering by harvesting difficulty matches the FIA at
-  0.86. Size is stated as a limitation with four causes ruled out.
+  0.86. Size is stated as a limitation, with the causes ruled out and one improvement that failed its marks.
 - *Isn't 0.86 just luck after many tries?* It was one test with its bar (0.5) written first; the
   target (4 s) is the FIA's own number and the limit grid is the regulation's range. Nothing was tuned.
 - *Why dynamic programming and not machine learning?* The rules are hard constraints and the answer

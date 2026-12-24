@@ -5677,3 +5677,43 @@ Judged once by `scripts/race_inputs.py judge` on the laps that GitHub's runners 
 Run 51653665364 (branch restart-1), files in results/atlas_restarted, counted by `scripts/atlas.py --restarted table`. Of the nine laps the search had missed, restarts found five (Australia 1.5 MJ, Britain 1.5, Las Vegas 2 and 3.5,
 Qatar 3.5) and not four (Japan 2.5, Mexico City 0.5 and 2.5, Miami 0.5). So starting prices were only part of the fault. At the 17 solved circuits every step below 1.5 MJ is visible, and 2.5 and 3 MJ
 can be told apart at 7 and look the same at 10. This describes the map; no prediction was attached, and BM1 to BM4 stay not held.
+
+## 2026-12-25 (later): RP1, RP2 and RP5 held, RP3 and RP4 not held: the race inputs are not adopted
+
+Run 51662313824 (branch race-test-1, commit 7c17266), files on the branch results-race-test-1 and in results/race_inputs. Judged once with `scripts/race_inputs.py judge`, after all 14 races had finished.
+
+| Prediction | Needed | Got | |
+| --- | --- | --- | --- |
+| RP1: the lap passes the solver's checks | 13 of 14 | 14 | held |
+| RP2: median model / real loss where cars clip | 0.67 to 1.5 | 0.82 | held |
+| RP3: mean size error against qualifying corners | at most 0.6 | 0.67 (6.1 against 9.0 km/h) | **not held** |
+| RP4: clip or not called right | 12 of 14, and no fewer than with qualifying corners (13) | 12 | **not held** |
+| RP5: Spearman with the real losses | 0.6 | 0.62 | held |
+
+As written before the run, race inputs replace qualifying corners only if RP2 to RP4 all hold. They do not, so nothing published changes to the new inputs. RP3 was the one I expected to hold, and it failed.
+
+Speed loss in km/h:
+
+| Race | Real | Qualifying corners | Race corners | + push | + charging in corners (judged) |
+| --- | --- | --- | --- | --- | --- |
+| Japan | 46 | 41.2 | 35.4 | 32.7 | 6.7 |
+| Miami | 15 | 10.8 | 5.0 | 0.9 | 1.5 |
+| Canada | 16 | 31.5 | 28.3 | 26.2 | 12.7 |
+| Monaco | 0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| Belgium | 12 | 28.4 | 18.6 | 14.1 | 10.1 |
+| Italy | 8 | 34.7 | 29.8 | 30.3 | 12.1 |
+| Spain (Madrid) | 12 | 7.6 | 5.2 | 3.0 | 3.0 |
+| Azerbaijan | 13 | 34.7 | 27.1 | 21.7 | 16.6 |
+| Bahrain | 2 | 5.1 | 3.8 | 3.7 | 3.7 |
+| Singapore | 0 | 1.6 | 1.6 | 1.1 | 1.1 |
+| United States | 8 | 9.2 | 7.8 | 5.1 | 5.1 |
+| Mexico City | 1 | 1.2 | 1.2 | 0.0 | 0.0 |
+| Las Vegas | 12 | 26.1 | 27.4 | 31.1 | 14.7 |
+| Abu Dhabi | 7 | 19.3 | 13.5 | 10.1 | 5.9 |
+
+**Seen afterwards, no verdict attached.** The typical size is no longer twice too large (median ratio 2.07 before, 0.82 now). The six races where the old model was most too large all come close: Canada, Belgium, Italy, Azerbaijan, Las Vegas and Abu Dhabi are
+within 4.1 km/h, from 12 to 27 too large. What fails is the other end. Japan alone, 6.7 against a real 46, is 2.8 of the 6.1 km/h mean error; without it the errors would be 3.5 against 9.4. That is not a reason to
+leave Japan out: it is the race with the most super-clipping of the season, and a model of super-clipping that misses it is missing something. Miami, Spain and China also lose too little. The call lost to the old model is Miami.
+
+Charging in corners is the step that breaks Japan (32.7 to 6.7) and also the one that mends Italy and Las Vegas. As coded, the engine may charge at the motor's full harvest limit whenever the car slows at the corner limit. Real cars may do so much less.
+How much they do is the open question, and it has to be measured in some other way than from the speed loss, or the model would be fitted to the answer. Every race measured here has now been looked at, so the next version can only be tested fairly on races of 2027.

@@ -54,3 +54,24 @@ def test_marks():
     assert ri.verdicts(lost(1))["RP1_held"] and ri.verdicts(lost(1))["race_calls"] == n - 1
     assert not ri.verdicts(lost(2))["RP1_held"] and not ri.verdicts(lost(3))["RP4_held"]
     assert ri.verdicts(pd.concat([t, t.head(2).assign(tested=False, race_kmh=500.0)]))["races"] == n
+
+
+def test_verdict_and_text_match_the_laps():
+    t = ri.table()
+    s, kept = ri.verdicts(t), json.loads((ri.OUT / "summary.json").read_text())
+    assert {k: v for k, v in s.items() if "held" in k} == {k: v for k, v in kept.items() if "held" in k}
+    assert [i for i in range(1, 6) if s[f"RP{i}_held"]] == [1, 2, 5]
+    text = " ".join(open("docs/findings.md").read().split())
+    ratio = s["both_error_kmh"]["race"] / s["both_error_kmh"]["qualifying"]
+    assert f"| {s['race_size_ratio']:.2f}, held ({s['qualifying_size_ratio']:.2f} with qualifying corners) |" in text
+    assert f"| at most 0.6 | {ratio:.2f}, **not held** |" in text
+    assert f"no fewer than before ({s['qualifying_calls']}) | {s['race_calls']}, **not held** |" in text
+    assert f"| 0.6 | {s['race_spearman']:.2f}, held |" in text
+    log = open("docs/research_log.md").read()
+    names = {"Monaco Grand Prix": "Monaco", "Italian Grand Prix": "Italy", "Spanish Grand Prix": "Spain (Madrid)"}
+    for r in t[t.tested].itertuples():
+        name = names.get(r.event, r.event.replace(" Grand Prix", ""))
+        assert f"| {name} | {r.real_kmh:.0f} | {r.qualifying_kmh:.1f} | {r.corners_kmh:.1f} | {r.push_kmh:.1f} | {r.race_kmh:.1f} |" in log, name
+    off = t.set_index("event").assign(old=lambda x: x.qualifying_kmh - x.real_kmh, new=lambda x: x.race_kmh - x.real_kmh)
+    six = off.loc[["Canada", "Belgium", "Italian Grand Prix", "Azerbaijan Grand Prix", "Las Vegas Grand Prix", "Abu Dhabi Grand Prix"]]
+    assert six.new.abs().max() <= 4.15 and six.old.min() > 11.5 and six.old.max() < 27.5

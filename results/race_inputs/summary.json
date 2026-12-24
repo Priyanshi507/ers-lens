@@ -1,0 +1,35 @@
+{
+  "races": 14,
+  "clipping_races": 10,
+  "laps_ok": {
+    "qualifying": 14,
+    "corners": 14,
+    "push": 14,
+    "race": 14
+  },
+  "qualifying_size_ratio": 2.0722707425605593,
+  "qualifying_error_kmh": 9.023514826804233,
+  "qualifying_calls": 13,
+  "qualifying_spearman": 0.7942652822907713,
+  "corners_size_ratio": 1.6601518730788167,
+  "corners_error_kmh": 7.700161100411289,
+  "corners_calls": 13,
+  "corners_spearman": 0.7367418913727768,
+  "push_size_ratio": 1.307121574459597,
+  "push_error_kmh": 7.754401171453858,
+  "push_calls": 12,
+  "push_spearman": 0.6234868558544678,
+  "race_size_ratio": 0.8177152678267141,
+  "race_error_kmh": 6.0742476486666215,
+  "race_calls": 12,
+  "race_spearman": 0.6234868558544678,
+  "both_error_kmh": {
+    "qualifying": 9.023514826804233,
+    "race": 6.0742476486666215
+  },
+  "RP1_held": true,
+  "RP2_held": true,
+  "RP3_held": false,
+  "RP4_held": false,
+  "RP5_held": true
+}

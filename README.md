@@ -26,10 +26,10 @@ the change in electric power is left. On simulated cars with known answers the e
 ([finding 2](docs/findings.md#2-the-drop-in-electric-power-during-clipping-can-be-measured))
 
 **3. A physics model can call a race before it starts, but not yet the size.** The question is whether most cars will lose speed at full throttle on the longest
-straight. At Las Vegas and Abu Dhabi the call was public before the race; at Mexico City it was fixed before the race data was opened. It is right at 3 of 3 judged races,
-too few to prove anything (Qatar's call, on the wrong stretch of track, was closed). On 16 earlier races it is right at 13, where always saying yes gets 11. It gets the size wrong, often by a factor of two or more.
-Corner speeds measured in races bring the typical size close, but Japan is missed badly and two of five marks failed, so they are not used.
-The whole 2027 season is forecast under a protocol fixed in advance.
+straight. At Las Vegas and Abu Dhabi the call was public before the race; at Mexico City, before the race data was opened. It is right at 3 of 3 judged races,
+too few to prove anything (Qatar's call, on the wrong stretch of track, was closed). On 16 earlier races it is right at 13 (12 on laps obeying the FIA's power-cut rule), where always saying yes gets 11. It gets the size wrong, often by a factor of two or more.
+Race corner speeds bring the typical size close, but Japan is missed badly and two of five marks failed, so they are not used.
+The 2027 season is forecast under a protocol fixed in advance.
 ([finding 8](docs/findings.md#8-strategy-lab-the-lap-time-optimal-strategy-clips), [live predictions](docs/findings.md#live-race-week-predictions))
 
 ## Tested against a real battery
@@ -67,7 +67,7 @@ python scripts/identifiability_demo.py   # result 1: same speed, different batte
 python scripts/energy_validate.py        # result 2: the estimator against known answers
 ```
 
-Neither needs a GPU, a login or a download of race data. Everything else is under [Reproduce](docs/findings.md#reproduce).
+Neither needs a GPU, a login or race data. Everything else is under [Reproduce](docs/findings.md#reproduce).
 
 ## How it fits together
 

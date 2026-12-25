@@ -5777,3 +5777,25 @@ LG1, LG2 and LG3 stay exactly as registered this morning and are judged once on 
 **Did the same mistake reach a published number?** No. Every other script sets the limit after the rules, or sets the same one. Of 291 pairs of 250 and 350 kW laps in the results folders, 12 have the same speeds: ten at Monaco, one at Hungary and one at Bahrain, where the limit is hardly used.
 
 **Site corrected the same day.** The clipping explorer numbered its seven races 1 to 7 as rounds, so Austria and Belgium read as rounds 6 and 7. They are rounds 8 and 10 of the season. The page now shows the race date; no measurement changes.
+
+## 2026-12-25 (afternoon): LG1 held, LG2 and LG3 not held; the solver was refusing laps that are fine
+
+The 18 missing laps came back (run 51741476991, branch legal-2). The two limits now give different laps at every circuit except Monaco, where no lap super-clips. Judged once on the 36 laps:
+
+| Prediction | Needed | Result |
+| --- | --- | --- |
+| LG1: laps passing the checks, none illegal | 34 of 36 | 34, none illegal: **held** |
+| LG2: super-clipping stores more energy under 350 kW | 15 of 18 circuits | 13: **not held** |
+| LG3: the lap under 350 kW is not slower by more than 0.02 s | 17 of 18 circuits | 16: **not held** |
+| LG4: clip or not called right (judged at midday) | 13 of 16 races | 12: **not held** |
+| LG5: Spearman with the real losses (judged at midday) | 0.6 | 0.70: **held** |
+
+**What the numbers say.** Two circuits have a failed lap, the Netherlands (350 kW) and Barcelona (250 kW), and count as misses. At the 16 circuits with both laps, the 350 kW lap is never slower by more than 0.002 s; it is faster by a median 0.031 s and at most 0.257 s (Italy).
+Super-clipping stores more energy at 13 of the 16. The other three are China (0.105 MJ less), Singapore (0.030 MJ less) and Monaco (none at all). So the direction of finding 9 survives the rule, but not with the counts that were set in advance.
+Against the published laps, which cut power faster than the rules allow and applied the 350 kW limits at the wheels, the new ones are 0.10 s a lap slower on average without Japan (rebuilt track), from 0.21 s slower to 0.07 s faster (Italy, where the old finish penalty cost more than the rules do).
+
+**Why laps were missed.** The Dutch search was traced price by price. As the price on end charge rises, the best lap jumps from ending 19 kJ short to ending 39.5 kJ over, with nothing in between, while the solver accepted only laps within 5 kJ of level. It kept stepping over the jump and reported no lap.
+But a lap that ends with charge to spare is legal, and here it is faster than the lap forced to end level (68.799 against 68.811 s on the first grid). No level lap on the same grid can beat it by more than the price times the spare charge.
+
+**The change.** When every start fails, `solve_restarting` now accepts a lap with spare charge if that product is at most 0.01 s, the precision used elsewhere in this project. Laps found before are untouched, since the old search runs first. The Dutch lap then takes one start: 68.797 s, 36.5 kJ to spare, at most 0.005 s from the best.
+The same change is now tried on all six laps still missing, the two above and four of the battery map (Japan at 2.5 MJ, Mexico City at 0.5 and 2.5, Miami at 0.5), from the branch missed-1 (`scripts/missed_laps.py`). **No verdict changes whatever comes back**: LG1 to LG5 and BM1 to BM4 stay as judged, and the completed counts are given beside them.

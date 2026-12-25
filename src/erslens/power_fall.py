@@ -292,12 +292,18 @@ class CompiledLegal:
         return jnp.asarray(cmds), start
 
 
-def balanced(sol) -> bool:
-    """Ends within END_SHORT_J of its starting charge, or above it when charge has no value left."""
+# The best lap can jump over END_SHORT_J as the end price moves, and then no price balances it. A lap that ends with spare
+# charge is legal, and no balanced lap on its grid beats it by more than end price times spare: solve_restarting accepts one
+# up to this bound (s) when nothing closer is found.
+SPARE_GAP_S = 0.01
+
+
+def balanced(sol, spare_gap_s: float = 0.0) -> bool:
+    """Ends within END_SHORT_J of its starting charge, or above it when the spare charge is worth at most spare_gap_s."""
     from .strategy import END_SHORT_J
 
     left = sol.soc_end_j - sol.soc0_j
-    return bool(left >= -END_SHORT_J and (left <= END_SHORT_J or sol.end_price_s_per_j == 0.0))
+    return bool(left >= -END_SHORT_J and (left <= END_SHORT_J or sol.end_price_s_per_j * left <= spare_gap_s))
 
 
 # Harvest lost per s/J of price, as a share of the budget: only the first step uses it.
@@ -309,14 +315,14 @@ RULE_S_PER_W = 1e-6
 
 
 def balance_and_budget(attempt, budget: float, price: float, end_price: float, near: float = 0.004, tries: int = 24,
-                       legal=lambda sol: True):
+                       legal=lambda sol: True, spare_gap_s: float = 0.0):
     """The fastest lap found that ends with its starting charge and harvests within `near` of the budget, or less when
     harvest is free. attempt(price, end_price) returns (solution, planned harvest); legal(sol) says whether a lap that fits
     also obeys the rule, and tightens the next attempt when it does not.
 
     Harvest depends mostly on the price and the end charge mostly on the end price, so both are corrected at every try."""
     def fits(sol, harvest):
-        return balanced(sol) and harvest <= budget
+        return balanced(sol, spare_gap_s) and harvest <= budget
 
     best = before = None
     slope, gain = HARVEST_SLOPE * budget, 1.0 / END_CURVE_S_PER_J2
@@ -342,13 +348,13 @@ def balance_and_budget(attempt, budget: float, price: float, end_price: float, n
             step = ((1.0 - near / 2) * budget - harvest) / slope
             # near a jump between two strategies the full step goes back and forth over it, so later steps shrink
             price = max(0.0, price + 0.5 ** (n // 6) * float(np.clip(step, -STEP_S_PER_J, STEP_S_PER_J)))
-        if not balanced(sol):
+        if not balanced(sol, spare_gap_s):
             step = max(2 * STEP_S_PER_J, 0.5 * end_price)
             end_price = max(0.0, end_price + float(np.clip(-left / gain, -step, step)))
     return best[0] if best is not None and fits(*best) else None
 
 
-def _solve_on(track: Track, car: CarParams, soc0_j: float, price: float, end_price: float, dv: float, n_soc: int):
+def _solve_on(track: Track, car: CarParams, soc0_j: float, price: float, end_price: float, dv: float, n_soc: int, spare_gap_s: float = 0.0):
     from .optimal import _attempt, grid_with
 
     c = CompiledLegal(track, car, grid_with(car, dv, n_soc), True)
@@ -364,7 +370,7 @@ def _solve_on(track: Track, car: CarParams, soc0_j: float, price: float, end_pri
         c.rule_price *= 2.0
         return False
 
-    return balance_and_budget(attempt, car.harvest_per_lap_j, price, end_price, legal=legal)
+    return balance_and_budget(attempt, car.harvest_per_lap_j, price, end_price, legal=legal, spare_gap_s=spare_gap_s)
 
 
 TRACE_KMH, TRACE_SHARE = 2.0, 0.01
@@ -381,7 +387,7 @@ def grids_agree(sol, coarser) -> bool:
 
 
 def solve_converged(track: Track, car: CarParams, soc0_j: float, price: float = 0.0, end_price: float = 5e-7, dv: float = 0.5,
-                    grids: tuple = (161, 321, 641)):
+                    grids: tuple = (161, 321, 641), spare_gap_s: float = 0.0):
     """The lap on the first grid of charge levels that repeats the one before it, and that coarser lap."""
     from .optimal import dp_car, start_at_slowest_point
 
@@ -389,7 +395,7 @@ def solve_converged(track: Track, car: CarParams, soc0_j: float, price: float = 
     track = start_at_slowest_point(track, car)
     coarser = sol = None
     for n in grids:
-        coarser, sol = sol, _solve_on(track, car, soc0_j, price, end_price, dv, n)
+        coarser, sol = sol, _solve_on(track, car, soc0_j, price, end_price, dv, n, spare_gap_s)
         if sol is None:
             return None, None
         price, end_price = sol.harvest_price_s_per_j, sol.end_price_s_per_j
@@ -402,20 +408,22 @@ STARTS = ((0.0, 5e-7), (0.0, 0.0), (2e-7, 1e-6), (4e-7, 5e-7), (0.0, 2e-6))   # 
 
 
 def solve_restarting(track: Track, car: CarParams, soc0_j: float, starts: tuple = STARTS):
-    """solve_converged from one pair of starting prices after another, until a lap passes: the search can miss a lap that is there."""
+    """solve_converged from one pair of starting prices after another, until a lap passes: the search can miss a lap that is
+    there. If none passes, once more with spare charge allowed at the end."""
     found = None, None
-    for start in starts:
-        sol, coarser = solve_converged(track, car, soc0_j, *start)
-        if sol is not None:
-            found = sol, coarser
-        if lap_ok(sol, coarser):
-            break
+    for gap in (0.0, SPARE_GAP_S):
+        for start in starts:
+            sol, coarser = solve_converged(track, car, soc0_j, *start, spare_gap_s=gap)
+            if sol is not None:
+                found = sol, coarser
+            if lap_ok(sol, coarser):
+                return sol, coarser
     return found
 
 
 def lap_ok(sol, coarser) -> bool:
     """Same lap on two grids, no charge borrowed, no illegal fall in power."""
-    return (grids_agree(sol, coarser) and balanced(sol)
+    return (grids_agree(sol, coarser) and balanced(sol, SPARE_GAP_S)
             and illegal_falls(sol.track, sol.car, sol.out, sol.car.power_fall_w_per_s)["illegal_runs"] == 0)
 
 

@@ -50,3 +50,21 @@ def test_calls_and_ranks_in_the_log_match_the_laps():
     size = (t.model_drop_kmh / t.observed_drop_kmh)[t.ok & (t.clip_share >= lc.REAL_CLIP)].median()
     log = open("docs/research_log.md").read()
     assert f"{right.sum()} of 16 calls right" in log and f"Spearman {rho:.2f}" in log and f"median ratio {size:.2f}" in log
+
+
+def test_lg_results_in_the_text_match_the_laps():
+    runs = pd.concat(pd.read_csv(f"results/legal_calendar/{lc.slug(e)}.csv") for e in lc.circuits())
+    lap, clip, ok = (runs.pivot_table(index="event", columns="cap_kw", values=k, dropna=False) for k in ("lap_s", "superclip_mj", "ok"))
+    both = (ok[250] == 1) & (ok[350] == 1)
+    gain, more = (lap[250] - lap[350])[both], (clip[350] - clip[250])[both]
+    s = json.load(open("results/legal_calendar/summary.json"))
+    assert (s["laps_ok"], s["illegal_runs"], s["C1"], s["C3"], s["calls_right"]) == (34, 0, 13, 16, 12)
+    assert both.sum() == 16 and (more > 0).sum() == 13 and (gain >= -0.02).sum() == 16 and gain.min() >= -0.00205
+    assert set(more.index[more < 0]) == {"China", "Singapore Grand Prix"} and list(more.index[more == 0]) == ["Monaco Grand Prix"]
+    log = open("docs/research_log.md").read()
+    assert f"median {gain.median():.3f} s and at most {gain.max():.3f} s (Italy)" in log and gain.idxmax() == "Italian Grand Prix"
+    old = pd.read_csv("results/fia_fix_calendar_c/runs.csv").merge(runs[runs.ok], on=["event", "cap_kw"], suffixes=("_old", ""))
+    slower = (old.lap_s - old.lap_s_old)[old.event != "Japan"]
+    assert f"{slower.mean():.2f} s a lap slower on average without Japan" in log and f"from {slower.max():.2f} s slower to {-slower.min():.2f} s faster" in log
+    assert f"{s['size_ratio']:.2f} times" in open("site/rules.html").read() and f"right at {s['calls_right']} of 16" in open("site/forecasts.html").read()
+    assert "rises at 13 of them" in open("site/fia.html").read() and "(12 on laps" in open("README.md").read()

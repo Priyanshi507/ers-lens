@@ -327,6 +327,10 @@ engine may charge the battery while the car slows for a corner, as Formula 1's r
 RP2 to RP4 all had to hold for the new inputs to be used, so the results above keep the old ones. Six circuits that were 12-27 km/h too large come within 4.1 km/h, but Japan, the
 season's heaviest clipping, falls to 6.7 against a real 46 km/h.
 
+**Under every FIA rule in the model, 25 December 2026.** The laps above cut electrical power faster than the rules allow. Solved again with that limit and a corrected solver, the call is right
+at 12 of 16 races (13 needed, **not held**): the same three wrong calls, and no lap found at the Netherlands. The ranking is 0.70 over 15 races (0.6 needed, held). Where real cars clip, the model's
+speed loss is still a median 1.56 times the real one (research log, 2026-12-25; `scripts/legal_calendar.py`).
+
 **What real cars do in slow corners, 25 December 2026 (exploratory).** Formula 1's broadcast showed two cars' battery percentage at China, lap 27. Lined up with their telemetry, Leclerc
 gained 1.32 MJ and Hamilton 1.04 MJ from turn 2 to just before turn 4, at 80-172 km/h, where braking could have given at most 0.18 MJ. So most of it came from the engine, at 173-220 kW.
 The model stores 0.58-0.80 MJ between the same places: it charges too little in slow corners, not too much. Two cars on one lap are not enough to set a number in the model, so none is set
@@ -347,6 +351,11 @@ both caps with everything else equal. Predictions were recorded before each run 
 | More of it below 250 km/h (not predicted) | 15 of 18 (not Monaco, Singapore, Spain) |
 | More of it below 200 km/h (C2) | 13 of 18, **not held** (not Hungary, Monaco, Singapore, Spain, United States) |
 | Lap never slower by more than 0.02 s (C3) | **18 of 18, held** (United States 0.0014 s slower, inside its proven gap of 0.007 s) |
+
+**Under every FIA rule in the model, 25 December 2026: the direction stays, the counts fall short.** These laps cut electrical power faster than the rules allow. Solved again with that limit
+and a corrected solver, super-clipping stores more energy under 350 kW at 13 of 18 circuits (15 needed) and the lap is not slower at 16 of 18 (17 needed), so both marks are **not held**. Two circuits
+count as misses because one of their laps was not found (the Netherlands and Barcelona). At the other 16 the 350 kW lap is never slower by more than 0.002 s, and it stores less only at China and
+Singapore; at Monaco no lap super-clips (LG1-LG3, research log, 2026-12-25; `results/legal_calendar`).
 
 In the model, the fix does what it aimed at on the straights at most circuits, less super-clipping
 at the end of the longest one, while super-clipping as a whole takes more energy, mostly at lower
@@ -770,11 +779,12 @@ set `ERSLENS_SOURCE=openf1`. On six races both sources hold, the two agree on ev
   without it. It does not explain why the model's speed loss is too large: over the 11 races where real cars clip, the median
   ratio of model to real loss went from 1.99 to 2.65 (PF2, under 1.5 predicted), and the calls stayed at 13 of 16. By the
   written rule these predictions are not judged, because 4 of the 36 laps missed the convergence check (PF1). It costs 0.11 s
-  a lap on average (research log, 2026-12-23). These figures may move: the penalty that enforces the rule was found to distort
-  a lap at Silverstone, 0.078 s slower than another legal lap (research log, 2026-12-24).
+  a lap on average (research log, 2026-12-23), but the penalty that enforced the rule distorted some laps. Solved again on 2026-12-25 with a corrected solver: 34 of 36 laps pass and none is illegal, the calls
+  are right at 12 of 16 races, the size ratio is 1.56, and two of the marks of findings 8 and 9 are no longer met by count
+  (LG1-LG5, both findings). The laps are 0.10 s slower on average than the published ones (Japan left out). Findings 10 to 13 are not re-solved.
 - The 350 kW limits are electrical power in the rules (C5.2.7, C5.2.8); the solver applies them at the wheels, so it deploys
-  up to 5% too much and harvests up to 10% too little. Corrected in the new solver; the published results are not yet re-solved.
-  Finding 14 was the first to be solved again. Its predictions AT1-AT4 did not hold and its main statements are withdrawn
+  up to 5% too much and harvests up to 10% too little. Corrected in the new solver; findings 8 and 9 are solved again with it (above), findings 10 to 13 are not.
+  Finding 14 was the first. Its predictions AT1-AT4 did not hold and its main statements are withdrawn
   (research log, 2026-12-24).
 - Japan's track, found 2026-12-20: the qualifying lap it was built from is 7% short in the public data. Every model
   result at Japan solved before that date (in findings 8, 9, 12 and 13, and in the energy price and limit advisor) used

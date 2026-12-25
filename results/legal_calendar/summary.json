@@ -1,0 +1,17 @@
+{
+  "laps": 36,
+  "laps_ok": 34,
+  "illegal_runs": 0,
+  "races": 15,
+  "C1": 13,
+  "C3": 16,
+  "calls_right": 12,
+  "size_ratio": 1.5578394798432864,
+  "spearman": 0.6972285246626124,
+  "lap_gain_median_s": 0.0305486435377631,
+  "LG1_held": true,
+  "LG2_held": false,
+  "LG3_held": false,
+  "LG4_held": false,
+  "LG5_held": true
+}

@@ -118,6 +118,22 @@ def test_search_meets_the_budget_and_the_starting_charge():
     assert balance_and_budget(lambda p, e: (N(lap_time_sim_s=80.0, soc0_j=2e6, soc_end_j=1.9e6), 7e6), 8e6, 0.0, 5e-7) is None
 
 
+def test_spare_charge_is_accepted_only_within_its_worth():
+    from types import SimpleNamespace as N
+
+    from erslens.power_fall import SPARE_GAP_S, balance_and_budget, balanced
+
+    def jumping(price, end):
+        left = 39e3 if end > 2.1e-7 else -19e3   # the Netherlands: no end price lands in between
+        return N(lap_time_sim_s=80 + left / 1e7, soc0_j=2e6, soc_end_j=2e6 + left, end_price_s_per_j=end), 7e6
+
+    assert balance_and_budget(jumping, 8e6, 0.0, 5e-7) is None
+    sol = balance_and_budget(jumping, 8e6, 0.0, 5e-7, spare_gap_s=SPARE_GAP_S)
+    assert sol.soc_end_j - 2e6 == 39e3 and sol.end_price_s_per_j * 39e3 <= SPARE_GAP_S
+    assert not balanced(N(soc0_j=2e6, soc_end_j=2.1e6, end_price_s_per_j=2e-7), SPARE_GAP_S)
+    assert not balanced(N(soc0_j=2e6, soc_end_j=1.99e6, end_price_s_per_j=0.0), SPARE_GAP_S)
+
+
 @needs_compiler
 def test_a_lap_is_kept_only_when_two_grids_repeat_it():
     from erslens.power_fall import grids_agree, lap_ok, solve_converged

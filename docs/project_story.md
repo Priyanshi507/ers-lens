@@ -105,6 +105,7 @@ saved solves.
 | 23 Dec | Does the missing power-cut rule explain the size error? | no; 4 of 36 laps failed the solver's check, so four of the five predictions were not judged |
 | 24 Dec | Blind test against a real battery: a Tesla Model 3 at Laguna Seca | median error 6.7% (10% allowed); one of three laps fell outside its range, so that mark failed |
 | 25 Dec | Corners at race speed: do they fix the size error? | 3 of 5 marks held, not adopted; typical size close, Japan missed badly |
+| 25 Dec | Do findings 8 and 9 survive the FIA's power-cut rule? | 2 of 5 marks held: 350 kW is never slower at the 16 circuits solved and adds super-clipping at 13, under the marks of 17 and 15 of 18; clip calls 12 of 16 |
 
 ## 6. Main findings
 
@@ -133,7 +134,7 @@ saved solves.
 - The 2027 season, under the protocol registered on 2 December 2026 (S1-S5, judged after the last race),
   and hypothesis HF (Ferrari-powered teams clip more than the field).
 - How much real cars charge the battery in corners, measured without using the speed loss.
-- The published laps, maps and forecasts were solved without the FIA's power-cut rule. Not modelled at all:
+- The published maps and forecasts were solved without the FIA's power-cut rule; findings 8 and 9 have been solved again with it. Not modelled at all:
   slipstream, traffic, deployment held back by teams.
 
 ## 9. Who could use this

@@ -34,3 +34,19 @@ def test_corner_charge_in_the_log_matches_the_measurement():
         most = car["braking_most_mj"].values()
         assert f"{min(most):.2f} to {max(most):.2f} MJ" in log and f"{car['gain_mj']:.2f} MJ ({car['gain_kw']} kW)" in log
         assert car["gain_mj"] > 5 * max(most) and max(car["model_gain_mj"].values()) < car["gain_mj"]
+
+
+def test_each_lap_is_solved_under_the_limit_it_is_named_after():
+    """Until 2026-12-25 the race's own limit replaced it, and both laps of a circuit were the same."""
+    for event in lc.circuits():
+        low, high = (lc.car_under(event, cap).superclip_max_w for cap in lc.BOTH_RULES_W)
+        assert low < high, event
+
+
+def test_calls_and_ranks_in_the_log_match_the_laps():
+    t = pd.read_csv("results/legal_calendar/drops.csv")
+    right = t.ok & ((t.model_drop_kmh >= lc.CLIP_KMH) == (t.clip_share >= lc.REAL_CLIP))
+    rho = t[t.ok].model_drop_kmh.rank().corr(t[t.ok].observed_drop_kmh.rank())
+    size = (t.model_drop_kmh / t.observed_drop_kmh)[t.ok & (t.clip_share >= lc.REAL_CLIP)].median()
+    log = open("docs/research_log.md").read()
+    assert f"{right.sum()} of 16 calls right" in log and f"Spearman {rho:.2f}" in log and f"median ratio {size:.2f}" in log

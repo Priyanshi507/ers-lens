@@ -27,14 +27,24 @@ OUT = ROOT / "results/legal_calendar"
 CAR = ROOT / "configs/car_2026.yaml"
 
 
-def solve(event: str):
-    from erslens.power_fall import lap_ok, solve_restarting
+def car_under(event: str, cap_w: float):
     from erslens.strategy import race_rules
 
+    # The limit comes last: race_rules sets the race's own.
+    return legal(race_rules(load_car_params(CAR), event).with_(superclip_max_w=cap_w), event)
+
+
+def solve(event: str):
+    """Solves the limits that have no lap yet."""
+    from erslens.power_fall import lap_ok, solve_restarting
+
     (OUT / "profiles").mkdir(parents=True, exist_ok=True)
-    rows = []
+    path = OUT / f"{slug(event)}.csv"
+    rows = pd.read_csv(path).to_dict("records") if path.exists() else []
     for cap in BOTH_RULES_W:
-        car = legal(race_rules(load_car_params(CAR).with_(superclip_max_w=cap), event), event)
+        if any(r["cap_kw"] == cap / 1e3 for r in rows):
+            continue
+        car = car_under(event, cap)
         sol, coarser = solve_restarting(load_track(TRACKS / f"{event}.npz"), car, 0.5 * car.es_capacity_j)
         row = {"event": event, "cap_kw": cap / 1e3, "ok": lap_ok(sol, coarser)}
         if sol is not None:
@@ -44,7 +54,7 @@ def solve(event: str):
                                 v_limit=sol.track.v_limit_ms, cmd_w=sol.cmd_w, **{k: o[k] for k in ("v", "deploy", "harvest", "superclip", "dt", "coast", "soc")})
         rows.append(row)
         print(row, flush=True)
-    pd.DataFrame(rows).to_csv(OUT / f"{slug(event)}.csv", index=False)
+    pd.DataFrame(rows).sort_values("cap_kw").to_csv(path, index=False)
 
 
 def judge() -> dict:
@@ -69,6 +79,7 @@ def judge() -> dict:
          "lap_gain_median_s": float((lap[250] - lap[350])[both].median())}
     s |= {"LG1_held": s["laps_ok"] >= 34 and broken == 0, "LG2_held": s["C1"] >= 15, "LG3_held": s["C3"] >= 17,
           "LG4_held": s["calls_right"] >= 13, "LG5_held": s["spearman"] >= 0.6}
+    s = {k: bool(v) if isinstance(v, np.bool_) else v for k, v in s.items()}
     t.assign(ok=good).round(3).to_csv(OUT / "drops.csv", index=False)
     return s
 

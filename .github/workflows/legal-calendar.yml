@@ -47,14 +47,17 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements-lock.txt
           pip install -e . --no-deps
-      - name: Solve both limits
+      - name: Solve the limits without a lap
         env:
           EVENT: ${{ matrix.event }}
-        run: python scripts/legal_calendar.py solve "$EVENT"
+        run: |
+          touch /tmp/start && sleep 1
+          python scripts/legal_calendar.py solve "$EVENT"
+          mkdir /tmp/new && find results/legal_calendar -type f -newer /tmp/start -exec cp --parents {} /tmp/new \;
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.event }}
-          path: results/legal_calendar
+          path: /tmp/new
           if-no-files-found: error
 
   keep:
@@ -65,7 +68,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v5
         with:
-          path: results/legal_calendar
+          path: .
           merge-multiple: true
       - name: Keep the files on a results branch
         run: |

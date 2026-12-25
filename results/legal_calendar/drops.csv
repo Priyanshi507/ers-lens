@@ -1,0 +1,16 @@
+event,cap_kw,model_drop_kmh,observed_drop_kmh,clip_share,ok
+China,250,16.372,15.0,0.94,True
+Japan,250,41.179,46.0,0.957,True
+Miami,350,10.809,15.0,0.956,True
+Canada,350,31.472,16.0,0.981,True
+Monaco Grand Prix,350,0.0,0.0,0.04,True
+Barcelona Grand Prix,350,27.118,1.0,0.391,True
+Austria,350,27.715,5.0,0.829,True
+Belgium,350,28.414,12.0,0.961,True
+Hungarian Grand Prix,350,6.297,0.0,0.014,True
+Italian Grand Prix,350,34.718,8.0,0.721,True
+Spanish Grand Prix,350,7.559,12.0,0.92,True
+Azerbaijan Grand Prix,350,34.719,13.0,0.972,True
+Bahrain Grand Prix,350,5.06,2.0,0.395,True
+Singapore Grand Prix,350,1.649,0.0,0.0,True
+United States Grand Prix,350,9.19,8.0,0.921,True

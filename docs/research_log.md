@@ -5759,3 +5759,19 @@ A circuit with a failed lap counts as a miss. Judged once by `scripts/legal_cale
 What is already known, so these are not blind: the PF run printed 17 and 18 for C1 and C3, 13 calls and a Spearman of 0.68. Of the 36 laps, the one under the race's own limit was already solved with this solver at 14 circuits (the qualifying-corner laps in the last entries), where two calls are wrong, Barcelona and Bahrain; at the Netherlands no lap was found. The other
 limit's laps are new. The size of the speed loss is not predicted: it was about twice too large there and will be again.
 Whatever comes back, findings 8 and 9 get these numbers beside the published ones, and the known-gap notes on the site are updated.
+
+## 2026-12-25 (midday): the LG run solved one limit twice; LG4 not held, LG5 held, LG1 to LG3 wait for the missing laps
+
+**What went wrong.** `scripts/legal_calendar.py` set the 250 or 350 kW limit on the car and then applied the race's rules, which set the race's own limit again. So both laps of every circuit were solved under the same limit and came out identical, which is how it was noticed.
+The first scoring gave C1 at 0 of 18, C3 at 17 of 18 and 34 of 36 laps passing. None of the three says anything about the two limits, and none is recorded as a verdict.
+The script also stopped while writing that score (a number type JSON does not accept); only the writing was changed.
+
+**What is still good.** The lap under each race's own limit is right, and LG4 and LG5 use only those laps. They are judged now, by the registered rule:
+- **LG4 not held**: 12 of 16 calls right, 13 needed. The three wrong calls are the published ones, Barcelona, Bahrain and Hungary (clips in the model, not in most real laps). The fourth miss is the Netherlands, where the price search found no lap.
+- **LG5 held**: Spearman 0.70 over the 15 races with a lap, 0.6 needed.
+- Seen, not predicted: where real cars clip, the model's speed loss has a median ratio 1.56 to the real one. It is still too large.
+
+**What happens now.** The limit is set after the race's rules, and a test checks at all 18 circuits that the two laps get different limits. The 17 duplicate laps are deleted (they stay on the branch results-legal-1), and the 18 missing laps, under the limit each race did not use, are solved from the branch legal-2.
+LG1, LG2 and LG3 stay exactly as registered this morning and are judged once on the 36 laps. The Netherlands' failed lap still counts as a miss in each.
+
+**Did the same mistake reach a published number?** No. Every other script sets the limit after the rules, or sets the same one. Of 291 pairs of 250 and 350 kW laps in the results folders, 12 have the same speeds: ten at Monaco, one at Hungary and one at Bahrain, where the limit is hardly used.

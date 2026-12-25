@@ -5821,3 +5821,19 @@ The entry above gives the Dutch lap as 68.797 s, rounded twice. On the map each 
 - Finding 14: all 20 circuits are solved. Every step below 1.5 MJ is visible at all 20. 2.5 and 3 MJ can be told apart at 10, so BM2, which needed 11, would have missed even with a complete map. BM1, BM3 and BM4 would have reached their marks (20, 155 and 20 against 18, 150 and 19).
 
 **What this means.** The faults of the first solver (the ignored rule, limits taken at the wheels, spare charge at the line) are gone from findings 8, 9 and 14, and their directions did not change. What has not improved is the size of the speed loss, still a median 1.6 times too large where real cars clip. That is the model's open problem.
+
+## 2026-12-25 (evening): a second blind battery test, eleven laps, sealed before the battery columns are opened
+
+**Looked for first: a real race car.** One public set of recordings from a Formula Student electric car (github.com/MrAndy5/formula-student-ev-season-analysis, commit 5b6d4b5, MIT) has pack current and voltage. It cannot be used: the GPS never had a fix on the lap and
+endurance runs, so there is no speed over the ground, and no weight is published for that car. Only file names, column names, times, GPS and motor speed were read. Nothing suitable was found on Zenodo or for the Roborace cars either.
+
+**What is used.** A second Track Mode recording by the same owner as the first (github.com/adrianco/rs-tesla-telemetry, commit 885cb6d, `example/`, file SHA-256 815ed13b...a75dc33): a 2020 Model 3 Performance at Laguna Seca on 12 June 2020, driver alone, dry. Laps 1 to 11 are complete; lap 0 leaves the
+pits and lap 12 returns to them. It is a repeat of the first test, probably on the same car, and not a new kind of car. What it adds is laps: with eleven, EV2 is judged on its 60% mark and EV4, the ranking of laps, applies for the first time.
+
+**Nothing is changed after the first test**, which came out 6.8% low in total: same method, same four numbers (1,928 kg, 0.51 m2, 380 kW, 100 kW), same marks EV1 to EV4 as fixed on 2026-12-23. Measured energy is the time integral of Power Level (kW) over each lap, as before.
+
+**Blind.** `scripts/blind_ev_public.py june ... --seal` reads lap, time, speed, position and throttle only. The two battery columns (SHA-256 of both together 480ec436...f1c341c) have not been opened or printed. The sealed estimate is
+results/blind_ev_tesla_june/sealed.json, SHA-256 610ef84469f0af3524e3283ad4a80a0ee11ec4ab6ef96f6f054fb6d75768d7a4: medians from 2.17 to 3.01 kWh a lap.
+
+**Expected.** EV1 and EV3 held, and the estimate low again by about as much, since nothing was corrected. EV4 is open. For information beside EV4: how well a lap's mean speed alone ranks the measured energy, to see whether the physics adds anything.
+Scored once, after this entry is public, and recorded whatever it is.

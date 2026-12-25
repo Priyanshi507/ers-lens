@@ -1,11 +1,15 @@
-"""Repeats the blind battery test on the public Laguna Seca recording and draws it (research log, 2026-12-24).
+"""The blind battery test on two public Laguna Seca recordings of a Tesla (research log, 2026-12-24 and 2026-12-25).
 
     git clone https://github.com/adrianco/r-tesla-telemetry
-    python scripts/blind_ev_public.py r-tesla-telemetry/telemetry-v1-2020-10-09-11_56_58.csv
+    git clone https://github.com/adrianco/rs-tesla-telemetry
+    python scripts/blind_ev_public.py october r-tesla-telemetry/telemetry-v1-2020-10-09-11_56_58.csv
+    python scripts/blind_ev_public.py june rs-tesla-telemetry/example/telemetry-v1-2020-06-12-16_04_32.csv
 
-The estimate was sealed in results/blind_ev_tesla/sealed.json before the battery column was opened; this checks that the same input still gives it.
+Each estimate was sealed before the battery column was opened (--seal, which does not read that column); without it, this checks
+that the same input still gives the sealed estimate and scores it.
 """
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -24,16 +28,18 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from blind_ev import score, seal  # noqa: E402
 from erslens.evblind import Car, estimate  # noqa: E402
 
-OUT = ROOT / "results" / "blind_ev_tesla"
-LAPS = (2, 3, 4)                       # the complete laps
+SESSIONS = {"october": (ROOT / "results/blind_ev_tesla", (2, 3, 4)), "june": (ROOT / "results/blind_ev_tesla_june", tuple(range(1, 12)))}   # complete laps
+CAR = Car(mass_kg=1928.0, cda_m2=0.51, drive_max_w=380e3, regen_max_w=100e3)
 COLUMNS = {"Lap": "lap", "Elapsed Time (ms)": "ms", "Speed (MPH)": "mph", "Latitude (decimal)": "lat", "Longitude (decimal)": "lon",
            "Throttle Position (%)": "throttle", "Power Level (KW)": "kw"}
 
 
-def load(path: Path) -> pd.DataFrame:
-    d = pd.read_csv(path).rename(columns=lambda c: c.strip()).rename(columns=COLUMNS)[list(COLUMNS.values())]
-    d["kw"] *= np.sign(d.kw[d.throttle > 90].median())
-    d = d[d.lap.isin(LAPS)]
+def load(path: Path, laps: tuple, battery: bool = True) -> pd.DataFrame:
+    wanted = {k: v for k, v in COLUMNS.items() if battery or v != "kw"}
+    d = pd.read_csv(path, usecols=lambda c: c.strip() in wanted).rename(columns=lambda c: c.strip()).rename(columns=wanted)
+    if battery:
+        d["kw"] *= np.sign(d.kw[d.throttle > 90].median())
+    d = d[d.lap.isin(laps)]
     lat, lon = d.lat.mean(), d.lon.mean()
     d = d.assign(time_s=d.ms / 1e3, speed_kmh=d.mph * 1.609344, x_m=(d.lon - lon) * 111320 * np.cos(np.radians(lat)), y_m=(d.lat - lat) * 110540)
     return d.groupby(["lap", "time_s"], as_index=False).mean()
@@ -44,7 +50,7 @@ def measured(d: pd.DataFrame) -> pd.DataFrame:
 
 
 def draw(d: pd.DataFrame, car: Car, path: Path) -> None:
-    fig, axes = plt.subplots(1, len(LAPS), figsize=(10, 3.6), sharey=True)
+    fig, axes = plt.subplots(1, d.lap.nunique(), figsize=(10, 3.6), sharey=True)
     for ax, (lap, g) in zip(axes, d.groupby("lap")):
         e = estimate(car, g.time_s.to_numpy(), g.speed_kmh.to_numpy(), x=g.x_m.to_numpy(), y=g.y_m.to_numpy())
         lo, mid, hi = e["curve_kwh"]
@@ -65,19 +71,31 @@ def draw(d: pd.DataFrame, car: Car, path: Path) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument("session", choices=SESSIONS)
     ap.add_argument("recording", type=Path)
-    d = load(ap.parse_args().recording)
-    sealed = json.loads((OUT / "sealed.json").read_text())
-    car = Car(**sealed["car"])
-    again = seal(d, car)
+    ap.add_argument("--seal", action="store_true")
+    args = ap.parse_args()
+    out, laps = SESSIONS[args.session]
+    d = load(args.recording, laps, battery=not args.seal)
+    path = out / "sealed.json"
+    if args.seal:
+        if path.exists():
+            raise SystemExit(f"{path} exists; a sealed estimate is never overwritten")
+        out.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(seal(d, CAR), indent=1) + "\n")
+        print(hashlib.sha256(path.read_bytes()).hexdigest())
+        return 0
+    sealed = json.loads(path.read_text())
+    again = seal(d, Car(**sealed["car"]))
     same = all(np.allclose(again["laps"][k][q], v[q], atol=1e-3) for k, v in sealed["laps"].items() for q in v)
     print("the same input gives the sealed estimate:", same)
     m = measured(d)
-    m.round(4).to_csv(OUT / "measured.csv", index=False)
+    m.round(4).to_csv(out / "measured.csv", index=False)
     result = score(sealed, m)
-    (OUT / "score.json").write_text(json.dumps(result, indent=1) + "\n")
+    (out / "score.json").write_text(json.dumps(result, indent=1) + "\n")
     print(json.dumps(result, indent=1))
-    draw(d, car, ROOT / "docs" / "blind_battery_test.png")
+    if args.session == "october":
+        draw(d, CAR, ROOT / "docs" / "blind_battery_test.png")
     return 0 if same else 1
 
 

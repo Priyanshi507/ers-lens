@@ -1,0 +1,58 @@
+{
+ "lap": 27,
+ "video_minus_lap_s": 252.44,
+ "label_spread_s": [
+  252.0,
+  254.7
+ ],
+ "cars": {
+  "LEC": {
+   "percent": [
+    39,
+    72
+   ],
+   "gain_mj": 1.32,
+   "gain_kw": 220,
+   "braking_most_mj": {
+    "-2.5": 0.16,
+    "-1.5": 0.1,
+    "0.0": 0.07,
+    "1.0": 0.06
+   },
+   "speed_kmh": [
+    82,
+    172
+   ],
+   "model_gain_mj": {
+    "qualifying": 0.71,
+    "corners": 0.8,
+    "push": 0.78,
+    "race": 0.58
+   }
+  },
+  "HAM": {
+   "percent": [
+    46,
+    72
+   ],
+   "gain_mj": 1.04,
+   "gain_kw": 173,
+   "braking_most_mj": {
+    "-2.5": 0.18,
+    "-1.5": 0.13,
+    "0.0": 0.06,
+    "1.0": 0.06
+   },
+   "speed_kmh": [
+    80,
+    146
+   ],
+   "model_gain_mj": {
+    "qualifying": 0.73,
+    "corners": 0.79,
+    "push": 0.77,
+    "race": 0.58
+   }
+  }
+ }
+}

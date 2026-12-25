@@ -325,7 +325,12 @@ engine may charge the battery while the car slows for a corner, as Formula 1's r
 | RP5: Spearman with the real losses | 0.6 | 0.62, held |
 
 RP2 to RP4 all had to hold for the new inputs to be used, so the results above keep the old ones. Six circuits that were 12-27 km/h too large come within 4.1 km/h, but Japan, the
-season's heaviest clipping, falls to 6.7 against a real 46 km/h. How much real cars charge in corners is the open question.
+season's heaviest clipping, falls to 6.7 against a real 46 km/h.
+
+**What real cars do in slow corners, 25 December 2026 (exploratory).** Formula 1's broadcast showed two cars' battery percentage at China, lap 27. Lined up with their telemetry, Leclerc
+gained 1.32 MJ and Hamilton 1.04 MJ from turn 2 to just before turn 4, at 80-172 km/h, where braking could have given at most 0.18 MJ. So most of it came from the engine, at 173-220 kW.
+The model stores 0.58-0.80 MJ between the same places: it charges too little in slow corners, not too much. Two cars on one lap are not enough to set a number in the model, so none is set
+(research log, 2026-12-25; `scripts/broadcast_corners.py`).
 
 ### 9. The FIA's Miami fix, solved on the same circuits
 

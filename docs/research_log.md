@@ -5717,3 +5717,45 @@ leave Japan out: it is the race with the most super-clipping of the season, and 
 
 Charging in corners is the step that breaks Japan (32.7 to 6.7) and also the one that mends Italy and Las Vegas. As coded, the engine may charge at the motor's full harvest limit whenever the car slows at the corner limit. Real cars may do so much less.
 How much they do is the open question, and it has to be measured in some other way than from the speed loss, or the model would be fitted to the answer. Every race measured here has now been looked at, so the next version can only be tested fairly on races of 2027.
+
+## 2026-12-25 (morning): how much real cars charge in slow corners, read from Formula 1's own battery graphic
+
+Yesterday's entry said the engine may charge too freely in corners in the model, and that this must be measured without using the speed loss. There is one source: the battery percentage that the
+broadcast showed at China. Exploratory; nothing was predicted.
+
+**What is spent.** The readings transcribed on 2026-12-22 (SHA-256 598b60a5..., entry of that day) were kept blind for a later registration. Lap 27's 30 readings are now used and can no longer serve blind.
+Lap 15's 14 have not been analysed. The Gauge was never scored against any of them. The file stays out of the repository; anyone can repeat the readings from Formula 1's race highlights (youtube.com/watch?v=t8HpVlineX4, 4:26 to 4:53).
+
+**How.** Leclerc and Hamilton on lap 27. The corner names on screen line the video up with both cars' telemetry (median offset 252.4 s, single labels 252.0 to 254.7). 100% is taken as the 4 MJ window of C5.2.9.
+From turn 2 to just before turn 4 (6 s, 80 to 172 km/h, almost no braking) the energy gained is compared with the most a 350 kW motor could store from slowing the car, and with the model's laps between the same two places
+(scripts/broadcast_corners.py, results/broadcast_corners.json).
+
+| | Leclerc | Hamilton |
+| --- | --- | --- |
+| Battery on screen | 39 to 72% | 46 to 72% |
+| Energy gained | 1.32 MJ (220 kW) | 1.04 MJ (173 kW) |
+| The most from braking, however the video is lined up | 0.06 to 0.16 MJ | 0.06 to 0.18 MJ |
+| Model, qualifying corners | 0.71 MJ | 0.73 MJ |
+| Model, all race inputs | 0.58 MJ | 0.58 MJ |
+
+**What it says.** Most of this charge came from the engine: real cars do charge hard with the engine in slow corners. And the model charges *less* there than they do, with the old inputs and more so with the new ones. That contradicts my explanation of the Japan miss
+in the last entry ("real cars may do so much less"), at least at these corners. The model gets its energy elsewhere on the lap, on the straight among other places.
+
+**What it does not say.** Two cars, one lap, one circuit, in a fight with Overtake shown active, percentages rounded to 1 (0.04 MJ), and an assumed scale. It is not enough to set a number in the model, so none is set.
+
+One more suspect was checked and is not it: fuel. Charging in corners is free in the model but burns fuel in a real car. At Barcelona and Austria the model's laps would burn about 67 to 74 kg over a race at 48% engine efficiency (assumed), close to the 70 kg Formula 1 names as its aim for 2026.
+
+## 2026-12-25 (morning): findings 8 and 9 solved again under the power-cut rule with the corrected solver, LG1 to LG5 fixed before the run
+
+Findings 8 and 9 still rest on laps that break C5.12.6-7. The first repeat (PF1 to PF5, 2026-12-23) could not be judged: 4 of 36 laps missed the convergence check, and its penalty distorted laps. The solver is corrected since 2026-12-24. Now the same 18 circuits, original car, race limits,
+250 and 350 kW, half-full battery, with the power-cut rule and the electrical limits of C5.2.7 and C5.2.8, on two or three grids that must agree (`scripts/legal_calendar.py`, on GitHub's runners from the branch legal-1).
+- LG1: 34 or more of 36 laps pass the solver's checks, and none breaks the rule.
+- LG2: super-clipping stores more energy under 350 kW at 15 or more of 18 circuits (C1's count when published).
+- LG3: the lap under 350 kW is never slower by more than 0.02 s, at 17 or more of 18 (C3; one lap spare for a failed solve).
+- LG4: clip or not is called right at 13 or more of the 16 races of finding 8.
+- LG5: Spearman between model and real speed loss is 0.6 or more over those races.
+A circuit with a failed lap counts as a miss. Judged once by `scripts/legal_calendar.py judge`.
+
+What is already known, so these are not blind: the PF run printed 17 and 18 for C1 and C3, 13 calls and a Spearman of 0.68. Of the 36 laps, the one under the race's own limit was already solved with this solver at 14 circuits (the qualifying-corner laps in the last entries), where two calls are wrong, Barcelona and Bahrain; at the Netherlands no lap was found. The other
+limit's laps are new. The size of the speed loss is not predicted: it was about twice too large there and will be again.
+Whatever comes back, findings 8 and 9 get these numbers beside the published ones, and the known-gap notes on the site are updated.

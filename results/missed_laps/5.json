@@ -1,0 +1,19 @@
+{
+ "event": "Miami",
+ "car": "car_2026_q_low.yaml",
+ "cap_kw": 350,
+ "charge_mj": 0.5,
+ "ok": 1.0,
+ "lap_s": 88.8776863647364,
+ "coarser_lap_s": 88.88611454246512,
+ "spare_kj": 10.158064504001814,
+ "at_most_s_from_best": 0.0001717592315701097,
+ "superclip_mj": 4.91511195706672,
+ "superclip_s": 18.631717509899907,
+ "superclip_m": 975.0,
+ "longest_superclip_s": 2.620724552365471,
+ "superclip_at_cap_share": 0.0,
+ "peak_superclip_kw": 310.0,
+ "coast_mj": 0.0,
+ "coast_s": 0.0
+}

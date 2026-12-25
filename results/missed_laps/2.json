@@ -1,0 +1,19 @@
+{
+ "event": "Japan",
+ "car": "car_2026_q_low.yaml",
+ "cap_kw": 250,
+ "charge_mj": 2.5,
+ "ok": 1.0,
+ "lap_s": 88.51576971610993,
+ "coarser_lap_s": 88.5282344800629,
+ "spare_kj": 8.855722972320393,
+ "at_most_s_from_best": 0.0021313645548795075,
+ "superclip_mj": 5.538289237109591,
+ "superclip_s": 22.198271195039588,
+ "superclip_m": 1375.0,
+ "longest_superclip_s": 3.207884678203586,
+ "superclip_at_cap_share": 0.888163622197748,
+ "peak_superclip_kw": 277.77777777777777,
+ "coast_mj": 0.0,
+ "coast_s": 0.0
+}

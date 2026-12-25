@@ -89,7 +89,7 @@ flowchart LR
 
 ## What it does not do
 
-It does not estimate any real car's state of charge, and result 1 is the reason. Nothing here has been compared with a Formula 1 battery, because no such data is public. If you have
+It does not estimate any real car's state of charge, and result 1 is the reason. The only Formula 1 battery data seen here is [30 percentages from one broadcast lap](docs/findings.md#8-strategy-lab-the-lap-time-optimal-strategy-clips). If you have
 speed and battery data from any electric or hybrid race car, please [open an issue](https://github.com/Priyanshi507/ers-lens/issues): the same blind test takes one command. The model drives one simplified car per lap, with no traffic, tyres or Overtake mode.
 
 ## Related work, licence, contact

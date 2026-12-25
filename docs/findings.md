@@ -568,7 +568,7 @@ solves in `scripts/kaggle_atlas.md` and `scripts/kaggle_atlas_2027.md`
 
 ### 15. A blind test against a real battery
 
-Formula 1 publishes no battery data, so no result above can be checked against a real one. A public recording can: a Tesla Model 3 Performance at Laguna Seca, with speed and battery power side by side
+Formula 1 publishes no battery data beyond a percentage shown in a few broadcasts, so no result above can be checked properly against a real one. A public recording can: a Tesla Model 3 Performance at Laguna Seca, with speed and battery power side by side
 ([Adrian Cockcroft, Apache 2.0](https://github.com/adrianco/r-tesla-telemetry)). The method and pass marks were fixed on 23 December 2026, before any real data. The estimate, from speed, position and four published
 numbers about the car, was sealed and pushed on 24 December before the battery column was opened.
 

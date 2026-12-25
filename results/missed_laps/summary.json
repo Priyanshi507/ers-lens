@@ -1,0 +1,24 @@
+{
+ "laps_found": 6,
+ "illegal_runs": 0,
+ "both_limits_solved": 18,
+ "more_superclipping_under_350": 15,
+ "not_slower_under_350": 18,
+ "largest_loss_under_350_s": 0.001953072621887486,
+ "dutch_drop_kmh": 33.24558610706089,
+ "calls_right": 13,
+ "map_solved": 20,
+ "map_below_1p5_visible": 20,
+ "map_2p5_and_3_told_apart": 10,
+ "map_blind_mj": 0.55,
+ "map_visible_per_pair": [
+  20,
+  20,
+  20,
+  19,
+  15,
+  10,
+  16,
+  18
+ ]
+}

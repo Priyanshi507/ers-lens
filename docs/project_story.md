@@ -101,11 +101,11 @@ saved solves.
 | 12-16 Dec | Power-unit health monitor | pilot failed (0 of 4 reported faults flagged); a redesign waits for 2027 |
 | 20 Dec | Every track against the FIA's circuit lengths | Japan's was 7% short; rebuilt and every result there re-run, no recorded verdict changed |
 | 22 Dec | Battery charge from speed, against F1's broadcast graphics | too few readings (3 drivers, 4 needed); never scored |
-| 22-25 Dec | Where on each circuit could the battery's charge show? | first map broke the power-cut rule; the next two obeyed it and none of their eight predictions held; 17 of 20 circuits now solved |
+| 22-25 Dec | Where on each circuit could the battery's charge show? | first map broke the power-cut rule; the next two obeyed it and none of their eight predictions held; all 20 circuits now solved, a low battery shows at every one (seen, not predicted) |
 | 23 Dec | Does the missing power-cut rule explain the size error? | no; 4 of 36 laps failed the solver's check, so four of the five predictions were not judged |
 | 24 Dec | Blind test against a real battery: a Tesla Model 3 at Laguna Seca | median error 6.7% (10% allowed); one of three laps fell outside its range, so that mark failed |
 | 25 Dec | Corners at race speed: do they fix the size error? | 3 of 5 marks held, not adopted; typical size close, Japan missed badly |
-| 25 Dec | Do findings 8 and 9 survive the FIA's power-cut rule? | 2 of 5 marks held: 350 kW is never slower at the 16 circuits solved and adds super-clipping at 13, under the marks of 17 and 15 of 18; clip calls 12 of 16 |
+| 25 Dec | Do findings 8 and 9 survive the FIA's power-cut rule? | 2 of 5 marks held: 350 kW is never slower at the 16 circuits solved and adds super-clipping at 13, under the marks of 17 and 15 of 18; clip calls 12 of 16. With two missing laps found since: 18, 15 and 13, for information |
 
 ## 6. Main findings
 

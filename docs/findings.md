@@ -15,12 +15,13 @@ and measures it across the 2026 season.
 > Status: active research. Every hypothesis is recorded in
 > [`docs/research_log.md`](research_log.md), including the ones that failed.
 
-**Newest: a map under correction (December 2026).** Suppose a rival's car were known exactly: where, on 20 circuits, could its
+**Newest: a map solved again (December 2026).** Suppose a rival's car were known exactly: where, on 20 circuits, could its
 battery charge still be seen in the speed trace? The first map came from a solver that ignored one FIA rule. Solved again
 under the rules as written, it did not hold: none of four predictions passed, and 7 of 20 circuits failed the solver's own
 accuracy checks. Two statements that stood here are withdrawn, that 2.5 MJ and 3 MJ look nearly the same at 12 of the 20 circuits and
-that a nearly empty battery shows at every one. The solver has since been corrected and passes its
-checks on 69 hard laps; the map is being solved a third time, with its predictions public first (finding 14).
+that a nearly empty battery shows at every one. The solver has since been corrected and all 20 circuits
+are solved. Four new predictions for that map failed too, three of them because laps were still missing when it was judged. On the complete map a battery below 1.5 MJ shows at every circuit, which was
+seen and not predicted (finding 14).
 
 **In short.** Battery state cannot be read from public telemetry (finding 1), but the speed a car
 loses at full throttle can, and in 2026 races it is lost mostly on long straights (finding 3). From
@@ -329,7 +330,7 @@ season's heaviest clipping, falls to 6.7 against a real 46 km/h.
 
 **Under every FIA rule in the model, 25 December 2026.** The laps above cut electrical power faster than the rules allow. Solved again with that limit and a corrected solver, the call is right
 at 12 of 16 races (13 needed, **not held**): the same three wrong calls, and no lap found at the Netherlands. The ranking is 0.70 over 15 races (0.6 needed, held). Where real cars clip, the model's
-speed loss is still a median 1.56 times the real one (research log, 2026-12-25; `scripts/legal_calendar.py`).
+speed loss is still a median 1.56 times the real one (research log, 2026-12-25; `scripts/legal_calendar.py`). The Dutch lap has been found since: 13 of 16, for information, with 33 km/h lost against a real 4.
 
 **What real cars do in slow corners, 25 December 2026 (exploratory).** Formula 1's broadcast showed two cars' battery percentage at China, lap 27. Lined up with their telemetry, Leclerc
 gained 1.32 MJ and Hamilton 1.04 MJ from turn 2 to just before turn 4, at 80-172 km/h, where braking could have given at most 0.18 MJ. So most of it came from the engine, at 173-220 kW.
@@ -355,7 +356,8 @@ both caps with everything else equal. Predictions were recorded before each run 
 **Under every FIA rule in the model, 25 December 2026: the direction stays, the counts fall short.** These laps cut electrical power faster than the rules allow. Solved again with that limit
 and a corrected solver, super-clipping stores more energy under 350 kW at 13 of 18 circuits (15 needed) and the lap is not slower at 16 of 18 (17 needed), so both marks are **not held**. Two circuits
 count as misses because one of their laps was not found (the Netherlands and Barcelona). At the other 16 the 350 kW lap is never slower by more than 0.002 s, and it stores less only at China and
-Singapore; at Monaco no lap super-clips (LG1-LG3, research log, 2026-12-25; `results/legal_calendar`).
+Singapore; at Monaco no lap super-clips (LG1-LG3, research log, 2026-12-25; `results/legal_calendar`). The two missing laps have been found since, by mending the search: more super-clipping
+at 15 of 18 and never slower at 18 of 18, for information; the verdicts stay (`scripts/missed_laps.py`).
 
 In the model, the fix does what it aimed at on the straights at most circuits, less super-clipping
 at the end of the longest one, while super-clipping as a whole takes more energy, mostly at lower
@@ -534,8 +536,9 @@ record of the first solver and should not be quoted until the map is solved agai
 
 At seven circuits the solver's search found no lap for one or two of the nine charges, and such a circuit counts as missed. At the 13 solved circuits every
 step below 1.5 MJ is visible, and 2.5 and 3 MJ look the same at 8; that is information, not a pass. The seven circuits were then solved again
-with a search that restarts from other prices. The map now stands so: 17 of 20 circuits are solved (Japan, Mexico City and Miami still miss a lap), every step below 1.5 MJ is
-visible at all 17, and 2.5 and 3 MJ look the same at 10. No prediction was attached to this, so it is a description, and the four verdicts stay as they are.
+with a search that restarts from other prices: 17 of 20 circuits are solved that way, every step below 1.5 MJ is visible at all 17, and 2.5 and 3 MJ look the same at 10. The last four laps were missing because the solver refused a lap that ends with charge to spare, which is legal and
+was the faster one; it now accepts such a lap within 0.01 s of the best. The map is complete: at all 20 circuits every step below 1.5 MJ is visible, and 2.5 and 3 MJ can be told apart at 10
+(BM2 needed 11, so it would have missed on a full map too). No prediction was attached to this, so it is a description, and the four verdicts stay as they are (research log, 2026-12-25).
 
 **The first map.** Give the solver one car and nine starting charges (0 to 4 MJ), and ask where the fastest charge-neutral laps
 differ. A pair of neighbouring charges counts as visible where their speeds differ by at least 2 km/h over at

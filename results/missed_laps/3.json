@@ -1,0 +1,19 @@
+{
+ "event": "Mexico City Grand Prix",
+ "car": "car_2026_q_low.yaml",
+ "cap_kw": 350,
+ "charge_mj": 0.5,
+ "ok": true,
+ "lap_s": 78.76075967374126,
+ "coarser_lap_s": 78.77274734275363,
+ "spare_kj": -1.0038945243477355,
+ "at_most_s_from_best": 0.0,
+ "superclip_mj": 2.5147070989866815,
+ "superclip_s": 10.334820314958234,
+ "superclip_m": 405.0,
+ "longest_superclip_s": 1.3001221398127443,
+ "superclip_at_cap_share": 0.0,
+ "peak_superclip_kw": 310.0,
+ "coast_mj": 0.0,
+ "coast_s": 0.0
+}

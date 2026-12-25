@@ -67,4 +67,19 @@ def test_lg_results_in_the_text_match_the_laps():
     slower = (old.lap_s - old.lap_s_old)[old.event != "Japan"]
     assert f"{slower.mean():.2f} s a lap slower on average without Japan" in log and f"from {slower.max():.2f} s slower to {-slower.min():.2f} s faster" in log
     assert f"{s['size_ratio']:.2f} times" in open("site/rules.html").read() and f"right at {s['calls_right']} of 16" in open("site/forecasts.html").read()
-    assert "rises at 13 of them" in open("site/fia.html").read() and "(12 on laps" in open("README.md").read()
+    assert "rises at 13 of them" in open("site/fia.html").read() and "(12 when judged under" in open("README.md").read()
+
+
+def test_missed_laps_in_the_text_match_the_files():
+    import missed_laps
+
+    s = json.load(open("results/missed_laps/summary.json"))
+    assert s == json.loads(json.dumps(missed_laps.completed()))
+    assert (s["laps_found"], s["illegal_runs"], s["both_limits_solved"], s["map_solved"], s["map_below_1p5_visible"]) == (6, 0, 18, 20, 20)
+    findings, log = " ".join(open("docs/findings.md").read().split()), open("docs/research_log.md").read()
+    assert f"at {s['more_superclipping_under_350']} of 18 and never slower at {s['not_slower_under_350']} of 18, for information" in findings
+    assert f"{s['calls_right']} of 16, for information" in findings and f"told apart at {s['map_2p5_and_3_told_apart']}" in findings
+    assert f"The Dutch lap loses {s['dutch_drop_kmh']:.1f} km/h" in log and s["largest_loss_under_350_s"] < 0.002
+    assert "all 20 are solved" in " ".join(open("README.md").read().split())
+    lines = [json.load(open(f"results/missed_laps/{i}.json")) for i in range(6)]
+    assert all(f"{r['lap_s']:.3f} s | {r['spare_kj']:.1f} kJ" in log and r["at_most_s_from_best"] <= 0.01 for r in lines)

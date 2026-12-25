@@ -5799,3 +5799,25 @@ But a lap that ends with charge to spare is legal, and here it is faster than th
 
 **The change.** When every start fails, `solve_restarting` now accepts a lap with spare charge if that product is at most 0.01 s, the precision used elsewhere in this project. Laps found before are untouched, since the old search runs first. The Dutch lap then takes one start: 68.797 s, 36.5 kJ to spare, at most 0.005 s from the best.
 The same change is now tried on all six laps still missing, the two above and four of the battery map (Japan at 2.5 MJ, Mexico City at 0.5 and 2.5, Miami at 0.5), from the branch missed-1 (`scripts/missed_laps.py`). **No verdict changes whatever comes back**: LG1 to LG5 and BM1 to BM4 stay as judged, and the completed counts are given beside them.
+
+## 2026-12-25 (evening): all six missed laps found; findings 8, 9 and 14 complete, no verdict changed
+
+Run 51751654084, branch missed-1, `scripts/missed_laps.py`. All six pass the checks on two or three grids and none breaks the power-cut rule.
+
+| Lap | Lap time | Spare charge at the line | At most this far from the best on its grid |
+| --- | --- | --- | --- |
+| Netherlands, 350 kW, 2 MJ | 68.796 s | 36.5 kJ | 0.005 s |
+| Barcelona, 250 kW, 2 MJ | 72.505 s | 44.6 kJ | 0.008 s |
+| Japan, 2.5 MJ | 88.516 s | 8.9 kJ | 0.002 s |
+| Mexico City, 0.5 MJ | 78.761 s | -1.0 kJ | 0 (level) |
+| Mexico City, 2.5 MJ | 77.585 s | 21.8 kJ | 0.006 s |
+| Miami, 0.5 MJ | 88.878 s | 10.2 kJ | under 0.001 s |
+
+The entry above gives the Dutch lap as 68.797 s, rounded twice. On the map each of the four lap times lies between those of its neighbours in charge, as it should.
+
+**With them, for information.** The marks were set before the runs and missed because laps were missing; these counts were made after the fault was seen and mended, so they are not passes.
+- Finding 9: super-clipping stores more energy under 350 kW at 15 of 18 circuits (LG2 needed 15, judged 13), and the 350 kW lap is never slower by more than 0.002 s, at 18 of 18 (LG3 needed 17, judged 16).
+- Finding 8: 13 of 16 calls right (LG4 needed 13, judged 12). The Dutch lap loses 33.2 km/h, against 4.0 in real laps: called right, and far too large.
+- Finding 14: all 20 circuits are solved. Every step below 1.5 MJ is visible at all 20. 2.5 and 3 MJ can be told apart at 10, so BM2, which needed 11, would have missed even with a complete map. BM1, BM3 and BM4 would have reached their marks (20, 155 and 20 against 18, 150 and 19).
+
+**What this means.** The faults of the first solver (the ignored rule, limits taken at the wheels, spare charge at the line) are gone from findings 8, 9 and 14, and their directions did not change. What has not improved is the size of the speed loss, still a median 1.6 times too large where real cars clip. That is the model's open problem.

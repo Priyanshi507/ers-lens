@@ -1,0 +1,19 @@
+{
+ "event": "Barcelona Grand Prix",
+ "car": "car_2026.yaml",
+ "cap_kw": 250,
+ "charge_mj": 2.0,
+ "ok": true,
+ "lap_s": 72.50460035559601,
+ "coarser_lap_s": 72.50274557224043,
+ "spare_kj": 44.59927227366343,
+ "at_most_s_from_best": 0.007954005776237394,
+ "superclip_mj": 3.582910628402562,
+ "superclip_s": 15.239886963756554,
+ "superclip_m": 975.0,
+ "longest_superclip_s": 1.7892521547267104,
+ "superclip_at_cap_share": 0.863478630224717,
+ "peak_superclip_kw": 277.77777777777777,
+ "coast_mj": 0.0,
+ "coast_s": 0.0
+}

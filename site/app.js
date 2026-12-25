@@ -27,9 +27,11 @@ function writeHash(...parts) {
   history.replaceState(null, "", `#${parts.filter((p) => p !== undefined).map(encodeURIComponent).join("/")}`);
 }
 
+const raceDay = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
+
 function renderRounds() {
   const list = $("rounds");
-  list.replaceChildren(...state.index.races.map((race, i) => {
+  list.replaceChildren(...state.index.races.map((race) => {
     const item = document.createElement("li");
     const button = document.createElement("button");
     button.type = "button";
@@ -37,7 +39,7 @@ function renderRounds() {
     button.dataset.id = race.id;
     button.setAttribute("aria-pressed", "false");
     const value = race.reported ? `${seconds(race.loss_median_s)} per lap` : "Not reported";
-    button.innerHTML = `<span class="round-number">Round ${i + 1}</span>
+    button.innerHTML = `<span class="round-number">${raceDay(race.date)}</span>
       <span class="round-name">${escapeHTML(shortName(race.name))}</span>
       <span class="round-value${race.reported ? "" : " is-unreported"}">${value}</span>`;
     button.addEventListener("click", () => selectRace(race.id));

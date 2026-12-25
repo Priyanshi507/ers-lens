@@ -69,7 +69,7 @@ h1 {
 
 h2 { margin: 0 0 0.4rem; font: 600 1.45rem/1.2 var(--display); }
 
-/* Season strip: the rounds really are a sequence, so they are numbered. */
+/* Season strip: seven races in order of date, not every round. */
 .season ol {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(8.25rem, 1fr));

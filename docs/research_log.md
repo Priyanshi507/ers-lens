@@ -5775,3 +5775,5 @@ The script also stopped while writing that score (a number type JSON does not ac
 LG1, LG2 and LG3 stay exactly as registered this morning and are judged once on the 36 laps. The Netherlands' failed lap still counts as a miss in each.
 
 **Did the same mistake reach a published number?** No. Every other script sets the limit after the rules, or sets the same one. Of 291 pairs of 250 and 350 kW laps in the results folders, 12 have the same speeds: ten at Monaco, one at Hungary and one at Bahrain, where the limit is hardly used.
+
+**Site corrected the same day.** The clipping explorer numbered its seven races 1 to 7 as rounds, so Austria and Belgium read as rounds 6 and 7. They are rounds 8 and 10 of the season. The page now shows the race date; no measurement changes.

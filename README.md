@@ -28,19 +28,19 @@ the change in electric power is left. On simulated cars with known answers the e
 **3. A physics model can call a race before it starts, but not yet the size.** The question is whether most cars will lose speed at full throttle on the longest
 straight. At Las Vegas and Abu Dhabi the call was public before the race; at Mexico City, before the race data was opened. It is right at 3 of 3 judged races,
 too few to prove anything (Qatar's call, on the wrong stretch of track, was closed). On 16 earlier races it is right at 13 (12 when judged under the FIA's power-cut rule), where always saying yes gets 11. It gets the size wrong, often by a factor of two or more.
-Race corner speeds bring the typical size close, but Japan is missed badly and two of five marks failed, so they are not used.
 The 2027 season is forecast under a protocol fixed in advance.
 ([finding 8](docs/findings.md#8-strategy-lab-the-lap-time-optimal-strategy-clips), [live predictions](docs/findings.md#live-race-week-predictions))
 
 ## Tested against a real battery
 
-Formula 1 publishes no battery data, so the method was tried blind on a car that does: a public recording of a Tesla Model 3 at Laguna Seca. The energy per lap was estimated from
-speed and four published numbers about the car, sealed in a public commit, and only then compared with the battery's own reading.
+Formula 1 publishes no battery data, so the method was tried blind on a car that does: two public recordings of a Tesla Model 3 at Laguna Seca. Energy per lap was estimated from
+speed and four published numbers, sealed in a public commit, then compared with the battery's own reading.
 
-![Battery energy during three laps: estimate from speed against the car's own measurement](docs/blind_battery_test.png)
+![Battery energy of fourteen laps: the sealed estimate's 80% range against the car's own measurement](docs/blind_battery_laps.png)
 
-Median error 6.7%, against a mark of 10% fixed in advance, and 6.8% when the speed is cut down to what F1's public feed carries. One of the three laps fell outside its 80% range, so that mark failed.
-It is one road car, and it works because the car is known: result 1 is about cars that are not. ([finding 15](docs/findings.md#15-a-blind-test-against-a-real-battery))
+Median error 6.7% on three laps, then 6.3% on eleven (10% allowed), and about the same at the quality of F1's public feed. 13 of 14 laps fall inside the 80% range. The eleven are put in nearly
+the right order (0.90); their average speed cannot do that (0.04). It is one road car, whose two battery readings disagree by more than our error, and it works because the car is known.
+([finding 15](docs/findings.md#15-a-blind-test-against-a-real-battery))
 
 ## In progress
 

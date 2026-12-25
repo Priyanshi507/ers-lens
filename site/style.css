@@ -66,6 +66,7 @@ h1 {
 }
 
 .lede { max-width: var(--measure); margin: 1rem 0 0; color: var(--ink-soft); font-size: 1.075rem; }
+.proof { padding-left: 0.9rem; border-left: 4px solid var(--battery); font-size: 1rem; }
 
 h2 { margin: 0 0 0.4rem; font: 600 1.45rem/1.2 var(--display); }
 

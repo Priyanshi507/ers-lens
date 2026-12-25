@@ -580,6 +580,13 @@ solves in `scripts/kaggle_atlas.md` and `scripts/kaggle_atlas_2027.md`
 
 ### 15. A blind test against a real battery
 
+**Two recordings, fourteen laps.** Both are of a Tesla Model 3 Performance at Laguna Seca, from the same owner. In both, the estimate was sealed in a public commit before the battery column was opened, and nothing was changed in between.
+The first, three laps, held two of its three marks; the second, eleven laps, held all four.
+
+![Battery energy of every lap: the sealed estimate's 80% range against the car's own measurement](blind_battery_laps.png)
+
+**First recording, October 2020.**
+
 Formula 1 publishes no battery data beyond a percentage shown in a few broadcasts, so no result above can be checked properly against a real one. A public recording can: a Tesla Model 3 Performance at Laguna Seca, with speed and battery power side by side
 ([Adrian Cockcroft, Apache 2.0](https://github.com/adrianco/r-tesla-telemetry)). The method and pass marks were fixed on 23 December 2026, before any real data. The estimate, from speed, position and four published
 numbers about the car, was sealed and pushed on 24 December before the battery column was opened.
@@ -598,10 +605,36 @@ numbers about the car, was sealed and pushed on 24 December before the battery c
 
 ![Battery energy during three laps: estimate from speed against the car's own measurement](blind_battery_test.png)
 
-It is one road car and three laps. It supports one step only: when the car is known, speed gives the net battery energy of a lap to within about a tenth. When the car is not known, finding 1 stands. All three estimates
-are low, and the car's own charge reading suggests its power reading may be low too (research log, 2026-12-24).
+**Second recording, June 2020** ([Apache 2.0](https://github.com/adrianco/rs-tesla-telemetry)), same method and same four numbers.
 
-Reproduce: `python scripts/blind_ev_public.py <recording>`; the same test for any other electric car is `scripts/blind_ev.py`
+| Mark | Needed | Result |
+| --- | --- | --- |
+| EV1: median error | at most 10% | 6.3%, **held** |
+| EV2: laps inside the 80% interval | 60% | 11 of 11, **held** |
+| EV3: EV1 at the quality of Formula 1's public feed | at most 10% | 5.9%, **held** |
+| EV4: Spearman between estimated and measured laps | 0.7 | 0.90, **held** |
+
+| Lap | Sealed estimate, 80% interval | Measured | Error |
+| --- | --- | --- | --- |
+| 1 | 3.01 kWh (2.76 to 3.28) | 3.05 kWh | -1.1% |
+| 2 | 2.66 kWh (2.40 to 2.93) | 2.76 kWh | -3.8% |
+| 3 | 2.73 kWh (2.46 to 3.01) | 2.73 kWh | -0.3% |
+| 4 | 2.74 kWh (2.47 to 3.04) | 2.70 kWh | +1.6% |
+| 5 | 2.78 kWh (2.51 to 3.08) | 2.61 kWh | +6.8% |
+| 6 | 2.56 kWh (2.28 to 2.85) | 2.36 kWh | +8.5% |
+| 7 | 2.19 kWh (1.93 to 2.47) | 2.02 kWh | +8.6% |
+| 8 | 2.39 kWh (2.13 to 2.67) | 2.23 kWh | +7.2% |
+| 9 | 2.26 kWh (2.01 to 2.53) | 2.13 kWh | +6.3% |
+| 10 | 2.36 kWh (2.11 to 2.64) | 2.21 kWh | +6.8% |
+| 11 | 2.17 kWh (1.92 to 2.46) | 2.06 kWh | +5.7% |
+
+The ranking is not a matter of pace: a lap's mean speed ranks the measured energy at 0.04 (without the slower first lap, 0.38 against the estimate's 0.87). The first estimates were 6.8% low in total and these are 3.8% high, so there is no fixed bias.
+
+**What it supports, and what it does not.** One step only: when the car is known, speed gives the net battery energy of a lap to within about a tenth, and tells a cheap lap from an expensive one. It is one model of road car on one track, so it
+shows that the result repeats and not that it holds for another car. The car's charge reading falls by more than its power reading adds up to, by about 14% in October and 22% in June, so the measurement is itself uncertain by more than the error reported.
+When the car is not known, finding 1 stands (research log, 2026-12-24 and 2026-12-25). A public recording of a Formula Student car was examined for the same test and could not be used: no speed over the ground, no published weight.
+
+Reproduce: `python scripts/blind_ev_public.py october <recording>`, or `june`; the same test for any other electric car is `scripts/blind_ev.py`
 
 ### Performance: the solver on a free GPU
 

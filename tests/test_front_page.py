@@ -40,11 +40,18 @@ def test_numbers():
 
 
 def test_blind_battery_numbers():
-    score = json.loads(Path("results/blind_ev_tesla/score.json").read_text())
-    sealed = json.loads(Path("results/blind_ev_tesla/sealed.json").read_text())["laps"]
-    measured = pd.read_csv("results/blind_ev_tesla/measured.csv").set_index("lap").net_kwh
-    assert f"Median error {score['EV1_median_error']:.1%}" in TEXT and f"{score['EV3_median_error_public']:.1%} when the speed" in TEXT
-    assert score["EV1"] and score["EV3"] and not score["EV2"]
-    for lap, m in measured.items():
-        lo, mid, hi = sealed[str(lap)]["net_kwh"]
-        assert f"| {lap} | {mid:.2f} kWh ({lo:.2f} to {hi:.2f}) | {m:.2f} kWh | {mid / m - 1:.1%} |" in FINDINGS
+    inside = total = 0
+    for folder, sign in (("blind_ev_tesla", ""), ("blind_ev_tesla_june", "+")):
+        sealed = json.loads(Path(f"results/{folder}/sealed.json").read_text())["laps"]
+        measured = pd.read_csv(f"results/{folder}/measured.csv").set_index("lap").net_kwh
+        errors = {q: pd.Series({k: abs(v[q][1] / measured[int(k)] - 1) for k, v in sealed.items()}).median() for q in ("net_kwh", "public_net_kwh")}
+        score = json.loads(Path(f"results/{folder}/score.json").read_text())
+        assert abs(score["EV1_median_error"] - errors["net_kwh"]) < 1e-4 and score["EV1"] and score["EV3"]
+        assert f"{errors['net_kwh']:.1%} on" in TEXT and f"{errors['public_net_kwh']:.1%}, **held**" in FINDINGS.replace("**Held**, 6.8%", "6.8%, **held**")
+        for lap, m in measured.items():
+            lo, mid, hi = sealed[str(lap)]["net_kwh"]
+            assert f"| {lap} | {mid:.2f} kWh ({lo:.2f} to {hi:.2f}) | {m:.2f} kWh | {mid / m - 1:{sign}.1%} |" in FINDINGS
+            inside, total = inside + (lo <= m <= hi), total + 1
+    assert score["EV2"] and score["EV4"] and f"nearly the right order ({score['EV4_spearman']:.2f})" in TEXT
+    said = f"{inside} of {total} laps"
+    assert said in TEXT and f"{said} inside the range" in Path("site/index.html").read_text()

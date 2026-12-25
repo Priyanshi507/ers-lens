@@ -69,6 +69,32 @@ def draw(d: pd.DataFrame, car: Car, path: Path) -> None:
     fig.savefig(path, dpi=160)
 
 
+def draw_laps(path: Path) -> None:
+    """Every lap of both recordings: the sealed 80% range, its median and the measurement."""
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.3), sharey=True, gridspec_kw={"width_ratios": [11, 3]})
+    for ax, session, title in zip(axes, ("june", "october"), ("June 2020: eleven laps", "October 2020: three")):
+        folder, laps = SESSIONS[session]
+        sealed = json.loads((folder / "sealed.json").read_text())["laps"]
+        lo, mid, hi = np.array([sealed[str(lap)]["net_kwh"] for lap in laps]).T
+        m = pd.read_csv(folder / "measured.csv").set_index("lap").net_kwh.reindex(laps)
+        ax.vlines(laps, lo, hi, color="#9ec5f4", lw=9, label="estimate from speed, 80% range")
+        ax.scatter(laps, mid, marker="_", s=90, color="#2a78d6", lw=2, zorder=3, label="its median")
+        ax.scatter(laps, m, s=26, color="#0b0b0b", edgecolor="white", lw=0.8, zorder=4, label="measured by the car")
+        ax.set_title(title, loc="left", fontsize=9)
+        ax.set_xticks(laps)
+        ax.set_xlim(laps[0] - 0.7, laps[-1] + 0.7)
+        ax.set_xlabel("lap", fontsize=8)
+        ax.tick_params(labelsize=8)
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.grid(axis="y", color="#e6e6e3", lw=0.8)
+        ax.set_axisbelow(True)
+    axes[0].set_ylim(1.5, 4.7)
+    axes[0].set_ylabel("battery energy per lap (kWh)", fontsize=8)
+    axes[0].legend(frameon=False, fontsize=8, loc="upper left", ncols=3, handletextpad=0.5, columnspacing=1.2)
+    fig.tight_layout()
+    fig.savefig(path, dpi=200)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("session", choices=SESSIONS)
@@ -96,6 +122,7 @@ def main() -> int:
     print(json.dumps(result, indent=1))
     if args.session == "october":
         draw(d, CAR, ROOT / "docs" / "blind_battery_test.png")
+    draw_laps(ROOT / "docs" / "blind_battery_laps.png")
     return 0 if same else 1
 
 

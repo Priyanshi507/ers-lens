@@ -5837,3 +5837,38 @@ results/blind_ev_tesla_june/sealed.json, SHA-256 610ef84469f0af3524e3283ad4a80a0
 
 **Expected.** EV1 and EV3 held, and the estimate low again by about as much, since nothing was corrected. EV4 is open. For information beside EV4: how well a lap's mean speed alone ranks the measured energy, to see whether the physics adds anything.
 Scored once, after this entry is public, and recorded whatever it is.
+
+## 2026-12-25 (evening): the second blind battery test, scored once: EV1 to EV4 all held
+
+Scored after commit 9723a4a, which holds the sealed estimate, was public. `scripts/blind_ev_public.py june` repeats it.
+
+| Mark | Needed | Result |
+| --- | --- | --- |
+| EV1: median error | at most 10% | 6.3%, **held** |
+| EV2: laps inside the 80% interval | 60% | 11 of 11, **held** |
+| EV3: EV1 at the quality of Formula 1's public feed | at most 10% | 5.9%, **held** |
+| EV4: Spearman between estimated and measured laps | 0.7 | 0.90, **held** |
+
+| Lap | Sealed estimate, 80% interval | Measured | Error |
+| --- | --- | --- | --- |
+| 1 | 3.01 kWh (2.76 to 3.28) | 3.05 kWh | -1.1% |
+| 2 | 2.66 kWh (2.40 to 2.93) | 2.76 kWh | -3.8% |
+| 3 | 2.73 kWh (2.46 to 3.01) | 2.73 kWh | -0.3% |
+| 4 | 2.74 kWh (2.47 to 3.04) | 2.70 kWh | +1.6% |
+| 5 | 2.78 kWh (2.51 to 3.08) | 2.61 kWh | +6.8% |
+| 6 | 2.56 kWh (2.28 to 2.85) | 2.36 kWh | +8.5% |
+| 7 | 2.19 kWh (1.93 to 2.47) | 2.02 kWh | +8.6% |
+| 8 | 2.39 kWh (2.13 to 2.67) | 2.23 kWh | +7.2% |
+| 9 | 2.26 kWh (2.01 to 2.53) | 2.13 kWh | +6.3% |
+| 10 | 2.36 kWh (2.11 to 2.64) | 2.21 kWh | +6.8% |
+| 11 | 2.17 kWh (1.92 to 2.46) | 2.06 kWh | +5.7% |
+
+**What it adds.** The laps are not all alike, 2.02 to 3.05 kWh, while after the slower first lap their mean speeds hardly differ, and the estimate puts them in nearly the right order. Mean speed alone does not (Spearman 0.04). Without the first lap the two are 0.87 and 0.38. So the physics reads something in the speed trace that lap pace does not show.
+
+**What I expected and did not get.** I expected the estimate to be low again. It is high, by 3.8% in total, against 6.8% low in October. So there is no fixed bias to correct, and the two recordings together say about a tenth either way.
+
+**What weakens it.**
+- It is the same model of car, the same owner and the same track as the first test. It shows that the result repeats, not that it holds for another car.
+- The laps of one session share the same car, tyres and weather, so eleven inside the interval is not eleven independent successes. An 80% interval that catches everything may also be wider than it should be.
+- The error drifts, from -1.1% on lap 1 to between +5.7% and +8.6% from lap 5. Over the same laps the strongest charging power rises from 85 to about 137 kW, more than the 100 kW the estimate allows for: a fuller battery accepts less. Seen afterwards, not tested, and the number is not changed.
+- The car's two readings do not agree with each other. The power reading adds up to 26.9 kWh over the eleven laps. The charge reading falls by 43.5 points, about 32.7 kWh for a usable pack of about 75 kWh. In October it was 10.2 against about 11.6 kWh. If the charge reading is the right one, the estimate is about 15% low here and not 4% high. The marks were fixed on the power reading, so they stand, but the measured value has an uncertainty as large as the error reported.

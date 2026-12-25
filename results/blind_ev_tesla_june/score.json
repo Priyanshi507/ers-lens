@@ -1,0 +1,11 @@
+{
+ "laps": 11,
+ "EV1_median_error": 0.0625,
+ "EV2_inside_80": 1.0,
+ "EV3_median_error_public": 0.0593,
+ "EV1": true,
+ "EV2": true,
+ "EV3": true,
+ "EV4_spearman": 0.9,
+ "EV4": true
+}

@@ -3,7 +3,7 @@
 A record to present from: what the project asks, what was built, every test and how it came out,
 what failed, and how to answer the questions a jury is likely to ask. Every number here comes from
 `docs/research_log.md` (the dated record) or `docs/experiment_index.md` (one row per test).
-Last updated 21 November 2026.
+Last updated 25 December 2026.
 
 ## 1. The 30-second version
 
@@ -11,8 +11,8 @@ In 2026 Formula 1 cars get half their power from a battery that must be refilled
 way to refill it is "super-clipping": at the end of a straight, at full throttle, the motor turns
 into a generator and the car slows down. Fans and drivers disliked it, and from the Miami Grand
 Prix the FIA raised the power allowed for it from 250 to 350 kW. I asked whether that fix changed
-super-clipping. I built a solver that finds the provably fastest way to use the battery on every
-real 2026 circuit, wrote every prediction down before running it, and checked the solver against
+super-clipping. I built a solver that finds the fastest way to use the battery on every
+real 2026 circuit, for a simplified car, wrote every prediction down before running it, and checked the solver against
 what real cars did. The answer: the change made super-clipping shorter, not smaller, and moved
 energy out of lift-and-coast. I then turned the solver into tools a regulator can use: the lap-time
 value of each megajoule of battery allowance, and a limit advisor that, given only the FIA's stated
@@ -35,16 +35,19 @@ target, ranks the circuits almost exactly as the FIA did (rank correlation 0.86)
 |---|---|
 | Track builder (`scripts/export_tracks.py`) | turns the fastest qualifying lap from public OpenF1 data into a track: corner speed limits, straights, elevation |
 | Lap solver (`src/erslens/optimal.py`, `cuda_dp.py`) | dynamic programming over position, speed and battery charge; finds the fastest lap under the rules; written in JAX with a hand-written CUDA kernel and a NumPy twin that checks it |
-| Optimality certificate | every solve comes with a proof of how far it can be from the true optimum (weak duality, T ≥ J(p) − p·B); solves are kept only if the gap is tiny |
+| Optimality certificate | every solve comes with a bound on how far it can be from the best lap on the solver's own grid (weak duality, T ≥ J(p) − p·B); solves are kept only if the gap is tiny. The grid itself can cost a few hundredths of a second |
+| Second solver (`src/erslens/whole_lap.py`) | solves the whole lap at once with a different method and no grid; checks the main solver's laps |
+| Solver with the FIA's power-cut rule (`src/erslens/power_fall.py`) | the laps above were solved without one rule, the limit on how fast electrical power may be cut (C5.12.6-7); this one obeys it |
 | Real-lap detectors | find super-clipping and lift-and-coast in real 2026 telemetry |
 | Energy price | the solver's multiplier p: seconds of lap time per extra MJ of allowance |
 | Limit advisor (`scripts/limit_advisor.py`) | the qualifying limit per circuit that meets the FIA's target |
 | Instant advisor (`scripts/surrogate.py`) | neural-network ensemble trained on the certified solves: predicts super-clipping for a new circuit in seconds |
 | Race-week pipeline (`scripts/raceweek.py`) | every race weekend, on GitHub's free servers: track from qualifying, prediction committed before the race, verdict after; never rewritten |
 | Rule checker web page | compares any two of 14 rule sets at every circuit, next to real cars |
-| Tests | 208 automated tests |
+| Tests | about 500 automated tests, including tests of the numbers in the text |
 
-Runs: GPU solves on free Kaggle T4 GPUs (no money spent); everything else on a laptop. About 3,500
+Runs: GPU solves on free Kaggle T4 GPUs (no money spent); the rest on a laptop and GitHub's
+free runners. About 3,500
 saved solves.
 
 ## 4. How I worked
@@ -92,7 +95,16 @@ saved solves.
 | 26 Nov | Qatar limit document | FL1 held: race 8.0 MJ (call: below 8.5); limits entered so the pipeline predicts the Qatar race |
 | 3 Dec | Does a team's clipping carry over race to race? | TP1 held (6% better than the field); TP2 not held as registered: a gap in the plan, reported with the variant beside it |
 | 3 Dec | Abu Dhabi limit document | FL2 not held: race 8.5 MJ (call: below 8.5); limits entered so the pipeline predicts the Abu Dhabi race |
+| 6 Dec | Abu Dhabi judged, the first forecast with a probability and a range | right: called 92% likely and 12 km/h (2.0-24.4); real 88% of laps, median 7 km/h |
 | 21 Nov | Instant advisor: a neural network trained on the certified solves, tested on unseen circuits | 3 of 4 held: error 2.15 s vs 4.94 baseline, ranks like the FIA at 0.66 with no solver, 7 s instead of GPU hours; its own error bars were too narrow (62% coverage); fixed with nested conformal calibration to 91.7% (CP1, CP2 held) |
+| 8-9 Dec | Overtake audit: how much speed does Overtake mode give? | the data check failed twice, so it ended with no verdict |
+| 12-16 Dec | Power-unit health monitor | pilot failed (0 of 4 reported faults flagged); a redesign waits for 2027 |
+| 20 Dec | Every track against the FIA's circuit lengths | Japan's was 7% short; rebuilt and every result there re-run, no recorded verdict changed |
+| 22 Dec | Battery charge from speed, against F1's broadcast graphics | too few readings (3 drivers, 4 needed); never scored |
+| 22-25 Dec | Where on each circuit could the battery's charge show? | first map broke the power-cut rule; the next two obeyed it and none of their eight predictions held; 17 of 20 circuits now solved |
+| 23 Dec | Does the missing power-cut rule explain the size error? | no; 4 of 36 laps failed the solver's check, so four of the five predictions were not judged |
+| 24 Dec | Blind test against a real battery: a Tesla Model 3 at Laguna Seca | median error 6.7% (10% allowed); one of three laps fell outside its range, so that mark failed |
+| 25 Dec | Corners at race speed: do they fix the size error? | 3 of 5 marks held, not adopted; typical size close, Japan missed badly |
 
 ## 6. Main findings
 
@@ -118,11 +130,11 @@ saved solves.
 
 ## 8. Still open
 
-- Abu Dhabi (6 December), the first race forecast with a probability and a range.
 - The 2027 season, under the protocol registered on 2 December 2026 (S1-S5, judged after the last race),
   and hypothesis HF (Ferrari-powered teams clip more than the field).
-- Not modelled: the FIA's power-reduction rate (50 or 100 kW/s), slipstream, a battery not full at
-  the start of the lap, deployment held back by teams.
+- How much real cars charge the battery in corners, measured without using the speed loss.
+- The published laps, maps and forecasts were solved without the FIA's power-cut rule. Not modelled at all:
+  slipstream, traffic, deployment held back by teams.
 
 ## 9. Who could use this
 
@@ -141,7 +153,7 @@ saved solves.
 - *Isn't 0.86 just luck after many tries?* It was one test with its bar (0.5) written first; the
   target (4 s) is the FIA's own number and the limit grid is the regulation's range. Nothing was tuned.
 - *Why dynamic programming and not machine learning?* The rules are hard constraints and the answer
-  must be provably optimal; DP gives a certificate. My early neural-network experiment showed how
+  must be close to optimal and say how close; DP gives a bound on its own grid. My early neural-network experiment showed how
   a learned model can look accurate and be confidently wrong.
 - *Is any of this specific to 2026?* The method takes any rule set; the 2027 forecast already uses
   it, frozen in advance.
@@ -161,6 +173,6 @@ saved solves.
 
 ## 12. Numbers to remember
 
-15 of 18 races (C1) · 13 of 16 (Y2) · 0.58 (Y1) · 1.9 times (size) · 17 of 17 (LC2) · 18 of 18 (EP1)
-· 0.86 (LA2) · 180 of 180 advisor solves converged · 208 tests · about 3,500 solves · frozen forecast
+15 of 18 races (C1) · 13 of 16 (Y2) · 0.58 (Y1) · about 2 times (size) · 17 of 17 (LC2) · 18 of 18 (EP1)
+· 0.86 (LA2) · 180 of 180 advisor solves converged · about 500 tests · about 3,500 solves · frozen forecast
 DOI 10.5281/zenodo.24238738.

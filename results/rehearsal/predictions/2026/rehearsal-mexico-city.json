@@ -1,0 +1,23 @@
+{
+  "event": "Mexico City Grand Prix",
+  "year": 2026,
+  "made_utc": "2026-12-29T15:38+00:00",
+  "protocol": "research log 2026-11-14 and 2026-11-21",
+  "status": "predicted",
+  "call": "no clip",
+  "model_drop_kmh": 0.86,
+  "superclip_mj": 0.41,
+  "lap_s": 76.254,
+  "proven_gap_s": 0.0,
+  "price_s_per_mj": 0.0,
+  "calibrated": {
+    "p_clip": 0.142,
+    "size_kmh": 2.8,
+    "size_80_kmh": [
+      0.0,
+      13.0
+    ],
+    "fitted_on": "16 hindcast races, research log 2026-12-02"
+  },
+  "code_commit": "6514898"
+}

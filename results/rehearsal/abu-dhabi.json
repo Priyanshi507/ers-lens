@@ -1,0 +1,62 @@
+{
+ "event": "Abu Dhabi Grand Prix",
+ "published_drop_kmh": 25.11,
+ "rehearsed": {
+  "event": "Abu Dhabi Grand Prix",
+  "year": 2026,
+  "made_utc": "2026-12-29T15:38+00:00",
+  "protocol": "research log 2026-11-14 and 2026-11-21",
+  "status": "predicted",
+  "call": "clip",
+  "model_drop_kmh": 25.11,
+  "superclip_mj": 4.11,
+  "lap_s": 80.954,
+  "proven_gap_s": 0.002,
+  "price_s_per_mj": 0.223,
+  "calibrated": {
+   "p_clip": 0.923,
+   "size_kmh": 12.0,
+   "size_80_kmh": [
+    2.0,
+    24.4
+   ],
+   "fitted_on": "16 hindcast races, research log 2026-12-02"
+  },
+  "code_commit": "6514898"
+ },
+ "track_m": 5235.0,
+ "stored_track_m": 5235.0,
+ "likeness": 1.0,
+ "configs/car_2026.yaml": {
+  "corner_ratio": 0.911,
+  "corner_ratio_source": "measured there in 2026",
+  "power_fall_kw_per_s": 100.0,
+  "power_fall_source": "assumed",
+  "race": {
+   "model_drop_kmh": 6.12,
+   "lap_s": 86.122
+  },
+  "push": {
+   "model_drop_kmh": 10.03,
+   "lap_s": 86.14
+  },
+  "status": "predicted",
+  "call": "clip"
+ },
+ "configs/car_2027.yaml": {
+  "corner_ratio": 0.911,
+  "corner_ratio_source": "measured there in 2026",
+  "power_fall_kw_per_s": 100.0,
+  "power_fall_source": "assumed",
+  "race": {
+   "model_drop_kmh": 3.78,
+   "lap_s": 85.934
+  },
+  "push": {
+   "model_drop_kmh": 4.73,
+   "lap_s": 85.937
+  },
+  "status": "predicted",
+  "call": "clip"
+ }
+}

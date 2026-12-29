@@ -61,19 +61,22 @@ def race_setup(track, car, ratio: float, arm: str, fall_kw_per_s: float):
 
 
 def solve(track, car, profile: Path) -> dict:
+    """The search of power_fall.solve_restarting, spare charge at the end only as a last resort, with a limit on time."""
     from erslens.power_fall import SPARE_GAP_S, STARTS, lap_ok, solve_converged
     from hindcast_2026 import drop_from_profile
 
     began = time.monotonic()
-    for start in STARTS:
-        sol, coarser = solve_converged(track, car, 0.5 * car.es_capacity_j, *start, spare_gap_s=SPARE_GAP_S)
-        if lap_ok(sol, coarser):
-            t = sol.track
-            profile.parent.mkdir(parents=True, exist_ok=True)
-            np.savez_compressed(profile, distance_m=t.distance_m, v_limit=t.v_limit_ms, v=np.asarray(sol.out["v"]), cmd_w=np.asarray(sol.cmd_w))
-            return {"model_drop_kmh": round(float(drop_from_profile(profile, car)), 2), "lap_s": round(float(sol.lap_time_sim_s), 3)}
-        if time.monotonic() - began > GIVE_UP_S:
-            break
+    for gap, until in ((0.0, GIVE_UP_S / 2), (SPARE_GAP_S, GIVE_UP_S)):
+        for start in STARTS:
+            if time.monotonic() - began > until:
+                break
+            sol, coarser = solve_converged(track, car, 0.5 * car.es_capacity_j, *start, spare_gap_s=gap)
+            if lap_ok(sol, coarser):
+                t = sol.track
+                profile.parent.mkdir(parents=True, exist_ok=True)
+                np.savez_compressed(profile, distance_m=t.distance_m, v_limit=t.v_limit_ms, v=np.asarray(sol.out["v"]), cmd_w=np.asarray(sol.cmd_w))
+                return {"model_drop_kmh": round(float(drop_from_profile(profile, car)), 2), "lap_s": round(float(sol.lap_time_sim_s), 3),
+                        "spare_kj": round(float(sol.soc_end_j - sol.soc0_j) / 1e3, 1)}
     return {"model_drop_kmh": None}
 
 

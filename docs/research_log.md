@@ -5898,3 +5898,22 @@ and every 2026 race is used up. Only races not yet run can settle it. It is ther
 Only if all three hold does it become the model for 2028. I expect RS1 and RS3 to hold and RS2 to be the hard one: with corner charging the model lost Miami's call in 2026.
 
 **Rehearsal.** Before the season the whole job is run on two real 2026 races with nothing written to predictions/ (`scripts/rehearse_2027.py`, branch rehearse-1). It must give the published forecasts again (Abu Dhabi 25.11 km/h, Mexico City 0.86) and the second model's judged laps (5.9 and 0.0), and must solve with the 2027 car.
+
+## 2026-12-29 (later): the rehearsal, and one thing it caught
+
+Run 52554311430 (branch rehearse-1; files on results-rehearse-1), the 2027 job on two real 2026 races with tracks built afresh from their qualifying.
+
+| | Should give | Gave |
+| --- | --- | --- |
+| Registered forecast, Abu Dhabi | 25.11 km/h, chance 0.92 | 25.11, 0.92 |
+| Registered forecast, Mexico City | 0.86 km/h | 0.86 |
+| Second forecast, 2026 car, Mexico City | 0.0 km/h | 0.0 |
+| Second forecast, 2026 car, Abu Dhabi | 5.88 km/h | **6.12** |
+| 2027 car, both races, with and without charging in corners | a lap | a lap, all four |
+
+The tracks came out the same as the stored ones. The slower race took 47 minutes with twice the solves of a real weekend; the job may run for five hours.
+
+**The one that differed.** The new script accepted a lap with spare charge at the first try, where the registration says "the solver of finding 14", which looks for a level lap from every start first and takes spare charge only as a last resort.
+The lap was 0.011 s slower and lost 0.24 km/h more. The script now searches in the registered order and gives 5.88 km/h (86.110 s, as judged). RS1 to RS3 and all inputs are unchanged. The step that writes the second forecast is now tested as well: never before the registered one, never after the start, never twice.
+
+This shows that the job runs and repeats its own numbers. It says nothing about whether either forecast will be right in 2027.

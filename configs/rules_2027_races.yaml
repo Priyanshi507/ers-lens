@@ -5,5 +5,8 @@
 # document's MGU-K power-vs-speed chart differs from configs/car_2027.yaml.
 #
 # Sources:
+# power_fall_kw_per_s: kW in any 1 s by which electrical power may fall at full throttle, if the document prints it
+# (50 or 100 in 2026); used only by scripts/race_forecast.py.
 events: {}
+power_fall_kw_per_s: {}
 qualifying: {}

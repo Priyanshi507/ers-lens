@@ -5872,3 +5872,29 @@ Scored after commit 9723a4a, which holds the sealed estimate, was public. `scrip
 - The laps of one session share the same car, tyres and weather, so eleven inside the interval is not eleven independent successes. An 80% interval that catches everything may also be wider than it should be.
 - The error drifts, from -1.1% on lap 1 to between +5.7% and +8.6% from lap 5. Over the same laps the strongest charging power rises from 85 to about 137 kW, more than the 100 kW the estimate allows for: a fuller battery accepts less. Seen afterwards, not tested, and the number is not changed.
 - The car's two readings do not agree with each other. The power reading adds up to 26.9 kWh over the eleven laps. The charge reading falls by 43.5 points, about 32.7 kWh for a usable pack of about 75 kWh. In October it was 10.2 against about 11.6 kWh. If the charge reading is the right one, the estimate is about 15% low here and not 4% high. The marks were fixed on the power reading, so they stand, but the measured value has an uncertainty as large as the error reported.
+
+## 2026-12-29: a fault in the 2027 race-week job, and a second forecast for 2027 registered (RS1 to RS3)
+
+Written before any 2027 session. The first is testing in Bahrain on 24 February 2027, the first race is Bahrain on 14 March.
+
+**The fault.** The registered protocol of 2026-12-02 builds each circuit from that event's own qualifying. The code did not guarantee it: `scripts/export_tracks.py` keeps a track file that already exists, and all of 2026's are in results/tracks under the event's name.
+So a 2027 race named as in 2026 would have been solved on its 2026 track. The worst case is the first: 2026's Bahrain Grand Prix was held at Sepang, and 2027's is at Sakhir. Now each race-week forecast builds its track in a folder of its own (results/raceweek/<year>/<event>/track).
+No forecast already made is touched: the 2026 calls were made when no file of that name existed. This makes the code do what was registered; the protocol does not change. A test holds it.
+
+**Why a second forecast.** The model's speed loss is about 1.6 times too large where real cars clip. The one change that brought the typical size close is a race's corner speeds, push and corner charging in place of a qualifying lap's (entry of 2026-12-25), but it missed two of its five marks
+and every 2026 race is used up. Only races not yet run can settle it. It is therefore forecast at every 2027 race beside the registered model, which stays the forecast of record and is not altered by it in any way.
+
+**What it is.** `scripts/race_forecast.py`, run by the race-week job after the registered forecast is public. Same track, same event limits, same 2027 car, and the arm called "race" on 2026-12-25 with the solver of finding 14 (electrical limits, power-cut rule).
+- Corner speeds: the circuit's own ratio measured in 2026, if the 2027 track has the same shape (correlation of the corner-speed profiles at least 0.8; two different 2026 circuits never pass 0.44), otherwise the median of the 21 measured circuits, 0.922. Bahrain therefore gets the median, not Sepang's.
+- Australia, Britain and Qatar had no ratio and are measured today the same way (0.919, 0.872, 0.880); Canada measured again gives its published 0.969. Push stays 10.4 kN. All in configs/race_inputs_2027.json, frozen.
+- The power-cut rate is taken from the event's FIA document if it prints one, else 100 kW in 1 s, and the record says which.
+- The same lap without charging in corners is stored beside it and not judged: real cars probably lie between the two.
+- If no lap passes the solver's checks, or it finishes after the race has started, no second forecast exists for that race, and that is reported.
+
+**Marks, judged once after the last 2027 race**, over the races the registered protocol judges and for which a second forecast was attempted. Fewer than ten: no verdict.
+- **RS1**: its mean absolute size error is at most 0.8 of the registered model's (both raw, before calibration), over races where both have a lap. It was 0.67 in 2026, on races whose results were known.
+- **RS2**: it calls clip or no clip right at least as often. A race it could not solve counts as wrong.
+- **RS3**: its median ratio of forecast to real loss, where real cars clip, is between 0.67 and 1.5.
+Only if all three hold does it become the model for 2028. I expect RS1 and RS3 to hold and RS2 to be the hard one: with corner charging the model lost Miami's call in 2026.
+
+**Rehearsal.** Before the season the whole job is run on two real 2026 races with nothing written to predictions/ (`scripts/rehearse_2027.py`, branch rehearse-1). It must give the published forecasts again (Abu Dhabi 25.11 km/h, Mexico City 0.86) and the second model's judged laps (5.9 and 0.0), and must solve with the 2027 car.

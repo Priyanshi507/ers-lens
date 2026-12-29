@@ -59,7 +59,7 @@ function render(seasons) {
     + stat("Judged", judged.length) + stat("Calls right", right)
     + stat("Inside the 80% range", ranged.length ? `${ranged.filter((r) => r.inside_80).length} of ${ranged.length}` : "none yet");
   $("seasons").innerHTML = seasons.map(table).join("")
-    + (seasons.some((s) => s.year === 2027) ? "" : `<p class="note">2027: no race called yet. The first call comes after qualifying in Australia.</p>`);
+    + (seasons.some((s) => s.year === 2027) ? "" : `<p class="note">2027: no race called yet. The first call comes after qualifying for the season opener.</p>`);
 }
 
 Promise.all(YEARS.map(season))

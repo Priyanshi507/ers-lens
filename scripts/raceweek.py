@@ -187,17 +187,19 @@ def predict(year: int, event: str, now: datetime, race_start: datetime | None = 
         write_new(path, {**base, "status": "dropped", "reason": "wet qualifying"})
         return
     out = f"results/raceweek/{year}/{slug(event)}"
-    run("scripts/export_tracks.py", "--year", str(year), "--events", event)
+    # A folder of its own: results/tracks holds 2026 under the same names, and 2026's Bahrain Grand Prix was held at Sepang.
+    tracks = f"{out}/track"
+    run("scripts/export_tracks.py", "--year", str(year), "--events", event, "--out", tracks)
     from derate_analysis import bridge_seam
     from erslens.ingest import load_track, save_track
 
-    track_file = ROOT / "results" / "tracks" / f"{event}.npz"
+    track_file = ROOT / tracks / f"{event}.npz"
     track, bridged = bridge_seam(load_track(track_file))
     if bridged:
         save_track(track, track_file)
         print(f"{event}: {bridged:.0f} m of off-throttle samples at the line bridged before solving")
     run("scripts/fia_fix.py", "--cars", "original", "--caps", str(cap_kw), "--out", out, "--events", event,
-        "--car-config", car_file, "--rules", rules_file)
+        "--car-config", car_file, "--rules", rules_file, "--tracks", tracks)
     from hindcast_2026 import BRAKES, drop_from_profile
 
     row = pd.read_csv(ROOT / out / "runs.csv").iloc[-1]

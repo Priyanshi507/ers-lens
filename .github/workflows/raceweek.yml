@@ -24,7 +24,7 @@ concurrency:
 jobs:
   raceweek:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -50,4 +50,16 @@ jobs:
           for p in predictions results/tracks results/raceweek; do if [ -e "$p" ]; then git add "$p"; fi; done
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git commit -m "raceweek: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase
+          git push
+      - name: Second forecast, with race corner speeds
+        continue-on-error: true
+        env:
+          ERSLENS_SOURCE: openf1
+        run: |
+          python scripts/race_forecast.py auto
+          git add predictions results/raceweek
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "raceweek: second forecast $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase
           git push

@@ -5917,3 +5917,5 @@ The tracks came out the same as the stored ones. The slower race took 47 minutes
 The lap was 0.011 s slower and lost 0.24 km/h more. The script now searches in the registered order and gives 5.88 km/h (86.110 s, as judged). RS1 to RS3 and all inputs are unchanged. The step that writes the second forecast is now tested as well: never before the registered one, never after the start, never twice.
 
 This shows that the job runs and repeats its own numbers. It says nothing about whether either forecast will be right in 2027.
+
+**Rehearsed again on the final code** (run 52567017495, branch rehearse-2, commit 626dd74): all four numbers repeat, 25.11 and 0.86 km/h for the registered forecast, 5.88 and 0.0 for the second, and every lap with the 2027 car solves. The slower race took 43 minutes.

@@ -2,6 +2,7 @@
 committed result files and must appear in the README word for word (research log, 2026-12-23)."""
 import itertools
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -197,7 +198,10 @@ def test_dataset_card_row_counts(name):
 
 
 def test_dataset_card_sentences():
-    card = " ".join(Path("docs/dataset_card.md").read_text().split())
+    raw = Path("docs/dataset_card.md").read_text()
+    # Kaggle shows a single line break as one, so a wrapped paragraph would be cut mid-sentence there.
+    assert not re.search(r"[^\n|]\n(?![\n|-])", raw.strip())
+    card = " ".join(raw.split())
     r, lp, late = (pd.read_csv(R / f"dataset/{n}.csv") for n in ("races", "laps", "late_laps"))
     f = pd.read_csv(R / "dataset/forecasts.csv").set_index("event")
     assert f"in {len(r) + late.event.nunique()} of the season's 23 races ({len(lp) + len(late):,} clean laps)" in card

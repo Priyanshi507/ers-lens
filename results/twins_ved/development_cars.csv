@@ -1,0 +1,6 @@
+car,battery_only_pairs,battery_only_explained,battery_only_diff,engine_used_pairs,engine_used_explained,engine_used_diff,same_engine_share_pairs,same_engine_share_explained,same_engine_share_diff
+10,216,0.901,21.418,0,,,0,,
+11,110,0.869,28.743,39,-0.229,151.793,2,,28.865
+398,201,0.961,14.262,210,0.152,58.197,53,0.805,19.581
+457,644,0.938,24.581,304,0.085,189.758,21,0.848,29.32
+537,237,0.953,16.511,5,0.283,193.175,0,,

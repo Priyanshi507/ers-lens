@@ -1,0 +1,53 @@
+{
+  "verdicts": {
+    "RT1": {
+      "mark": "battery only: speed explains at least 0.85",
+      "value": 0.938,
+      "cars": 5,
+      "verdict": "held"
+    },
+    "RT2": {
+      "mark": "engine used: speed explains at most 0.30",
+      "value": 0.085,
+      "cars": 3,
+      "verdict": "not judged, too few cars"
+    },
+    "RT3": {
+      "mark": "cars whose twins differ more once the engine is used: at least 90%",
+      "value": 1.0,
+      "cars": 3,
+      "verdict": "not judged, too few cars"
+    },
+    "RT4": {
+      "mark": "how many times more they differ: at least 3",
+      "value": 5.281,
+      "cars": 3,
+      "verdict": "not judged, too few cars"
+    },
+    "RT5": {
+      "mark": "engine used for the same share of the stretch: speed explains at least 0.70",
+      "value": 0.826,
+      "cars": 2,
+      "verdict": "not judged, too few cars"
+    }
+  },
+  "pooled": {
+    "battery_only": {
+      "pairs": 1408,
+      "explained": 0.942,
+      "median_diff_wh_km": 21.3
+    },
+    "engine_used": {
+      "pairs": 558,
+      "explained": 0.096,
+      "median_diff_wh_km": 122.1
+    },
+    "same_engine_share": {
+      "pairs": 76,
+      "explained": 0.841,
+      "median_diff_wh_km": 20.8
+    },
+    "check_shuffled_battery_only": 0.137
+  },
+  "pairs": 1966
+}

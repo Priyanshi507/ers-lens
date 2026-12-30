@@ -5930,3 +5930,28 @@ Every number in `results/dataset` was recomputed from its laps before a new vers
 - The card now says that the model's calls in `races.csv` were calculated after the races, that its speed losses are often too large, that they leave out the FIA's power-cut rule, and that Japan's comes from the short track.
 
 `late_laps.csv` is new: Mexico City, Las Vegas and Abu Dhabi, 1,509 laps, same measurement. `races.csv`, `laps.csv`, `teams.csv` and `forecasts.csv` are unchanged. No finding changes.
+
+## 2026-12-30 (later): real twins, a test of finding 1 on real hybrid cars, registered before 22 of 27 cars are opened
+
+**Why.** Finding 1 says that speed does not give away the battery of a car with two power sources. It has been shown on simulated cars only, and the two real-battery tests (finding 15) used an electric car, where nothing is hidden. The Vehicle Energy Dataset
+(Oh, LeBlanc and Peng, University of Michigan, [github.com/gsoh/VED](https://github.com/gsoh/VED), commit 6baa496, Apache 2.0) holds 24 plug-in hybrids and 3 electric cars in ordinary traffic in 2017 and 2018, with position, speed, engine speed and high-voltage battery current. The same car drives the same roads many times, now on the battery alone, now with its engine.
+No earlier use of this data for this question was found.
+
+**Method** (`src/erslens/twins.py`, `scripts/twins_ved.py`). A *twin* is a pair of 500 m stretches by one car on two trips: every one of 11 points within 30 m, speed within 5 km/h (rms), air temperature within 5 °C. Each stretch takes the twin closest in speed. Pairs are chosen without any battery column and without engine speed. Then the battery energy per km is compared.
+*Explained* is 1 minus half the mean squared difference between twins over the variance: the share of the battery's variation that speed, road and weather could explain at this closeness of match. Battery-only driving is the control: it shows what the matching itself loses.
+
+**Development.** Five cars, the lowest number of each kind with at least 50 trips (10, 11, 398, 457, 537), were open while this was built: explained 0.94 on battery alone (1,408 pairs), 0.10 where the engine ran at any time in either twin (558), and 0.84 where it ran for the same share of both, within 0.1 (76). Matching distance, gap handling and the third group were settled on them.
+
+**Sealed.** 13,753 pairs of 20 of the other 22 cars (two have none), `results/twins_ved/pairs.csv`, SHA-256 `7983edcc57f1efdc845acfeeda387f644227fabe352f59745d3277800e33f551`. For those cars only which channels are recorded, and when the engine ran, has been looked at.
+
+**Predictions**, judged once, each car counted once (median over cars with at least 20 pairs of the kind, 10 for RT5; at least 5 cars, or not judged):
+
+- **RT1**: on battery alone, speed explains at least 0.85.
+- **RT2**: where the engine is used, it explains at most 0.30.
+- **RT3**: in at least 90% of cars, twins differ more once the engine is used (median difference).
+- **RT4**: they differ at least 3 times as much.
+- **RT5**: where the engine ran for the same share of both twins, speed explains at least 0.70 again: what is missing is the choice of when to use the engine, not a better sensor.
+
+RT1 to RT4 I expect to hold. RT5 rests on 76 pairs and is the uncertain one.
+
+**What it cannot show.** These are road cars whose engine may switch off; a Formula 1 engine runs all lap and its battery works far harder. A twin matches the stretch, not the trip before it, so a method that follows the charge over a whole trip could know more. It tests the principle, not any Formula 1 number.

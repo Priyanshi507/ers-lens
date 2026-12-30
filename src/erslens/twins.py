@@ -115,4 +115,5 @@ def explained(p: pd.DataFrame) -> float:
 
 def groups(p: pd.DataFrame) -> dict[str, pd.Series]:
     lo, hi = np.minimum(p.engine_a, p.engine_b), np.maximum(p.engine_a, p.engine_b)
-    return {"battery_only": hi == 0, "engine_used": hi > 0, "same_engine_share": (hi > 0) & (hi - lo <= 0.1)}
+    return {"battery_only": hi == 0, "engine_used": hi > 0, "same_engine_share": (hi > 0) & (hi - lo <= 0.1),
+            "engine_throughout": lo > 0.9}

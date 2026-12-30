@@ -83,6 +83,7 @@ Test suite: about 200 tests (12 minutes); every patch ran it first.
 | 12-25 | Second blind battery test: eleven laps, estimate sealed first | EV1 (6.3%), EV2 (11 of 11), EV3 (5.9%) and EV4 (Spearman 0.90) all held; same model of car and same track as the first | `scripts/blind_ev_public.py`, `results/blind_ev_tesla_june` |
 | 12-29 | Second forecast for every 2027 race, with race corner speeds (RS1-RS3) | registered before any 2027 session, not yet run; a fault that would have solved 2027 races on 2026 tracks is mended | `scripts/race_forecast.py`, `scripts/rehearse_2027.py` |
 | 12-23 | Blind battery test on a real electric race car (EV1-EV4) | method and marks fixed; no real data yet; on 300 simulated cars the median error is 3.3% | `scripts/blind_ev.py`, `results/blind_ev` |
+| 12-30 | Does speed hide the battery of real hybrid cars too? (real twins, Vehicle Energy Dataset) | RT1-RT4 held (battery alone 0.91, engine used 0.13, 4 times the difference, 10 of 10 cars); RT5 not held (0.54, needed 0.70) | `scripts/twins_ved.py`, `results/twins_ved` |
 
 - 2026-11-21: paper draft 9 (new section 8, From Model to Tool: energy price, limit advisor with Figure 5, instant advisor, FIA calls; 48 judged, 26 held, 22 not; `scripts/paper_figures.py` adds `docs/paper_advisor.png`).
 - 2026-11-18: paper draft 8 (answer first, plain-language section, figures 1 and 5 from committed results via `scripts/paper_figures.py`, tests D and S in Appendix Table A1, 201 tests).

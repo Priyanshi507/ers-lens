@@ -1,4 +1,5 @@
 import hashlib
+import json
 from pathlib import Path
 
 import numpy as np
@@ -48,3 +49,24 @@ def test_sealed_pairs_are_the_registered_ones():
     digest = hashlib.sha256((R / "pairs.csv").read_bytes()).hexdigest()
     assert digest in Path("docs/research_log.md").read_text()
     assert not any("wh_km" in c or "kwh" in c or "engine" in c for c in pd.read_csv(R / "pairs.csv", nrows=1))
+
+
+def test_finding_16_matches_the_results():
+    found = Path("docs/findings.md").read_text()
+    page = " ".join(Path("README.md").read_text().split())
+    r = json.loads((R / "test.json").read_text())
+    v, info = {k: x["value"] for k, x in r["verdicts"].items()}, r["for_information"]
+    span = {k: f"({a:.2f} to {b:.2f})" for k, (a, b) in info["interval_95"].items()}
+    assert [x["verdict"] for x in r["verdicts"].values()] == ["held"] * 4 + ["not held"]
+    assert f"| at least 0.85 | {v['RT1']:.2f} {span['RT1']}, **held** | {r['verdicts']['RT1']['cars']} |" in found
+    assert f"| at most 0.30 | {v['RT2']:.2f} {span['RT2']}, **held** | {r['verdicts']['RT2']['cars']} |" in found
+    assert v["RT3"] == 1 and "| 10 of 10, **held** | 10 |" in found and r["verdicts"]["RT3"]["cars"] == 10
+    lo, hi = info["interval_95"]["RT4"]
+    assert f"{v['RT4']:.1f} ({lo:.1f} to {hi:.1f}), **held**" in found
+    assert f"{v['RT5']:.2f} {span['RT5']}, **not held** | {r['verdicts']['RT5']['cars']} |" in found
+    on = info["engine_throughout"]
+    assert f"speed explains {on['median_explained']:.2f} ({on['cars']} cars" in found
+    near = info["speed_within_3_kmh"]
+    assert f"({near['RT1']:.2f}, {abs(near['RT2']):.2f}, and {near['RT5']:.2f} for RT5)" in found
+    assert f"speed explains {v['RT1']:.2f} of what the battery does; once the engine is used, {v['RT2']:.2f}" in page
+    assert f"speed within {json.loads((R / 'figure_pair.json').read_text())['speed_rms_kmh']:.1f} km/h" in found

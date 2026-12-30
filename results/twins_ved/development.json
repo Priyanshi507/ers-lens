@@ -2,13 +2,13 @@
   "verdicts": {
     "RT1": {
       "mark": "battery only: speed explains at least 0.85",
-      "value": 0.938,
+      "value": 0.9378,
       "cars": 5,
       "verdict": "held"
     },
     "RT2": {
       "mark": "engine used: speed explains at most 0.30",
-      "value": 0.085,
+      "value": 0.0847,
       "cars": 3,
       "verdict": "not judged, too few cars"
     },
@@ -26,7 +26,7 @@
     },
     "RT5": {
       "mark": "engine used for the same share of the stretch: speed explains at least 0.70",
-      "value": 0.826,
+      "value": 0.8265,
       "cars": 2,
       "verdict": "not judged, too few cars"
     }
@@ -47,7 +47,74 @@
       "explained": 0.841,
       "median_diff_wh_km": 20.8
     },
+    "engine_throughout": {
+      "pairs": 33,
+      "explained": 0.878,
+      "median_diff_wh_km": 17.5
+    },
     "check_shuffled_battery_only": 0.137
   },
-  "pairs": 1966
+  "pairs": 1966,
+  "pairs_without_battery_reading": 0,
+  "for_information": {
+    "interval_95": {
+      "RT1": [
+        0.87,
+        0.96
+      ],
+      "RT2": [
+        -0.23,
+        0.15
+      ],
+      "RT3": [
+        1.0,
+        1.0
+      ],
+      "RT4": [
+        4.08,
+        7.72
+      ],
+      "RT5": [
+        0.8,
+        0.85
+      ]
+    },
+    "engine_throughout": {
+      "cars": 2,
+      "median_explained": 0.817
+    },
+    "every_pair_of_a_hybrid": {
+      "cars": 4,
+      "median_explained": 0.629
+    },
+    "speed_within_3_kmh": {
+      "RT1": 0.9439,
+      "RT2": 0.1002,
+      "RT3": 1.0,
+      "RT4": 7.7793,
+      "RT5": 0.7475
+    },
+    "stretches_of_1_km": {
+      "RT1": [
+        0.9273,
+        5
+      ],
+      "RT2": [
+        -0.0216,
+        2
+      ],
+      "RT3": [
+        1.0,
+        2
+      ],
+      "RT4": [
+        6.3976,
+        2
+      ],
+      "RT5": [
+        0.8808,
+        1
+      ]
+    }
+  }
 }

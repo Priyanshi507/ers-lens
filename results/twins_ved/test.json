@@ -1,0 +1,120 @@
+{
+  "verdicts": {
+    "RT1": {
+      "mark": "battery only: speed explains at least 0.85",
+      "value": 0.9146,
+      "cars": 12,
+      "verdict": "held"
+    },
+    "RT2": {
+      "mark": "engine used: speed explains at most 0.30",
+      "value": 0.1297,
+      "cars": 12,
+      "verdict": "held"
+    },
+    "RT3": {
+      "mark": "cars whose twins differ more once the engine is used: at least 90%",
+      "value": 1.0,
+      "cars": 10,
+      "verdict": "held"
+    },
+    "RT4": {
+      "mark": "how many times more they differ: at least 3",
+      "value": 3.999,
+      "cars": 10,
+      "verdict": "held"
+    },
+    "RT5": {
+      "mark": "engine used for the same share of the stretch: speed explains at least 0.70",
+      "value": 0.5448,
+      "cars": 9,
+      "verdict": "not held"
+    }
+  },
+  "pooled": {
+    "battery_only": {
+      "pairs": 6081,
+      "explained": 0.917,
+      "median_diff_wh_km": 24.4
+    },
+    "engine_used": {
+      "pairs": 7656,
+      "explained": 0.226,
+      "median_diff_wh_km": 52.2
+    },
+    "same_engine_share": {
+      "pairs": 2171,
+      "explained": 0.706,
+      "median_diff_wh_km": 21.3
+    },
+    "engine_throughout": {
+      "pairs": 496,
+      "explained": 0.525,
+      "median_diff_wh_km": 22.5
+    },
+    "check_shuffled_battery_only": 0.111
+  },
+  "pairs": 13737,
+  "pairs_without_battery_reading": 16,
+  "for_information": {
+    "interval_95": {
+      "RT1": [
+        0.89,
+        0.94
+      ],
+      "RT2": [
+        -0.06,
+        0.32
+      ],
+      "RT3": [
+        1.0,
+        1.0
+      ],
+      "RT4": [
+        2.99,
+        6.73
+      ],
+      "RT5": [
+        0.14,
+        0.77
+      ]
+    },
+    "engine_throughout": {
+      "cars": 8,
+      "median_explained": 0.27
+    },
+    "every_pair_of_a_hybrid": {
+      "cars": 16,
+      "median_explained": 0.527
+    },
+    "speed_within_3_kmh": {
+      "RT1": 0.9324,
+      "RT2": -0.0027,
+      "RT3": 1.0,
+      "RT4": 4.8071,
+      "RT5": 0.4931
+    },
+    "stretches_of_1_km": {
+      "RT1": [
+        0.9211,
+        8
+      ],
+      "RT2": [
+        0.1931,
+        7
+      ],
+      "RT3": [
+        1.0,
+        6
+      ],
+      "RT4": [
+        5.3611,
+        6
+      ],
+      "RT5": [
+        0.6974,
+        6
+      ]
+    }
+  }
+}

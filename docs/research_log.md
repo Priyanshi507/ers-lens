@@ -5955,3 +5955,20 @@ No earlier use of this data for this question was found.
 RT1 to RT4 I expect to hold. RT5 rests on 76 pairs and is the uncertain one.
 
 **What it cannot show.** These are road cars whose engine may switch off; a Formula 1 engine runs all lap and its battery works far harder. A twin matches the stretch, not the trip before it, so a method that follows the charge over a whole trip could know more. It tests the principle, not any Formula 1 number.
+
+## 2026-12-30 (evening): real twins, judged once
+
+The pairs and RT1-RT5 were pushed as commit 142c38c at 18:41 IST; the battery data of the 22 test cars was opened after that.
+
+| | Needed | Result | |
+| --- | --- | --- | --- |
+| RT1, battery alone | at least 0.85 | 0.917 (12 cars) | held |
+| RT2, engine used | at most 0.30 | 0.128 (12 cars) | held |
+| RT3, cars whose twins differ more with the engine | at least 90% | 100% (10 cars) | held |
+| RT4, how many times more | at least 3 | 4.0 (10 cars) | held |
+| RT5, same engine share | at least 0.70 | 0.545 (9 cars) | **not held** |
+
+**A fault in the scoring, changed after the first run.** Car 449 lacks some battery readings, and one missing value blanked its score. Its 16 pairs without a reading are now left out: RT1 0.915, RT2 0.130, the rest unchanged, no verdict changes. The published numbers are these.
+
+**Looked at afterwards, not predicted.** Engine running all the way in both twins: 0.27 (8 cars, -0.40 to 0.84). Pairs within 3 km/h: 0.93, 0.00, 0.49. Stretches of 1 km: 0.92 (8 cars), 0.19 (7) and 0.70 for RT5 (6). Every pair of a hybrid, engine used or not, as an outsider would meet them: 0.53 (16 cars).
+RT5 was expected from 76 pairs of two cars. Those two were easier than most: knowing how long an engine runs does not say how hard it works.

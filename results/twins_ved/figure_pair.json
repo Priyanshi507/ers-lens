@@ -1,0 +1,9 @@
+{
+  "car": 371,
+  "length_m": 2000,
+  "speed_rms_kmh": 2.04,
+  "wh_km_a": 253.47,
+  "wh_km_b": 173.2,
+  "engine_a": 0.0,
+  "engine_b": 1.0
+}

@@ -15,7 +15,10 @@ and measures it across the 2026 season.
 > Status: active research. Every hypothesis is recorded in
 > [`docs/research_log.md`](research_log.md), including the ones that failed.
 
-**Newest: a map solved again (December 2026).** Suppose a rival's car were known exactly: where, on 20 circuits, could its
+**Newest: real twins (30 December 2026).** The claim that speed hides a hybrid's battery was shown on simulated cars only. It has now been tested on 20 real road cars, with the pairs and the
+predictions public before their battery data was opened. On battery alone speed explains 0.91 of what the battery does; once the engine is used, 0.13 (finding 16).
+
+**A map solved again (December 2026).** Suppose a rival's car were known exactly: where, on 20 circuits, could its
 battery charge still be seen in the speed trace? The first map came from a solver that ignored one FIA rule. Solved again
 under the rules as written, it did not hold: none of four predictions passed, and 7 of 20 circuits failed the solver's own
 accuracy checks. Two statements that stood here are withdrawn, that 2.5 MJ and 3 MJ look nearly the same at 12 of the 20 circuits and
@@ -56,7 +59,7 @@ telemetry, battery energy used on one straight spans:
 Reproduce: `python scripts/identifiability_demo.py` (rows 2 and 3: `--max-ice-change 0.05
 --max-cda-change 0.10` and `0.02 0.05`; checked against this table by `tests/test_readme_claims.py`)
 
-This is for an unknown car. Finding 14 asks the opposite question: with the car known, where on the calendar
+This is shown on simulated cars; finding 16 tests the same claim on real hybrids. It is for an unknown car. Finding 14 asks the opposite question: with the car known, where on the calendar
 would its battery charge show in the speed trace at all?
 
 ### 2. The drop in electric power during clipping *can* be measured
@@ -636,6 +639,39 @@ When the car is not known, finding 1 stands (research log, 2026-12-24 and 2026-1
 
 Reproduce: `python scripts/blind_ev_public.py october <recording>`, or `june`; the same test for any other electric car is `scripts/blind_ev.py`
 
+### 16. Real twins: the same test on real hybrid cars
+
+Finding 1 is a statement about equations. Here it is tried on real cars with two power sources and a battery that was recorded.
+
+![The same hybrid car on the same road at almost the same speed, twice, with different battery use; and how much of the battery speed explains, car by car](real_twins.png)
+
+*Left and middle: the closest 2 km pair in the test in which the engine ran on one trip and not on the other (speed within 2.0 km/h rms). Right: every test car with enough pairs.*
+
+**Data.** The [Vehicle Energy Dataset](https://github.com/gsoh/VED) (Oh, LeBlanc and Peng, University of Michigan, Apache 2.0): 24 plug-in hybrids and 3 electric cars in ordinary traffic, with position, speed, engine speed and battery current.
+
+**Method.** A *twin* is a pair of 500 m stretches driven by one car on two trips: within 30 m all the way, speed within 5 km/h (rms), air temperature within 5 °C. Pairs are chosen without the battery columns and without engine speed; then the battery energies are compared.
+*Explained* is the share of the battery's variation that twins have in common, the most that speed, road and weather could explain at this closeness. Five cars were open while the method was built. For the other 22, the 13,753 pairs (20 cars) and five predictions were
+[pushed](https://github.com/Priyanshi507/ers-lens/commit/142c38c38f7a5143e25aa2f40d2f308deea537ed) before their battery data was opened, and judged once.
+
+| Prediction (median car) | Needed | Result, 95% interval | Cars |
+| --- | --- | --- | --- |
+| RT1: battery alone, speed explains | at least 0.85 | 0.91 (0.89 to 0.94), **held** | 12 |
+| RT2: engine used, speed explains | at most 0.30 | 0.13 (-0.06 to 0.32), **held** | 12 |
+| RT3: cars whose twins differ more once the engine is used | at least 90% | 10 of 10, **held** | 10 |
+| RT4: how many times more they differ | at least 3 | 4.0 (3.0 to 6.7), **held** | 10 |
+| RT5: engine used for the same share of both twins, speed explains | at least 0.70 | 0.54 (0.14 to 0.77), **not held** | 9 |
+
+**What it says.** The matching is good enough: when only the battery drives, twins agree. When the engine shares the work they do not, on the same road, in the same car, at the same speed. RT5 was the hope that one more fact, how long the engine ran, would bring
+the answer back. It brings back part of it: how hard the engine works is hidden as well.
+
+**Closest to Formula 1** (looked at afterwards, not predicted): in pairs where the engine ran all the way on both trips, speed explains 0.27 (8 cars, from -0.40 to 0.84). The spread follows the car. One reading, not tested: a car whose software always splits the work
+in the same way gives much of it away by its speed, and one that varies the split does not. A Formula 1 team chooses its split, and can change it.
+
+**What it does not say.** These are road cars, mostly at 50 to 65 km/h, whose engine may switch off; a Formula 1 battery works far harder and its engine never stops. No number here is a Formula 1 number. A twin matches a stretch and not the trip before it, so a method that keeps
+count of the charge from the start could do better. Closer pairs (within 3 km/h) give the same picture (0.93, 0.00, and 0.49 for RT5). One car lacks some battery readings (16 pairs, left out; the verdicts were the same with them).
+
+Reproduce: `python scripts/twins_ved.py prepare <unpacked dataset> <static data file>`, then `score` and `plot`
+
 ### Performance: the solver on a free GPU
 
 Every speed-up below gives the same lap times as before (bit-for-bit for the last two rows),
@@ -898,6 +934,11 @@ disjunctive programming, where their best solves stop at 2.2-3.7% optimality gap
 ERS-Lens is the empirical, observation-side complement: what an outsider can verify from public
 data, with race recharge limits from the FIA's per-race documents, an optimality gap for
 every solve on its own grid, and predictions checked against real 2026 laps.
+
+For road cars, estimating an electric car's energy from its speed with a physics model is well established (for example
+[Alhanouti and Gauterin, 2024](https://publikationen.bibliothek.kit.edu/1000168082)); finding 15 borrows that idea and finding 16 asks when it stops working.
+Several public tools now estimate 2026 battery state or deployment from the same feed; none whose page was read (copies of October to December 2026) reports a test
+against a recorded battery.
 
 ## Licence
 

@@ -8,18 +8,19 @@
 [Live site](https://priyanshi507.github.io/ers-lens/) · [Race forecasts](https://priyanshi507.github.io/ers-lens/forecasts.html) · [Rule checker](https://priyanshi507.github.io/ers-lens/rules.html) · [All findings](docs/findings.md) · [Research log](docs/research_log.md) · [Dataset](https://www.kaggle.com/datasets/zenithbyte/f1-2026-battery-clipping)
 
 In 2026 almost half of an F1 car's power comes from a battery. The public data feed does not show it:
-no charge, no deployment, no harvesting. Several tools now estimate it. ERS-Lens asks first what can be known at all, measures that, and
+no charge, no deployment, no harvesting. Several tools now estimate it. ERS-Lens asks first what can be known at all, and
 writes its predictions down before the data that tests them.
 
-![Two rule-legal cars with the same speed and different hidden electric power](docs/identifiability.png)
+![The same hybrid car on the same road at almost the same speed, twice, with different battery use; and how much of the battery speed explains, car by car](docs/real_twins.png)
 
-*Two legal cars. Their speeds are identical at every point of the straight. Their batteries are not.*
+*A real hybrid, the same road twice, almost the same speed. Not the same battery.*
 
 ## Three results
 
-**1. Speed alone cannot give you a car's battery use.** Two cars that both obey the rules can drive the same straight at exactly the same speed
-while using battery energy that differs by up to 2.53 MJ, 63% of the 4 MJ window. No algorithm can fix that, because the information is not in the data.
-([finding 1](docs/findings.md#1-a-cars-battery-state-cannot-be-recovered-from-speed-telemetry))
+**1. Speed alone cannot give you a hybrid's battery use.** Two F1 cars that both obey the rules can drive the same straight at exactly the same speed
+while using battery energy that differs by up to 2.53 MJ, 63% of the 4 MJ window ([finding 1](docs/findings.md#1-a-cars-battery-state-cannot-be-recovered-from-speed-telemetry)).
+Real road hybrids show the same. On battery alone, speed explains 0.91 of what the battery does; once the engine is used, 0.13. The pairs and five predictions were public before the 20 cars' batteries were opened; four held
+([finding 16](docs/findings.md#16-real-twins-the-same-test-on-real-hybrid-cars)).
 
 **2. The moment the electric power drops can be measured.** A car that fades at full throttle passes the same speed twice. Drag and engine power cancel, and only
 the change in electric power is left. On simulated cars with known answers the estimate correlates 0.98 with the truth, with a mean error of 19.6 kW.
@@ -33,20 +34,19 @@ The 2027 season is forecast under a protocol fixed in advance.
 
 ## Tested against a real battery
 
-Formula 1 publishes no battery data, so the method was tried blind on a car that does: two public recordings of a Tesla Model 3 at Laguna Seca. Energy per lap was estimated from
+Formula 1 publishes no battery data, so the method was tried blind on an electric car that does: two public recordings of a Tesla Model 3 at Laguna Seca. Energy per lap was estimated from
 speed and four published numbers, sealed in a public commit, then compared with the battery's own reading.
 
 ![Battery energy of fourteen laps: the sealed estimate's 80% range against the car's own measurement](docs/blind_battery_laps.png)
 
-Median error 6.7% on three laps, then 6.3% on eleven (10% allowed), and about the same at the quality of F1's public feed. 13 of 14 laps fall inside the 80% range. The eleven are put in nearly
-the right order (0.90); their average speed cannot do that (0.04). It is one road car, whose two battery readings disagree by more than our error, and it works because the car is known.
+Median error 6.7% on three laps, then 6.3% on eleven (10% allowed), and similar at F1's public feed quality. 13 of 14 laps fall inside the 80% range. The eleven are put in nearly
+the right order (0.90); their average speed cannot do that (0.04). It is one road car, whose own two readings disagree by more than our error, and it works because the car is known.
 ([finding 15](docs/findings.md#15-a-blind-test-against-a-real-battery))
 
 ## In progress
 
-**Where could a battery show?** If a rival's car were known exactly, where on each circuit would its charge be visible? Not settled. The first map broke
-one FIA rule; the next two failed their predictions, the last because the solver found no lap in 9 of 180 cases. That fault is fixed: all 20 are solved,
-and at each every half-megajoule step below 1.5 MJ shows (seen, not predicted)
+**Where could a battery show?** If a rival's car were known exactly, where on each circuit would its charge be visible? Not settled: the first map broke
+one FIA rule and the next two failed their predictions. Now all 20 are solved, and at each a battery below 1.5 MJ shows (seen, not predicted)
 ([finding 14](docs/findings.md#14-where-a-battery-could-show-an-observability-map-of-20-circuits)).
 
 ## Why you can check it
@@ -54,7 +54,7 @@ and at each every half-megajoule step below 1.5 MJ shows (seen, not predicted)
 - **Predictions come first.** Each one is written in the [research log](docs/research_log.md) and pushed before its test. The failed ones stay in, beside the ones that held.
 - **Mistakes are recorded, not removed.** The [limitations](docs/findings.md#limitations) list every fault found so far, what it changed and what was withdrawn.
 - **Two solvers.** The main one is dynamic programming in C++, CUDA and JAX. A second one with a different method ([`whole_lap.py`](src/erslens/whole_lap.py)) checks its laps.
-- **The text is tested.** Most numbers in the findings are recomputed from the result files by the test suite, so a stale one fails the build.
+- **The text is tested.** Most numbers in the findings are recomputed from the result files, so a stale one fails the build.
 
 ## Try it
 
@@ -67,7 +67,7 @@ python scripts/identifiability_demo.py   # result 1: same speed, different batte
 python scripts/energy_validate.py        # result 2: the estimator against known answers
 ```
 
-Neither needs a GPU, a login or race data. Everything else is under [Reproduce](docs/findings.md#reproduce).
+Neither needs a GPU, a login or race data. More: [Reproduce](docs/findings.md#reproduce).
 
 ## How it fits together
 

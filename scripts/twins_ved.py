@@ -4,6 +4,7 @@
     python scripts/twins_ved.py seal              # pairs of the 22 test cars, chosen without any battery column
     python scripts/twins_ved.py score             # once, after the pairs are public
     python scripts/twins_ved.py score --cars development
+    python scripts/twins_ved.py plot
 
 Data: Oh, LeBlanc and Peng, github.com/gsoh/VED, Apache 2.0. Predictions RT1-RT5: research log, 2026-12-30.
 """
@@ -70,9 +71,32 @@ def judge(s: pd.DataFrame) -> dict:
     out = {}
     for k, (v, n) in value.items():
         ok = v <= MARKS[k][1] if k == "RT2" else v >= MARKS[k][1]
-        out[k] = {"mark": MARKS[k][0], "value": round(float(v), 3), "cars": int(n),
+        out[k] = {"mark": MARKS[k][0], "value": round(float(v), 4), "cars": int(n),
                   "verdict": ("held" if ok else "not held") if n >= MIN_CARS else "not judged, too few cars"}
     return out
+
+
+def informative(p: pd.DataFrame, s: pd.DataFrame, d: pd.DataFrame) -> dict:
+    """Not registered: cars redrawn at random, the engine running all the way, all pairs of a hybrid, closer matches, 1 km stretches."""
+    rng = np.random.default_rng(0)
+    draws = [[v["value"] for v in judge(s.iloc[rng.integers(0, len(s), len(s))]).values()] for _ in range(2000)]
+    lo, hi = np.nanpercentile(np.array(draws, float), [2.5, 97.5], axis=0).round(2)
+    on = s[s.engine_throughout_pairs >= MIN_PAIRS_SHARE]
+    hybrids = p[p.car.isin(s.car[s.engine_used_pairs > 0])]
+    every = [explained(q) for _, q in hybrids.groupby("car") if len(q) >= MIN_PAIRS]
+    longer = []
+    for car, g in d.groupby("VehId"):
+        tables = car_tables(g)
+        q = find_twins(tables, 2 * LENGTH_M)
+        if len(q):
+            longer.append(read_battery(q, tables, 2 * LENGTH_M).assign(car=car).dropna(subset=["wh_km_a", "wh_km_b"]))
+    longer = judge(summary(pd.concat(longer)))
+    close = judge(summary(p[p.speed_rms_kmh <= 3]))
+    return {"interval_95": {k: [a, b] for k, a, b in zip(MARKS, lo.tolist(), hi.tolist())},
+            "engine_throughout": {"cars": len(on), "median_explained": round(float(on.engine_throughout_explained.median()), 3)},
+            "every_pair_of_a_hybrid": {"cars": len(every), "median_explained": round(float(np.median(every)), 3)},
+            "speed_within_3_kmh": {k: close[k]["value"] for k in MARKS},
+            "stretches_of_1_km": {k: [longer[k]["value"], longer[k]["cars"]] for k in MARKS}}
 
 
 def score(cars: str):
@@ -83,6 +107,8 @@ def score(cars: str):
         d = pd.read_parquet(CACHE / "development.parquet")
         p = pairs(d)
     p = pd.concat([read_battery(q.reset_index(drop=True), car_tables(d[d.VehId == car]), LENGTH_M) for car, q in p.groupby("car")])
+    missing = int(p[["wh_km_a", "wh_km_b"]].isna().any(axis=1).sum())
+    p = p.dropna(subset=["wh_km_a", "wh_km_b"])
     s = summary(p)
     verdicts = judge(s)
     rng = np.random.default_rng(0)
@@ -92,9 +118,59 @@ def score(cars: str):
                   round(float((p[m].wh_km_a - p[m].wh_km_b).abs().median()), 1)} for k, m in groups(p).items()}
     pooled["check_shuffled_battery_only"] = round(explained(mixed), 3)
     p.round({c: 3 for c in p if c.startswith(("wh_", "engine_"))}).to_csv(OUT / f"{cars}_twins.csv", index=False)
-    s.round(3).to_csv(OUT / f"{cars}_cars.csv", index=False)
-    (OUT / f"{cars}.json").write_text(json.dumps({"verdicts": verdicts, "pooled": pooled, "pairs": len(p)}, indent=2) + "\n")
+    s.round(4).to_csv(OUT / f"{cars}_cars.csv", index=False)
+    (OUT / f"{cars}.json").write_text(json.dumps({"verdicts": verdicts, "pooled": pooled, "pairs": len(p), "pairs_without_battery_reading": missing,
+                                                    "for_information": informative(p, s, d)}, indent=2) + "\n")
     print(s.round(2).to_string(index=False), json.dumps({"verdicts": verdicts, "pooled": pooled}, indent=1), sep="\n")
+
+
+def plot(length_m: int = 2000):
+    """The closest 2 km pair of any test hybrid whose engine ran in just one of the two trips, and every car's score."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    d = pd.read_parquet(CACHE / "test_with_battery.parquet")
+    best = None
+    for car, g in d.groupby("VehId"):
+        tables = car_tables(g)
+        q = find_twins(tables, length_m)
+        if len(q):
+            q = read_battery(q, tables, length_m).dropna()
+            q = q[(np.minimum(q.engine_a, q.engine_b) == 0) & (np.maximum(q.engine_a, q.engine_b) > 0.5)]
+            if len(q) and (best is None or q.speed_rms_kmh.min() < best[0]):
+                best = (q.speed_rms_kmh.min(), car, tables, q.loc[q.speed_rms_kmh.idxmin()])
+    rms, car, tables, r = best
+    n = int(length_m / 10)
+    s = pd.read_csv(OUT / "test_cars.csv")
+    blue, red, ink = "#1f6fb4", "#d1495b", "#333333"
+    plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False})
+    fig, ax = plt.subplots(1, 3, figsize=(11, 3.7), width_ratios=[1, 1, 1.25], layout="constrained")
+    for side in "ab":
+        x = tables[int(r[f"rec_{side}"])].iloc[int(r[f"i_{side}"]):int(r[f"i_{side}"]) + n + 1]
+        on = r[f"engine_{side}"] > 0
+        color, label = (red, "engine helped") if on else (blue, "battery only")
+        km = np.arange(n + 1) / 100
+        ax[0].plot(km, x.v * 3.6, color=color, lw=1.6, label=label)
+        ax[1].plot(km, (x.kwh - x.kwh.iloc[0]) * 1e3, color=color, lw=1.8, label=label)
+    ax[0].set(title="Same car, same road,\nalmost the same speed", xlabel="Distance (km)", ylabel="Speed (km/h)", ylim=(0, None))
+    ax[1].set(title="Not the same battery", xlabel="Distance (km)", ylabel="Energy taken from the battery (Wh)")
+    ax[1].axhline(0, color="#bbbbbb", lw=0.8, zorder=0)
+    ax[0].legend(frameon=False, loc="lower right")
+    rng = np.random.default_rng(1)
+    for x, (k, need, color) in enumerate([("battery_only", MIN_PAIRS, blue), ("engine_used", MIN_PAIRS, red),
+                                          ("engine_throughout", MIN_PAIRS_SHARE, red)]):
+        y = s.loc[s[f"{k}_pairs"] >= need, f"{k}_explained"]
+        ax[2].scatter(x + rng.uniform(-0.12, 0.12, len(y)), y, s=26, color=color, alpha=0.65, lw=0)
+        ax[2].hlines(y.median(), x - 0.27, x + 0.27, color=ink, lw=2)
+        ax[2].text(x + 0.3, y.median(), f"{y.median():.2f}", va="center", color=ink)
+    ax[2].axhline(0, color="#bbbbbb", lw=0.8, zorder=0)
+    ax[2].set(title="How much of the battery speed explains\n(each dot one car, line the median)", xlim=(-0.5, 2.7), ylim=(-0.5, 1.05),
+              xticks=[0, 1, 2], xticklabels=["battery\nonly", "engine\nused", "engine on\nall the way"], ylabel="Share explained (1 = all)")
+    fig.savefig(ROOT / "docs" / "real_twins.png", dpi=200)
+    e = {k: round(float(r[k]), 2) for k in ("speed_rms_kmh", "wh_km_a", "wh_km_b", "engine_a", "engine_b")}
+    (OUT / "figure_pair.json").write_text(json.dumps({"car": int(car), "length_m": length_m, **e}, indent=2) + "\n")
+    print(car, e)
 
 
 def main():
@@ -104,6 +180,7 @@ def main():
     a.add_argument("folder", type=Path)
     a.add_argument("static", type=Path)
     sub.add_parser("seal")
+    sub.add_parser("plot")
     b = sub.add_parser("score")
     b.add_argument("--cars", choices=["test", "development"], default="test")
     args = ap.parse_args()
@@ -114,6 +191,8 @@ def main():
         p = pairs(pd.read_parquet(CACHE / "test.parquet"))
         p.to_csv(OUT / "pairs.csv", index=False)
         print(f"{len(p):,} pairs, {p.car.nunique()} cars, sha256 {hashlib.sha256((OUT / 'pairs.csv').read_bytes()).hexdigest()}")
+    elif args.step == "plot":
+        plot()
     else:
         score(args.cars)
 

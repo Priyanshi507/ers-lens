@@ -189,11 +189,34 @@ def test_team_comparison():
     assert (t[t.maker == "Ferrari"].excess > 0).all() and (t.maker == "Ferrari").sum() == 3
 
 
-@pytest.mark.parametrize("name", ["races", "laps", "teams", "forecasts"])
+@pytest.mark.parametrize("name", ["races", "laps", "late_laps", "teams", "forecasts"])
 def test_dataset_card_row_counts(name):
     n = len(pd.read_csv(R / f"dataset/{name}.csv"))
     row = next(x for x in Path("docs/dataset_card.md").read_text().splitlines() if x.startswith(f"| `{name}.csv` |"))
     assert row.endswith(f"| {n:,} |")
+
+
+def test_dataset_card_sentences():
+    card = " ".join(Path("docs/dataset_card.md").read_text().split())
+    r, lp, late = (pd.read_csv(R / f"dataset/{n}.csv") for n in ("races", "laps", "late_laps"))
+    f = pd.read_csv(R / "dataset/forecasts.csv").set_index("event")
+    assert f"in {len(r) + late.event.nunique()} of the season's 23 races ({len(lp) + len(late):,} clean laps)" in card
+    assert f"`call_right` ({r.call_right.sum()} of {len(r)})" in card
+    c = r[r.clipped]
+    assert f"in {(c.model_drop_kmh > c.drop_kmh_median).sum()} of the {len(c)} races" in card
+    hungary = lp[lp.event == "Hungarian Grand Prix"].lap
+    assert f"{len(hungary)} clean laps are all from laps {hungary.min()} to {hungary.max()}" in card
+    every = pd.concat([lp, late])
+    short = every.lap_time_s < 0.93 * every.groupby("event").lap_time_s.transform("median")
+    assert f"on {short.sum()} rows" in card and every[short].event.value_counts().to_dict() == {
+        "Mexico City Grand Prix": 15, "Dutch Grand Prix": 5, "Chinese Grand Prix": 1, "Monaco Grand Prix": 1}
+    a, b = every.groupby("event"), every[~short].groupby("event")
+    assert (a.clips.mean() - b.clips.mean()).abs().max() <= 0.001
+    assert (a.flat_out_drop_kmh.median() == b.flat_out_drop_kmh.median()).all()
+    for event, g in late.groupby("event"):
+        assert len(g) == f.real_clean_laps[event] and g.date.nunique() == 1
+        assert abs(g.clips.mean() - f.real_clip_share[event]) < 1e-3
+        assert g.flat_out_drop_kmh.median() == f.real_drop_kmh_median[event]
 
 
 def test_finding_7_rows_from_the_straight_fits():

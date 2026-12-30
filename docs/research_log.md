@@ -5919,3 +5919,14 @@ The lap was 0.011 s slower and lost 0.24 km/h more. The script now searches in t
 This shows that the job runs and repeats its own numbers. It says nothing about whether either forecast will be right in 2027.
 
 **Rehearsed again on the final code** (run 52567017495, branch rehearse-2, commit 626dd74): all four numbers repeat, 25.11 and 0.86 km/h for the registered forecast, 5.88 and 0.0 for the second, and every lap with the 2027 car solves. The slower race took 43 minutes.
+
+## 2026-12-30: the open dataset's text corrected, and the three later races added
+
+Every number in `results/dataset` was recomputed from its laps before a new version goes to Kaggle; all agree. The text did not:
+
+- The title said "every race". The data covers 16 races of 23, now 19. The card names the four that are missing and why.
+- The card gave the lap filter as "within 7% of the race's median lap time". The code keeps laps up to 7% slower than **the driver's own** median and has no lower limit, and laps are re-cut at the slowest corner, so `lap_time_s` is not the official lap time.
+- Because there is no lower limit, 22 of 9,527 rows are too short to be whole laps (Mexico City 15, Dutch 5, China 1, Monaco 1). Without them no race's clip share moves by more than 0.001, and no median or verdict changes. The published rows stay as they are.
+- The card now says that the model's calls in `races.csv` were calculated after the races, that its speed losses are often too large, that they leave out the FIA's power-cut rule, and that Japan's comes from the short track.
+
+`late_laps.csv` is new: Mexico City, Las Vegas and Abu Dhabi, 1,509 laps, same measurement. `races.csv`, `laps.csv`, `teams.csv` and `forecasts.csv` are unchanged. No finding changes.

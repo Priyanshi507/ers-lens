@@ -1,0 +1,1510 @@
+event,date,driver,team,team_name,maker,lap,lap_time_s,top_speed_kmh,end_speed_kmh,flat_out_drop_kmh,clips
+Mexico City Grand Prix,2026-11-01,NOR,mclaren,McLaren,Mercedes,2,82.518,353.0,348.0,5.0,True
+Mexico City Grand Prix,2026-11-01,NOR,mclaren,McLaren,Mercedes,3,66.014,356.0,356.0,0.0,False
+Mexico City Grand Prix,2026-11-01,NOR,mclaren,McLaren,Mercedes,10,80.891,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,NOR,mclaren,McLaren,Mercedes,12,81.296,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,NOR,mclaren,McLaren,Mercedes,15,81.844,353.0,339.0,14.0,True
+Mexico City Grand Prix,2026-11-01,NOR,mclaren,McLaren,Mercedes,16,81.199,353.0,340.0,13.0,True
+Mexico City Grand Prix,2026-11-01,NOR,mclaren,McLaren,Mercedes,17,80.837,344.0,342.0,2.0,False
+Mexico City Grand Prix,2026-11-01,NOR,mclaren,McLaren,Mercedes,18,81.422,352.0,328.0,24.0,True
+Mexico City Grand Prix,2026-11-01,NOR,mclaren,McLaren,Mercedes,20,81.287,352.0,331.0,21.0,True
+Mexico City Grand Prix,2026-11-01,NOR,mclaren,McLaren,Mercedes,21,81.722,352.0,340.0,12.0,True
+Mexico City Grand Prix,2026-11-01,NOR,mclaren,McLaren,Mercedes,23,81.192,352.0,334.0,18.0,True
+Mexico City Grand Prix,2026-11-01,NOR,mclaren,McLaren,Mercedes,27,81.256,352.0,336.0,16.0,True
+Mexico City Grand Prix,2026-11-01,NOR,mclaren,McLaren,Mercedes,28,81.327,351.0,328.0,23.0,True
+Mexico City Grand Prix,2026-11-01,NOR,mclaren,McLaren,Mercedes,29,81.361,352.0,329.0,23.0,True
+Mexico City Grand Prix,2026-11-01,NOR,mclaren,McLaren,Mercedes,32,81.645,351.0,338.0,13.0,True
+Mexico City Grand Prix,2026-11-01,NOR,mclaren,McLaren,Mercedes,35,81.209,341.0,327.0,14.0,True
+Mexico City Grand Prix,2026-11-01,NOR,mclaren,McLaren,Mercedes,36,81.154,341.0,328.0,13.0,True
+Mexico City Grand Prix,2026-11-01,NOR,mclaren,McLaren,Mercedes,37,81.355,341.0,331.0,10.0,True
+Mexico City Grand Prix,2026-11-01,NOR,mclaren,McLaren,Mercedes,41,80.871,341.0,337.0,4.0,True
+Mexico City Grand Prix,2026-11-01,NOR,mclaren,McLaren,Mercedes,47,83.366,354.0,354.0,0.0,False
+Mexico City Grand Prix,2026-11-01,NOR,mclaren,McLaren,Mercedes,49,79.316,355.0,353.0,2.0,False
+Mexico City Grand Prix,2026-11-01,NOR,mclaren,McLaren,Mercedes,50,80.259,355.0,348.0,7.0,True
+Mexico City Grand Prix,2026-11-01,NOR,mclaren,McLaren,Mercedes,51,80.064,355.0,350.0,5.0,True
+Mexico City Grand Prix,2026-11-01,NOR,mclaren,McLaren,Mercedes,52,80.348,351.0,351.0,0.0,False
+Mexico City Grand Prix,2026-11-01,NOR,mclaren,McLaren,Mercedes,53,80.295,350.0,348.0,2.0,False
+Mexico City Grand Prix,2026-11-01,NOR,mclaren,McLaren,Mercedes,62,82.434,348.0,348.0,0.0,False
+Mexico City Grand Prix,2026-11-01,NOR,mclaren,McLaren,Mercedes,63,79.583,354.0,353.0,1.0,False
+Mexico City Grand Prix,2026-11-01,NOR,mclaren,McLaren,Mercedes,64,79.844,353.0,347.0,6.0,True
+Mexico City Grand Prix,2026-11-01,NOR,mclaren,McLaren,Mercedes,66,80.253,354.0,354.0,0.0,False
+Mexico City Grand Prix,2026-11-01,NOR,mclaren,McLaren,Mercedes,69,80.324,355.0,350.0,5.0,True
+Mexico City Grand Prix,2026-11-01,NOR,mclaren,McLaren,Mercedes,70,81.842,354.0,346.0,8.0,True
+Mexico City Grand Prix,2026-11-01,VER,red_bull,Red Bull,Red Bull Ford,3,71.81,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,VER,red_bull,Red Bull,Red Bull Ford,5,82.841,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,VER,red_bull,Red Bull,Red Bull Ford,8,82.04,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,VER,red_bull,Red Bull,Red Bull Ford,10,80.779,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,VER,red_bull,Red Bull,Red Bull Ford,16,81.903,342.0,340.0,2.0,False
+Mexico City Grand Prix,2026-11-01,VER,red_bull,Red Bull,Red Bull Ford,17,80.884,342.0,337.0,5.0,True
+Mexico City Grand Prix,2026-11-01,VER,red_bull,Red Bull,Red Bull Ford,18,80.961,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,VER,red_bull,Red Bull,Red Bull Ford,19,80.873,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,VER,red_bull,Red Bull,Red Bull Ford,20,81.302,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,VER,red_bull,Red Bull,Red Bull Ford,29,80.602,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,VER,red_bull,Red Bull,Red Bull Ford,31,79.964,341.0,339.0,2.0,False
+Mexico City Grand Prix,2026-11-01,VER,red_bull,Red Bull,Red Bull Ford,35,80.266,342.0,340.0,2.0,False
+Mexico City Grand Prix,2026-11-01,VER,red_bull,Red Bull,Red Bull Ford,36,81.389,337.0,334.0,3.0,True
+Mexico City Grand Prix,2026-11-01,VER,red_bull,Red Bull,Red Bull Ford,37,80.593,342.0,339.0,3.0,True
+Mexico City Grand Prix,2026-11-01,VER,red_bull,Red Bull,Red Bull Ford,38,80.718,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,VER,red_bull,Red Bull,Red Bull Ford,39,80.038,341.0,335.0,6.0,True
+Mexico City Grand Prix,2026-11-01,VER,red_bull,Red Bull,Red Bull Ford,40,80.489,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,VER,red_bull,Red Bull,Red Bull Ford,42,80.539,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,VER,red_bull,Red Bull,Red Bull Ford,50,80.097,341.0,334.0,7.0,True
+Mexico City Grand Prix,2026-11-01,VER,red_bull,Red Bull,Red Bull Ford,51,79.608,341.0,337.0,4.0,True
+Mexico City Grand Prix,2026-11-01,VER,red_bull,Red Bull,Red Bull Ford,52,79.18,342.0,340.0,2.0,False
+Mexico City Grand Prix,2026-11-01,VER,red_bull,Red Bull,Red Bull Ford,54,80.205,342.0,337.0,5.0,True
+Mexico City Grand Prix,2026-11-01,VER,red_bull,Red Bull,Red Bull Ford,62,80.185,341.0,340.0,1.0,False
+Mexico City Grand Prix,2026-11-01,VER,red_bull,Red Bull,Red Bull Ford,63,79.798,341.0,335.0,6.0,True
+Mexico City Grand Prix,2026-11-01,VER,red_bull,Red Bull,Red Bull Ford,64,80.237,341.0,341.0,0.0,False
+Mexico City Grand Prix,2026-11-01,VER,red_bull,Red Bull,Red Bull Ford,66,79.366,341.0,341.0,0.0,False
+Mexico City Grand Prix,2026-11-01,VER,red_bull,Red Bull,Red Bull Ford,68,79.115,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,2,82.677,350.0,344.0,6.0,True
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,3,63.778,352.0,348.0,4.0,True
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,8,83.506,353.0,350.0,3.0,True
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,9,82.092,352.0,349.0,3.0,True
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,11,81.485,353.0,352.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,12,82.924,353.0,353.0,0.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,13,82.244,343.0,341.0,2.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,15,82.37,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,16,81.815,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,17,83.344,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,19,82.598,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,20,82.279,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,21,83.023,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,22,81.741,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,23,83.698,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,24,82.069,343.0,341.0,2.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,26,82.568,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,27,82.224,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,29,82.713,343.0,341.0,2.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,30,82.391,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,31,82.007,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,32,83.546,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,33,82.396,343.0,341.0,2.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,40,80.949,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,42,80.981,352.0,352.0,0.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,47,82.774,353.0,351.0,2.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,49,80.026,353.0,353.0,0.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,50,80.838,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,51,80.821,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,52,80.895,345.0,343.0,2.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,54,81.866,352.0,352.0,0.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,56,81.326,353.0,352.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,57,80.925,352.0,352.0,0.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,63,81.997,354.0,353.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,64,81.272,353.0,353.0,0.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,65,80.936,354.0,353.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,66,81.067,353.0,353.0,0.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,67,81.303,353.0,352.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,68,81.042,353.0,353.0,0.0,False
+Mexico City Grand Prix,2026-11-01,BOR,audi,Audi,Audi,69,80.649,354.0,353.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HAD,red_bull,Red Bull,Red Bull Ford,2,83.546,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HAD,red_bull,Red Bull,Red Bull Ford,5,83.075,349.0,341.0,8.0,True
+Mexico City Grand Prix,2026-11-01,HAD,red_bull,Red Bull,Red Bull Ford,10,81.768,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HAD,red_bull,Red Bull,Red Bull Ford,13,81.581,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HAD,red_bull,Red Bull,Red Bull Ford,14,81.584,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HAD,red_bull,Red Bull,Red Bull Ford,15,81.513,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HAD,red_bull,Red Bull,Red Bull Ford,16,82.095,344.0,344.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HAD,red_bull,Red Bull,Red Bull Ford,18,82.949,357.0,355.0,2.0,False
+Mexico City Grand Prix,2026-11-01,HAD,red_bull,Red Bull,Red Bull Ford,19,81.867,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HAD,red_bull,Red Bull,Red Bull Ford,20,83.092,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HAD,red_bull,Red Bull,Red Bull Ford,21,81.85,345.0,344.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HAD,red_bull,Red Bull,Red Bull Ford,22,82.954,349.0,345.0,4.0,True
+Mexico City Grand Prix,2026-11-01,HAD,red_bull,Red Bull,Red Bull Ford,23,83.138,354.0,352.0,2.0,False
+Mexico City Grand Prix,2026-11-01,HAD,red_bull,Red Bull,Red Bull Ford,24,83.768,356.0,356.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HAD,red_bull,Red Bull,Red Bull Ford,25,82.051,354.0,354.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HAD,red_bull,Red Bull,Red Bull Ford,26,82.676,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HAD,red_bull,Red Bull,Red Bull Ford,28,82.123,350.0,344.0,6.0,True
+Mexico City Grand Prix,2026-11-01,HAD,red_bull,Red Bull,Red Bull Ford,29,80.722,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HAD,red_bull,Red Bull,Red Bull Ford,30,82.52,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HAD,red_bull,Red Bull,Red Bull Ford,32,81.159,341.0,341.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HAD,red_bull,Red Bull,Red Bull Ford,35,82.27,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HAD,red_bull,Red Bull,Red Bull Ford,39,81.501,343.0,341.0,2.0,False
+Mexico City Grand Prix,2026-11-01,HAD,red_bull,Red Bull,Red Bull Ford,49,80.285,362.0,362.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HAD,red_bull,Red Bull,Red Bull Ford,50,80.461,350.0,348.0,2.0,False
+Mexico City Grand Prix,2026-11-01,HAD,red_bull,Red Bull,Red Bull Ford,56,80.238,344.0,344.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HAD,red_bull,Red Bull,Red Bull Ford,63,80.945,355.0,354.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HAD,red_bull,Red Bull,Red Bull Ford,64,81.441,354.0,349.0,5.0,True
+Mexico City Grand Prix,2026-11-01,HAD,red_bull,Red Bull,Red Bull Ford,65,81.464,354.0,352.0,2.0,False
+Mexico City Grand Prix,2026-11-01,HAD,red_bull,Red Bull,Red Bull Ford,66,80.968,355.0,354.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HAD,red_bull,Red Bull,Red Bull Ford,67,81.444,355.0,354.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HAD,red_bull,Red Bull,Red Bull Ford,68,81.02,357.0,357.0,0.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,2,82.634,354.0,353.0,1.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,3,62.72,356.0,354.0,2.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,8,82.188,355.0,354.0,1.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,9,81.64,354.0,353.0,1.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,11,82.167,355.0,355.0,0.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,12,82.467,357.0,357.0,0.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,13,82.681,354.0,353.0,1.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,20,80.43,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,21,82.374,344.0,342.0,2.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,22,80.578,358.0,352.0,6.0,True
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,23,82.226,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,24,83.161,345.0,344.0,1.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,25,83.476,356.0,356.0,0.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,26,81.826,360.0,359.0,1.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,28,82.551,358.0,352.0,6.0,True
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,29,81.621,353.0,353.0,0.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,30,81.706,353.0,353.0,0.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,32,82.729,344.0,344.0,0.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,35,82.173,344.0,344.0,0.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,36,83.0,344.0,344.0,0.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,37,82.782,347.0,347.0,0.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,38,81.781,344.0,344.0,0.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,39,82.453,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,40,82.606,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,42,82.475,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,47,83.543,360.0,360.0,0.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,49,80.186,355.0,354.0,1.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,50,81.723,354.0,353.0,1.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,51,80.882,355.0,355.0,0.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,52,80.582,356.0,356.0,0.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,55,80.919,356.0,356.0,0.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,64,81.713,355.0,354.0,1.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,66,81.272,354.0,353.0,1.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,67,80.977,355.0,354.0,1.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,68,81.022,354.0,354.0,0.0,False
+Mexico City Grand Prix,2026-11-01,GAS,alpine,Alpine F1 Team,Mercedes,69,80.16,354.0,353.0,1.0,False
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,2,82.747,354.0,353.0,1.0,False
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,3,61.2,352.0,351.0,1.0,False
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,4,75.631,352.0,352.0,0.0,False
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,8,83.696,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,9,82.87,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,10,82.564,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,11,83.535,341.0,341.0,0.0,False
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,12,81.987,341.0,341.0,0.0,False
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,13,82.838,341.0,341.0,0.0,False
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,16,83.183,341.0,338.0,3.0,True
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,18,82.523,340.0,339.0,1.0,False
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,19,83.667,340.0,339.0,1.0,False
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,20,83.348,341.0,339.0,2.0,False
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,21,82.846,341.0,338.0,3.0,True
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,22,83.32,340.0,339.0,1.0,False
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,23,84.066,340.0,335.0,5.0,True
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,25,83.337,340.0,336.0,4.0,True
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,26,83.45,340.0,338.0,2.0,False
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,28,79.528,344.0,344.0,0.0,False
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,34,85.152,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,36,83.011,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,40,81.469,341.0,341.0,0.0,False
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,47,84.549,354.0,353.0,1.0,False
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,49,80.866,353.0,353.0,0.0,False
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,51,80.752,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,55,82.649,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,56,81.457,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,64,81.725,351.0,349.0,2.0,False
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,65,81.322,352.0,347.0,5.0,True
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,66,83.166,351.0,349.0,2.0,False
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,67,81.107,351.0,349.0,2.0,False
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,68,80.774,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,69,81.154,351.0,350.0,1.0,False
+Mexico City Grand Prix,2026-11-01,PER,cadillac,Cadillac F1 Team,Ferrari,70,80.447,342.0,340.0,2.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,2,81.186,352.0,352.0,0.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,3,70.074,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,5,83.879,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,8,82.487,353.0,353.0,0.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,10,81.302,351.0,348.0,3.0,True
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,12,82.149,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,15,80.839,344.0,344.0,0.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,16,81.429,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,17,81.381,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,18,80.766,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,20,80.472,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,23,81.529,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,27,81.114,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,28,81.064,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,29,80.988,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,30,80.418,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,33,80.573,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,34,81.59,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,35,80.401,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,36,81.334,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,37,80.722,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,40,81.757,343.0,341.0,2.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,41,81.21,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,47,81.418,357.0,356.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,49,79.272,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,50,80.069,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,51,79.456,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,52,79.179,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,56,80.538,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,62,82.042,344.0,341.0,3.0,True
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,63,79.158,353.0,352.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,64,79.031,352.0,352.0,0.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,66,79.318,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,68,80.368,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ANT,mercedes,Mercedes,Mercedes,69,78.73,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,2,80.794,338.0,336.0,2.0,False
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,3,73.766,339.0,336.0,3.0,True
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,5,82.081,338.0,334.0,4.0,True
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,8,81.316,338.0,333.0,5.0,True
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,10,81.233,339.0,337.0,2.0,False
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,16,80.947,339.0,335.0,4.0,True
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,18,80.437,340.0,336.0,4.0,True
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,19,80.481,340.0,336.0,4.0,True
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,20,81.881,340.0,336.0,4.0,True
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,21,80.4,340.0,337.0,3.0,True
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,23,81.13,340.0,337.0,3.0,True
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,24,81.113,340.0,337.0,3.0,True
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,25,82.102,341.0,340.0,1.0,False
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,29,79.748,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,31,80.595,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,34,80.658,343.0,341.0,2.0,False
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,35,80.794,351.0,349.0,2.0,False
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,36,80.409,343.0,341.0,2.0,False
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,37,80.026,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,39,81.456,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,40,80.837,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,42,80.791,343.0,341.0,2.0,False
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,47,82.271,351.0,345.0,6.0,True
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,49,79.578,342.0,340.0,2.0,False
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,50,80.249,342.0,336.0,6.0,True
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,51,79.51,342.0,336.0,6.0,True
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,52,79.683,342.0,339.0,3.0,True
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,62,82.629,346.0,345.0,1.0,False
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,63,79.316,351.0,343.0,8.0,True
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,64,79.751,343.0,335.0,8.0,True
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,66,80.531,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,69,80.579,341.0,339.0,2.0,False
+Mexico City Grand Prix,2026-11-01,LEC,ferrari,Ferrari,Ferrari,70,81.368,341.0,337.0,4.0,True
+Mexico City Grand Prix,2026-11-01,ALB,williams,Williams,Mercedes,4,75.886,354.0,354.0,0.0,False
+Mexico City Grand Prix,2026-11-01,ALB,williams,Williams,Mercedes,8,84.221,345.0,344.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ALB,williams,Williams,Mercedes,9,82.51,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ALB,williams,Williams,Mercedes,10,82.204,345.0,345.0,0.0,False
+Mexico City Grand Prix,2026-11-01,ALB,williams,Williams,Mercedes,11,83.789,344.0,344.0,0.0,False
+Mexico City Grand Prix,2026-11-01,ALB,williams,Williams,Mercedes,12,81.985,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ALB,williams,Williams,Mercedes,13,82.767,344.0,344.0,0.0,False
+Mexico City Grand Prix,2026-11-01,ALB,williams,Williams,Mercedes,14,83.38,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ALB,williams,Williams,Mercedes,22,82.275,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ALB,williams,Williams,Mercedes,23,82.449,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ALB,williams,Williams,Mercedes,24,81.739,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ALB,williams,Williams,Mercedes,25,82.95,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ALB,williams,Williams,Mercedes,27,82.016,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,ALB,williams,Williams,Mercedes,28,83.346,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ALB,williams,Williams,Mercedes,29,82.275,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,ALB,williams,Williams,Mercedes,30,81.677,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ALB,williams,Williams,Mercedes,31,82.932,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,ALB,williams,Williams,Mercedes,33,82.129,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,ALB,williams,Williams,Mercedes,36,82.458,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ALB,williams,Williams,Mercedes,39,83.232,343.0,341.0,2.0,False
+Mexico City Grand Prix,2026-11-01,ALB,williams,Williams,Mercedes,49,80.965,345.0,344.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ALB,williams,Williams,Mercedes,50,80.714,345.0,344.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ALB,williams,Williams,Mercedes,56,81.109,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ALB,williams,Williams,Mercedes,57,81.294,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ALB,williams,Williams,Mercedes,63,81.833,355.0,354.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ALB,williams,Williams,Mercedes,64,81.348,353.0,352.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ALB,williams,Williams,Mercedes,65,81.409,354.0,352.0,2.0,False
+Mexico City Grand Prix,2026-11-01,ALB,williams,Williams,Mercedes,66,80.466,353.0,351.0,2.0,False
+Mexico City Grand Prix,2026-11-01,ALB,williams,Williams,Mercedes,68,81.435,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,ALB,williams,Williams,Mercedes,70,80.882,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,2,82.815,353.0,352.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,3,63.895,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,9,82.499,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,11,80.533,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,12,82.914,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,13,81.292,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,15,82.747,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,16,82.3,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,17,82.229,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,19,81.616,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,21,81.819,341.0,336.0,5.0,True
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,22,82.981,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,23,82.498,342.0,340.0,2.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,24,82.702,341.0,340.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,26,82.392,341.0,341.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,27,82.036,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,28,84.092,341.0,340.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,29,81.377,342.0,340.0,2.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,36,81.901,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,37,82.311,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,38,82.796,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,39,81.359,342.0,340.0,2.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,40,83.303,341.0,339.0,2.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,41,80.845,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,42,82.191,342.0,340.0,2.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,49,81.61,352.0,352.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,50,80.359,350.0,349.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,51,82.072,350.0,349.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,55,81.401,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,56,81.148,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,63,81.74,354.0,353.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,64,81.795,351.0,347.0,4.0,True
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,65,81.953,350.0,348.0,2.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,66,83.017,350.0,346.0,4.0,True
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,67,80.627,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,68,81.976,354.0,349.0,5.0,True
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,69,80.798,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HUL,audi,Audi,Audi,70,81.336,350.0,348.0,2.0,False
+Mexico City Grand Prix,2026-11-01,LAW,rb,RB F1 Team,Red Bull Ford,2,82.971,361.0,354.0,7.0,True
+Mexico City Grand Prix,2026-11-01,LAW,rb,RB F1 Team,Red Bull Ford,8,84.01,355.0,352.0,3.0,True
+Mexico City Grand Prix,2026-11-01,LAW,rb,RB F1 Team,Red Bull Ford,9,82.679,349.0,347.0,2.0,False
+Mexico City Grand Prix,2026-11-01,LAW,rb,RB F1 Team,Red Bull Ford,13,81.473,339.0,332.0,7.0,True
+Mexico City Grand Prix,2026-11-01,LAW,rb,RB F1 Team,Red Bull Ford,14,81.107,341.0,337.0,4.0,True
+Mexico City Grand Prix,2026-11-01,LAW,rb,RB F1 Team,Red Bull Ford,17,82.924,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,LAW,rb,RB F1 Team,Red Bull Ford,22,82.039,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,LAW,rb,RB F1 Team,Red Bull Ford,23,81.876,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,LAW,rb,RB F1 Team,Red Bull Ford,25,81.26,342.0,340.0,2.0,False
+Mexico City Grand Prix,2026-11-01,LAW,rb,RB F1 Team,Red Bull Ford,26,82.013,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,LAW,rb,RB F1 Team,Red Bull Ford,27,82.268,344.0,344.0,0.0,False
+Mexico City Grand Prix,2026-11-01,LAW,rb,RB F1 Team,Red Bull Ford,28,83.821,353.0,348.0,5.0,True
+Mexico City Grand Prix,2026-11-01,LAW,rb,RB F1 Team,Red Bull Ford,29,83.61,353.0,351.0,2.0,False
+Mexico City Grand Prix,2026-11-01,LAW,rb,RB F1 Team,Red Bull Ford,32,82.645,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,LAW,rb,RB F1 Team,Red Bull Ford,33,81.365,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,LAW,rb,RB F1 Team,Red Bull Ford,36,82.771,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,LAW,rb,RB F1 Team,Red Bull Ford,37,81.33,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,LAW,rb,RB F1 Team,Red Bull Ford,38,82.504,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,LAW,rb,RB F1 Team,Red Bull Ford,39,82.188,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,LAW,rb,RB F1 Team,Red Bull Ford,40,82.695,344.0,344.0,0.0,False
+Mexico City Grand Prix,2026-11-01,LAW,rb,RB F1 Team,Red Bull Ford,47,83.846,356.0,356.0,0.0,False
+Mexico City Grand Prix,2026-11-01,LAW,rb,RB F1 Team,Red Bull Ford,49,80.996,354.0,351.0,3.0,True
+Mexico City Grand Prix,2026-11-01,LAW,rb,RB F1 Team,Red Bull Ford,50,80.662,355.0,354.0,1.0,False
+Mexico City Grand Prix,2026-11-01,LAW,rb,RB F1 Team,Red Bull Ford,51,80.214,352.0,352.0,0.0,False
+Mexico City Grand Prix,2026-11-01,LAW,rb,RB F1 Team,Red Bull Ford,55,80.767,349.0,345.0,4.0,True
+Mexico City Grand Prix,2026-11-01,LAW,rb,RB F1 Team,Red Bull Ford,56,81.512,352.0,352.0,0.0,False
+Mexico City Grand Prix,2026-11-01,LAW,rb,RB F1 Team,Red Bull Ford,57,80.183,352.0,350.0,2.0,False
+Mexico City Grand Prix,2026-11-01,LAW,rb,RB F1 Team,Red Bull Ford,62,84.092,359.0,359.0,0.0,False
+Mexico City Grand Prix,2026-11-01,LAW,rb,RB F1 Team,Red Bull Ford,63,80.322,353.0,353.0,0.0,False
+Mexico City Grand Prix,2026-11-01,LAW,rb,RB F1 Team,Red Bull Ford,64,81.126,358.0,358.0,0.0,False
+Mexico City Grand Prix,2026-11-01,LAW,rb,RB F1 Team,Red Bull Ford,67,80.649,353.0,350.0,3.0,True
+Mexico City Grand Prix,2026-11-01,LAW,rb,RB F1 Team,Red Bull Ford,69,80.948,354.0,352.0,2.0,False
+Mexico City Grand Prix,2026-11-01,LIN,rb,RB F1 Team,Red Bull Ford,2,82.124,344.0,344.0,0.0,False
+Mexico City Grand Prix,2026-11-01,LIN,rb,RB F1 Team,Red Bull Ford,3,67.238,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,LIN,rb,RB F1 Team,Red Bull Ford,9,81.705,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,LIN,rb,RB F1 Team,Red Bull Ford,10,81.903,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,LIN,rb,RB F1 Team,Red Bull Ford,11,82.975,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,LIN,rb,RB F1 Team,Red Bull Ford,13,81.811,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,LIN,rb,RB F1 Team,Red Bull Ford,14,81.735,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,LIN,rb,RB F1 Team,Red Bull Ford,15,81.697,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,LIN,rb,RB F1 Team,Red Bull Ford,16,82.096,342.0,338.0,4.0,True
+Mexico City Grand Prix,2026-11-01,LIN,rb,RB F1 Team,Red Bull Ford,17,82.107,342.0,340.0,2.0,False
+Mexico City Grand Prix,2026-11-01,LIN,rb,RB F1 Team,Red Bull Ford,22,82.414,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,LIN,rb,RB F1 Team,Red Bull Ford,24,82.351,341.0,337.0,4.0,True
+Mexico City Grand Prix,2026-11-01,LIN,rb,RB F1 Team,Red Bull Ford,25,82.97,341.0,340.0,1.0,False
+Mexico City Grand Prix,2026-11-01,LIN,rb,RB F1 Team,Red Bull Ford,28,81.371,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,LIN,rb,RB F1 Team,Red Bull Ford,29,82.448,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,LIN,rb,RB F1 Team,Red Bull Ford,30,82.224,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,LIN,rb,RB F1 Team,Red Bull Ford,32,82.687,341.0,336.0,5.0,True
+Mexico City Grand Prix,2026-11-01,LIN,rb,RB F1 Team,Red Bull Ford,33,82.297,341.0,341.0,0.0,False
+Mexico City Grand Prix,2026-11-01,LIN,rb,RB F1 Team,Red Bull Ford,39,81.259,341.0,340.0,1.0,False
+Mexico City Grand Prix,2026-11-01,LIN,rb,RB F1 Team,Red Bull Ford,47,83.365,354.0,354.0,0.0,False
+Mexico City Grand Prix,2026-11-01,LIN,rb,RB F1 Team,Red Bull Ford,49,80.247,344.0,344.0,0.0,False
+Mexico City Grand Prix,2026-11-01,LIN,rb,RB F1 Team,Red Bull Ford,50,79.73,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,LIN,rb,RB F1 Team,Red Bull Ford,52,80.387,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,2,83.122,355.0,354.0,1.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,3,66.74,354.0,353.0,1.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,9,81.765,345.0,343.0,2.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,11,82.647,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,12,81.266,344.0,344.0,0.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,13,81.955,345.0,344.0,1.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,14,82.384,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,15,82.15,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,16,82.095,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,17,81.708,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,19,81.973,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,21,82.698,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,22,82.22,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,23,82.78,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,24,82.515,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,28,82.825,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,29,82.969,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,30,81.854,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,31,83.057,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,32,81.597,344.0,344.0,0.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,36,81.79,345.0,345.0,0.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,38,80.426,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,39,82.075,344.0,344.0,0.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,42,81.256,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,49,80.438,355.0,354.0,1.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,50,80.745,354.0,353.0,1.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,51,81.076,345.0,345.0,0.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,52,80.513,345.0,345.0,0.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,55,80.055,344.0,344.0,0.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,57,80.459,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,62,83.494,348.0,348.0,0.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,63,81.689,354.0,353.0,1.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,66,81.341,353.0,353.0,0.0,False
+Mexico City Grand Prix,2026-11-01,COL,alpine,Alpine F1 Team,Mercedes,69,80.9,354.0,354.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HAM,ferrari,Ferrari,Ferrari,2,80.886,352.0,343.0,9.0,True
+Mexico City Grand Prix,2026-11-01,HAM,ferrari,Ferrari,Ferrari,3,71.37,352.0,352.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HAM,ferrari,Ferrari,Ferrari,5,82.881,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HAM,ferrari,Ferrari,Ferrari,8,81.812,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HAM,ferrari,Ferrari,Ferrari,10,81.238,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HAM,ferrari,Ferrari,Ferrari,12,80.586,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HAM,ferrari,Ferrari,Ferrari,15,81.283,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HAM,ferrari,Ferrari,Ferrari,16,81.404,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HAM,ferrari,Ferrari,Ferrari,17,81.354,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HAM,ferrari,Ferrari,Ferrari,18,80.811,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HAM,ferrari,Ferrari,Ferrari,19,80.855,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HAM,ferrari,Ferrari,Ferrari,20,80.276,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HAM,ferrari,Ferrari,Ferrari,23,81.128,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HAM,ferrari,Ferrari,Ferrari,26,82.078,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HAM,ferrari,Ferrari,Ferrari,30,79.992,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HAM,ferrari,Ferrari,Ferrari,31,80.229,341.0,341.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HAM,ferrari,Ferrari,Ferrari,34,81.182,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HAM,ferrari,Ferrari,Ferrari,35,80.182,344.0,344.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HAM,ferrari,Ferrari,Ferrari,36,81.309,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HAM,ferrari,Ferrari,Ferrari,37,80.246,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HAM,ferrari,Ferrari,Ferrari,42,80.545,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HAM,ferrari,Ferrari,Ferrari,47,80.807,352.0,351.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HAM,ferrari,Ferrari,Ferrari,50,80.346,352.0,351.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HAM,ferrari,Ferrari,Ferrari,51,79.93,340.0,340.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HAM,ferrari,Ferrari,Ferrari,52,78.89,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HAM,ferrari,Ferrari,Ferrari,54,79.14,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HAM,ferrari,Ferrari,Ferrari,56,80.264,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HAM,ferrari,Ferrari,Ferrari,62,81.128,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HAM,ferrari,Ferrari,Ferrari,63,79.808,352.0,349.0,3.0,True
+Mexico City Grand Prix,2026-11-01,HAM,ferrari,Ferrari,Ferrari,66,78.959,353.0,351.0,2.0,False
+Mexico City Grand Prix,2026-11-01,HAM,ferrari,Ferrari,Ferrari,68,80.181,352.0,351.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HAM,ferrari,Ferrari,Ferrari,69,78.596,351.0,348.0,3.0,True
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,2,82.524,354.0,353.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,5,82.847,344.0,344.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,9,82.178,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,10,82.945,353.0,350.0,3.0,True
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,12,82.855,354.0,352.0,2.0,False
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,13,83.186,354.0,354.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,14,83.509,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,16,84.093,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,18,85.121,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,19,82.617,343.0,341.0,2.0,False
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,20,82.796,343.0,339.0,4.0,True
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,21,83.081,342.0,339.0,3.0,True
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,22,84.135,341.0,339.0,2.0,False
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,23,82.797,342.0,340.0,2.0,False
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,24,85.001,342.0,339.0,3.0,True
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,25,83.231,351.0,344.0,7.0,True
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,27,82.361,342.0,340.0,2.0,False
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,28,82.611,342.0,339.0,3.0,True
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,29,82.826,342.0,340.0,2.0,False
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,30,83.265,342.0,338.0,4.0,True
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,31,82.747,342.0,340.0,2.0,False
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,32,83.161,342.0,340.0,2.0,False
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,33,82.433,342.0,340.0,2.0,False
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,41,81.74,354.0,354.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,49,80.604,355.0,354.0,1.0,False
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,50,82.061,354.0,351.0,3.0,True
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,53,82.272,355.0,353.0,2.0,False
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,55,83.138,358.0,358.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,56,81.837,355.0,351.0,4.0,True
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,63,81.634,356.0,356.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,64,81.26,360.0,360.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,65,81.977,354.0,350.0,4.0,True
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,66,80.439,357.0,349.0,8.0,True
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,67,80.497,344.0,344.0,0.0,False
+Mexico City Grand Prix,2026-11-01,HIR,haas,Haas F1 Team,Ferrari,69,80.857,357.0,350.0,7.0,True
+Mexico City Grand Prix,2026-11-01,SAI,williams,Williams,Mercedes,2,82.869,355.0,355.0,0.0,False
+Mexico City Grand Prix,2026-11-01,SAI,williams,Williams,Mercedes,4,72.477,353.0,350.0,3.0,True
+Mexico City Grand Prix,2026-11-01,SAI,williams,Williams,Mercedes,8,83.865,354.0,353.0,1.0,False
+Mexico City Grand Prix,2026-11-01,SAI,williams,Williams,Mercedes,9,82.766,354.0,354.0,0.0,False
+Mexico City Grand Prix,2026-11-01,SAI,williams,Williams,Mercedes,11,83.097,353.0,353.0,0.0,False
+Mexico City Grand Prix,2026-11-01,SAI,williams,Williams,Mercedes,13,83.337,344.0,344.0,0.0,False
+Mexico City Grand Prix,2026-11-01,SAI,williams,Williams,Mercedes,20,83.293,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,SAI,williams,Williams,Mercedes,21,81.61,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,SAI,williams,Williams,Mercedes,22,83.861,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,SAI,williams,Williams,Mercedes,23,82.662,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,SAI,williams,Williams,Mercedes,24,83.761,343.0,341.0,2.0,False
+Mexico City Grand Prix,2026-11-01,SAI,williams,Williams,Mercedes,26,83.845,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,SAI,williams,Williams,Mercedes,27,83.096,344.0,344.0,0.0,False
+Mexico City Grand Prix,2026-11-01,SAI,williams,Williams,Mercedes,28,83.677,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,SAI,williams,Williams,Mercedes,29,83.718,354.0,354.0,0.0,False
+Mexico City Grand Prix,2026-11-01,SAI,williams,Williams,Mercedes,30,84.099,353.0,352.0,1.0,False
+Mexico City Grand Prix,2026-11-01,SAI,williams,Williams,Mercedes,31,82.318,344.0,344.0,0.0,False
+Mexico City Grand Prix,2026-11-01,SAI,williams,Williams,Mercedes,41,81.935,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,SAI,williams,Williams,Mercedes,53,83.118,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,SAI,williams,Williams,Mercedes,55,82.505,355.0,353.0,2.0,False
+Mexico City Grand Prix,2026-11-01,SAI,williams,Williams,Mercedes,56,82.165,344.0,344.0,0.0,False
+Mexico City Grand Prix,2026-11-01,SAI,williams,Williams,Mercedes,64,81.638,354.0,353.0,1.0,False
+Mexico City Grand Prix,2026-11-01,SAI,williams,Williams,Mercedes,65,81.299,345.0,344.0,1.0,False
+Mexico City Grand Prix,2026-11-01,SAI,williams,Williams,Mercedes,66,83.094,344.0,340.0,4.0,True
+Mexico City Grand Prix,2026-11-01,SAI,williams,Williams,Mercedes,68,81.573,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,SAI,williams,Williams,Mercedes,69,81.713,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,SAI,williams,Williams,Mercedes,70,81.071,345.0,344.0,1.0,False
+Mexico City Grand Prix,2026-11-01,RUS,mercedes,Mercedes,Mercedes,2,81.82,352.0,352.0,0.0,False
+Mexico City Grand Prix,2026-11-01,RUS,mercedes,Mercedes,Mercedes,3,69.045,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,RUS,mercedes,Mercedes,Mercedes,5,84.68,341.0,340.0,1.0,False
+Mexico City Grand Prix,2026-11-01,RUS,mercedes,Mercedes,Mercedes,9,80.347,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,RUS,mercedes,Mercedes,Mercedes,10,80.787,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,RUS,mercedes,Mercedes,Mercedes,12,81.124,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,RUS,mercedes,Mercedes,Mercedes,15,81.528,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,RUS,mercedes,Mercedes,Mercedes,16,81.001,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,RUS,mercedes,Mercedes,Mercedes,17,80.64,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,RUS,mercedes,Mercedes,Mercedes,18,81.428,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,RUS,mercedes,Mercedes,Mercedes,20,81.097,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,RUS,mercedes,Mercedes,Mercedes,23,80.597,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,RUS,mercedes,Mercedes,Mercedes,27,81.404,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,RUS,mercedes,Mercedes,Mercedes,29,81.186,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,RUS,mercedes,Mercedes,Mercedes,35,80.113,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,RUS,mercedes,Mercedes,Mercedes,36,80.443,341.0,340.0,1.0,False
+Mexico City Grand Prix,2026-11-01,RUS,mercedes,Mercedes,Mercedes,38,80.684,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,RUS,mercedes,Mercedes,Mercedes,39,80.719,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,RUS,mercedes,Mercedes,Mercedes,40,81.051,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,RUS,mercedes,Mercedes,Mercedes,41,80.912,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,RUS,mercedes,Mercedes,Mercedes,42,80.609,344.0,342.0,2.0,False
+Mexico City Grand Prix,2026-11-01,RUS,mercedes,Mercedes,Mercedes,47,83.052,355.0,354.0,1.0,False
+Mexico City Grand Prix,2026-11-01,RUS,mercedes,Mercedes,Mercedes,49,79.86,351.0,350.0,1.0,False
+Mexico City Grand Prix,2026-11-01,RUS,mercedes,Mercedes,Mercedes,50,79.902,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,RUS,mercedes,Mercedes,Mercedes,51,79.841,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,RUS,mercedes,Mercedes,Mercedes,52,79.785,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,RUS,mercedes,Mercedes,Mercedes,55,80.493,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,RUS,mercedes,Mercedes,Mercedes,62,82.784,347.0,346.0,1.0,False
+Mexico City Grand Prix,2026-11-01,RUS,mercedes,Mercedes,Mercedes,63,80.054,354.0,353.0,1.0,False
+Mexico City Grand Prix,2026-11-01,RUS,mercedes,Mercedes,Mercedes,64,79.691,352.0,351.0,1.0,False
+Mexico City Grand Prix,2026-11-01,RUS,mercedes,Mercedes,Mercedes,66,80.109,353.0,352.0,1.0,False
+Mexico City Grand Prix,2026-11-01,RUS,mercedes,Mercedes,Mercedes,70,81.133,353.0,343.0,10.0,True
+Mexico City Grand Prix,2026-11-01,BOT,cadillac,Cadillac F1 Team,Ferrari,2,82.669,354.0,353.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BOT,cadillac,Cadillac F1 Team,Ferrari,5,85.556,340.0,340.0,0.0,False
+Mexico City Grand Prix,2026-11-01,BOT,cadillac,Cadillac F1 Team,Ferrari,8,84.526,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BOT,cadillac,Cadillac F1 Team,Ferrari,10,83.633,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BOT,cadillac,Cadillac F1 Team,Ferrari,13,84.208,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,BOT,cadillac,Cadillac F1 Team,Ferrari,14,83.166,341.0,341.0,0.0,False
+Mexico City Grand Prix,2026-11-01,BOT,cadillac,Cadillac F1 Team,Ferrari,15,83.495,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BOT,cadillac,Cadillac F1 Team,Ferrari,16,83.397,341.0,341.0,0.0,False
+Mexico City Grand Prix,2026-11-01,BOT,cadillac,Cadillac F1 Team,Ferrari,17,84.552,341.0,341.0,0.0,False
+Mexico City Grand Prix,2026-11-01,BOT,cadillac,Cadillac F1 Team,Ferrari,18,87.302,352.0,351.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BOT,cadillac,Cadillac F1 Team,Ferrari,19,80.437,342.0,340.0,2.0,False
+Mexico City Grand Prix,2026-11-01,BOT,cadillac,Cadillac F1 Team,Ferrari,20,83.195,341.0,339.0,2.0,False
+Mexico City Grand Prix,2026-11-01,BOT,cadillac,Cadillac F1 Team,Ferrari,22,83.123,352.0,347.0,5.0,True
+Mexico City Grand Prix,2026-11-01,BOT,cadillac,Cadillac F1 Team,Ferrari,23,84.427,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BOT,cadillac,Cadillac F1 Team,Ferrari,24,83.515,341.0,340.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BOT,cadillac,Cadillac F1 Team,Ferrari,25,84.867,341.0,340.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BOT,cadillac,Cadillac F1 Team,Ferrari,26,83.734,349.0,343.0,6.0,True
+Mexico City Grand Prix,2026-11-01,BOT,cadillac,Cadillac F1 Team,Ferrari,27,84.115,340.0,338.0,2.0,False
+Mexico City Grand Prix,2026-11-01,BOT,cadillac,Cadillac F1 Team,Ferrari,32,82.382,341.0,341.0,0.0,False
+Mexico City Grand Prix,2026-11-01,BOT,cadillac,Cadillac F1 Team,Ferrari,34,83.105,340.0,337.0,3.0,True
+Mexico City Grand Prix,2026-11-01,BOT,cadillac,Cadillac F1 Team,Ferrari,35,84.342,339.0,338.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BOT,cadillac,Cadillac F1 Team,Ferrari,37,84.727,341.0,339.0,2.0,False
+Mexico City Grand Prix,2026-11-01,BOT,cadillac,Cadillac F1 Team,Ferrari,38,82.764,342.0,340.0,2.0,False
+Mexico City Grand Prix,2026-11-01,PIA,mclaren,McLaren,Mercedes,2,82.958,349.0,344.0,5.0,True
+Mexico City Grand Prix,2026-11-01,PIA,mclaren,McLaren,Mercedes,9,82.029,352.0,351.0,1.0,False
+Mexico City Grand Prix,2026-11-01,PIA,mclaren,McLaren,Mercedes,11,80.99,353.0,352.0,1.0,False
+Mexico City Grand Prix,2026-11-01,PIA,mclaren,McLaren,Mercedes,12,81.617,341.0,341.0,0.0,False
+Mexico City Grand Prix,2026-11-01,PIA,mclaren,McLaren,Mercedes,14,81.653,341.0,341.0,0.0,False
+Mexico City Grand Prix,2026-11-01,PIA,mclaren,McLaren,Mercedes,15,81.127,341.0,341.0,0.0,False
+Mexico City Grand Prix,2026-11-01,PIA,mclaren,McLaren,Mercedes,16,81.576,341.0,341.0,0.0,False
+Mexico City Grand Prix,2026-11-01,PIA,mclaren,McLaren,Mercedes,18,81.345,341.0,341.0,0.0,False
+Mexico City Grand Prix,2026-11-01,PIA,mclaren,McLaren,Mercedes,20,81.736,341.0,340.0,1.0,False
+Mexico City Grand Prix,2026-11-01,PIA,mclaren,McLaren,Mercedes,23,82.126,341.0,341.0,0.0,False
+Mexico City Grand Prix,2026-11-01,PIA,mclaren,McLaren,Mercedes,24,82.611,340.0,340.0,0.0,False
+Mexico City Grand Prix,2026-11-01,PIA,mclaren,McLaren,Mercedes,31,81.675,354.0,353.0,1.0,False
+Mexico City Grand Prix,2026-11-01,PIA,mclaren,McLaren,Mercedes,32,81.672,355.0,346.0,9.0,True
+Mexico City Grand Prix,2026-11-01,PIA,mclaren,McLaren,Mercedes,33,81.212,342.0,342.0,0.0,False
+Mexico City Grand Prix,2026-11-01,PIA,mclaren,McLaren,Mercedes,34,81.637,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,PIA,mclaren,McLaren,Mercedes,35,81.051,342.0,341.0,1.0,False
+Mexico City Grand Prix,2026-11-01,PIA,mclaren,McLaren,Mercedes,36,81.512,341.0,341.0,0.0,False
+Mexico City Grand Prix,2026-11-01,PIA,mclaren,McLaren,Mercedes,38,81.589,343.0,334.0,9.0,True
+Mexico City Grand Prix,2026-11-01,PIA,mclaren,McLaren,Mercedes,39,81.476,339.0,334.0,5.0,True
+Mexico City Grand Prix,2026-11-01,PIA,mclaren,McLaren,Mercedes,42,82.184,340.0,339.0,1.0,False
+Mexico City Grand Prix,2026-11-01,PIA,mclaren,McLaren,Mercedes,47,82.788,349.0,345.0,4.0,True
+Mexico City Grand Prix,2026-11-01,PIA,mclaren,McLaren,Mercedes,49,80.28,354.0,354.0,0.0,False
+Mexico City Grand Prix,2026-11-01,PIA,mclaren,McLaren,Mercedes,50,80.805,350.0,350.0,0.0,False
+Mexico City Grand Prix,2026-11-01,PIA,mclaren,McLaren,Mercedes,51,80.48,350.0,349.0,1.0,False
+Mexico City Grand Prix,2026-11-01,PIA,mclaren,McLaren,Mercedes,52,80.402,351.0,348.0,3.0,True
+Mexico City Grand Prix,2026-11-01,PIA,mclaren,McLaren,Mercedes,55,81.61,351.0,348.0,3.0,True
+Mexico City Grand Prix,2026-11-01,PIA,mclaren,McLaren,Mercedes,57,80.742,352.0,347.0,5.0,True
+Mexico City Grand Prix,2026-11-01,PIA,mclaren,McLaren,Mercedes,62,83.899,347.0,346.0,1.0,False
+Mexico City Grand Prix,2026-11-01,PIA,mclaren,McLaren,Mercedes,66,81.327,341.0,341.0,0.0,False
+Mexico City Grand Prix,2026-11-01,PIA,mclaren,McLaren,Mercedes,67,80.16,341.0,341.0,0.0,False
+Mexico City Grand Prix,2026-11-01,PIA,mclaren,McLaren,Mercedes,69,80.852,341.0,341.0,0.0,False
+Mexico City Grand Prix,2026-11-01,BEA,haas,Haas F1 Team,Ferrari,2,82.867,353.0,350.0,3.0,True
+Mexico City Grand Prix,2026-11-01,BEA,haas,Haas F1 Team,Ferrari,8,82.614,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,BEA,haas,Haas F1 Team,Ferrari,9,82.128,353.0,350.0,3.0,True
+Mexico City Grand Prix,2026-11-01,BEA,haas,Haas F1 Team,Ferrari,11,82.059,353.0,351.0,2.0,False
+Mexico City Grand Prix,2026-11-01,BEA,haas,Haas F1 Team,Ferrari,15,82.428,354.0,353.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BEA,haas,Haas F1 Team,Ferrari,16,82.358,354.0,352.0,2.0,False
+Mexico City Grand Prix,2026-11-01,BEA,haas,Haas F1 Team,Ferrari,17,82.625,354.0,354.0,0.0,False
+Mexico City Grand Prix,2026-11-01,BEA,haas,Haas F1 Team,Ferrari,20,82.097,343.0,343.0,0.0,False
+Mexico City Grand Prix,2026-11-01,BEA,haas,Haas F1 Team,Ferrari,21,82.729,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BEA,haas,Haas F1 Team,Ferrari,22,82.355,344.0,343.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BEA,haas,Haas F1 Team,Ferrari,23,82.139,353.0,349.0,4.0,True
+Mexico City Grand Prix,2026-11-01,BEA,haas,Haas F1 Team,Ferrari,24,82.785,352.0,349.0,3.0,True
+Mexico City Grand Prix,2026-11-01,BEA,haas,Haas F1 Team,Ferrari,26,82.677,353.0,353.0,0.0,False
+Mexico City Grand Prix,2026-11-01,BEA,haas,Haas F1 Team,Ferrari,27,82.425,353.0,352.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BEA,haas,Haas F1 Team,Ferrari,28,83.43,353.0,352.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BEA,haas,Haas F1 Team,Ferrari,29,81.729,353.0,352.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BEA,haas,Haas F1 Team,Ferrari,30,82.579,352.0,352.0,0.0,False
+Mexico City Grand Prix,2026-11-01,BEA,haas,Haas F1 Team,Ferrari,31,80.934,349.0,347.0,2.0,False
+Mexico City Grand Prix,2026-11-01,BEA,haas,Haas F1 Team,Ferrari,32,84.466,341.0,341.0,0.0,False
+Mexico City Grand Prix,2026-11-01,BEA,haas,Haas F1 Team,Ferrari,33,82.283,343.0,342.0,1.0,False
+Mexico City Grand Prix,2026-11-01,BEA,haas,Haas F1 Team,Ferrari,42,79.733,341.0,338.0,3.0,True
+Las Vegas Grand Prix,2026-11-21,NOR,mclaren,McLaren,Mercedes,4,99.977,339.0,324.0,15.0,True
+Las Vegas Grand Prix,2026-11-21,NOR,mclaren,McLaren,Mercedes,10,99.985,347.0,339.0,8.0,True
+Las Vegas Grand Prix,2026-11-21,NOR,mclaren,McLaren,Mercedes,11,97.734,347.0,334.0,13.0,True
+Las Vegas Grand Prix,2026-11-21,NOR,mclaren,McLaren,Mercedes,12,102.078,337.0,332.0,5.0,True
+Las Vegas Grand Prix,2026-11-21,NOR,mclaren,McLaren,Mercedes,15,96.069,351.0,323.0,28.0,True
+Las Vegas Grand Prix,2026-11-21,NOR,mclaren,McLaren,Mercedes,28,97.466,342.0,325.0,17.0,True
+Las Vegas Grand Prix,2026-11-21,NOR,mclaren,McLaren,Mercedes,31,97.135,348.0,326.0,22.0,True
+Las Vegas Grand Prix,2026-11-21,NOR,mclaren,McLaren,Mercedes,42,96.637,348.0,332.0,16.0,True
+Las Vegas Grand Prix,2026-11-21,NOR,mclaren,McLaren,Mercedes,43,96.819,341.0,322.0,19.0,True
+Las Vegas Grand Prix,2026-11-21,NOR,mclaren,McLaren,Mercedes,44,96.925,348.0,325.0,23.0,True
+Las Vegas Grand Prix,2026-11-21,NOR,mclaren,McLaren,Mercedes,45,96.041,349.0,325.0,24.0,True
+Las Vegas Grand Prix,2026-11-21,NOR,mclaren,McLaren,Mercedes,46,96.69,350.0,331.0,19.0,True
+Las Vegas Grand Prix,2026-11-21,NOR,mclaren,McLaren,Mercedes,49,95.56,355.0,327.0,28.0,True
+Las Vegas Grand Prix,2026-11-21,VER,red_bull,Red Bull,Red Bull Ford,6,98.391,323.0,301.0,22.0,True
+Las Vegas Grand Prix,2026-11-21,VER,red_bull,Red Bull,Red Bull Ford,10,97.433,322.0,316.0,6.0,True
+Las Vegas Grand Prix,2026-11-21,VER,red_bull,Red Bull,Red Bull Ford,27,98.323,323.0,300.0,23.0,True
+Las Vegas Grand Prix,2026-11-21,VER,red_bull,Red Bull,Red Bull Ford,28,98.71,324.0,314.0,10.0,True
+Las Vegas Grand Prix,2026-11-21,VER,red_bull,Red Bull,Red Bull Ford,31,97.257,324.0,314.0,10.0,True
+Las Vegas Grand Prix,2026-11-21,VER,red_bull,Red Bull,Red Bull Ford,36,97.85,324.0,298.0,26.0,True
+Las Vegas Grand Prix,2026-11-21,VER,red_bull,Red Bull,Red Bull Ford,38,96.673,328.0,298.0,30.0,True
+Las Vegas Grand Prix,2026-11-21,VER,red_bull,Red Bull,Red Bull Ford,42,96.47,329.0,285.0,44.0,True
+Las Vegas Grand Prix,2026-11-21,VER,red_bull,Red Bull,Red Bull Ford,43,96.868,326.0,315.0,11.0,True
+Las Vegas Grand Prix,2026-11-21,VER,red_bull,Red Bull,Red Bull Ford,44,96.307,329.0,286.0,43.0,True
+Las Vegas Grand Prix,2026-11-21,VER,red_bull,Red Bull,Red Bull Ford,46,96.647,329.0,289.0,40.0,True
+Las Vegas Grand Prix,2026-11-21,VER,red_bull,Red Bull,Red Bull Ford,49,96.373,325.0,296.0,29.0,True
+Las Vegas Grand Prix,2026-11-21,BOR,audi,Audi,Audi,7,98.869,325.0,318.0,7.0,True
+Las Vegas Grand Prix,2026-11-21,BOR,audi,Audi,Audi,12,98.025,332.0,325.0,7.0,True
+Las Vegas Grand Prix,2026-11-21,BOR,audi,Audi,Audi,15,97.423,330.0,326.0,4.0,True
+Las Vegas Grand Prix,2026-11-21,BOR,audi,Audi,Audi,16,98.449,339.0,327.0,12.0,True
+Las Vegas Grand Prix,2026-11-21,BOR,audi,Audi,Audi,28,99.215,335.0,324.0,11.0,True
+Las Vegas Grand Prix,2026-11-21,BOR,audi,Audi,Audi,30,97.251,334.0,314.0,20.0,True
+Las Vegas Grand Prix,2026-11-21,BOR,audi,Audi,Audi,35,97.601,341.0,337.0,4.0,True
+Las Vegas Grand Prix,2026-11-21,BOR,audi,Audi,Audi,39,97.441,344.0,330.0,14.0,True
+Las Vegas Grand Prix,2026-11-21,BOR,audi,Audi,Audi,40,97.658,345.0,336.0,9.0,True
+Las Vegas Grand Prix,2026-11-21,BOR,audi,Audi,Audi,41,97.185,330.0,315.0,15.0,True
+Las Vegas Grand Prix,2026-11-21,BOR,audi,Audi,Audi,42,97.13,343.0,327.0,16.0,True
+Las Vegas Grand Prix,2026-11-21,BOR,audi,Audi,Audi,45,96.577,329.0,321.0,8.0,True
+Las Vegas Grand Prix,2026-11-21,BOR,audi,Audi,Audi,48,97.167,329.0,321.0,8.0,True
+Las Vegas Grand Prix,2026-11-21,HAD,red_bull,Red Bull,Red Bull Ford,7,98.505,336.0,318.0,18.0,True
+Las Vegas Grand Prix,2026-11-21,HAD,red_bull,Red Bull,Red Bull Ford,10,98.117,341.0,327.0,14.0,True
+Las Vegas Grand Prix,2026-11-21,HAD,red_bull,Red Bull,Red Bull Ford,11,98.051,340.0,310.0,30.0,True
+Las Vegas Grand Prix,2026-11-21,HAD,red_bull,Red Bull,Red Bull Ford,12,97.415,341.0,315.0,26.0,True
+Las Vegas Grand Prix,2026-11-21,HAD,red_bull,Red Bull,Red Bull Ford,15,98.516,347.0,320.0,27.0,True
+Las Vegas Grand Prix,2026-11-21,HAD,red_bull,Red Bull,Red Bull Ford,47,95.563,336.0,305.0,31.0,True
+Las Vegas Grand Prix,2026-11-21,HAD,red_bull,Red Bull,Red Bull Ford,48,95.726,334.0,283.0,51.0,True
+Las Vegas Grand Prix,2026-11-21,GAS,alpine,Alpine F1 Team,Mercedes,4,99.638,344.0,337.0,7.0,True
+Las Vegas Grand Prix,2026-11-21,GAS,alpine,Alpine F1 Team,Mercedes,10,98.649,352.0,334.0,18.0,True
+Las Vegas Grand Prix,2026-11-21,GAS,alpine,Alpine F1 Team,Mercedes,11,97.844,347.0,334.0,13.0,True
+Las Vegas Grand Prix,2026-11-21,GAS,alpine,Alpine F1 Team,Mercedes,12,97.271,344.0,324.0,20.0,True
+Las Vegas Grand Prix,2026-11-21,GAS,alpine,Alpine F1 Team,Mercedes,15,98.697,355.0,355.0,0.0,False
+Las Vegas Grand Prix,2026-11-21,GAS,alpine,Alpine F1 Team,Mercedes,26,98.436,323.0,322.0,1.0,False
+Las Vegas Grand Prix,2026-11-21,GAS,alpine,Alpine F1 Team,Mercedes,47,96.886,352.0,341.0,11.0,True
+Las Vegas Grand Prix,2026-11-21,PER,cadillac,Cadillac F1 Team,Ferrari,10,99.235,346.0,334.0,12.0,True
+Las Vegas Grand Prix,2026-11-21,ANT,mercedes,Mercedes,Mercedes,4,99.824,343.0,341.0,2.0,False
+Las Vegas Grand Prix,2026-11-21,ANT,mercedes,Mercedes,Mercedes,7,97.403,355.0,352.0,3.0,True
+Las Vegas Grand Prix,2026-11-21,ANT,mercedes,Mercedes,Mercedes,10,98.902,359.0,349.0,10.0,True
+Las Vegas Grand Prix,2026-11-21,ANT,mercedes,Mercedes,Mercedes,11,97.051,356.0,351.0,5.0,True
+Las Vegas Grand Prix,2026-11-21,ANT,mercedes,Mercedes,Mercedes,12,97.565,346.0,341.0,5.0,True
+Las Vegas Grand Prix,2026-11-21,ANT,mercedes,Mercedes,Mercedes,15,99.149,355.0,354.0,1.0,False
+Las Vegas Grand Prix,2026-11-21,ANT,mercedes,Mercedes,Mercedes,26,99.814,340.0,338.0,2.0,False
+Las Vegas Grand Prix,2026-11-21,ANT,mercedes,Mercedes,Mercedes,27,96.063,349.0,343.0,6.0,True
+Las Vegas Grand Prix,2026-11-21,ANT,mercedes,Mercedes,Mercedes,28,98.662,356.0,353.0,3.0,True
+Las Vegas Grand Prix,2026-11-21,ANT,mercedes,Mercedes,Mercedes,31,97.464,355.0,354.0,1.0,False
+Las Vegas Grand Prix,2026-11-21,ANT,mercedes,Mercedes,Mercedes,35,97.038,359.0,343.0,16.0,True
+Las Vegas Grand Prix,2026-11-21,ANT,mercedes,Mercedes,Mercedes,36,96.324,357.0,345.0,12.0,True
+Las Vegas Grand Prix,2026-11-21,ANT,mercedes,Mercedes,Mercedes,38,96.688,356.0,338.0,18.0,True
+Las Vegas Grand Prix,2026-11-21,ANT,mercedes,Mercedes,Mercedes,42,96.064,334.0,329.0,5.0,True
+Las Vegas Grand Prix,2026-11-21,ANT,mercedes,Mercedes,Mercedes,43,95.968,348.0,315.0,33.0,True
+Las Vegas Grand Prix,2026-11-21,ANT,mercedes,Mercedes,Mercedes,44,97.319,335.0,330.0,5.0,True
+Las Vegas Grand Prix,2026-11-21,ANT,mercedes,Mercedes,Mercedes,45,96.791,347.0,315.0,32.0,True
+Las Vegas Grand Prix,2026-11-21,ANT,mercedes,Mercedes,Mercedes,46,96.403,337.0,325.0,12.0,True
+Las Vegas Grand Prix,2026-11-21,ANT,mercedes,Mercedes,Mercedes,47,96.732,349.0,319.0,30.0,True
+Las Vegas Grand Prix,2026-11-21,ANT,mercedes,Mercedes,Mercedes,49,98.691,351.0,346.0,5.0,True
+Las Vegas Grand Prix,2026-11-21,ALO,aston_martin,Aston Martin,Honda,37,100.182,328.0,322.0,6.0,True
+Las Vegas Grand Prix,2026-11-21,ALO,aston_martin,Aston Martin,Honda,45,97.203,341.0,341.0,0.0,False
+Las Vegas Grand Prix,2026-11-21,ALO,aston_martin,Aston Martin,Honda,47,99.906,332.0,325.0,7.0,True
+Las Vegas Grand Prix,2026-11-21,LEC,ferrari,Ferrari,Ferrari,2,99.293,342.0,340.0,2.0,False
+Las Vegas Grand Prix,2026-11-21,LEC,ferrari,Ferrari,Ferrari,6,99.747,342.0,334.0,8.0,True
+Las Vegas Grand Prix,2026-11-21,LEC,ferrari,Ferrari,Ferrari,7,98.179,349.0,338.0,11.0,True
+Las Vegas Grand Prix,2026-11-21,LEC,ferrari,Ferrari,Ferrari,10,99.108,356.0,356.0,0.0,False
+Las Vegas Grand Prix,2026-11-21,LEC,ferrari,Ferrari,Ferrari,11,97.213,349.0,340.0,9.0,True
+Las Vegas Grand Prix,2026-11-21,LEC,ferrari,Ferrari,Ferrari,12,99.674,333.0,331.0,2.0,False
+Las Vegas Grand Prix,2026-11-21,LEC,ferrari,Ferrari,Ferrari,15,98.352,343.0,335.0,8.0,True
+Las Vegas Grand Prix,2026-11-21,LEC,ferrari,Ferrari,Ferrari,16,97.559,348.0,339.0,9.0,True
+Las Vegas Grand Prix,2026-11-21,LEC,ferrari,Ferrari,Ferrari,26,99.054,343.0,343.0,0.0,False
+Las Vegas Grand Prix,2026-11-21,LEC,ferrari,Ferrari,Ferrari,31,97.755,348.0,332.0,16.0,True
+Las Vegas Grand Prix,2026-11-21,LEC,ferrari,Ferrari,Ferrari,35,97.077,349.0,340.0,9.0,True
+Las Vegas Grand Prix,2026-11-21,LEC,ferrari,Ferrari,Ferrari,36,96.728,351.0,345.0,6.0,True
+Las Vegas Grand Prix,2026-11-21,LEC,ferrari,Ferrari,Ferrari,47,96.685,331.0,307.0,24.0,True
+Las Vegas Grand Prix,2026-11-21,STR,aston_martin,Aston Martin,Honda,38,100.551,323.0,313.0,10.0,True
+Las Vegas Grand Prix,2026-11-21,HUL,audi,Audi,Audi,6,99.562,333.0,327.0,6.0,True
+Las Vegas Grand Prix,2026-11-21,HUL,audi,Audi,Audi,7,98.827,332.0,324.0,8.0,True
+Las Vegas Grand Prix,2026-11-21,HUL,audi,Audi,Audi,14,97.872,319.0,314.0,5.0,True
+Las Vegas Grand Prix,2026-11-21,HUL,audi,Audi,Audi,26,101.687,346.0,346.0,0.0,False
+Las Vegas Grand Prix,2026-11-21,HUL,audi,Audi,Audi,28,98.444,345.0,331.0,14.0,True
+Las Vegas Grand Prix,2026-11-21,HUL,audi,Audi,Audi,30,98.493,338.0,336.0,2.0,False
+Las Vegas Grand Prix,2026-11-21,HUL,audi,Audi,Audi,31,97.824,340.0,338.0,2.0,False
+Las Vegas Grand Prix,2026-11-21,HUL,audi,Audi,Audi,43,96.832,328.0,306.0,22.0,True
+Las Vegas Grand Prix,2026-11-21,LAW,rb,RB F1 Team,Red Bull Ford,9,98.931,324.0,310.0,14.0,True
+Las Vegas Grand Prix,2026-11-21,LAW,rb,RB F1 Team,Red Bull Ford,14,98.479,324.0,309.0,15.0,True
+Las Vegas Grand Prix,2026-11-21,LAW,rb,RB F1 Team,Red Bull Ford,25,99.389,324.0,307.0,17.0,True
+Las Vegas Grand Prix,2026-11-21,LAW,rb,RB F1 Team,Red Bull Ford,26,98.506,325.0,310.0,15.0,True
+Las Vegas Grand Prix,2026-11-21,LIN,rb,RB F1 Team,Red Bull Ford,2,98.347,348.0,340.0,8.0,True
+Las Vegas Grand Prix,2026-11-21,LIN,rb,RB F1 Team,Red Bull Ford,6,99.327,343.0,328.0,15.0,True
+Las Vegas Grand Prix,2026-11-21,LIN,rb,RB F1 Team,Red Bull Ford,7,98.522,347.0,334.0,13.0,True
+Las Vegas Grand Prix,2026-11-21,LIN,rb,RB F1 Team,Red Bull Ford,9,98.6,349.0,331.0,18.0,True
+Las Vegas Grand Prix,2026-11-21,LIN,rb,RB F1 Team,Red Bull Ford,10,98.793,350.0,340.0,10.0,True
+Las Vegas Grand Prix,2026-11-21,LIN,rb,RB F1 Team,Red Bull Ford,11,98.993,349.0,336.0,13.0,True
+Las Vegas Grand Prix,2026-11-21,LIN,rb,RB F1 Team,Red Bull Ford,12,96.861,346.0,331.0,15.0,True
+Las Vegas Grand Prix,2026-11-21,COL,alpine,Alpine F1 Team,Mercedes,10,97.792,341.0,331.0,10.0,True
+Las Vegas Grand Prix,2026-11-21,COL,alpine,Alpine F1 Team,Mercedes,12,99.323,356.0,335.0,21.0,True
+Las Vegas Grand Prix,2026-11-21,COL,alpine,Alpine F1 Team,Mercedes,16,97.625,345.0,330.0,15.0,True
+Las Vegas Grand Prix,2026-11-21,COL,alpine,Alpine F1 Team,Mercedes,42,96.438,351.0,336.0,15.0,True
+Las Vegas Grand Prix,2026-11-21,COL,alpine,Alpine F1 Team,Mercedes,44,97.146,352.0,343.0,9.0,True
+Las Vegas Grand Prix,2026-11-21,COL,alpine,Alpine F1 Team,Mercedes,48,95.763,335.0,325.0,10.0,True
+Las Vegas Grand Prix,2026-11-21,HAM,ferrari,Ferrari,Ferrari,4,98.766,345.0,337.0,8.0,True
+Las Vegas Grand Prix,2026-11-21,HAM,ferrari,Ferrari,Ferrari,7,97.022,343.0,343.0,0.0,False
+Las Vegas Grand Prix,2026-11-21,HAM,ferrari,Ferrari,Ferrari,10,98.318,349.0,344.0,5.0,True
+Las Vegas Grand Prix,2026-11-21,HAM,ferrari,Ferrari,Ferrari,11,99.103,352.0,348.0,4.0,True
+Las Vegas Grand Prix,2026-11-21,HAM,ferrari,Ferrari,Ferrari,12,98.354,347.0,325.0,22.0,True
+Las Vegas Grand Prix,2026-11-21,HAM,ferrari,Ferrari,Ferrari,15,98.241,331.0,308.0,23.0,True
+Las Vegas Grand Prix,2026-11-21,HAM,ferrari,Ferrari,Ferrari,16,98.142,331.0,320.0,11.0,True
+Las Vegas Grand Prix,2026-11-21,HAM,ferrari,Ferrari,Ferrari,35,97.149,350.0,339.0,11.0,True
+Las Vegas Grand Prix,2026-11-21,HAM,ferrari,Ferrari,Ferrari,38,99.876,319.0,309.0,10.0,True
+Las Vegas Grand Prix,2026-11-21,HAM,ferrari,Ferrari,Ferrari,39,97.158,331.0,320.0,11.0,True
+Las Vegas Grand Prix,2026-11-21,HAM,ferrari,Ferrari,Ferrari,42,96.518,333.0,314.0,19.0,True
+Las Vegas Grand Prix,2026-11-21,HAM,ferrari,Ferrari,Ferrari,44,95.312,335.0,328.0,7.0,True
+Las Vegas Grand Prix,2026-11-21,HAM,ferrari,Ferrari,Ferrari,45,96.146,336.0,304.0,32.0,True
+Las Vegas Grand Prix,2026-11-21,HAM,ferrari,Ferrari,Ferrari,48,96.297,333.0,322.0,11.0,True
+Las Vegas Grand Prix,2026-11-21,CAM,haas,Haas F1 Team,Ferrari,6,99.124,349.0,327.0,22.0,True
+Las Vegas Grand Prix,2026-11-21,CAM,haas,Haas F1 Team,Ferrari,8,99.038,328.0,317.0,11.0,True
+Las Vegas Grand Prix,2026-11-21,CAM,haas,Haas F1 Team,Ferrari,12,97.771,330.0,317.0,13.0,True
+Las Vegas Grand Prix,2026-11-21,CAM,haas,Haas F1 Team,Ferrari,14,98.685,330.0,321.0,9.0,True
+Las Vegas Grand Prix,2026-11-21,CAM,haas,Haas F1 Team,Ferrari,35,98.481,326.0,312.0,14.0,True
+Las Vegas Grand Prix,2026-11-21,CAM,haas,Haas F1 Team,Ferrari,46,98.355,324.0,303.0,21.0,True
+Las Vegas Grand Prix,2026-11-21,SAI,williams,Williams,Mercedes,7,99.021,337.0,327.0,10.0,True
+Las Vegas Grand Prix,2026-11-21,SAI,williams,Williams,Mercedes,10,98.459,341.0,329.0,12.0,True
+Las Vegas Grand Prix,2026-11-21,SAI,williams,Williams,Mercedes,12,98.463,342.0,334.0,8.0,True
+Las Vegas Grand Prix,2026-11-21,SAI,williams,Williams,Mercedes,15,97.772,340.0,329.0,11.0,True
+Las Vegas Grand Prix,2026-11-21,SAI,williams,Williams,Mercedes,16,97.517,340.0,320.0,20.0,True
+Las Vegas Grand Prix,2026-11-21,SAI,williams,Williams,Mercedes,28,97.443,354.0,345.0,9.0,True
+Las Vegas Grand Prix,2026-11-21,SAI,williams,Williams,Mercedes,31,97.159,341.0,331.0,10.0,True
+Las Vegas Grand Prix,2026-11-21,SAI,williams,Williams,Mercedes,38,98.061,342.0,332.0,10.0,True
+Las Vegas Grand Prix,2026-11-21,SAI,williams,Williams,Mercedes,42,96.49,341.0,328.0,13.0,True
+Las Vegas Grand Prix,2026-11-21,SAI,williams,Williams,Mercedes,44,97.101,340.0,324.0,16.0,True
+Las Vegas Grand Prix,2026-11-21,SAI,williams,Williams,Mercedes,47,97.529,350.0,339.0,11.0,True
+Las Vegas Grand Prix,2026-11-21,RUS,mercedes,Mercedes,Mercedes,2,99.57,346.0,346.0,0.0,False
+Las Vegas Grand Prix,2026-11-21,RUS,mercedes,Mercedes,Mercedes,4,99.322,351.0,332.0,19.0,True
+Las Vegas Grand Prix,2026-11-21,RUS,mercedes,Mercedes,Mercedes,6,98.758,353.0,330.0,23.0,True
+Las Vegas Grand Prix,2026-11-21,RUS,mercedes,Mercedes,Mercedes,7,98.097,351.0,337.0,14.0,True
+Las Vegas Grand Prix,2026-11-21,RUS,mercedes,Mercedes,Mercedes,10,98.212,351.0,321.0,30.0,True
+Las Vegas Grand Prix,2026-11-21,RUS,mercedes,Mercedes,Mercedes,11,98.097,341.0,329.0,12.0,True
+Las Vegas Grand Prix,2026-11-21,RUS,mercedes,Mercedes,Mercedes,12,97.641,350.0,315.0,35.0,True
+Las Vegas Grand Prix,2026-11-21,RUS,mercedes,Mercedes,Mercedes,15,98.089,342.0,341.0,1.0,False
+Las Vegas Grand Prix,2026-11-21,RUS,mercedes,Mercedes,Mercedes,16,98.125,349.0,301.0,48.0,True
+Las Vegas Grand Prix,2026-11-21,RUS,mercedes,Mercedes,Mercedes,26,98.71,342.0,340.0,2.0,False
+Las Vegas Grand Prix,2026-11-21,RUS,mercedes,Mercedes,Mercedes,27,97.945,350.0,331.0,19.0,True
+Las Vegas Grand Prix,2026-11-21,RUS,mercedes,Mercedes,Mercedes,31,97.418,351.0,312.0,39.0,True
+Las Vegas Grand Prix,2026-11-21,RUS,mercedes,Mercedes,Mercedes,35,96.672,354.0,318.0,36.0,True
+Las Vegas Grand Prix,2026-11-21,RUS,mercedes,Mercedes,Mercedes,36,97.063,350.0,305.0,45.0,True
+Las Vegas Grand Prix,2026-11-21,RUS,mercedes,Mercedes,Mercedes,42,96.345,353.0,348.0,5.0,True
+Las Vegas Grand Prix,2026-11-21,RUS,mercedes,Mercedes,Mercedes,43,95.704,352.0,327.0,25.0,True
+Las Vegas Grand Prix,2026-11-21,RUS,mercedes,Mercedes,Mercedes,44,95.941,346.0,322.0,24.0,True
+Las Vegas Grand Prix,2026-11-21,RUS,mercedes,Mercedes,Mercedes,45,96.897,351.0,335.0,16.0,True
+Las Vegas Grand Prix,2026-11-21,RUS,mercedes,Mercedes,Mercedes,46,95.759,350.0,337.0,13.0,True
+Las Vegas Grand Prix,2026-11-21,RUS,mercedes,Mercedes,Mercedes,48,97.368,344.0,335.0,9.0,True
+Las Vegas Grand Prix,2026-11-21,BOT,cadillac,Cadillac F1 Team,Ferrari,26,100.882,341.0,339.0,2.0,False
+Las Vegas Grand Prix,2026-11-21,BOT,cadillac,Cadillac F1 Team,Ferrari,30,98.129,337.0,327.0,10.0,True
+Las Vegas Grand Prix,2026-11-21,BOT,cadillac,Cadillac F1 Team,Ferrari,31,99.375,350.0,339.0,11.0,True
+Las Vegas Grand Prix,2026-11-21,BOT,cadillac,Cadillac F1 Team,Ferrari,32,98.63,351.0,343.0,8.0,True
+Las Vegas Grand Prix,2026-11-21,BOT,cadillac,Cadillac F1 Team,Ferrari,33,99.54,351.0,339.0,12.0,True
+Las Vegas Grand Prix,2026-11-21,BOT,cadillac,Cadillac F1 Team,Ferrari,35,99.494,350.0,329.0,21.0,True
+Las Vegas Grand Prix,2026-11-21,BOT,cadillac,Cadillac F1 Team,Ferrari,37,99.861,351.0,316.0,35.0,True
+Las Vegas Grand Prix,2026-11-21,BOT,cadillac,Cadillac F1 Team,Ferrari,39,100.142,351.0,340.0,11.0,True
+Las Vegas Grand Prix,2026-11-21,BOT,cadillac,Cadillac F1 Team,Ferrari,45,99.998,340.0,328.0,12.0,True
+Las Vegas Grand Prix,2026-11-21,BOT,cadillac,Cadillac F1 Team,Ferrari,46,98.087,348.0,334.0,14.0,True
+Las Vegas Grand Prix,2026-11-21,PIA,mclaren,McLaren,Mercedes,2,100.747,344.0,331.0,13.0,True
+Las Vegas Grand Prix,2026-11-21,PIA,mclaren,McLaren,Mercedes,4,98.341,337.0,327.0,10.0,True
+Las Vegas Grand Prix,2026-11-21,PIA,mclaren,McLaren,Mercedes,6,98.409,337.0,326.0,11.0,True
+Las Vegas Grand Prix,2026-11-21,PIA,mclaren,McLaren,Mercedes,10,99.387,348.0,341.0,7.0,True
+Las Vegas Grand Prix,2026-11-21,PIA,mclaren,McLaren,Mercedes,12,99.183,343.0,329.0,14.0,True
+Las Vegas Grand Prix,2026-11-21,PIA,mclaren,McLaren,Mercedes,15,97.979,348.0,339.0,9.0,True
+Las Vegas Grand Prix,2026-11-21,PIA,mclaren,McLaren,Mercedes,26,98.89,332.0,329.0,3.0,True
+Las Vegas Grand Prix,2026-11-21,PIA,mclaren,McLaren,Mercedes,28,96.814,353.0,340.0,13.0,True
+Las Vegas Grand Prix,2026-11-21,PIA,mclaren,McLaren,Mercedes,31,97.807,352.0,348.0,4.0,True
+Las Vegas Grand Prix,2026-11-21,PIA,mclaren,McLaren,Mercedes,38,96.89,345.0,325.0,20.0,True
+Las Vegas Grand Prix,2026-11-21,PIA,mclaren,McLaren,Mercedes,43,96.277,349.0,329.0,20.0,True
+Las Vegas Grand Prix,2026-11-21,PIA,mclaren,McLaren,Mercedes,44,96.502,349.0,322.0,27.0,True
+Las Vegas Grand Prix,2026-11-21,PIA,mclaren,McLaren,Mercedes,46,96.097,350.0,335.0,15.0,True
+Las Vegas Grand Prix,2026-11-21,PIA,mclaren,McLaren,Mercedes,47,95.43,348.0,326.0,22.0,True
+Las Vegas Grand Prix,2026-11-21,BEA,haas,Haas F1 Team,Ferrari,28,97.379,347.0,330.0,17.0,True
+Las Vegas Grand Prix,2026-11-21,BEA,haas,Haas F1 Team,Ferrari,30,97.872,349.0,340.0,9.0,True
+Las Vegas Grand Prix,2026-11-21,BEA,haas,Haas F1 Team,Ferrari,37,96.613,338.0,324.0,14.0,True
+Las Vegas Grand Prix,2026-11-21,BEA,haas,Haas F1 Team,Ferrari,38,98.203,345.0,319.0,26.0,True
+Abu Dhabi Grand Prix,2026-12-06,NOR,mclaren,McLaren,Mercedes,2,93.472,326.0,313.0,13.0,True
+Abu Dhabi Grand Prix,2026-12-06,NOR,mclaren,McLaren,Mercedes,4,88.403,316.0,310.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,NOR,mclaren,McLaren,Mercedes,5,88.946,319.0,313.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,NOR,mclaren,McLaren,Mercedes,7,89.521,319.0,316.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,NOR,mclaren,McLaren,Mercedes,8,89.729,327.0,317.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,NOR,mclaren,McLaren,Mercedes,9,90.358,325.0,314.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,NOR,mclaren,McLaren,Mercedes,11,89.932,327.0,316.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,NOR,mclaren,McLaren,Mercedes,12,89.981,327.0,318.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,NOR,mclaren,McLaren,Mercedes,13,90.228,324.0,317.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,NOR,mclaren,McLaren,Mercedes,14,89.638,327.0,317.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,NOR,mclaren,McLaren,Mercedes,15,90.888,317.0,301.0,16.0,True
+Abu Dhabi Grand Prix,2026-12-06,NOR,mclaren,McLaren,Mercedes,16,89.944,317.0,303.0,14.0,True
+Abu Dhabi Grand Prix,2026-12-06,NOR,mclaren,McLaren,Mercedes,18,90.447,315.0,306.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,NOR,mclaren,McLaren,Mercedes,19,88.719,316.0,298.0,18.0,True
+Abu Dhabi Grand Prix,2026-12-06,NOR,mclaren,McLaren,Mercedes,25,89.022,317.0,303.0,14.0,True
+Abu Dhabi Grand Prix,2026-12-06,NOR,mclaren,McLaren,Mercedes,33,88.454,319.0,311.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,NOR,mclaren,McLaren,Mercedes,35,88.02,319.0,311.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,NOR,mclaren,McLaren,Mercedes,36,88.117,316.0,302.0,14.0,True
+Abu Dhabi Grand Prix,2026-12-06,NOR,mclaren,McLaren,Mercedes,39,88.342,319.0,311.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,NOR,mclaren,McLaren,Mercedes,40,87.827,319.0,311.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,NOR,mclaren,McLaren,Mercedes,41,88.444,321.0,317.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,NOR,mclaren,McLaren,Mercedes,42,88.046,327.0,316.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,NOR,mclaren,McLaren,Mercedes,43,88.656,326.0,313.0,13.0,True
+Abu Dhabi Grand Prix,2026-12-06,NOR,mclaren,McLaren,Mercedes,44,88.458,319.0,307.0,12.0,True
+Abu Dhabi Grand Prix,2026-12-06,NOR,mclaren,McLaren,Mercedes,45,87.992,318.0,305.0,13.0,True
+Abu Dhabi Grand Prix,2026-12-06,NOR,mclaren,McLaren,Mercedes,47,88.439,318.0,307.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,NOR,mclaren,McLaren,Mercedes,49,88.374,320.0,306.0,14.0,True
+Abu Dhabi Grand Prix,2026-12-06,NOR,mclaren,McLaren,Mercedes,50,87.781,321.0,309.0,12.0,True
+Abu Dhabi Grand Prix,2026-12-06,NOR,mclaren,McLaren,Mercedes,51,88.777,320.0,308.0,12.0,True
+Abu Dhabi Grand Prix,2026-12-06,NOR,mclaren,McLaren,Mercedes,52,90.764,323.0,314.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,VER,red_bull,Red Bull,Red Bull Ford,3,88.297,317.0,314.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,VER,red_bull,Red Bull,Red Bull Ford,6,89.112,317.0,314.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,VER,red_bull,Red Bull,Red Bull Ford,7,89.499,316.0,313.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,VER,red_bull,Red Bull,Red Bull Ford,8,89.266,316.0,314.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,VER,red_bull,Red Bull,Red Bull Ford,9,89.679,315.0,311.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,VER,red_bull,Red Bull,Red Bull Ford,10,90.116,315.0,311.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,VER,red_bull,Red Bull,Red Bull Ford,15,88.392,315.0,311.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,VER,red_bull,Red Bull,Red Bull Ford,18,89.518,319.0,317.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,VER,red_bull,Red Bull,Red Bull Ford,19,88.031,331.0,330.0,1.0,False
+Abu Dhabi Grand Prix,2026-12-06,VER,red_bull,Red Bull,Red Bull Ford,23,89.649,317.0,312.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,VER,red_bull,Red Bull,Red Bull Ford,24,88.686,317.0,312.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,VER,red_bull,Red Bull,Red Bull Ford,25,89.61,316.0,313.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,VER,red_bull,Red Bull,Red Bull Ford,31,91.145,315.0,311.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,VER,red_bull,Red Bull,Red Bull Ford,32,88.589,311.0,308.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,VER,red_bull,Red Bull,Red Bull Ford,36,86.575,322.0,321.0,1.0,False
+Abu Dhabi Grand Prix,2026-12-06,VER,red_bull,Red Bull,Red Bull Ford,37,87.474,329.0,329.0,0.0,False
+Abu Dhabi Grand Prix,2026-12-06,VER,red_bull,Red Bull,Red Bull Ford,39,88.46,334.0,332.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,VER,red_bull,Red Bull,Red Bull Ford,40,86.606,338.0,336.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,VER,red_bull,Red Bull,Red Bull Ford,41,88.47,317.0,316.0,1.0,False
+Abu Dhabi Grand Prix,2026-12-06,VER,red_bull,Red Bull,Red Bull Ford,42,87.605,320.0,318.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,VER,red_bull,Red Bull,Red Bull Ford,44,87.482,332.0,329.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,VER,red_bull,Red Bull,Red Bull Ford,45,87.932,336.0,331.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,VER,red_bull,Red Bull,Red Bull Ford,47,89.35,336.0,332.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,VER,red_bull,Red Bull,Red Bull Ford,50,88.277,320.0,316.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,VER,red_bull,Red Bull,Red Bull Ford,51,88.703,324.0,319.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,VER,red_bull,Red Bull,Red Bull Ford,52,88.128,352.0,343.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,VER,red_bull,Red Bull,Red Bull Ford,57,88.414,318.0,314.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,BOR,audi,Audi,Audi,2,92.41,320.0,320.0,0.0,False
+Abu Dhabi Grand Prix,2026-12-06,BOR,audi,Audi,Audi,4,89.344,313.0,310.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,BOR,audi,Audi,Audi,5,91.609,314.0,314.0,0.0,False
+Abu Dhabi Grand Prix,2026-12-06,BOR,audi,Audi,Audi,6,89.99,326.0,322.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,BOR,audi,Audi,Audi,7,92.002,313.0,310.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,BOR,audi,Audi,Audi,9,90.269,319.0,315.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,BOR,audi,Audi,Audi,10,91.972,308.0,308.0,0.0,False
+Abu Dhabi Grand Prix,2026-12-06,BOR,audi,Audi,Audi,11,91.802,306.0,306.0,0.0,False
+Abu Dhabi Grand Prix,2026-12-06,BOR,audi,Audi,Audi,16,90.586,313.0,311.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,BOR,audi,Audi,Audi,17,90.029,311.0,311.0,0.0,False
+Abu Dhabi Grand Prix,2026-12-06,BOR,audi,Audi,Audi,18,90.74,336.0,324.0,12.0,True
+Abu Dhabi Grand Prix,2026-12-06,BOR,audi,Audi,Audi,21,90.906,300.0,299.0,1.0,False
+Abu Dhabi Grand Prix,2026-12-06,BOR,audi,Audi,Audi,22,91.008,301.0,300.0,1.0,False
+Abu Dhabi Grand Prix,2026-12-06,BOR,audi,Audi,Audi,23,90.685,300.0,300.0,0.0,False
+Abu Dhabi Grand Prix,2026-12-06,BOR,audi,Audi,Audi,24,91.276,301.0,298.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,BOR,audi,Audi,Audi,25,90.686,301.0,299.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,BOR,audi,Audi,Audi,26,90.885,302.0,297.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,BOR,audi,Audi,Audi,27,90.544,310.0,304.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,BOR,audi,Audi,Audi,33,90.378,309.0,306.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,BOR,audi,Audi,Audi,34,89.598,317.0,317.0,0.0,False
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,3,89.544,318.0,317.0,1.0,False
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,4,89.557,318.0,315.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,5,88.905,317.0,315.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,6,89.41,315.0,314.0,1.0,False
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,7,88.904,317.0,315.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,8,90.007,316.0,314.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,9,89.674,315.0,314.0,1.0,False
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,10,89.51,317.0,315.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,11,90.16,318.0,315.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,13,90.372,315.0,308.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,17,89.122,319.0,317.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,19,88.907,320.0,319.0,1.0,False
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,22,88.989,319.0,317.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,23,90.118,319.0,315.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,25,90.626,318.0,317.0,1.0,False
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,27,90.229,317.0,314.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,29,89.692,319.0,317.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,30,90.285,319.0,317.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,31,90.051,317.0,315.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,32,90.924,317.0,313.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,37,88.996,318.0,314.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,39,87.933,317.0,313.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,41,88.386,318.0,314.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,43,88.429,318.0,313.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,45,88.558,318.0,314.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,46,88.323,319.0,315.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,47,87.372,324.0,318.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,48,88.531,321.0,318.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,49,88.366,325.0,321.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,50,88.228,321.0,320.0,1.0,False
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,51,87.985,323.0,322.0,1.0,False
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,52,88.231,319.0,316.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,53,88.747,321.0,317.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAD,red_bull,Red Bull,Red Bull Ford,57,87.932,322.0,313.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,2,92.859,334.0,332.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,4,89.718,326.0,321.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,5,90.493,324.0,320.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,6,89.985,324.0,317.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,7,90.079,324.0,318.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,10,90.561,322.0,316.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,12,90.7,323.0,316.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,13,91.014,322.0,314.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,14,90.725,322.0,317.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,17,90.392,342.0,332.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,18,89.928,347.0,333.0,14.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,21,89.659,322.0,315.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,24,90.342,322.0,313.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,25,89.843,322.0,313.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,26,90.057,323.0,315.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,27,90.417,322.0,313.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,28,90.87,323.0,313.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,31,90.712,323.0,314.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,33,90.557,324.0,315.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,34,91.146,324.0,315.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,36,91.077,325.0,317.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,37,96.656,256.0,256.0,0.0,False
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,39,90.989,324.0,315.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,40,90.039,324.0,315.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,41,89.856,324.0,314.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,42,90.577,324.0,314.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,43,90.326,324.0,315.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,44,90.426,325.0,314.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,46,89.948,324.0,315.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,47,89.345,325.0,315.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,48,90.6,325.0,314.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,49,90.464,324.0,314.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,50,89.294,325.0,315.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,51,90.479,325.0,314.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,52,90.281,325.0,315.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,53,88.233,325.0,316.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,54,90.788,325.0,314.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,55,90.134,325.0,314.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,56,91.11,326.0,314.0,12.0,True
+Abu Dhabi Grand Prix,2026-12-06,GAS,alpine,Alpine F1 Team,Mercedes,57,89.713,325.0,314.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,PER,cadillac,Cadillac F1 Team,Ferrari,2,91.975,334.0,329.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,PER,cadillac,Cadillac F1 Team,Ferrari,3,92.447,319.0,313.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,PER,cadillac,Cadillac F1 Team,Ferrari,4,92.982,317.0,310.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,PER,cadillac,Cadillac F1 Team,Ferrari,7,93.824,304.0,303.0,1.0,False
+Abu Dhabi Grand Prix,2026-12-06,PER,cadillac,Cadillac F1 Team,Ferrari,8,93.675,306.0,306.0,0.0,False
+Abu Dhabi Grand Prix,2026-12-06,PER,cadillac,Cadillac F1 Team,Ferrari,9,94.054,314.0,308.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,PER,cadillac,Cadillac F1 Team,Ferrari,11,93.569,315.0,307.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,PER,cadillac,Cadillac F1 Team,Ferrari,12,93.744,314.0,307.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,PER,cadillac,Cadillac F1 Team,Ferrari,13,94.712,315.0,307.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,PER,cadillac,Cadillac F1 Team,Ferrari,14,94.817,315.0,310.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,PER,cadillac,Cadillac F1 Team,Ferrari,17,91.391,333.0,327.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,PER,cadillac,Cadillac F1 Team,Ferrari,18,91.108,313.0,310.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,PER,cadillac,Cadillac F1 Team,Ferrari,23,91.407,321.0,315.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,PER,cadillac,Cadillac F1 Team,Ferrari,25,91.609,318.0,312.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,PER,cadillac,Cadillac F1 Team,Ferrari,26,91.254,318.0,309.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,PER,cadillac,Cadillac F1 Team,Ferrari,29,93.168,317.0,310.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,PER,cadillac,Cadillac F1 Team,Ferrari,32,92.452,318.0,308.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,PER,cadillac,Cadillac F1 Team,Ferrari,34,92.7,316.0,306.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,PER,cadillac,Cadillac F1 Team,Ferrari,35,92.834,322.0,315.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,PER,cadillac,Cadillac F1 Team,Ferrari,39,89.333,317.0,308.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,PER,cadillac,Cadillac F1 Team,Ferrari,40,90.351,316.0,307.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,PER,cadillac,Cadillac F1 Team,Ferrari,42,90.061,316.0,306.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,PER,cadillac,Cadillac F1 Team,Ferrari,43,90.157,317.0,306.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,PER,cadillac,Cadillac F1 Team,Ferrari,44,89.278,316.0,306.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,PER,cadillac,Cadillac F1 Team,Ferrari,45,90.877,316.0,306.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,PER,cadillac,Cadillac F1 Team,Ferrari,48,90.453,317.0,306.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,PER,cadillac,Cadillac F1 Team,Ferrari,51,91.848,332.0,332.0,0.0,False
+Abu Dhabi Grand Prix,2026-12-06,PER,cadillac,Cadillac F1 Team,Ferrari,52,93.45,321.0,315.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,PER,cadillac,Cadillac F1 Team,Ferrari,53,93.34,318.0,318.0,0.0,False
+Abu Dhabi Grand Prix,2026-12-06,ANT,mercedes,Mercedes,Mercedes,3,89.22,313.0,303.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,ANT,mercedes,Mercedes,Mercedes,4,88.89,315.0,305.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,ANT,mercedes,Mercedes,Mercedes,5,89.426,315.0,299.0,16.0,True
+Abu Dhabi Grand Prix,2026-12-06,ANT,mercedes,Mercedes,Mercedes,6,88.893,315.0,308.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,ANT,mercedes,Mercedes,Mercedes,7,89.665,314.0,305.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,ANT,mercedes,Mercedes,Mercedes,8,89.232,314.0,307.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,ANT,mercedes,Mercedes,Mercedes,9,89.202,314.0,299.0,15.0,True
+Abu Dhabi Grand Prix,2026-12-06,ANT,mercedes,Mercedes,Mercedes,10,89.322,314.0,295.0,19.0,True
+Abu Dhabi Grand Prix,2026-12-06,ANT,mercedes,Mercedes,Mercedes,13,89.671,315.0,302.0,13.0,True
+Abu Dhabi Grand Prix,2026-12-06,ANT,mercedes,Mercedes,Mercedes,17,89.33,321.0,318.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,ANT,mercedes,Mercedes,Mercedes,18,89.313,324.0,318.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,ANT,mercedes,Mercedes,Mercedes,19,88.109,325.0,320.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,ANT,mercedes,Mercedes,Mercedes,22,89.11,323.0,317.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,ANT,mercedes,Mercedes,Mercedes,23,89.281,326.0,320.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,ANT,mercedes,Mercedes,Mercedes,24,89.775,326.0,321.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,ANT,mercedes,Mercedes,Mercedes,25,88.713,326.0,320.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,ANT,mercedes,Mercedes,Mercedes,33,87.01,327.0,324.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,ANT,mercedes,Mercedes,Mercedes,34,88.662,340.0,324.0,16.0,True
+Abu Dhabi Grand Prix,2026-12-06,ANT,mercedes,Mercedes,Mercedes,35,88.811,328.0,324.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,ANT,mercedes,Mercedes,Mercedes,36,87.722,326.0,322.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,ANT,mercedes,Mercedes,Mercedes,39,88.92,328.0,320.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,ANT,mercedes,Mercedes,Mercedes,40,88.59,326.0,320.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,ANT,mercedes,Mercedes,Mercedes,41,87.368,326.0,319.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,ANT,mercedes,Mercedes,Mercedes,42,89.065,328.0,323.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,ANT,mercedes,Mercedes,Mercedes,44,88.311,333.0,311.0,22.0,True
+Abu Dhabi Grand Prix,2026-12-06,ANT,mercedes,Mercedes,Mercedes,45,87.506,327.0,318.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,ANT,mercedes,Mercedes,Mercedes,47,88.635,327.0,318.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,ANT,mercedes,Mercedes,Mercedes,50,88.582,339.0,332.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,ANT,mercedes,Mercedes,Mercedes,51,87.013,338.0,325.0,13.0,True
+Abu Dhabi Grand Prix,2026-12-06,ANT,mercedes,Mercedes,Mercedes,52,88.331,339.0,324.0,15.0,True
+Abu Dhabi Grand Prix,2026-12-06,ANT,mercedes,Mercedes,Mercedes,57,88.011,338.0,329.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALO,aston_martin,Aston Martin,Honda,2,92.544,319.0,311.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALO,aston_martin,Aston Martin,Honda,3,91.504,316.0,298.0,18.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALO,aston_martin,Aston Martin,Honda,6,92.705,319.0,312.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALO,aston_martin,Aston Martin,Honda,7,90.098,317.0,300.0,17.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALO,aston_martin,Aston Martin,Honda,9,92.052,316.0,300.0,16.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALO,aston_martin,Aston Martin,Honda,10,91.193,316.0,298.0,18.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALO,aston_martin,Aston Martin,Honda,12,91.733,323.0,312.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALO,aston_martin,Aston Martin,Honda,13,91.537,317.0,295.0,22.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALO,aston_martin,Aston Martin,Honda,16,89.277,328.0,311.0,17.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALO,aston_martin,Aston Martin,Honda,17,90.711,317.0,300.0,17.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALO,aston_martin,Aston Martin,Honda,18,89.848,319.0,294.0,25.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALO,aston_martin,Aston Martin,Honda,25,91.539,306.0,296.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALO,aston_martin,Aston Martin,Honda,26,92.0,306.0,291.0,15.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALO,aston_martin,Aston Martin,Honda,28,91.655,306.0,290.0,16.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALO,aston_martin,Aston Martin,Honda,29,91.143,305.0,290.0,15.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALO,aston_martin,Aston Martin,Honda,30,91.122,305.0,294.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALO,aston_martin,Aston Martin,Honda,31,91.067,305.0,293.0,12.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALO,aston_martin,Aston Martin,Honda,39,88.995,310.0,298.0,12.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALO,aston_martin,Aston Martin,Honda,40,89.314,311.0,299.0,12.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALO,aston_martin,Aston Martin,Honda,42,89.93,311.0,292.0,19.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALO,aston_martin,Aston Martin,Honda,43,90.753,321.0,321.0,0.0,False
+Abu Dhabi Grand Prix,2026-12-06,ALO,aston_martin,Aston Martin,Honda,44,91.454,336.0,335.0,1.0,False
+Abu Dhabi Grand Prix,2026-12-06,ALO,aston_martin,Aston Martin,Honda,45,89.423,326.0,306.0,20.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALO,aston_martin,Aston Martin,Honda,46,90.595,325.0,304.0,21.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALO,aston_martin,Aston Martin,Honda,47,88.605,323.0,305.0,18.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALO,aston_martin,Aston Martin,Honda,48,89.592,324.0,302.0,22.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALO,aston_martin,Aston Martin,Honda,51,90.156,311.0,296.0,15.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALO,aston_martin,Aston Martin,Honda,52,89.721,320.0,306.0,14.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALO,aston_martin,Aston Martin,Honda,53,89.115,345.0,326.0,19.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALO,aston_martin,Aston Martin,Honda,56,89.186,334.0,303.0,31.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,2,91.827,324.0,321.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,4,90.051,319.0,304.0,15.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,5,89.83,315.0,310.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,7,90.425,313.0,306.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,8,89.402,313.0,305.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,12,90.303,312.0,297.0,15.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,13,90.619,314.0,300.0,14.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,14,90.652,312.0,303.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,15,90.068,314.0,301.0,13.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,18,90.857,312.0,302.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,19,90.5,312.0,299.0,13.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,23,88.528,309.0,294.0,15.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,25,88.778,309.0,298.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,26,88.58,312.0,297.0,15.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,27,89.268,312.0,296.0,16.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,28,87.422,313.0,302.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,30,88.575,312.0,295.0,17.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,31,89.773,312.0,295.0,17.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,32,88.098,312.0,288.0,24.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,33,90.213,315.0,302.0,13.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,34,89.598,317.0,301.0,16.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,35,89.901,330.0,307.0,23.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,36,89.275,319.0,302.0,17.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,43,87.142,316.0,295.0,21.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,44,88.044,315.0,294.0,21.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,45,86.946,314.0,297.0,17.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,46,88.714,317.0,293.0,24.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,47,90.791,332.0,308.0,24.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,48,87.276,330.0,312.0,18.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,49,87.642,334.0,313.0,21.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,52,88.699,331.0,314.0,17.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,53,89.892,331.0,299.0,32.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,54,86.472,317.0,290.0,27.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,55,89.63,333.0,313.0,20.0,True
+Abu Dhabi Grand Prix,2026-12-06,LEC,ferrari,Ferrari,Ferrari,56,88.543,335.0,314.0,21.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,2,92.604,318.0,301.0,17.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,3,90.866,318.0,302.0,16.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,4,90.939,321.0,304.0,17.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,5,91.517,335.0,327.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,6,91.647,321.0,299.0,22.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,7,91.141,322.0,310.0,12.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,8,93.078,318.0,304.0,14.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,9,90.798,320.0,305.0,15.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,10,92.066,323.0,318.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,11,91.641,323.0,317.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,12,91.88,318.0,313.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,13,92.08,322.0,320.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,14,91.215,309.0,286.0,23.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,15,91.745,302.0,283.0,19.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,16,91.886,302.0,284.0,18.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,17,93.604,313.0,301.0,12.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,18,92.667,332.0,330.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,21,91.934,321.0,307.0,14.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,25,89.452,304.0,288.0,16.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,26,90.51,305.0,287.0,18.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,27,92.244,320.0,304.0,16.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,30,89.417,310.0,295.0,15.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,32,91.027,309.0,290.0,19.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,33,90.999,304.0,282.0,22.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,34,90.58,310.0,292.0,18.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,38,90.145,306.0,282.0,24.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,40,89.09,309.0,293.0,16.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,42,91.015,318.0,293.0,25.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,44,89.031,306.0,289.0,17.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,46,90.397,305.0,277.0,28.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,47,89.834,305.0,278.0,27.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,49,90.295,305.0,277.0,28.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,51,90.489,305.0,276.0,29.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,52,89.816,304.0,277.0,27.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,53,87.168,305.0,277.0,28.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,54,91.836,305.0,276.0,29.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,55,88.311,304.0,274.0,30.0,True
+Abu Dhabi Grand Prix,2026-12-06,STR,aston_martin,Aston Martin,Honda,56,89.481,316.0,284.0,32.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,2,92.128,321.0,319.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,3,90.351,320.0,318.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,4,91.655,321.0,319.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,5,91.359,323.0,320.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,6,90.96,315.0,312.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,7,91.416,319.0,314.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,8,92.52,320.0,314.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,9,91.078,317.0,312.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,10,91.779,316.0,311.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,11,92.469,318.0,311.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,12,92.326,316.0,309.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,13,92.563,317.0,310.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,16,91.16,325.0,319.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,17,89.812,325.0,321.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,18,89.502,325.0,323.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,25,90.433,324.0,318.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,26,91.052,324.0,317.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,27,90.882,324.0,318.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,28,89.997,323.0,317.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,29,91.417,322.0,316.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,30,90.594,324.0,318.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,31,90.59,326.0,321.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,33,92.158,344.0,339.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,35,91.617,319.0,310.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,40,90.322,320.0,309.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,44,89.536,326.0,320.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,45,88.36,328.0,321.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,46,88.263,328.0,321.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,47,88.657,326.0,319.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,48,88.521,325.0,319.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,49,88.663,326.0,318.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,51,88.953,326.0,318.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,52,88.993,327.0,318.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,53,90.139,331.0,325.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,ALB,williams,Williams,Mercedes,56,89.391,349.0,344.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,2,92.042,321.0,317.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,3,90.355,314.0,310.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,4,90.724,317.0,310.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,5,91.7,314.0,313.0,1.0,False
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,6,90.194,313.0,310.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,7,90.702,313.0,311.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,9,90.091,310.0,310.0,0.0,False
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,10,91.444,313.0,312.0,1.0,False
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,11,91.692,317.0,309.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,12,91.68,317.0,312.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,13,90.516,315.0,308.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,14,91.615,307.0,292.0,15.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,15,91.127,311.0,301.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,17,91.182,314.0,307.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,18,91.24,304.0,304.0,0.0,False
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,22,90.634,319.0,313.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,23,91.593,309.0,297.0,12.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,24,90.32,316.0,307.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,25,90.137,317.0,310.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,26,89.892,313.0,307.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,27,90.076,316.0,314.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,29,91.141,323.0,314.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,30,89.98,310.0,303.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,31,90.284,310.0,302.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,32,90.442,309.0,301.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,33,90.13,309.0,304.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,34,90.619,309.0,298.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,35,90.775,310.0,300.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,36,90.161,310.0,306.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,40,89.207,317.0,303.0,14.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,41,89.966,315.0,308.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,42,88.348,309.0,298.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,46,88.192,314.0,298.0,16.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,47,88.973,313.0,308.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,49,89.892,317.0,307.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,52,88.522,326.0,310.0,16.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,53,89.893,311.0,295.0,16.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,54,89.006,309.0,302.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,55,90.306,317.0,305.0,12.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,56,89.011,316.0,301.0,15.0,True
+Abu Dhabi Grand Prix,2026-12-06,HUL,audi,Audi,Audi,57,88.991,316.0,307.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,2,92.16,329.0,329.0,0.0,False
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,3,88.681,349.0,341.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,4,93.092,321.0,315.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,5,90.658,318.0,316.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,6,90.651,322.0,318.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,7,91.066,317.0,315.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,8,90.468,318.0,315.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,9,90.9,318.0,315.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,10,91.054,318.0,315.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,11,91.234,318.0,316.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,12,90.296,323.0,318.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,13,91.223,325.0,321.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,14,91.456,324.0,322.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,15,90.92,326.0,324.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,19,91.363,324.0,316.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,24,89.153,323.0,319.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,25,89.836,332.0,327.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,26,89.248,341.0,325.0,16.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,27,90.261,335.0,322.0,13.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,31,89.573,316.0,308.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,32,90.633,320.0,311.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,33,89.37,320.0,311.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,34,90.696,320.0,311.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,35,89.284,321.0,313.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,36,90.862,321.0,313.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,39,89.977,320.0,312.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,40,90.779,320.0,312.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,42,90.393,320.0,312.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,43,89.645,321.0,313.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,44,90.556,321.0,312.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,46,90.573,321.0,311.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,47,91.252,321.0,312.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,48,89.753,320.0,311.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,49,89.451,322.0,312.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,50,90.026,320.0,309.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,51,90.35,320.0,310.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,53,90.482,320.0,310.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,54,90.503,320.0,310.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,55,91.056,321.0,310.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,LAW,rb,RB F1 Team,Red Bull Ford,57,91.025,326.0,316.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,2,92.281,325.0,325.0,0.0,False
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,3,89.806,328.0,328.0,0.0,False
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,4,91.04,332.0,331.0,1.0,False
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,5,91.667,339.0,336.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,6,91.541,336.0,334.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,7,91.781,348.0,345.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,8,92.599,349.0,346.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,9,90.665,334.0,331.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,10,92.327,343.0,341.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,11,92.286,336.0,336.0,0.0,False
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,12,92.82,328.0,324.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,15,89.404,328.0,325.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,16,89.758,319.0,312.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,17,90.613,327.0,320.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,22,90.011,325.0,320.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,23,90.196,326.0,320.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,25,90.106,324.0,317.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,26,90.815,324.0,318.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,27,90.308,324.0,316.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,29,90.711,324.0,317.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,30,90.724,324.0,317.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,31,90.807,323.0,315.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,39,89.387,346.0,342.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,40,87.528,326.0,320.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,41,89.109,332.0,329.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,42,87.941,338.0,332.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,46,89.53,329.0,324.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,47,88.721,330.0,324.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,48,88.553,330.0,324.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,49,89.549,330.0,323.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,52,88.606,333.0,327.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,53,89.622,334.0,330.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,54,88.388,351.0,348.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,55,89.724,333.0,327.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,56,88.952,328.0,319.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,COL,alpine,Alpine F1 Team,Mercedes,57,89.119,335.0,334.0,1.0,False
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,2,93.237,313.0,312.0,1.0,False
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,4,88.49,318.0,314.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,5,90.195,321.0,313.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,7,89.766,319.0,305.0,14.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,8,89.749,317.0,310.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,9,89.781,317.0,310.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,11,89.889,317.0,310.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,12,89.629,317.0,308.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,13,90.132,312.0,306.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,14,90.294,309.0,300.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,17,89.317,309.0,301.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,19,88.834,316.0,309.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,22,88.984,319.0,305.0,14.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,24,89.001,321.0,311.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,26,88.875,321.0,317.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,27,89.647,332.0,321.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,29,90.226,309.0,305.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,30,90.819,314.0,307.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,31,89.55,315.0,298.0,17.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,32,89.309,315.0,295.0,20.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,34,90.298,313.0,302.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,39,88.327,317.0,306.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,41,87.225,320.0,309.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,43,87.826,332.0,306.0,26.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,44,87.443,320.0,307.0,13.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,45,87.239,321.0,310.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,46,88.169,323.0,312.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,47,89.119,319.0,298.0,21.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,48,86.725,320.0,303.0,17.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,49,88.123,320.0,304.0,16.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,52,88.804,342.0,328.0,14.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,53,88.563,343.0,330.0,13.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,54,87.196,339.0,328.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,55,87.273,320.0,300.0,20.0,True
+Abu Dhabi Grand Prix,2026-12-06,HAM,ferrari,Ferrari,Ferrari,56,89.357,319.0,301.0,18.0,True
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,2,91.653,341.0,341.0,0.0,False
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,3,91.163,321.0,320.0,1.0,False
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,4,90.807,323.0,323.0,0.0,False
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,5,91.439,339.0,333.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,6,90.798,323.0,320.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,7,91.348,340.0,337.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,8,92.637,341.0,340.0,1.0,False
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,9,90.477,343.0,340.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,10,91.8,345.0,341.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,11,92.959,349.0,347.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,12,92.305,344.0,340.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,13,91.299,339.0,329.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,14,91.689,322.0,318.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,15,91.614,322.0,320.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,16,92.922,323.0,323.0,0.0,False
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,17,90.233,310.0,302.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,18,91.442,316.0,304.0,12.0,True
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,21,92.916,313.0,312.0,1.0,False
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,22,91.664,316.0,309.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,26,89.165,313.0,305.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,27,89.666,313.0,305.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,28,89.614,313.0,305.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,29,89.776,314.0,305.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,30,90.525,313.0,307.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,31,90.699,310.0,305.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,33,89.84,329.0,324.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,34,89.953,319.0,315.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,39,91.007,328.0,324.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,43,88.725,319.0,314.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,44,88.455,322.0,322.0,0.0,False
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,45,88.744,323.0,318.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,46,87.585,323.0,319.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,47,89.294,321.0,317.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,48,88.952,320.0,314.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,49,87.181,319.0,314.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,50,89.318,320.0,313.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,51,90.128,337.0,328.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,52,89.501,322.0,317.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,CAM,haas,Haas F1 Team,Ferrari,56,90.583,349.0,331.0,18.0,True
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,2,92.596,332.0,330.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,3,90.033,325.0,323.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,4,91.579,334.0,326.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,5,92.311,331.0,327.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,6,91.089,323.0,320.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,7,91.177,322.0,318.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,8,90.938,322.0,318.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,9,91.967,322.0,317.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,10,91.114,321.0,318.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,11,91.589,321.0,317.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,12,91.364,320.0,316.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,13,91.389,321.0,315.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,14,91.418,320.0,315.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,15,91.654,320.0,315.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,16,91.309,321.0,315.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,22,90.002,336.0,329.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,25,89.878,336.0,329.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,26,91.24,326.0,322.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,27,90.884,326.0,321.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,29,91.72,326.0,322.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,30,91.228,326.0,321.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,31,90.523,323.0,317.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,39,90.512,324.0,316.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,40,89.251,325.0,317.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,41,89.62,323.0,315.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,42,90.341,324.0,320.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,43,91.769,317.0,317.0,0.0,False
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,44,91.682,328.0,321.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,45,90.782,328.0,323.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,46,89.401,326.0,317.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,47,89.449,324.0,315.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,48,89.624,325.0,316.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,51,89.184,323.0,315.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,52,92.081,322.0,322.0,0.0,False
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,53,90.074,328.0,320.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,SAI,williams,Williams,Mercedes,56,90.875,339.0,333.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,4,88.539,332.0,328.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,5,89.617,340.0,334.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,6,89.885,328.0,321.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,7,89.02,329.0,321.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,8,89.644,322.0,309.0,13.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,9,89.103,333.0,327.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,10,89.639,322.0,316.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,11,89.968,326.0,322.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,13,90.411,332.0,326.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,14,89.301,323.0,302.0,21.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,15,89.654,316.0,299.0,17.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,22,88.407,324.0,316.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,23,88.159,350.0,344.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,24,91.375,335.0,314.0,21.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,25,89.789,312.0,310.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,26,88.738,322.0,310.0,12.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,27,89.099,321.0,308.0,13.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,28,89.079,322.0,310.0,12.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,30,89.188,327.0,322.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,34,88.541,322.0,310.0,12.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,35,87.61,325.0,310.0,15.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,36,87.648,329.0,318.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,37,88.18,340.0,315.0,25.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,39,88.049,326.0,311.0,15.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,40,87.53,336.0,332.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,41,88.734,338.0,332.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,42,88.35,328.0,321.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,44,88.025,327.0,316.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,45,88.778,337.0,324.0,13.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,46,88.421,325.0,315.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,47,88.248,326.0,308.0,18.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,50,88.126,327.0,314.0,13.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,51,87.766,327.0,315.0,12.0,True
+Abu Dhabi Grand Prix,2026-12-06,RUS,mercedes,Mercedes,Mercedes,52,88.744,327.0,314.0,13.0,True
+Abu Dhabi Grand Prix,2026-12-06,BOT,cadillac,Cadillac F1 Team,Ferrari,3,92.28,322.0,318.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,BOT,cadillac,Cadillac F1 Team,Ferrari,4,92.448,322.0,319.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,BOT,cadillac,Cadillac F1 Team,Ferrari,7,92.558,334.0,323.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,BOT,cadillac,Cadillac F1 Team,Ferrari,9,93.649,313.0,304.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,BOT,cadillac,Cadillac F1 Team,Ferrari,10,93.68,315.0,306.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,BOT,cadillac,Cadillac F1 Team,Ferrari,11,91.662,316.0,307.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,BOT,cadillac,Cadillac F1 Team,Ferrari,13,92.668,315.0,306.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,BOT,cadillac,Cadillac F1 Team,Ferrari,14,93.447,317.0,307.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,BOT,cadillac,Cadillac F1 Team,Ferrari,15,93.253,315.0,305.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,BOT,cadillac,Cadillac F1 Team,Ferrari,17,94.492,318.0,310.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,BOT,cadillac,Cadillac F1 Team,Ferrari,18,92.53,317.0,308.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,BOT,cadillac,Cadillac F1 Team,Ferrari,22,93.571,316.0,305.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,2,94.546,319.0,315.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,4,88.998,333.0,325.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,5,89.332,333.0,324.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,7,89.512,332.0,327.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,8,89.265,331.0,326.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,9,88.69,332.0,324.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,10,90.396,331.0,329.0,2.0,False
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,11,89.502,333.0,329.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,12,89.511,334.0,327.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,13,90.302,334.0,330.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,14,89.514,328.0,318.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,15,90.143,328.0,316.0,12.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,17,89.722,337.0,330.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,18,89.145,317.0,298.0,19.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,19,90.507,313.0,299.0,14.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,22,90.087,315.0,306.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,23,89.544,316.0,307.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,25,89.721,320.0,315.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,26,90.377,322.0,316.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,27,90.215,324.0,318.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,28,90.129,319.0,310.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,29,89.465,320.0,310.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,31,90.281,320.0,312.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,36,87.752,322.0,313.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,39,90.034,321.0,309.0,12.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,40,88.025,321.0,308.0,13.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,41,87.359,321.0,308.0,13.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,42,88.485,321.0,307.0,14.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,43,88.443,330.0,322.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,44,88.173,327.0,315.0,12.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,45,87.366,323.0,307.0,16.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,47,88.136,323.0,309.0,14.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,50,88.235,333.0,318.0,15.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,51,89.042,334.0,325.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,52,87.464,319.0,301.0,18.0,True
+Abu Dhabi Grand Prix,2026-12-06,PIA,mclaren,McLaren,Mercedes,57,90.714,342.0,328.0,14.0,True
+Abu Dhabi Grand Prix,2026-12-06,BEA,haas,Haas F1 Team,Ferrari,2,92.663,316.0,315.0,1.0,False
+Abu Dhabi Grand Prix,2026-12-06,BEA,haas,Haas F1 Team,Ferrari,7,90.763,314.0,311.0,3.0,True
+Abu Dhabi Grand Prix,2026-12-06,BEA,haas,Haas F1 Team,Ferrari,9,90.596,315.0,309.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,BEA,haas,Haas F1 Team,Ferrari,10,91.124,313.0,308.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,BEA,haas,Haas F1 Team,Ferrari,11,90.903,313.0,308.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,BEA,haas,Haas F1 Team,Ferrari,12,91.281,314.0,308.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,BEA,haas,Haas F1 Team,Ferrari,13,91.581,317.0,310.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,BEA,haas,Haas F1 Team,Ferrari,14,90.987,319.0,315.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,BEA,haas,Haas F1 Team,Ferrari,15,90.695,316.0,311.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,BEA,haas,Haas F1 Team,Ferrari,18,91.473,316.0,310.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,BEA,haas,Haas F1 Team,Ferrari,19,91.519,317.0,309.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,BEA,haas,Haas F1 Team,Ferrari,23,89.453,316.0,311.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,BEA,haas,Haas F1 Team,Ferrari,24,90.286,319.0,313.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,BEA,haas,Haas F1 Team,Ferrari,25,89.938,318.0,314.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,BEA,haas,Haas F1 Team,Ferrari,26,90.677,320.0,316.0,4.0,True
+Abu Dhabi Grand Prix,2026-12-06,BEA,haas,Haas F1 Team,Ferrari,27,90.421,335.0,329.0,6.0,True
+Abu Dhabi Grand Prix,2026-12-06,BEA,haas,Haas F1 Team,Ferrari,31,90.137,316.0,309.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,BEA,haas,Haas F1 Team,Ferrari,32,90.895,317.0,309.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,BEA,haas,Haas F1 Team,Ferrari,33,90.421,316.0,309.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,BEA,haas,Haas F1 Team,Ferrari,34,90.854,317.0,309.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,BEA,haas,Haas F1 Team,Ferrari,35,90.279,318.0,310.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,BEA,haas,Haas F1 Team,Ferrari,36,90.822,316.0,309.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,BEA,haas,Haas F1 Team,Ferrari,40,88.321,315.0,308.0,7.0,True
+Abu Dhabi Grand Prix,2026-12-06,BEA,haas,Haas F1 Team,Ferrari,41,89.219,317.0,312.0,5.0,True
+Abu Dhabi Grand Prix,2026-12-06,BEA,haas,Haas F1 Team,Ferrari,42,88.355,324.0,311.0,13.0,True
+Abu Dhabi Grand Prix,2026-12-06,BEA,haas,Haas F1 Team,Ferrari,44,89.574,315.0,306.0,9.0,True
+Abu Dhabi Grand Prix,2026-12-06,BEA,haas,Haas F1 Team,Ferrari,46,88.791,316.0,303.0,13.0,True
+Abu Dhabi Grand Prix,2026-12-06,BEA,haas,Haas F1 Team,Ferrari,47,88.544,316.0,306.0,10.0,True
+Abu Dhabi Grand Prix,2026-12-06,BEA,haas,Haas F1 Team,Ferrari,49,89.76,316.0,308.0,8.0,True
+Abu Dhabi Grand Prix,2026-12-06,BEA,haas,Haas F1 Team,Ferrari,53,88.665,317.0,306.0,11.0,True
+Abu Dhabi Grand Prix,2026-12-06,BEA,haas,Haas F1 Team,Ferrari,55,89.028,317.0,305.0,12.0,True
+Abu Dhabi Grand Prix,2026-12-06,BEA,haas,Haas F1 Team,Ferrari,57,89.044,320.0,308.0,12.0,True

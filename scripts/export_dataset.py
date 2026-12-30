@@ -12,6 +12,7 @@ import pandas as pd
 import yaml
 
 import hindcast_2026
+import raceweek
 
 ROOT = Path(__file__).parents[1]
 R = ROOT / "results"
@@ -46,10 +47,25 @@ def laps(events: set) -> pd.DataFrame:
     per_lap = pd.concat([pd.read_csv(f) for f in sorted((R / "multi_rebased_mid" / "R").glob("*_R_per_lap.csv"))])
     per_lap = per_lap[per_lap.event.isin(events)]
     teams = pd.read_csv(R / "pu_clipping" / "teams_2026.csv")
-    out = per_lap.merge(teams, on=["event", "driver"], how="left").merge(s, on="event")
+    return tidy(per_lap.merge(s, on="event"), teams)
+
+
+def tidy(per_lap: pd.DataFrame, teams: pd.DataFrame) -> pd.DataFrame:
+    out = per_lap.merge(teams, on=["event", "driver"], how="left")
     # Rounded so the file is byte-identical on every machine (raw floats differ in the last digit).
     out = out.round({"lap_time_s": 3, "top_speed_kmh": 3, "end_speed_kmh": 3, "flat_out_drop_kmh": 3})
     return out.assign(clips=out.flat_out_drop_kmh >= CLIP_KMH)[LAP_COLUMNS]
+
+
+def late_laps() -> pd.DataFrame:
+    """The judged forecast races, apart from laps.csv: races.csv and teams.csv cover the first 16 races only."""
+    parts = [pd.read_csv(raceweek.per_lap_file(2026, r["event"])).assign(date=lambda d: race_date(d.event.iloc[0]))
+             for r in raceweek.judged(2026, None)]
+    return tidy(pd.concat(parts), pd.read_csv(R / "pu_clipping" / "raceweek_2026" / "teams.csv"))
+
+
+def race_date(event: str) -> str:
+    return pd.read_csv(raceweek.per_lap_file(2026, event).parent / "race_summary.csv").set_index("event").date[event]
 
 
 def forecasts() -> pd.DataFrame:
@@ -70,17 +86,18 @@ COLUMNS = {
         "clean_laps": "race laps that passed the quality checks", "drivers": "drivers with clean laps",
         "clip_share": "share of clean laps whose full-throttle speed loss is 3 km/h or more",
         "drop_kmh_median": "median full-throttle speed loss over clean laps (km/h)",
-        "clipped": "clip_share is 0.5 or more", "model_drop_kmh": "speed loss predicted by the physics model from the qualifying lap (km/h)",
+        "clipped": "clip_share is 0.5 or more", "model_drop_kmh": "speed loss the physics model gives from the qualifying lap, calculated after the race (km/h)",
         "model_call": "clip if model_drop_kmh is 3 or more", "call_right": "model_call matches clipped",
         "race_recharge_mj": "FIA maximum recharge per lap, race, Overtake not active (MJ)",
         "quali_recharge_mj": "FIA maximum recharge per lap, qualifying (MJ)", "wet_race": "race ran partly wet"}),
-    "laps.csv": ("One row per clean race lap, with team and power unit maker.", {
+    "laps.csv": ("One row per clean race lap of the 16 races in races.csv, with team and power unit maker.", {
         "event": "Grand Prix name", "date": "race date", "driver": "three-letter driver code",
         "team": "Jolpica constructor id at that race", "team_name": "constructor name", "maker": "power unit maker",
-        "lap": "lap number", "lap_time_s": "lap time (s)", "top_speed_kmh": "highest speed on the straight at full throttle (km/h)",
+        "lap": "number of the lap in which the row starts", "lap_time_s": "time from the slowest corner to the same corner one lap later (s), not the official lap time", "top_speed_kmh": "highest speed on the straight at full throttle (km/h)",
         "end_speed_kmh": "speed at the end of the full-throttle run (km/h)",
         "flat_out_drop_kmh": "speed lost while still at full throttle (km/h)", "clips": "flat_out_drop_kmh is 3 or more"}),
-    "teams.csv": ("One row per team: how much more or less often its cars clipped than the field.", {
+    "late_laps.csv": ("Clean race laps of Mexico City, Las Vegas and Abu Dhabi, the forecast races; columns as in laps.csv.", {}),
+    "teams.csv": ("One row per team over the 16 races in races.csv: how much more or less often its cars clipped than the field.", {
         "team": "Jolpica constructor id", "excess": "team clip share minus the field's at the same race, mean over races",
         "lo": "95% interval, lower end (races resampled)", "hi": "95% interval, upper end",
         "races": "races with at least 5 clean laps for the team", "maker": "power unit maker", "name": "constructor name"}),
@@ -92,13 +109,16 @@ COLUMNS = {
 }
 
 
+COLUMNS["late_laps.csv"] = (COLUMNS["late_laps.csv"][0], COLUMNS["laps.csv"][1])
+
+
 def kaggle_metadata(card: str) -> dict:
     """isPrivate must be explicit: a metadata update without it makes a dataset public. The dataset was
     made public on 2026-12-07, and Kaggle cannot make a public dataset private again.
     The licence name is the one Kaggle stores for it (read back 2026-12-07). It is CC BY-NC-SA because
     OpenF1 and Jolpica data are, and share-alike carries over to data derived from them."""
-    return {"title": "F1 2026 battery clipping, measured every race",
-            "subtitle": "Lap-by-lap full-throttle speed loss, teams, power units, FIA energy limits",
+    return {"title": "F1 2026 battery clipping, measured lap by lap",
+            "subtitle": "Full-throttle speed loss of 9,527 race laps, with teams and FIA energy limits",
             "id": "zenithbyte/f1-2026-battery-clipping", "isPrivate": False,
             "licenses": [{"name": "CC-BY-NC-SA-4.0"}],
             "keywords": ["energy", "sports", "automobiles and vehicles", "time series analysis"],
@@ -131,11 +151,12 @@ def cover(rc: pd.DataFrame, path: Path):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     rc = races()
-    lp = laps(set(rc.event))
-    if lp.team.isna().any():
+    lp, late = laps(set(rc.event)), late_laps()
+    if lp.team.isna().any() or late.team.isna().any():
         raise SystemExit("laps without a team; run scripts/team_map.py first")
     rc.to_csv(OUT / "races.csv", index=False)
     lp.to_csv(OUT / "laps.csv", index=False)
+    late.to_csv(OUT / "late_laps.csv", index=False)
     pd.read_csv(R / "pu_clipping" / "team_excess.csv").round(4).to_csv(OUT / "teams.csv", index=False)
     forecasts().to_csv(OUT / "forecasts.csv", index=False)
     shutil.copy(ROOT / "docs" / "dataset_card.md", OUT / "README.md")
@@ -145,7 +166,7 @@ def main():
             raise SystemExit(f"{f}: columns differ from their descriptions")
     (OUT / "dataset-metadata.json").write_text(json.dumps(meta, indent=2) + "\n")
     cover(rc, OUT / "dataset-cover-image.png")
-    print(f"{len(rc)} races, {len(lp)} laps, {lp.driver.nunique()} drivers -> {OUT}")
+    print(f"{len(rc)} races, {len(lp)} + {len(late)} laps, {lp.driver.nunique()} drivers -> {OUT}")
 
 
 if __name__ == "__main__":

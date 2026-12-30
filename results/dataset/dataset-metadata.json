@@ -1,6 +1,6 @@
 {
-  "title": "F1 2026 battery clipping, measured every race",
-  "subtitle": "Lap-by-lap full-throttle speed loss, teams, power units, FIA energy limits",
+  "title": "F1 2026 battery clipping, measured lap by lap",
+  "subtitle": "Full-throttle speed loss of 9,527 race laps, with teams and FIA energy limits",
   "id": "zenithbyte/f1-2026-battery-clipping",
   "isPrivate": false,
   "licenses": [
@@ -16,7 +16,7 @@
   ],
   "expectedUpdateFrequency": "monthly",
   "userSpecifiedSources": "OpenF1 (Formula 1 live timing), Jolpica race results, FIA Power Unit Information documents",
-  "description": "# ERS-Lens 2026: battery clipping measured in every Formula 1 race\n\nHow much speed each 2026 Formula 1 car lost at full throttle on the longest straight, lap by lap,\nin 16 races, with each car's team and power unit maker, the FIA's energy limit for each race, a\nphysics model's call for each race, and the race-by-race forecasts, each made before that race's data was opened.\n\nIn 2026 the car's battery state is not in the public timing feed. A car that runs out of electric\nenergy on a straight keeps full throttle but stops gaining speed, or loses it (\"clipping\"); that\nspeed loss can be measured from public speed and throttle data. This dataset is that measurement.\n\n## Files\n\n| File | One row per | Rows |\n| --- | --- | --- |\n| `races.csv` | race | 16 |\n| `laps.csv` | clean race lap | 8,018 |\n| `teams.csv` | team | 11 |\n| `forecasts.csv` | race forecast published by the live pipeline | 4 |\n\n**races.csv**: `straight_m` length of the longest full-throttle straight measured; `clean_laps`,\n`drivers`; `clip_share` share of clean laps that clip; `drop_kmh_median` median full-throttle\nspeed loss; `clipped` (clip share at least 0.5); `model_drop_kmh` and `model_call` the physics\nmodel's prediction from the qualifying lap (clip if 3 km/h or more), `call_right`;\n`race_recharge_mj`, `quali_recharge_mj` the FIA's maximum recharge per lap for the race (Overtake\nnot active) and for qualifying, from the FIA's Power Unit Information document for the event;\n`wet_race` (Bahrain, held at Sepang, ran from wet to dry).\n\n**laps.csv**: `driver` (three-letter code), `team` and `team_name` (Jolpica constructor at that race),\n`maker` (power unit maker), `lap`, `lap_time_s`, `top_speed_kmh` and `end_speed_kmh` on the straight,\n`flat_out_drop_kmh` (speed lost while still at full throttle), `clips` (drop of 3 km/h or more).\n\n**teams.csv**: `excess` a team's share of clipping laps minus the field's at the same race, averaged\nover races, with a 95% interval (`lo`, `hi`) from resampling races.\n\n**forecasts.csv**: each call made by the race-week pipeline, with the measured outcome; `note`\nsays when a call was made after the race but before its data was opened (Mexico City), or why a\nrace was not judged (Qatar).\n\n## How it was made\n\nSpeed, throttle and lap data come from OpenF1 (Formula 1 live timing), driver teams from Jolpica\nrace results, energy limits from FIA documents (read at the source; checked again on\n2 December 2026). A lap is kept only if it is not lap 1, is within 7% of the race's median lap\ntime (which removes safety-car and slowed laps), has no pit stop, has full-throttle data on the straight, and\nhas no frozen speed channel. Code: `scripts/multi_race.py` (laps),\n`scripts/team_map.py` and `scripts/pu_clipping.py` (teams), `scripts/export_dataset.py` (this\ndataset), in the ERS-Lens repository. Every prediction was stated before its test;\nthe research log records them, two of the earliest only afterwards, including those that failed.\n\n## Known limits\n\n- One straight per circuit, the longest; clipping elsewhere on the lap is not measured.\n- The measurement cannot tell super-clipping (harvesting at full throttle) from deployment that\n  fades; both show as speed lost at full throttle.\n- Hungary was measured on a stretch cut short at the lap's start line (455 m); measured on the whole\n  straight its clip share is 0.028 instead of 0.014. Values here are as published.\n- Bahrain ran from wet to dry; its clip share rose through the race as the track dried.\n- Wet laps are not separated beyond the 7% pace check.\n\n## Licence and citation\n\nData: CC BY-NC-SA 4.0 (non-commercial, share-alike), as required by the OpenF1 and Jolpica data it is\nderived from. Code: MIT. Not affiliated with Formula 1, the FIA, any team, OpenF1 or Jolpica.\nCite the repository's Zenodo record: https://doi.org/10.5281/zenodo.24238737\n",
+  "description": "# ERS-Lens 2026: Formula 1 battery clipping, measured lap by lap\n\nHow much speed each 2026 Formula 1 car lost at full throttle on the longest straight, lap by lap, in 19 of\nthe season's 23 races (9,527 clean laps), with each car's team and power unit maker. For the first 16 of\nthem it also holds the FIA's energy limits and a physics model's call, and for the last races the forecasts,\neach made before that race's data was opened.\n\nIn 2026 the car's battery state is not in the public timing feed. A car that runs out of electric energy on\na straight keeps full throttle but stops gaining speed, or loses it (\"clipping\"); that speed loss can be\nmeasured from public speed and throttle data. This dataset is that measurement.\n\n## Files\n\n| File | One row per | Rows |\n| --- | --- | --- |\n| `races.csv` | race | 16 |\n| `laps.csv` | clean race lap of those 16 races | 8,018 |\n| `late_laps.csv` | clean race lap of Mexico City, Las Vegas and Abu Dhabi | 1,509 |\n| `teams.csv` | team | 11 |\n| `forecasts.csv` | race forecast published by the live pipeline | 4 |\n\n**races.csv**: `straight_m` length of the longest full-throttle straight measured; `clean_laps`, `drivers`;\n`clip_share` share of clean laps that clip; `drop_kmh_median` median full-throttle speed loss; `clipped`\n(clip share at least 0.5); `model_drop_kmh` and `model_call` the physics model's result from the qualifying\nlap (clip if 3 km/h or more), calculated after these races were run, so it is a test of the model and not a\nforecast; `call_right` (13 of 16); `race_recharge_mj`, `quali_recharge_mj` the FIA's maximum recharge per\nlap for the race (Overtake not active) and for qualifying, from the FIA's Power Unit Information document\nfor the event; `wet_race` (Bahrain, held at Sepang, ran from wet to dry).\n\n**laps.csv**: `driver` (three-letter code), `team` and `team_name` (Jolpica constructor at that race),\n`maker` (power unit maker), `lap`, `lap_time_s` (corner to corner, see below, so not the official lap time),\n`top_speed_kmh` and `end_speed_kmh` on the straight, `flat_out_drop_kmh` (speed lost while still at full\nthrottle), `clips` (drop of 3 km/h or more).\n\n**late_laps.csv**: the same columns and the same measurement for the three races that were forecast and then\njudged. They are kept apart because `races.csv` and `teams.csv` are computed from the first 16 races only.\nStraights measured: Mexico City 1,245 m, Las Vegas 1,675 m, Abu Dhabi 990 m.\n\n**teams.csv**: `excess` a team's share of clipping laps minus the field's at the same race, averaged over\nthe 16 races, with a 95% interval (`lo`, `hi`) from resampling races.\n\n**forecasts.csv**: each call made by the race-week pipeline, with the measured outcome; `note` says when a\ncall was made after the race but before its data was opened (Mexico City), or why a race was not judged\n(Qatar).\n\n## How it was made\n\nSpeed, throttle and lap data come from OpenF1 (Formula 1 live timing), driver teams from Jolpica race\nresults, energy limits from FIA documents (read at the source; checked again on 2 December 2026). Each lap\nis re-cut at the circuit's slowest corner, so that a straight crossing the start line is measured whole: a\nrow runs from that corner in the lap named to the same corner in the next lap. A lap is kept only if it is\nnot lap 1, is not more than 7% slower than that driver's median lap (which removes safety-car and slowed\nlaps), touches no pit stop, has full-throttle data on the straight, and has no frozen speed channel. Code:\n`scripts/multi_race.py` (laps), `scripts/team_map.py` and `scripts/pu_clipping.py` (teams),\n`scripts/export_dataset.py` (this dataset), in the [ERS-Lens\nrepository](https://github.com/Priyanshi507/ers-lens). Its research log records every prediction with its\nresult, including those that failed; two of the earliest were written down only after their test.\n\n**Races not in the lap files.** Australia: OpenF1's lap table is incomplete. Britain: 18 clean laps, below\nthe floor of 20. S\u00e3o Paulo: wet qualifying, so the model's track would not have been a dry car's; it was\nleft out before its data was opened. Qatar: the reference lap split the main straight at the start line, so\nthe call was made on the wrong stretch and the race was closed without a judgement.\n\n## Known limits\n\n- One straight per circuit, the longest; clipping elsewhere on the lap is not measured.\n- The measurement cannot tell super-clipping (harvesting at full throttle) from deployment that fades; both\n  show as speed lost at full throttle.\n- Hungary was measured on a stretch cut short at the lap's start line (455 m); measured on the whole\n  straight its clip share is 0.028 instead of 0.014. Values here are as published.\n- Bahrain ran from wet to dry; its clip share rose through the race as the track dried.\n- The model's speed loss is a rough size, not a measurement: it is larger than the real median in 8 of the\n  11 races of `races.csv` that clipped (the Dutch Grand Prix 28 km/h against 4). Use the measured columns\n  for the real cars.\n- Every model value here was solved before 24 December 2026, without the FIA's rule on how fast electric\n  power may be cut (C5.12.6 and C5.12.7).\n- Japan's `model_drop_kmh` (28.7) was solved on a track 7% too short. On the rebuilt track it is 42.1,\n  against 46.0 measured; the call is the same.\n- Hungary's 71 clean laps are all from laps 2 to 6, because the speed feed stalls after that.\n- `lap_time_s` is too short to be a whole lap on 22 rows (more than 7% under the race's median: Mexico City\n  15, Dutch 5, China 1, Monaco 1). They are kept because the published shares include them; without them no\n  race's clip share moves by more than 0.001 and no median changes.\n- Wet laps are not separated beyond the 7% pace check.\n\n## Licence and citation\n\nData: CC BY-NC-SA 4.0 (non-commercial, share-alike), as required by the OpenF1 and Jolpica data it is\nderived from. Code: MIT. Not affiliated with Formula 1, the FIA, any team, OpenF1 or Jolpica. Cite the\nrepository's Zenodo record: https://doi.org/10.5281/zenodo.24238737\n",
   "resources": [
     {
       "path": "races.csv",
@@ -57,7 +57,7 @@
           },
           {
             "name": "model_drop_kmh",
-            "description": "speed loss predicted by the physics model from the qualifying lap (km/h)"
+            "description": "speed loss the physics model gives from the qualifying lap, calculated after the race (km/h)"
           },
           {
             "name": "model_call",
@@ -84,7 +84,7 @@
     },
     {
       "path": "laps.csv",
-      "description": "One row per clean race lap, with team and power unit maker.",
+      "description": "One row per clean race lap of the 16 races in races.csv, with team and power unit maker.",
       "schema": {
         "fields": [
           {
@@ -113,11 +113,67 @@
           },
           {
             "name": "lap",
-            "description": "lap number"
+            "description": "number of the lap in which the row starts"
           },
           {
             "name": "lap_time_s",
-            "description": "lap time (s)"
+            "description": "time from the slowest corner to the same corner one lap later (s), not the official lap time"
+          },
+          {
+            "name": "top_speed_kmh",
+            "description": "highest speed on the straight at full throttle (km/h)"
+          },
+          {
+            "name": "end_speed_kmh",
+            "description": "speed at the end of the full-throttle run (km/h)"
+          },
+          {
+            "name": "flat_out_drop_kmh",
+            "description": "speed lost while still at full throttle (km/h)"
+          },
+          {
+            "name": "clips",
+            "description": "flat_out_drop_kmh is 3 or more"
+          }
+        ]
+      }
+    },
+    {
+      "path": "late_laps.csv",
+      "description": "Clean race laps of Mexico City, Las Vegas and Abu Dhabi, the forecast races; columns as in laps.csv.",
+      "schema": {
+        "fields": [
+          {
+            "name": "event",
+            "description": "Grand Prix name"
+          },
+          {
+            "name": "date",
+            "description": "race date"
+          },
+          {
+            "name": "driver",
+            "description": "three-letter driver code"
+          },
+          {
+            "name": "team",
+            "description": "Jolpica constructor id at that race"
+          },
+          {
+            "name": "team_name",
+            "description": "constructor name"
+          },
+          {
+            "name": "maker",
+            "description": "power unit maker"
+          },
+          {
+            "name": "lap",
+            "description": "number of the lap in which the row starts"
+          },
+          {
+            "name": "lap_time_s",
+            "description": "time from the slowest corner to the same corner one lap later (s), not the official lap time"
           },
           {
             "name": "top_speed_kmh",
@@ -140,7 +196,7 @@
     },
     {
       "path": "teams.csv",
-      "description": "One row per team: how much more or less often its cars clipped than the field.",
+      "description": "One row per team over the 16 races in races.csv: how much more or less often its cars clipped than the field.",
       "schema": {
         "fields": [
           {
